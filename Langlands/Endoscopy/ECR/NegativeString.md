@@ -1,0 +1,7 @@
+# Standard data of a maximal negative derivative string
+
+`NegativeStringResult` records the conclusion used to pass from Proposition C.5.1 to Corollary C.5.2 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, pp. 177–178. This module proves the arithmetic of the conclusion. It takes the standard data comparison and monotonicity as inputs.
+
+Use `seg i` for $[x,x+i]_\rho$, $n=y-x$, and `k i` for the highest order at $-(x+i)$. With half-integral endpoints, the doubled midpoint is $2x+i$ and the length is $i+1$. The tail type can be a type of tempered isomorphism classes. The multiset $m$ before the derivatives equals the final multiset $m'$ plus the segments of multiplicities $k_i-k_{i+1}$, with $k_{n+1}=0$. These multiplicities add on collisions.
+
+`shorterSegments_card` counts the completed segments before $x+n$ by adding the $k_n$ still open and telescoping the successive differences. Thus `NegativeStringResult.card_eq` counts exactly $k_0$ segments removed. `single` specializes to $n=0$. When all later positive orders are one, `one_after_first` retains $k_0-1$ copies of the first singleton and one full segment. For $n>0$ only the initial and terminal terms contribute. For $n=0$ the two pieces add up to $k_0$ copies of the same singleton. These are the multiset formulas used in the passages to ordinary parameters in §§7.4–7.6.

@@ -1,0 +1,7 @@
+# A common normalization on split diagonal orbits
+
+`CommonCentralizerMeasures` records the measure on a fixed subgroup, the quotient measure on its ambient orbit and the quotient measure by the intersection with the rational subgroup. It imposes the same two compatibility conditions as `TwistedGeometricMeasures`. If the subgroup equals the centralizer of an element, `atElement` transports the data along that equality. `integral_atElement` compares integrals of two functions which agree on every representative.
+
+`nonempty_splitDiagonalMeasures` applies this construction to the diagonal subgroup of the determinant-norm-one group of rank two with the rational subgroup and a two-sided Haar measure. The diagonal matrix with entries $1$ and $-1$ is regular since the field has characteristic zero. Its centralizer is the diagonal subgroup, which is commutative, so the existence theorem for geometric measures in `SingleOrbitGeometricTrace` supplies one system of measures.
+
+For any ordered regular pair, `splitDiagonalMeasures` uses the same data via `centralizer_rationalDiagonal`. On representatives the untwisted orbit function agrees with `splitOrbitTest`, and `linearOrbitWeight` agrees with the weight on the diagonal quotient after swapping the two place indexing conventions. The two integral identities therefore recover `splitOrbitIntegral` and `placeSplitOrbitIntegral` exactly. No scalar depending on the pair occurs in this change of quotient description.

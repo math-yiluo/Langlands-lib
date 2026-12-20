@@ -1,4 +1,4 @@
-import Langlands.Covering.KazhdanPatterson.KPFixedCentreDetectingLocal
+import Langlands.Covering.KazhdanPatterson.KPFixedCentrePrescribedTest
 
 /-! # Tensor assembly with a single orbital supercusp place -/
 noncomputable section
@@ -84,29 +84,32 @@ def IsDetectingTensor (m : ∀ w : V, Measure (Subgroup.center ((L) w)))
     (l : ∀ v : Y, SchwartzBruhat ((G) v.val)), ∀ v : Y,
       f (.inl v.val) = (l v : (G) v.val → ℂ) ∧ Character.distribution (μ v.val) (π v.val) (hπ v.val) (l v) ≠ 0
 
-/-- Insert the two types of finite matched pairs into the same restricted
-tensor. The full set `Y` may contain arbitrarily many additional places. -/
-theorem HasOutsideUnits.exists_detectingTensor {Y : Finset P}
+/-- Assemble a detecting tensor retaining the chosen conditions on covered
+central averages throughout the finite set. -/
+theorem HasOutsideUnits.exists_detectingTensor_with {Y : Finset P}
     (h : C.HasOutsideUnits Y ((fc) l₀) ((uc) u₀)) (hr : 2 ≤ r+1)
     [∀ w : V, BorelSpace (Subgroup.center ((L) w))] [∀ w : V, BorelSpace (Subgroup.center (B w))]
     [∀ w, (m w).IsHaarMeasure] [∀ w, (p w).IsHaarMeasure]
     (a b : P) (ha : a ∈ Y) (hb : b ∈ Y) (hab : b ≠ a)
     (π : ∀ v, Representation ℂ ((G) v) (E v)) (hπ : ∀ v, IsAdmissible (π v))
-    (hpair : ∀ v, C.HasDetectingLocalPair v a b χ Ω (π v) (hπ v))
+    (Q : ∀ v : P, (B (.inl v) → ℂ) → Prop)
+    (hpair : ∀ v, C.HasDetectingLocalPairWith v a b χ Ω (π v) (hπ v) (Q v))
     (fArch : ∀ w : V, (L) w → ℂ) (uArch : ∀ w : V, B w → ℂ)
     (hinf : ∀ v : NumberField.InfinitePlace K, C.LocalTest (.inr v) (fArch (.inr v)) (uArch (.inr v)))
     (hm : C.MatchesAtInfinity .orbital ((fc) fArch) ((uc) uArch))
     (μᵥ : ∀ w : V, Measure (B w)) (hsm : kpTraceLinearArchSmooth fArch)
     (hconv : kpTraceArchConvolution D μᵥ C.ε.val uArch) :
     ∃ (f : ∀ w : V, (L) w → ℂ) (u : ∀ w : V, B w → ℂ),
-      C.IsDetectingTensor m p χ Ω Y a μᵥ π hπ f u ∧ (∀ v, f (.inr v) = fArch (.inr v)) := by
+      C.IsDetectingTensor m p χ Ω Y a μᵥ π hπ f u ∧ (∀ v, f (.inr v) = fArch (.inr v)) ∧
+        ∀ v ∈ Y, Q v (((uc) u) (.inl v)) := by
   have hsel := fun v : P =>
     letI : BorelSpace (Subgroup.center ((G) v)) :=
       inferInstanceAs (BorelSpace (Subgroup.center ((L) (.inl v))))
     let m₀ : Measure (Subgroup.center ((G) v)) := m (.inl v)
     haveI : m₀.IsHaarMeasure := inferInstanceAs (m (.inl v)).IsHaarMeasure
     hpair v m₀ (p (.inl v))
-  choose μ hμ l y hy using hsel
+  choose μ hμ l y hq using hsel
+  have hy (v : P) := (hq v).2
   let f : ∀ w : V, (L) w → ℂ := fun w => match w with
     | .inl v => if v ∈ Y then (l v : (G) v → ℂ) else (l₀) (.inl v)
     | .inr v => fArch (.inr v)
@@ -131,7 +134,7 @@ theorem HasOutsideUnits.exists_detectingTensor {Y : Finset P}
   obtain ⟨horb,hlin,S,hcov⟩ := (hy a).2.2.2.1 rfl
   refine ⟨f,u,⟨ha,C.tensorFactors_of_tail f u ?_ ?_,⟨hsm,fun v => (hlc v).1,a,?_⟩,
     ⟨fun v => (hlc v).2,hconv,a,S,?_⟩,hout,⟨⟨⟨?_,?_⟩,?_⟩,b,Finset.mem_erase.mpr ⟨hab,hb⟩,?_⟩,
-    fun v hv => (ht v hv).1,μ,hμ,fun v => l v.val,fun v => ⟨(hi _ v.property).1,(hy v.val).1⟩⟩,fun _ => rfl⟩
+    fun v hv => (ht v hv).1,μ,hμ,fun v => l v.val,fun v => ⟨(hi _ v.property).1,(hy v.val).1⟩⟩,fun _ => rfl,?_⟩
   · rintro (v|v)
     · by_cases hv : v ∈ Y
       · rw [(hi v hv).1,(hi v hv).2]
@@ -167,6 +170,32 @@ theorem HasOutsideUnits.exists_detectingTensor {Y : Finset P}
   · unfold kpTensorCentralAverages
     rw [(hi b hb).1,(hi b hb).2]
     exact (hy b).2.2.2.2.2 rfl
+
+  · intro v hv
+    unfold kpTensorCentralAverages
+    rw [(hi v hv).2]
+    exact (hq v).1
+
+/-- Insert the two types of finite matched pairs into the same restricted
+tensor. The full set `Y` may contain arbitrarily many additional places. -/
+theorem HasOutsideUnits.exists_detectingTensor {Y : Finset P}
+    (h : C.HasOutsideUnits Y ((fc) l₀) ((uc) u₀)) (hr : 2 ≤ r+1)
+    [∀ w : V, BorelSpace (Subgroup.center ((L) w))] [∀ w : V, BorelSpace (Subgroup.center (B w))]
+    [∀ w, (m w).IsHaarMeasure] [∀ w, (p w).IsHaarMeasure]
+    (a b : P) (ha : a ∈ Y) (hb : b ∈ Y) (hab : b ≠ a)
+    (π : ∀ v, Representation ℂ ((G) v) (E v)) (hπ : ∀ v, IsAdmissible (π v))
+    (hpair : ∀ v, C.HasDetectingLocalPair v a b χ Ω (π v) (hπ v))
+    (fArch : ∀ w : V, (L) w → ℂ) (uArch : ∀ w : V, B w → ℂ)
+    (hinf : ∀ v : NumberField.InfinitePlace K, C.LocalTest (.inr v) (fArch (.inr v)) (uArch (.inr v)))
+    (hm : C.MatchesAtInfinity .orbital ((fc) fArch) ((uc) uArch))
+    (μᵥ : ∀ w : V, Measure (B w)) (hsm : kpTraceLinearArchSmooth fArch)
+    (hconv : kpTraceArchConvolution D μᵥ C.ε.val uArch) :
+    ∃ (f : ∀ w : V, (L) w → ℂ) (u : ∀ w : V, B w → ℂ),
+      C.IsDetectingTensor m p χ Ω Y a μᵥ π hπ f u ∧ (∀ v, f (.inr v) = fArch (.inr v)) := by
+  obtain ⟨f,u,ht,hf,_⟩ := h.exists_detectingTensor_with C hr a b ha hb hab π hπ
+    (fun _ _ => True) (fun v => HasDetectingLocalPair.with_condition C v (hpair v) (fun _ => trivial))
+    fArch uArch hinf hm μᵥ hsm hconv
+  exact ⟨f,u,ht,hf⟩
 
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

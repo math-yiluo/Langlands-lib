@@ -1,0 +1,7 @@
+# Matching highest vectors on the compact Levi and the connected compact model
+
+`VoganCharacterData.BottomCartan.MatchingHighest` pairs a highest vector in the determinant twist of a Levi compact type with a highest vector of the same weight in a finite dimensional compact model representation whose differential is irreducible. The positivity convention comes from the chosen bottom Cartan. This is internal data for comparing the two compact actions.
+
+`exists_matchingHighest` constructs the pair for a fine compact label under the root geometry hypothesis. First choose the twisted Levi vector using `exists_transferHighest`. A root vanishing on the grading element has its entire root space in the image of the compact Levi algebra, by the centralizer characterization. For such a positive root, lift both root operators of the elliptic Cartan triple and the normalized coroot. Injectivity transports the triple identities. The chosen vector is primitive, so finite dimensional $\mathfrak{sl}_2$ theory makes the normalized coroot eigenvalue a nonnegative integer. The formula relating this eigenvalue to the root pairing gives `levi_dominant`.
+
+For the other roots the dominance criterion `transfer_dominant` uses the fine label estimate. The Cartan eigenvector supplies the transfer weight and the period condition. Together these prove dominance and integrality for the compact model. The compact highest weight existence theorem `exists_compactHighestTest` now supplies the second representation and vector.

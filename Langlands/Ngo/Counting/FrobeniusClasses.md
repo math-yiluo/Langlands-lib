@@ -1,0 +1,7 @@
+# Frobenius classes and traces on lisse stalks
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.8.3 and (8.8.4), uses Chebotarev to compare the semisimplifications of two graded local systems. This module treats one degree on a connected scheme over a finite field. It assumes monodromy equivalence at the base point and the density assertion `DenseFrobeniusClasses`.
+
+For a point with finite residue field, choose a lift to a geometric point with source the spectrum of the fixed algebraic closure. The power of geometric Frobenius given by the residue degree fixes this lift after projection to the original scheme. Precomposition thus acts by an automorphism `finitePointFrobenius` on the finite étale fiber functor. `lissePointTrace` evaluates the trace in the monodromy representation at the lift.
+
+Every étale path to the base point induces a linear equivalence of stalks. The composition and identity laws for monodromy show that this equivalence transports the operator by conjugation. Its trace is unchanged. The density hypothesis concerns the set of all such transports, allowing every finite point and every path. In `common_lisseModel_iff_pointTrace`, density gives the representation criterion of `common_lisseModel_iff` for this family. Conversely a common model gives equal traces along every path, and connectedness gives a path for each point. This proves the equivalence without proving the arithmetic density theorem.

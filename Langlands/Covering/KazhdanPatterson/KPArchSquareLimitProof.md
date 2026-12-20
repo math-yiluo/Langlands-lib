@@ -1,0 +1,7 @@
+# From regular character agreement to projected square traces
+
+`kpArchSquareLimit` proves `KPArchSquareLimitStatement`. The pure archimedean projection is a finite central cover with finitely many connected components by `kpPureArchimedeanCover`. Its lifted maximal compact is compact by `kpArchCharacterDensity`, and the coefficient inclusion is central because it is central in the full adelic extension.
+
+For each test $s$, `kpArchTestSquare_spec` gives anti-genuineness of the projected square. The approximation clause of `kpArchRegularGraph` supplies a sequence of regular pairs for this square with the required two pointwise formulas. The proof chooses these sequences before fixing a representation. For each covering representation, `kpArchCharacterDensity` supplies a locally integrable character representative. Replacing its traces by the character integrals gives convergence directly by the approximation clause.
+
+Now suppose the ordinary trace is nonzero on some regular pair and the absolute traces agree on all such pairs. The equivalence defining membership in the graph converts these hypotheses to the ones in `kpArchMatchedCharacter`. This yields genuineness, the square trace factor and a phase valid on the entire graph. In particular the ordinary trace on each term of each chosen sequence is the same scalar times the corresponding covering trace. Continuity of scalar multiplication gives the ordinary limit.

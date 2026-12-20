@@ -1,0 +1,11 @@
+# Derivatives for a list of Weil classes
+
+`InitialReductionStatement` is the tempered derivative calculation in the proof of Atobe–Mínguez, *The explicit Zelevinsky–Aubert duality*, Proposition 5.4, p. 398, as used by Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, Lemma 7.2.2(2), p. 123. The calculation is given for any list of distinct classes occurring at length one. Thus it applies both to the full list and to the list leaving one class untreated.
+
+Assume the derivative criterion, the ordinary derivative formula for full multiplicity one, and `InitialZero` at zero for each selected class. Suppose the lengths over classes containing length one are odd. Every occurring block of length at least two must have multiplicity one and vanishing full derivative, the condition `InitialReduced`.
+
+`InitialZero` records the portion of the highest derivative formula in AGIKMS, Remark C.4.6, p. 177, used for reduction and reconstruction. On a reduced input with $m>0$ length-one copies in the class and only odd lengths there, put $k=\lfloor m/2\rfloor$. The ordinary $k$-th power must give a positive multiple of one member whose parameter loses $2k$ copies and whose character agrees on all surviving generators. The next power must vanish. No specific coefficient is prescribed. With the divided-power convention a coefficient $c$ would give $k!c$ here.
+
+In each selected class of length-one multiplicity $m$, apply $\lfloor m/2\rfloor$ ordinary derivatives at exponent zero. If $m$ is even, continue with exponents $1,\ldots,y$, where the highest length in that class is $2y+1$. The operators in `initialProcess` are written in multiplication order, with the last class acting first.
+
+The result is a positive multiple of a single tempered member. `initialLoss` describes the deleted blocks. For odd $m$ delete $m-1$ length-one copies. For even $m$ delete $m-1$ such copies and the top block. In particular, if $m$ is even and $y=0$ the class disappears. Each selected class now has at most one length-one copy. The restrictions on blocks of length at least two persist. At a surviving generator negate the old character value precisely when its class was selected with even $m$. No standard-module reconstruction is asserted here.

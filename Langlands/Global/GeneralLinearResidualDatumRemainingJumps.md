@@ -1,0 +1,11 @@
+# The remaining jumps on a singleton path
+
+This is a reduction of the averaged Gram expansion derived from `IsPathJump.exists_remaining` and `IsInversionContinuation.expansion`. The same labels, test function and path are used at every crossing. For a pair of source slots \(j<h\) with equal cuspidal labels, `remainingTerms` keeps a coefficient precisely when its permutation \(w\) satisfies \(w(h)<w(j)\) and fails `AllowsPairShift` at this pair.
+
+`DatumGramContour.HasRemainingJumps` requires a separation threshold and a positive cluster size at most one half. For every corresponding ordered path and every collection of jumps of the remaining coefficients, the sum over the path must lie in `intervalGramSpan` with the common datum class condition. Only the sum is tested. In particular different charts can contribute terms which cancel.
+
+With an inversion numerator, cone bounds and a smooth compactly supported test function, `HasRemainingJumps.interval` implies `HasIntervalJumps`. For each jump choose the replacement on the same chart supplied by `IsPathJump.exists_remaining`. The double sum of the differences belongs to the interval span by submodule closure. Adding the remaining sum recovers the full path contribution.
+
+`HasObstructedPair` tests all rank-preserving permutations for the existence of an inverted equal-label pair failing the shift criterion. If the test finds none, `weylSlot_size` makes every retained family zero. Its transverse residue is the limit of the constant zero function and the resulting integral vanishes. `expansion_of_noObstruction` then gives the averaged expansion on a regular initial plane for more than one block, using `cuspidalPairGrowth` and `HasInitialInversionProducts.continueOnCones`.
+
+`AllRemainingDatumJumps` asks for the remaining sum condition for three or more blocks admitting such an obstruction, with the input spectral presentations, admissibility hypotheses and cone bounds. `residualSpehDatum_of_remainingJumps` proves the conditional implication to the residual Speh datum statement. It uses the equal-pair estimate from `cuspidalPairGrowth` for the two-block part of `residualSpehDatum_of_averagedPairings`. This reduction leaves `AllRemainingDatumJumps` as a hypothesis.

@@ -1,0 +1,13 @@
+# The smaller mixed induction and its dual constituent
+
+`MixedActionStatement` combines the two uses of Lemma 7.6.1 in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, pp. 132–135. The passage from the distribution identity to the action uses Lemma 1.10.2, pp. 31–32.
+
+Fix three realized presentations in a single packet table. Write `p,N` for the smaller induction in the scalar equation, `q,H` for the induction on the Aubert dual side where the GL parameter is tempered, and `h,L` for the inner tempered induction. `MixedAction` collects the following comparisons and local hypotheses.
+
+* `J` relates the first two presentations by embeddings on irreducible classes and a signed character identity. `F` and `V` give the residual and ambient families of standard modules and their heads. `T` and `U` compare the standard and diagonal characters with the mixed characters at the two ranks. At ambient rank the base parameter includes the added GL pair.
+* The partial parameters, character comparison and actual quotient maps of `MixedRealization.Data` refer to the same presentations. The diagonal packets have tempered members and the specified pairing properties. The dual packets at both ranks satisfy character independence and the indicated endoscopic identities.
+* For `p` the assumptions include (A-LIR), the endoscopic identity, the pairing and independence properties, and `MixedFiniteAction`. The latter requires a map of words to a finite group and a monoid representation of that group for each residual class, giving the actual extended operators. No choice of eigenvalues on irreducible summands enters this condition.
+
+The implication uses `MixedHeadStatement`, `MixedRealizationStatement`, `MixedAubertStatement`, `FiniteActionOrderStatement` and `ActsOfALIRStatement`. It gives `R.Acts p N` together with multiplicity freedom and disjointness for this induction. Thus the action uses the same correspondence `N.matchOcc` that specifies the marked summand.
+
+More precisely, suppose the residual dual of the inducing occurrence of $j$ is the head `F.quotient i`. The dual of the ambient class at `N.matchOcc j` then occurs with multiplicity one in the dual packet. There is an inner summand $l$ from $i$ for which this dual class is `V.quotient (L.matchOcc ⟨i,l⟩)`. Its character on the full component representatives is that at the inner occurrence composed with `U.erase`. This is the identification needed to read the hatted pairing in Lemma 7.6.2. It does not require multiplicity freedom of the full mixed packets.

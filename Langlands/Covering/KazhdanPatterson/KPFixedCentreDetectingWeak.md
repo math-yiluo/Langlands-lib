@@ -34,3 +34,7 @@ other finite factor, imposing elliptic support at $b$, and
 is `IsWeakFixedCentreLift`, which requires local matching at all but finitely
 many places. This argument neither constructs the supercusp witness nor proves
 uniqueness or matching at the exceptional places.
+
+`IsDetectingTensor.exists_weakLift_on` retains the nonzero sector weight of the summand given by `exists_lift_of_outside_sum`. At any prescribed place where the averaged covered factor satisfies `IsLiftCoefficient`, `IsLiftCoefficient.lift` gives the local conclusion for this same summand. Compact support and local constancy of the test come from the tensor and its covered regularity. Taking the prescribed set empty recovers `IsDetectingTensor.exists_weakLift`.
+
+`exists_weakLiftOn_of_pairs` takes detecting pairs at all finite places with the additional coefficient condition on a given finite set. It chooses the set of places used for detection large enough to include that set and both distinguished places. `HasOutsideUnits.exists_detectingTensor_with` preserves the coefficient condition there. The result is `IsWeakFixedCentreLiftOn`. This argument requires the indicated local pairs for the chosen set. In `exists_weakLift_of_orbitalCusp` the prescribed set is empty.

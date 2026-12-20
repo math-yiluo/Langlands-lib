@@ -1,0 +1,13 @@
+# Transfer of the two character values in the scalar test
+
+This is the character calculation for Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, Lemma 7.1.1, pp. 119–120 and equation $(\star)$ of §7.1. The source is `agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`.
+
+`BlockTraceCatalog B` expresses the convention of labeling the irreducible blocks by isomorphism class in a common coefficient field. It requires equality of labels to be equivalent to equality of traces on the Weil group and both copies of $\mathrm{SL}_2$, comparing Weil elements with the same image in the ground Weil group. This is an explicit hypothesis. A trace formula for the sum of the blocks alone does not identify the labels.
+
+`GoodPartValuesStatement` uses [the one-block comparison](GoodPart.md) and [the realizations of the marked occurrences](StarRealization.md). It asks for the following derived implications.
+
+* Suppose the ambient pairings agree on matching good generators and the tempered residual pairings do so when the Arthur length $b$ is odd. Then the lengths and the ambient values agree, and the residual values agree at odd length. Equality of the two gamma quotient germs on a punctured neighborhood of zero then gives equivalence of the two [scalar equations](StarEquation.md). The equality of germs and the comparison of pairings are inputs to this implication.
+* At $b=1$, agreement of the ambient and tempered residual pairings in the original data implies equality of the two marked values. The scalar equation follows if the gamma quotient has constant germ one.
+* Independently of a packet presentation, at $b=1$ and inducing standard degree zero the equation holds if the ambient and residual members and the chosen generator indices agree. This also applies to the split orthogonal plane when there is no presentation with residual split group of degree zero and a single $\mathrm{GL}_1$.
+
+The point of the odd-length calculation is that the denominator uses the block with the Arthur factor removed. Evaluating the trace of the inserted block at the identity of the Arthur copy of $\mathrm{SL}_2$ multiplies this shorter block's trace by $b$. The nonzero length can be canceled before comparing the two labels. For a block of the other type both reflections have trivial component at odd length. In degree zero the two local factors agree and are nonzero on a punctured neighborhood of zero, which suffices even if their chosen representatives have exceptional values at zero.

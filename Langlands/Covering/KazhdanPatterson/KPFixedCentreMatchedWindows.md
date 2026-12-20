@@ -36,3 +36,12 @@ by `kpCoefficientScale`. Its kernel law follows from the action on the lift
 and unitarity of any character of the finite kernel. Replacing the central
 averages by these normalized functions reduces the matching to
 `IsKPCharacterLift.orbital_of_coefficients`.
+
+`IsKPCharacterLiftWithCentre.exists_selectingWindowPair` retains one more
+property of this construction. The covered central average is an inverse
+matrix coefficient of the given lift. Indeed, right invariance of Haar
+measure on the covered central quotient gives inversion invariance, and the
+nonarchimedean topology supplies compact open subgroups inside any open
+subgroup. Thus `IsKPNormalizedCoefficient.inverseCoefficient` applies to
+the scaled coefficient. Forgetting this property gives
+`IsKPCharacterLiftWithCentre.exists_cuspWindowPair`.

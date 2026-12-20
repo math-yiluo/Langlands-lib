@@ -1,0 +1,7 @@
+# The infinitesimal determinant twist and its periods
+
+`VoganThetaParabolic.transferLie` adds the transfer trace times the identity to the compact Levi action. This defines a Lie action since the restricted adjoint action on the noncompact part of the nilradical takes brackets to commutators, whose traces vanish. The scalar terms commute with all endomorphisms.
+
+`transferDeterminant_exp` evaluates the determinant on the real compact one-parameter subgroup at time one. The product law transports its derivative at zero to every time. Multiplying by the inverse exponential of the trace gives a constant function. For a twisted eigenvector the untwisted eigenvalue is the given one minus the trace. The exponential action in `VoganCompactDifferential` and the determinant formula now show that the exponential of the twisted eigenvalue is one at any period.
+
+`BottomCartan.lift_period` identifies the two exponentials in the common ambient algebra. Thus every period on the Cartan of the connected compact model gives a period on the compact Levi. For a weight of `transferLie` on the lifted Cartan, `integral_of_eigen` applies the period criterion from `AdjointSpinRhoProof`. `transfer_of_eigen` gives the weight condition of `VoganBottomDominance` by multiplying the Lie algebra input by $-i$. These arguments establish integrality directly from the given group action and its determinant twist.

@@ -1,0 +1,13 @@
+# Discrete wall induction at zero split parameter
+
+Let the ambient group be connected and satisfy `IsConnectedRealPoints`. Take a real root triple for a theta-stable Cartan, a parabolic whose split part is the noncompact part of that Cartan, and assume the inverse Cayley Cartan is compact. Write $\beta$ for its distinguished root. Choose positive roots $\Delta$ with $\beta$ simple. The parameter $\lambda$ is dominant, vanishes on the coroot of $\beta$, is regular on compact roots and has $\lambda-\rho(\Delta)$ analytically integral.
+
+`wallChamberRoots` erases $\beta$ from the finite set of positive roots. This is the set $S$ used in the residual sign of `IsWallLeviSeries`. The definition comes from `simpleWallShift_onePair`, which identifies $S$ with the strict roots after adding $\mu=2\rho(\Delta)-\beta$. Reinserting $\beta$ recovers the chosen chamber.
+
+Assume a Haar measure on the zero group of the zero Levi, a finite indexing of the cosets of the wall extension and an irreducible discrete series $\tau$ of the zero Levi satisfying `IsWallLeviSeries` for $S,\beta,\lambda$. This prescribes a finite-index induced model from a connected discrete series with the specified parameter and residual scalar. `exists_fine_limits_of_chamberWallLeviSeries` gives an orthogonal sum for normalized induction of $\tau$ at zero. The two irreducible unitary fine limits have parameter $\lambda$ and chambers $\Delta$ and `reversePositiveRoot Δ β`. `hasCayleyDecomposition_of_chamberWallLeviSeries` gives `HasCayleyDecomposition` for that input.
+
+## Proof
+
+The one-pair result at $\lambda+\mu$ supplies adjacent chambers and regularity on the kernel of the distinguished root. `exists_shiftedWallLeviSeries` uses these to construct the upper discrete series. For translation down, `exists_limit_connectedWallCoefficientBlock` identifies the translated connected coefficient with a limit. Its parameter is the one prescribed for the lower connected discrete series. Hence `IsLimitOfDiscreteSeries.equivalent_discreteSeries` gives the desired module equivalence. The residual sign comparison in `isWallCoefficientTranslation_simpleWallShift` then identifies the full coefficient block.
+
+Choose a Hilbert bottom factor for the shift. Apply `translation_normalizedInduction_wall` to transport the coefficient comparison to the induced representation. Unitarity follows from the basic data and admissibility from that of the discrete series. `exists_fine_limits_of_translatedWallSeries` now supplies the two summands. Finally `hasCayleyDecomposition_of_fineLimits` realizes these summands as full-Levi inductions with the required singular coroot witnesses.

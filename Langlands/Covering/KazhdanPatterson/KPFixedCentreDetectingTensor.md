@@ -21,3 +21,5 @@ pointwise set, split into $a$ and the complement of $Y$. The former uses
 the local orbital condition, the latter `IsTameUnitPair.finiteMatch` with
 `kpSphericalOrbitalTransfer`. The ordinary Haar measures and test functions
 from the local pairs witness simultaneous nonvanishing on $Y$.
+
+`HasOutsideUnits.exists_detectingTensor_with` also preserves an arbitrary local predicate on each covered central average in $Y$ when the input pairs satisfy `HasDetectingLocalPairWith`. For these places, the piecewise definition of the tensor uses exactly the selected covered test. Rewriting the central average using this equality gives the predicate. Taking all predicates to be true yields `HasOutsideUnits.exists_detectingTensor`.

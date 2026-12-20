@@ -1,0 +1,7 @@
+# Rational class sums projected to the base quotient
+
+Let $p:G\to H$ be a surjective homomorphism and let a rational group $A$ map to $G$ by $\sigma$ and to $H$ by $\iota=p\circ\sigma$, with image $\Delta$ in $H$. `projectedClassKernel` sums the test on conjugates of the lifts of one rational conjugacy class. It uses a lift of a representative of a point of $\Delta\backslash H$.
+
+If the kernel of $p$ is central, `projectedClassKernel_mk` permits any representative and any lift. The proof writes the change of representatives using an element of $A$. The corresponding product upstairs differs from the chosen lift by a central element. Conjugation by the rational element permutes the class, which gives equality of the sums by reindexing.
+
+For a class represented by $\delta$, suppose $\iota$ is injective, $Z$ is the centralizer of $\iota(\delta)$ and the upstairs test on the orbit of $\sigma(\delta)$ is given by a function on $Z\backslash H$ evaluated at the projected conjugator. Then `projectedClassKernel_eq_series` identifies the class contribution with the rational periodization of this function on the base. The proof extends the function from the conjugacy orbit in $H$ by zero using the centralizer condition. Each summand agrees with its ordinary counterpart for that extension by rational conjugation. The ordinary identity `rationalClassKernel_eq_series` finishes the proof. This identity only requires the stated factorization on the orbit and makes no summability assertion.

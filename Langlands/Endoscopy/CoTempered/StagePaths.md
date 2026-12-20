@@ -1,0 +1,12 @@
+# Recovering paths from induction in stages
+
+`StagePathsStatement` isolates the use of multiplicity-freeness in the maximal reduction of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, §6.2. It concerns the factorization of the chosen inclusions in `CoTempered.Stages` of the module `MaximalReduction`.
+
+Let $D$ be direct induction with $t+1$ blocks, $I$ the induction with the first $t$ blocks and $O$ the one-block outer induction. A `StageInclusion` embeds one induced representation into another, with a tensor formula for its values in the staged coordinates and compatibility with a pair of operators. `StageMaps` assumes a faithful map from the direct induction to functions valued in the tensor product of the outer general linear representation and the inner induction. The inner reflections descend under this map. For each inner occurrence the outer induction embeds in the direct induction via a `StageInclusion`, using the given inner summand map in the tensor formula. This inclusion intertwines the last reflection with the unique outer reflection.
+
+The statement has two parts.
+
+* For `LiftData.stage` constructed from a packet splitting, multiplicity-freeness of the ambient packet implies `Presentation.Separated`. This means multiplicity-freeness of the packet on support, vanishing of intertwiners between distinct label models, and existence of projections whose composites with the direct summand inclusions sum to the identity.
+* Given `D.Separated`, restriction of the pairing for $O$ and `StageMaps D I O`, there exist `Stages D I O`. In particular a path through the intermediate packet exists for each direct occurrence, with the same source and endpoint, and the direct inclusion has image in the image of the corresponding staged summand. These assertions concern the particular inclusions already chosen in the three presentations.
+
+The underlying argument is to lift the endpoint through the two occurrence bijections and project its staged inclusion to the direct summands. Some projection must be nonzero. Separation identifies its final label, and multiplicity-freeness identifies the occurrence. This also identifies the source of the path. The surviving projection is an isomorphism between irreducibles, giving the required containment of images. The existence of the stage maps is a separate transitivity and normalization problem.

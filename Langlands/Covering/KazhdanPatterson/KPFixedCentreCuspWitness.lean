@@ -15,6 +15,15 @@ open NormalizedTwoCocycle.Extension (inl projection)
 open JacquetLanglands BaseChange KTheory Global
 open scoped NNReal Classical
 
+theorem IsKPInverseCoefficient.comp {A G H : Type} [AddCommGroup A] [Module ℂ A]
+    [Group G] [Group H] {π : Representation ℂ G A} {u : G → ℂ}
+    (h : IsKPInverseCoefficient π u) (j : H ≃* G) :
+    IsKPInverseCoefficient (π.comp j.toMonoidHom) (u ∘ j) := by
+  obtain ⟨v,L,hv⟩ := h
+  refine ⟨v,L,fun x => ?_⟩
+  change u (j x) = L (π (j (x⁻¹)) v)
+  rw [map_inv, hv]
+
 namespace KPTraceCoverData
 set_option maxRecDepth 7000
 open NumberField IsDedekindDomain GlobalClassFieldTheory.Reciprocity Automorphic
@@ -70,17 +79,23 @@ def HasCuspidalTarget (e : FiniteCompletion K v ≃+* F) (R : CuspidalOperatorRe
     IsKPCharacterLiftWithCentre hn κ H c S εᵥ (Ωᵥ Ω) ρ π ∧
     GeneralLinear.IsSupercuspidal π ∧ IsKPQuasicuspidal T S hn ρ
 
-/-- The local cuspidal pair supplies the orbital witness for any distinct
-auxiliary place. The ordinary trace is measured before central averaging. -/
-theorem HasCuspidalTarget.orbitalCuspWitness {e : FiniteCompletion K v ≃+* F}
+/-- The covered central average in adelic coordinates is an inverse coefficient
+of the transported lift. Any consequence of this fact may be retained in the pair. -/
+theorem detectingLocalPairWith_of_cuspidal {e : FiniteCompletion K v ≃+* F}
     {R : CuspidalOperatorRealization K r} {χ : IdeleClassGroup (𝓞 K) K →ₜ* ℂˣ} {Ω : Z →* ℂˣ}
-    (h : C.HasCuspidalTarget v e R Ω) (he : Continuous e.symm)
+    {A U : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup U] [Module ℂ U]
+    {π : Representation ℂ G A} {ρ : Representation ℂ W U} {S : LocalSplitData (projection T)}
+    (ht : IsCuspidalRealizationLocalComponent R v (π.comp (Matrix.GeneralLinearGroup.map e.toRingHom)))
+    (hL : IsKPCharacterLiftWithCentre hn κ H c S εᵥ (Ωᵥ Ω) ρ π)
+    (hsc : GeneralLinear.IsSupercuspidal π) (hqc : IsKPQuasicuspidal T S hn ρ)
+    (he : Continuous e.symm)
     (heK : ∀ a : K, e (algebraMap K (FiniteCompletion K v) a) = algebraMap K F a)
     (hR : CuspidalPairPoles.IsTrivialOnSplitCentre R) (hχ : R.HasCentralCharacter χ)
-    (hΩ : Compat χ Ω) {b : Global.FinitePlace K} (hb : b ≠ v) : C.HasOrbitalCuspWitness v b e R χ Ω := by
-  obtain ⟨A,_,_,π,U,_,_,ρ,S,ht,hL,hsc,hqc⟩ := h
+    (hΩ : Compat χ Ω) {b : Global.FinitePlace K} (hb : b ≠ v)
+    {Q : (B → ℂ) → Prop}
+    (hq : ∀ g, IsKPInverseCoefficient (ρ.comp (C.traceLocalEquiv v).symm.toMonoidHom) g → Q g) :
+    C.HasDetectingLocalPairWith v v b χ Ω π hsc.1 Q := by
   have hi := hL.2.2.2.1
-  refine ⟨hb,A,_,_,π,hsc.1,ht,hi,?_⟩
   obtain ⟨ω,hω⟩ := JacquetLanglands.exists_hasScalarCharacter_generalLinear π hsc.1 hi
   have hpos := centralIdeleCharacter_positive_of_splitCentre hχ hR
   have hc (a : Fˣ) : ((ξ) χ) (scalarCenterContinuousEquiv (Nat.succ_pos r) a) = ω a :=
@@ -122,7 +137,7 @@ theorem HasCuspidalTarget.orbitalCuspWitness {e : FiniteCompletion K v ≃+* F}
   have hd (x y : Fin (r+1) → Fˣ) : (T) (diagonalUnits x,diagonalUnits y) = torusPairing H c x y := by
     rw [kpFinitePlaceTwistedCocycle_apply]
     exact WeilHilbertSymbol.kpFinitePlaceLocalCocycle_diagonal hζ c C.hc C.ρ C.hcoeff v x y
-  obtain ⟨l,y,htrace,hl,hy,hk,hs,hg,hmatch⟩ := hL.exists_cuspWindowPair
+  obtain ⟨l,y,htrace,hinv,hl,hy,hk,hs,hg,hmatch⟩ := hL.exists_selectingWindowPair
     (primitiveRoots_finitePlaceCompletion_nonempty hζ v) (Nat.succ_pos r) (Or.inr rfl) hd
     hω htr hπ hu hu' hsc hqc α m ν
   obtain ⟨_,_,_,h₂,hcount,hlc,_⟩ := C.tensorTopology (Nat.succ_ne_zero r)
@@ -135,11 +150,14 @@ theorem HasCuspidalTarget.orbitalCuspWitness {e : FiniteCompletion K v ≃+* F}
     MonoidHom.ext (fun z => C.coverRestriction_local v z)
   have hj' : Continuous (j).symm := ((Equiv.isHomeomorph_iff (j).toEquiv).mp hj).2
   let e' : B ≃ₜ W := { (j).toEquiv with continuous_toFun := hj.continuous, continuous_invFun := hj' }
-  refine ⟨α,hα,l,(d : ℂ) • (y ∘ j),htrace,⟨l.continuous,l.hasCompactSupport,
+  refine ⟨α,hα,l,(d : ℂ) • (y ∘ j),?_,htrace,⟨l.continuous,l.hasCompactSupport,
     continuous_const.smul (hy.continuous.comp hj.continuous),
     (hk.comp_homeomorph e').comp_left (mul_zero (d : ℂ)),?_⟩,
     (hy.comp_continuous hj.continuous).comp (fun x => (d : ℂ) * x),?_,
     fun hv => (hv rfl).elim,fun hv => (hb hv.symm).elim⟩
+  · apply hq
+    rw [hscale _ _ hη y]
+    exact hinv.comp j
   · intro a x
     have he' : j (inl ((D).localCocycle w) a) = inl T (kpFinitePlaceCoefficientEquiv hζ v a) :=
       map_inl C v a
@@ -160,6 +178,21 @@ theorem HasCuspidalTarget.orbitalCuspWitness {e : FiniteCompletion K v ≃+* F}
       exact hmatch x hx
     · intro I hI N hm' hi' vol hvol x z
       simp only [Pi.smul_apply, smul_eq_mul, integral_const_mul, hs I hI N hm' hi' vol hvol, mul_zero]
+
+/-- The local cuspidal pair supplies the orbital witness for any distinct
+auxiliary place. The ordinary trace is measured before central averaging. -/
+theorem HasCuspidalTarget.orbitalCuspWitness {e : FiniteCompletion K v ≃+* F}
+    {R : CuspidalOperatorRealization K r} {χ : IdeleClassGroup (𝓞 K) K →ₜ* ℂˣ} {Ω : Z →* ℂˣ}
+    (h : C.HasCuspidalTarget v e R Ω) (he : Continuous e.symm)
+    (heK : ∀ a : K, e (algebraMap K (FiniteCompletion K v) a) = algebraMap K F a)
+    (hR : CuspidalPairPoles.IsTrivialOnSplitCentre R) (hχ : R.HasCentralCharacter χ)
+    (hΩ : Compat χ Ω) {b : Global.FinitePlace K} (hb : b ≠ v) : C.HasOrbitalCuspWitness v b e R χ Ω := by
+  obtain ⟨A,_,_,π,U,_,_,ρ,S,ht,hL,hsc,hqc⟩ := h
+  have hi := hL.2.2.2.1
+  refine ⟨hb,A,_,_,π,hsc.1,ht,hi,?_⟩
+  exact HasDetectingLocalPairWith.forget C v (Q := fun _ => True)
+    (C.detectingLocalPairWith_of_cuspidal v (e := e) (π := π) (S := S) (ρ := ρ)
+      ht hL hsc hqc he heK hR hχ hΩ hb (fun _ _ => trivial))
 
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

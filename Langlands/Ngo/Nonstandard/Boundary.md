@@ -1,0 +1,9 @@
+# Descending the absence of boundary constituents
+
+Ngô §7.8.3 controls supports of stable factors above the good locus on a pointed base. The extension step in §8.8.6 concerns the comparison on the unpointed good locus. This module gives a categorical criterion for such a passage, with the support and pullback properties as hypotheses.
+
+For a functor $J:C\to D$, `NoBoundarySubquotients J K` says that any quotient $B$ of a subobject of $K$ with $JB$ zero must itself be zero. Suppose functors $P_i:C\to E_i$ preserve monomorphisms and epimorphisms, jointly detect zero objects and satisfy $JB=0\Rightarrow R_iP_iB=0$ for functors $R_i:E_i\to F_i$. If $P_iK$ has no boundary subquotients for $R_i$ for each $i$, then $K$ has none for $J$. Indeed each $P_iB$ is still a subquotient and hence zero.
+
+In an abelian category satisfying `LengthInduction`, every nonzero object has a simple quotient. For an extension first try its quotient term. If that term vanishes then the subobject map is invertible. Consequently when $J$ preserves epimorphisms it suffices to know that all simple subquotients of $K$ survive restriction. A nonzero killed subquotient would have a simple quotient, also killed, and the composite quotient map exhibits it as a simple subquotient of $K$.
+
+If $C,D$ are abelian and $J$ preserves monomorphisms and epimorphisms, `NoBoundarySubquotients` implies `NoBoundary`. Any map between $K$ and an object killed by $J$, in either direction, has image a subquotient of $K$ killed by $J$. Thus the image is zero. Given an intermediate extension functor, two such objects whose restrictions are isomorphic are isomorphic by identifying each with the intermediate extension of its restriction. This conclusion applies to the objects satisfying the hypotheses, without asserting semisimplicity.

@@ -1,3 +1,5 @@
+import Langlands.Covering.KazhdanPatterson.KPFixedCentreInverseCoefficient
+import Langlands.Covering.KazhdanPatterson.KPCentralFormalDegree
 import Langlands.Covering.KazhdanPatterson.KPFixedCentreCoverWindow
 import Langlands.Covering.KazhdanPatterson.KPFixedCentreCoefficientMatch
 import Langlands.Covering.KazhdanPatterson.KPFixedCentreAdjustment
@@ -92,8 +94,9 @@ local notation "E" => NormalizedTwoCocycle.Extension (σ)
 local notation "Q" => E ⧸ Subgroup.center E
 
 /-- Supercuspidality on the ordinary side and quasicuspidality on the cover
-supply a matching pair with nonzero ordinary trace, for arbitrary central measures. -/
-theorem IsKPCharacterLiftWithCentre.exists_cuspWindowPair
+supply a matching pair with nonzero ordinary trace whose covered central average
+is an inverse coefficient of the given lift. -/
+theorem IsKPCharacterLiftWithCentre.exists_selectingWindowPair
     (h : IsKPCharacterLiftWithCentre hn K H c D ε Ω ρ π)
     (hζ : (primitiveRoots n F).Nonempty) (hr : 0 < r)
     (hH : H = KTheory.hilbertNormResiduePairing hζ ∨ H = (KTheory.hilbertNormResiduePairing hζ)⁻¹)
@@ -108,6 +111,7 @@ theorem IsKPCharacterLiftWithCentre.exists_cuspWindowPair
       (m : Measure (Subgroup.center G)) (p : Measure (Subgroup.center E))
       [m.IsHaarMeasure] [p.IsHaarMeasure],
     ∃ (l : SchwartzBruhat G) (y : E → ℂ), Character.distribution α π hsc.1 l ≠ 0 ∧
+      IsKPInverseCoefficient ρ (centerAverage p Ω y) ∧
       IsKPCuspWindowPair hn K H c D ε m p χ Ω l y := by
   let := D.topology
   have := D.isTopologicalGroup
@@ -138,7 +142,14 @@ theorem IsKPCharacterLiftWithCentre.exists_cuspWindowPair
   obtain ⟨u,hU⟩ := exists_kpNormalizedCoverCoefficient σ D hn μ ρ hρ h.2.1
   let t := kpCoefficientScale F r n c
   obtain ⟨hy,hk,hs,he⟩ := IsKPNormalizedCoefficient.coverWindow σ D hn ρ p t u hr hqc Ω h.1 hu' ha.1 hU
-  refine ⟨l,kpCoverWindow σ p t u,hl,hc,hy,hk,hs,?_,?_⟩
+  refine ⟨l,kpCoverWindow σ p t u,hl,?_,hc,hy,hk,hs,?_,?_⟩
+  · have := LocalFieldTopology.generalLinear_nonarchimedean F r
+    have := D.nonarchimedeanGroup
+    have := kpCentralQuotient_haar_isMulRightInvariant σ D hn μ
+    have := Langlands.isInvInvariant_of_isMulRightInvariant μ
+    have hcof := Aubert.General.compactOpenCofinal_of_nonarchimedean E
+    rw [he]
+    exact hU.inverseCoefficient hρ h.2.1 hcof t
   · intro a g
     have ha' : ‖(ε.val a : ℂ)‖ = 1 := by
       apply Complex.norm_eq_one_of_pow_eq_one (n := n) _ (NeZero.ne n)
@@ -147,5 +158,27 @@ theorem IsKPCharacterLiftWithCentre.exists_cuspWindowPair
     exact kpCoverWindow_anti σ ρ p t u hU a (ε.val a) ha' (h.2.2.1 a) g
   · rw [he]
     exact h.2.orbital_of_coefficients hζ hr hH hdiag hω htr hπ μ hρ hf hU
+
+/-- Supercuspidality on the ordinary side and quasicuspidality on the cover
+supply a matching pair with nonzero ordinary trace, for arbitrary central measures. -/
+theorem IsKPCharacterLiftWithCentre.exists_cuspWindowPair
+    (h : IsKPCharacterLiftWithCentre hn K H c D ε Ω ρ π)
+    (hζ : (primitiveRoots n F).Nonempty) (hr : 0 < r)
+    (hH : H = KTheory.hilbertNormResiduePairing hζ ∨ H = (KTheory.hilbertNormResiduePairing hζ)⁻¹)
+    (hdiag : ∀ s u : Fin r → Fˣ, (σ) (diagonalUnits s, diagonalUnits u) = torusPairing H c s u)
+    (hω : HasScalarCharacter π GeneralLinear.scalar ω) (htr : ∀ z : rootsOfUnity n F, ω z = 1)
+    (hχ : HasCentralCharacterRep π χ) (hu : ∀ z, ‖(χ z : ℂ)‖ = 1) (hu' : ∀ z, ‖(Ω z : ℂ)‖ = 1)
+    (hsc : GeneralLinear.IsSupercuspidal π) (hqc : IsKPQuasicuspidal σ D hn ρ)
+    [MeasurableSpace G] [BorelSpace G] (α : Measure G) [α.IsHaarMeasure] :
+    letI := D.topology
+    ∀ [MeasurableSpace (Subgroup.center G)] [BorelSpace (Subgroup.center G)]
+      [MeasurableSpace (Subgroup.center E)] [BorelSpace (Subgroup.center E)]
+      (m : Measure (Subgroup.center G)) (p : Measure (Subgroup.center E))
+      [m.IsHaarMeasure] [p.IsHaarMeasure],
+    ∃ (l : SchwartzBruhat G) (y : E → ℂ), Character.distribution α π hsc.1 l ≠ 0 ∧
+      IsKPCuspWindowPair hn K H c D ε m p χ Ω l y := by
+  intro _ _ _ _ m p _ _
+  obtain ⟨l,y,hl,_,hp⟩ := h.exists_selectingWindowPair hζ hr hH hdiag hω htr hχ hu hu' hsc hqc α m p
+  exact ⟨l,y,hl,hp⟩
 
 end Langlands.KazhdanPatterson
