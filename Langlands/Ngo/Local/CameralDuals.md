@@ -1,0 +1,7 @@
+# Duals and transport at a cameral point
+
+`CameralDualsStatement` combines the geometric calculation in `CameralComponentResult` with compatible central sections. The sections must cover the components of the special fibre and their generic images must be the constant characters of the cameral torus. This is the step in the local calculation of Ngô §3.9 that identifies the image of the boundary in the inertia coinvariants.
+
+`CameralDualResult` retains the normalized branch and its residue map, the monodromy formulas, and the homomorphism computing classes of generic fixed Weil points. `NormalizedPicardDuals` uses this same class map to describe the component sequence of the two Picard groups, the connected quotient attached to the normalized model, and the diagonalizable duals. In particular the model has the finite type Néron property and greatest bounded points, and admits a presentation of its Grassmannian with discrete geometric topology.
+
+`HasPicardTransport` applies to every compatible choice of presentations. For the presentations in `HasPicardDualSequence`, bijectivity on generic loops, surjectivity on components, the loop formula and the compatible cameral pair are part of the conclusion. The required exactness for the centre follows from `RealizesPicardDual`. The branch supplies relabelling, and the arithmetic conclusions concern lifts acting on the geometric closure and the root datum as specified in `HasPicardTransport`.

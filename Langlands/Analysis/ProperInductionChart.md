@@ -1,0 +1,9 @@
+# Compact cutoffs in proper induction coordinates
+
+`ProperInductionChart C i` supplements compact induction coordinates with a continuous compact factor `k`, a proper map `p` from the inducing variables into the group and a factorization `j(y,q) = p(q) k(y)`. The map `i` recording the fibre coordinates is also proper. These conditions isolate the support argument needed to construct `SmoothInductionSlice` for a compactly supported test `f`.
+
+For compact `X`, write `K` for the image of `k` and `S` for the topological support of `f`. If `f(k(x)⁻¹ j(y,q))` is nonzero then `p(q)` lies in `K S K⁻¹`. Its inverse image under `p` is compact. Thus `compact_support` gives a single compact set of inducing variables valid for every pair of compact coordinates.
+
+In `nonempty_slice` a continuous map `c` records each pair `(x,y)` in a real normed space. A linear homeomorphism `e` encodes the pair of fibre and compact coordinates in a finite-dimensional real inner product space. Suppose an ambient expression is smooth on an open set containing every `(e(i(z), c(x,y)), t)` and there equals the translated test times the weight `δ(z,t)`. Assume also that the fibre measure is finite on compact sets.
+
+The images of all compact coordinates paired with the compact set of inducing variables above form a compact subset of the open set. `exists_cutoff` takes a compact neighbourhood inside the open set and uses Mathlib's `exists_contDiff_support_eq_eq_one_iff` on its interior. Multiplication by the resulting function preserves the expression on the compact subset and preserves its zeros everywhere. The result is smooth, since it vanishes locally outside the compact neighbourhood. The affine slice in the fibre variable has linear part `v ↦ e(v,0)` with left inverse given by the first projection after `e⁻¹`. Consequently `SmoothInductionSlice.nonempty_of_extension` applies, with finite mass supplied by properness of `i`.

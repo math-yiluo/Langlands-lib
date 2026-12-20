@@ -1,0 +1,9 @@
+# Jacquet compatibility for adjacent tempered GL blocks
+
+`BlockLine.JacquetSliceStatement` isolates a transitivity property of Jacquet evaluations used to carry out the induction in stages in AGIKMS v3, §§2.1–2.3. It is a derived formulation for the normalized block model over a finite extension of $\mathbb Q_p$.
+
+Fix a unitary additive character, its specified self-dual Haar measure, a block shape of rank $N$, irreducible tempered blocks and an adjacent pair $i,j$ in that order. The assertion is `HasJacquetSlices` for these data. In detail, take a nonzero inducing Whittaker functional and full Jacquet families for it and for its transport by the exchange of $i,j$. There must be a nonzero inducing Whittaker functional for the two selected blocks such that **every** pair of Jacquet families for it and its transport satisfies `SliceDescent` with the two full families. All four families use the specified measure.
+
+At each unramified parameter this descent requires a functional on the outside tensor factors. Take arbitrary sections of the two full induced models and a family of sections of the exchanged pair satisfying `TargetSlices` for the full target section. If their target pair evaluations agree at every ambient group element with the source pair evaluations on the corresponding contracted source slices, then the two full evaluations agree. The precise embeddings, tensor orders and outer half modulus are those in `BlockJacquetSlice`.
+
+The statement does not assert existence of the Jacquet families and this module does not prove the statement. The application `JacquetSliceStatement.chamberCoefficient` uses it together with `JacquetExistence` and `TwoBlockCoefficientStatement`. The adjacent case follows from `HasJacquetSlices.hasCoefficient`, and the general case follows by length-additive induction via `chamberCoefficient_of_adjacent`.

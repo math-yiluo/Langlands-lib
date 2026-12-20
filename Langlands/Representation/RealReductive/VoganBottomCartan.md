@@ -1,0 +1,7 @@
+# A chamber through the compact grading direction
+
+`VoganCharacterData.BottomCartan` fixes a compact Cartan of the connected compact model and two real elements $D,U$ in it. The transported $-iD$ is the compact grading point. The regular element $U$ selects the positive system, and $D$ is in the associated closed compact chamber.
+
+`exists_inCompactChamber` works for any compact Cartan. A finite family of proper root kernels cannot cover its real vector space. Choose a vector outside them all and perturb $D$ a small positive distance along it. For roots vanishing on $D$ the perturbation is nonzero. For the others continuity preserves nonvanishing and every strictly negative imaginary part. The finitely many conditions hold simultaneously, giving the required regular element. `exists_bottomCartan` applies this to a Cartan through the inverse image of the negative grading generator.
+
+Given root geometry for the theta-stable parabolic, `BottomCartan.lift` embeds the Cartan into the real compact algebra of the Levi. Its transported complex multiples commute with the grading point by abelianness. Lift the imaginary multiple with `compactLift`, then use `imaginary_of_inclusion` and take the imaginary coefficient. Injectivity of the real inclusion gives linearity and preservation of brackets. `lift_tmul` gives compatibility for arbitrary complex scalar multiples. These internal constructions let compact Levi weights be tested on the same chamber as the ambient weights.

@@ -1,0 +1,12 @@
+# Adjoint action on the ordinary principal comparison
+
+`PrincipalAdjointStatement` supplies the three equivariance identities at the end of the hypotheses of `PrincipalDescentStatement`, one group automorphism at a time. The motivation is the passage from stability to adjoint invariance of the regular character expansion in Varma, *On descent and the generic packet conjecture*, proof of Theorem 6.15, p. 149. The criterion in terms of quotient measures and individual tests is derived here for the singleton step of AGIKMS, Appendix D.1.
+
+Let \(A\) be a `GermModel` over a nonarchimedean local field of characteristic zero. Let \(c\) be a topological automorphism of its group \(G\), \(E\) a continuous linear automorphism of the Lie algebra space, and \(\sigma\) a permutation of regular indices. Assume that \(E\) preserves the Fourier pairing, intertwines the action with \(c\), and satisfies \(E e^{-1}(g)=e^{-1}(c g)\) near the identity for the chart \(e\).
+
+The normalization condition `OrbitTransport` relates two `OrbitTerm`s with stabilizers \(H,K\). For \(h\in G\) the automorphism \(\alpha(g)=h c(g)h^{-1}\) must identify \(H\) with the closed subgroup \(K\), preserve the group Haar measure and carry one stabilizer Haar measure onto the other. The stabilizer measures must be two-sided and compatible, via the quotient integral formula, with the two specified quotient measures.
+
+* Present each regular distribution of \(A\) by the unweighted integral of a term based at its given point \(x_r\). Require \(E x_r=h^{-1}\cdot x_{\sigma r}\) with `OrbitTransport` for those terms, allowing \(h\) to depend on \(r\).
+* For a linear operator \(P\) on group tests, present each \(SO_i\circ P\) by a finite weighted group row. `GroupRowAction` requires a permutation of its terms preserving the weights and sending each representative \(\gamma\) to a representative \(\gamma'\) with \(c(\gamma)=h^{-1}\gamma'h\) and `OrbitTransport` for that pair. The action space indexing the stabilizers in these rows may differ from the Lie algebra space.
+
+Then for every family of scaled charts \(C\), pullback by \(E\) on tests sends evaluation at the Fourier transform of the regular distribution indexed by \(r\) to evaluation at the one indexed by \(\sigma r\). For each test the scaled charts eventually intertwine this pullback with pullback by \(c\), and \(SO_i\circ P\) is invariant under the latter on all group tests. Application to a transitive action still requires transitivity and verification of the geometric and measure hypotheses for the acting elements.

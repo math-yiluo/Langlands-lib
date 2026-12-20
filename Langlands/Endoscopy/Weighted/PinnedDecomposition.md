@@ -1,7 +1,7 @@
 # Decomposition in the chosen finite pinned chart
 
 `PinnedDecompositionStatement` specializes the rational group factorization of
-Waldspurger, *Endoscopie et lemme fondamental pondéré tordu*, §4.2, pp. 141–142,
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §4.2, pp. 141–142,
 to the hyperspecial Levi data of §2.1, p. 122. It also gives the fixed group
 input used in §4.3, p. 142. It assumes `ChartOrderBound` for this choice of
 pinning. Existence of `PinnedField` is a separate assertion of

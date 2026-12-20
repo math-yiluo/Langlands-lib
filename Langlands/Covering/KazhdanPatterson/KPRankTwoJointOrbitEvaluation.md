@@ -1,0 +1,7 @@
+# Simultaneous evaluation of joint orbital integrals
+
+For a regular rational matrix $x$, `OrbitCoordinate x w` is the local left quotient by the centralizer of $x$ at $w$. `JointOrbitFactors` expresses a function on the global norm-one orbit in three parts. There is one function of all archimedean coordinates, a product of functions at the finite places in $S$, and the characteristic function of integrality elsewhere. The equality is tested on all adelic conjugators, using the norm splitting to evaluate the left side.
+
+`exists_jointOrbitEvaluation` chooses regular, right invariant local measures and a common scalar for the remaining places. With these choices, `JointOrbitEvaluation` evaluates every such integral as the product of `infiniteOrbitFactor`, the `finiteOrbitFactor` terms in $S$, and the scalar. The Weyl factors can be taken from any regular rational matrix $y$ whose finite Weyl support is contained in $S$. This permits using $x$ and a regular power of $x$ with the same quotient measures.
+
+The proof specializes `jointOrbitMeasure` to `kpJointPlaces S` and to the tail indicator. It converts the finite product to one indexed by the subtype of $S$, then uses the product integration lemma of `KPJointWeightedOrbit` to separate the archimedean block and each selected finite place. The product formula for the Weyl factors inserts a multiplier of one. The identity uses Lean's total integral convention and makes no additional claim of integrability.

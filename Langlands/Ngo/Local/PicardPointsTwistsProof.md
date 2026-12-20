@@ -1,0 +1,7 @@
+# Comparison through the common quotient of generic points
+
+`picardPointsTwists` proves `PicardPointsTwistsStatement`. For a base isomorphism, any section of the pullback projects to a map on the new base. Precomposing it with the inverse base isomorphism gives a section of the original group which pulls back to the prescribed section. Restricting sections to the generic field commutes with this pullback. The two projections of the iterated pullback give this identity using the triangle of the two generic inclusions. Thus the two models have the same subgroup of integral points.
+
+The kernel of the counting class map is precisely this subgroup. Apply `valuationEquiv` to this map with the group law on framed twists. Its inverse gives the desired equivalence, and `valuationEquiv_rational` gives its value on every generic representative. Surjectivity of the counting class map implies uniqueness.
+
+A morphism extending the generic identity carries the source integral subgroup into the target one, so the identity on generic points descends to a surjection. To compare with extension of structure group, the generic compatibility square gives the naturality of the identification of rational points with loops. Extension sends the class of a loop to the class of its composite with the model morphism by `isLoopMap_mapGroupOfTwists`. These equalities on representatives prove the compatibility and determine the quotient homomorphism uniquely.

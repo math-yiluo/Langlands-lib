@@ -2,7 +2,7 @@
 
 `FinitePinnedChartStatement` states the field and subgroup comparisons needed to
 apply `PinnedJordanStatement` to a `TwistedLeviModel`. It is derived from the
-choice of pinning in Waldspurger, *Endoscopie et lemme fondamental pondéré tordu*,
+choice of pinning in Waldspurger, *À propos du lemme fondamental pondéré tordu*,
 §2.1 (pp. 120 and 122) and the semidirect product in §4.2 (p. 142).
 
 Write $L=F^{\mathrm{nr}}$ for the inertia fixed field. The correction point

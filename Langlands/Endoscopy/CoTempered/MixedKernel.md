@@ -1,0 +1,9 @@
+# Normalization on the generic subrepresentation
+
+`MixedKernelStatement` concerns the exact sequence used in the proof of Proposition 4.5.2 of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, pp. 94–96, and in Lemma 7.6.1, p. 133. In the application with one Arthur factor of length two and tempered remaining factors, the diagonal representation is the generic kernel. The quotient carries Arthur's extension. The same calculation applies to the length-two block alone.
+
+Let $0\to\delta\xrightarrow{j}I\xrightarrow{q}\pi\to0$ be an exact sequence of admissible complex representations of a totally disconnected locally compact Hausdorff group. Use one automorphism and one character of a subgroup for all the normalizations. Suppose $\delta$ is irreducible, its functional space for this character is one-dimensional and that of $\pi$ is zero. Take twists $S,T$ on $\delta,I$ fixing the specified nonzero functionals, and $A$ on $\pi$ satisfying `TwistedGL.IsArthurDescent` from $T$.
+
+Then $Tj=jS$. With the same left invariant measure, finite on compact sets, the twisted distribution of $(I,T)$ is the sum of the twisted distributions of $(\delta,S)$ and $(\pi,A)$. In particular the diagonal term has positive coefficient. The reason is that a functional on $I$ vanishing on the kernel would factor through $\pi$. Thus the restriction of the normalizing functional to the kernel is a nonzero multiple of its given functional. The coefficient realization of the irreducible kernel then detects the action on it.
+
+This is a consequence of functional exactness and additivity of twisted characters. The application must supply the ordinary exact sequence, the stated genericity conditions, the normalized actions, and quotient descent. The statement does not require the exact sequence to split.

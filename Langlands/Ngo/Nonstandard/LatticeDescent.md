@@ -1,0 +1,9 @@
+# From scheme counts to paired stable Lie integrals
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.8.7 refers to the local deduction in §8.6. The last step of §8.6.8 uses Corollary 8.1.14 to pass from an identity over all sufficiently large extension degrees to one over the ground field. Here the characters are trivial, as required for the nonstandard comparison. The scheme version applies when the lattice quotients are represented as in `Counting.LatticeComparison`.
+
+For Lie orbit and Picard data $P$, `P.SchemeModel κ` identifies the Picard action and its Frobenius with the geometric points of a group scheme action over a finite field $\kappa$ satisfying the lattice conditions. The fixed field hypothesis on the coefficient action of $P$ allows `latticeExtensions` to use this scheme's component projection in every degree. The `LatticeModel` provides the finiteness proofs. In particular, `latticeExtensions_mass` computes the local product as `schemeCount`, the product of the fixed neutral kernel size and the unweighted groupoid count on the scheme side.
+
+Assume the paired twist, regularity, good characteristic and compatibility hypotheses of `matchedLieIntegrals_iff_mass_one`. For both scheme models over a common finite field, require that the inverse image of the neutral component on representatives be the integral points of the corresponding neutral torus model. Then `matchedLieIntegrals_iff_schemeCount_one` identifies the stable comparison for all matching Haar measures with equality of the two normalized scheme counts in degree one.
+
+`matchedLieIntegrals_of_lattice_tail` deduces the integral identity from equality of the two normalized counts in every sufficiently large degree. It translates to Picard products, applies `LatticeModel.mass_eq_of_tail` at degree one and uses the same integral comparison. The scheme presentations, the neutral kernel identifications and the large-degree equality remain hypotheses.

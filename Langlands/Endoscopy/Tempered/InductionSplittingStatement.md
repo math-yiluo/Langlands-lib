@@ -1,0 +1,13 @@
+# Finite splittings on the connected rational group
+
+`standardInducingParabolic` takes a connected reductive group over a nonarchimedean local field, a maximal split torus, a generic cocharacter and a finite subset of the corresponding simple roots. It puts the actual standard parabolic, Levi and unipotent radical of the rational point group into `GenericIntertwining.Parabolic`. The semidirect projection comes from `standardCocharacter`, and the half modulus is the one used by `Parabolic.ind`.
+
+`InductionSplittingStatement` uses the canonical point topology, with local compactness, nonarchimedean group structure and Hausdorffness explicit. For this parabolic $P$ it asserts closedness and the existence of a compact set $C$ with $P C=G(k)$. For each admissible irreducible unitarizable complex representation $\pi$ of the Levi it asserts that the inflation along the Levi projection is smooth, and that normalized induction is admissible and has a `Splitting`. This is a finite family of admissible irreducible representations with inclusions and projections, one index per occurrence. The projections retract the corresponding inclusions, annihilate the other inclusions, and the resulting endomorphisms sum to the identity.
+
+This is a derived local input to the invariant test in the weak comparison of Arthur and Mok and its use in Appendix D. It applies separately to each inducing representation in the connected sum, including when an outer action is used on tests. Finite length comes from `dynamicInductionFiniteLength` and transport to standard parabolics. The Haar modulus comparison, compactness and the unitary structure on the Levi allow the use of `admissibleUnitarySemisimplicity` on induction. The statement requires no classification of its constituents or equality of distributions. It does not assert unitarity of a given Levi packet or construct the intertwiner.
+
+## Sources
+
+* Arthur, *The Endoscopic Classification of Representations*, Lemma 6.4.1, pp. 332–333, (6.4.3–4), `arthur-2013-endoscopic-classification`, SHA-256 `a6a625b1141e05d401b423d04709a5d72c638d4e452c87b98796750a05bf9c6d`.
+* Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv v5, Proposition 7.4.3, pp. 203–204, (7.4.7–9), `mok-1206-0882-v5`, SHA-256 `48be19203a9dc55ffc6df58f68e391490c8411afb0af6d72aa7edb8c5d6136df`.
+* Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, Remark 1.6.2 and §D.2, pp. 22–23 and 181–182, `agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`.

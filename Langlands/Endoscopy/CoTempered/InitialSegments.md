@@ -1,0 +1,7 @@
+# Positive exponents and the formula including zero
+
+Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, Lemma 7.2.2(2) and proof, pp. 122–123, give two expressions for the block replacements. The standard module uses the strictly positive $y_i$, while the displayed formula for the parameter ranges over all the indicated classes. `InitialSegmentsStatement` is the finite multiset calculation relating them. It assumes that whenever a class occurs at length one, all its lengths are odd. This is the relevant consequence of good parity.
+
+`initialEven φ` selects the Weil classes with positive even multiplicity at length one. For such a class $b$ the largest length is $2y+1$ with $y=$ `initialY φ b`. For any subset of these classes, `initialRest` removes the pairs of lengths $1,2y+1$. The statement asserts that the subtraction is exact, even when $y=0$ and two copies of the length-one block are required.
+
+`initialPositive φ` selects the classes with $y>0$. After removing just their pairs, the length-one support is unchanged. This keeps a length-one generator available for the residual character calculation. `initialTwists` gives the remaining blocks twist zero and adds two blocks of length $y+1$ with twists $\pm y/2$. Its triples record the class, twice the twist and the length. The statement identifies the multisets obtained using `initialEven` and `initialPositive`. It does not assert the representation-theoretic identification of the standard module.

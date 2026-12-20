@@ -1,0 +1,9 @@
+# Composition in the chamber of absolute convergence
+
+This module implements the length-additive product step for the GL local coefficient in AGIKMS v3, §§2.1–2.3. `IntegralComparison` is the integral equation of `Operators.ChamberEquation` written directly with the scalar tables $L,D,e$ and the two families of functionals. It can therefore be used at intermediate block orders without choosing presentations with prescribed scalar tables.
+
+Let $\sigma$ act first and $\tau$ second, with additive inversion counts. Let $\Omega,\Omega',\Omega''$ be Whittaker functionals indexed by the full unramified parameter on the three induced models, and suppose the original blocks are irreducible tempered. Assume `IntegralComparison` for $\sigma$ with the original tables and for $\tau$ with the tables pulled back along $\sigma^{-1}$ on both indices. The same intermediate family $\Omega'$ occurs in the two identities. Then `IntegralComparison.mul` proves the equation for $\tau\sigma$ with the original tables.
+
+Indeed the inversions of $\tau\sigma$ split into the inversions of $\sigma$ and the disjoint image of the inversions of $\tau$ under $\sigma^{-1}$ on pairs. `split_inversions` thus carries each chamber inequality to the appropriate factor. `prod_inversions` gives the product formula for the scalars.
+
+Use `Operators.exists_of_tempered` and the unnormalized presentations on both factors to get bounds for existence of actual integral operators. Take the maximum of these two bounds and the two bounds for the coefficient equations. For each parameter in the resulting chamber, choose both integral operators and apply `NormalizedIntertwining.integralCocycle` to identify their composite with the given integral operator for the product. The second coefficient equation, evaluated on the output of the first operator, then reduces the product identity to the first equation. No coefficient is divided out.
