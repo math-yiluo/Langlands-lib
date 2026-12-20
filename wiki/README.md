@@ -19,6 +19,7 @@ results are its Lean declarations.
 - [Real twisted character relations in Appendix E](../notes/endoscopy/real-character-relations.md) — Explains the outer coset trace for even special orthogonal groups, the two globalizations for tempered transfer and the effect of varying the principal L-embedding on both character and transfer factor.
 
 - [The weighted fundamental lemma from Lie algebras to twisted groups](../notes/endoscopy/weighted-fundamental-lemma.md) — Traces Waldspurger’s corrected descent from the two Lie algebra identities, compares the coefficient with the Library’s lattice formula and identifies the regular, germ and global inputs to Mœglin–Waldspurger.
+- [Central projection in Waldspurger’s weighted descent](../notes/endoscopy/central-projection.md) — Proves the restricted comparison used on p. 172, including the two torus calculations, rational classes, quotient measures and proper elliptic subtractions.
 
 - [Ngô’s nonstandard fundamental lemma and the paired elliptic comparison](../notes/endoscopy/ngo-nonstandard.md) — Explains the two lattice indices and the measure conventions, traces the local and global implications of Ngô §8.8 and describes the fine stable input in Halleck-Dubé §17.
 
