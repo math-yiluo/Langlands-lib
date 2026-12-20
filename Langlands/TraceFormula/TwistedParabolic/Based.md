@@ -1,0 +1,7 @@
+# Automorphisms at a minimal pair
+
+Let $i:T\to G$ be a maximal split torus over a field and $\nu$ a generic cocharacter selecting the minimal parabolic and Levi. In `Langlands.TraceFormula.TwistedParabolic`, `Preserves` compares a subgroup functor with its inverse image by an automorphism. It tests the entire subgroup scheme. `FixesPair` does this for $P_0$ and $M_0$ indexed by the empty set. For a rational twisted space and chosen rational point take $\theta$ to be the point's adjoint automorphism.
+
+A `BasedAction` gives the restriction $e$ of $\theta$ to $T$, with the square $\theta i=i e$, and preservation and reflection of the simple system by inverse pullback. `perm` restricts that bijection to the simple roots. `image` acts on their subsets in the ambient lattice. Its subset lemma applies preservation to each preimage. `Transports` expresses $\theta(P_J,M_J,N_J)=(P_{eJ},M_{eJ},N_{eJ})$ by inverse images on all test schemes.
+
+This formulation extracts the automorphism used in Labesse–Waldspurger, `labesse-waldspurger-2012-friday-morning-seminar`, `1204.2888.tex` SHA-256 `05ed4ee94565290cfd17270875e0febc0ab9683afa14101cca9873cea70611ae`, ch. 2 lines 4449–4463 and 4517–4559. The action agrees with the convention of Müller–Wakatsuki, `muller-wakatsuki-2607-18870-v3`, PDF SHA-256 `4394d09801144080ef2b3fd373731d6f7728082672b7713cbd7a8b56ed317f6a`, §2 pp. 3–5, in the rational component case. The group-scheme formulation also applies over fields other than number fields.

@@ -1,0 +1,11 @@
+# The split root under restriction of scalars
+
+AGIKMS, arXiv:2410.13504v3, §2.6, pp. 51–52, compares (S1′) with (S2′) using a split group under restriction of scalars. This module treats the split rank-one calculation of Proposition 2.7.3, pp. 58–59, in the notation of `ArthurLine.shahidi`.
+
+Let $F/A$ be finite inside a common closure of a nonarchimedean field of characteristic zero. Use a system of local constants with the representation spaces in the universe of the fields. Take the trace pullback $\phi$ of $\psi$ on $A$ and the corresponding self-dual measures. `InversionField.monomial` gives a positive grade with the gamma function of a character induced from $F$. It uses the character's Euler factors over $F$ and the epsilon factor of the induced Weil class over $A$.
+
+`constants_eq_tower` identifies the quotient of the two central values defining `extensionLambda` with `SU21.towerLambda`. The induction formula `SU21.inductionStatement` then gives `monomial_eval`. With a single split root of field $F$ and weight one, `split_eq` cancels $\lambda(F/A,\psi)$ and gives the Tate gamma factor over $F$. The proof uses no Euler or epsilon data from the auxiliary `ArthurLine`, only its inversion fields.
+
+For the opposite pinning, `split_conjugate_eq` performs this cancellation with $\bar\psi$ throughout and identifies its pullback with $\bar\phi$. For a unitary inducing character $\chi$, `split_coefficient` proves that the resulting (S1′) product is the unique nonzero coefficient for the Shahidi integral in $0<\operatorname{Re}(s)<1$. The source integral and the stable target functional both use the original Whittaker datum. In the uniqueness argument `SL2.shahidiJ_eq` converts the operator to the original integral times $\chi(-1)$. The uniqueness in `SL2.coefficient` and $\chi(-1)^2=1$ determine the scalar. `SL2.shahidiStatement` supplies the forward direction and the continued equation on every holomorphic section family at every punctured germ.
+
+The two split lifts need not give equal integrals. The equation uses the continued image $\chi(-1)J$ for the opposite pinning. The calculation keeps the conjugate character in the extension constant when $F/A$ is nontrivial.

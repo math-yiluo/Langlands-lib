@@ -1,0 +1,7 @@
+# Equal ranks in a packet with an exponential evaluation
+
+`HasDatumPacketEvaluation` asks for a cuspidal datum section with trivial split-centre actions, one smooth compactly supported profile, and a fixed vector in the norm-one quotient Hilbert space. Pairing that vector against the projected packet at every height translate must give the character of exponent \(s\). This condition isolates the evaluation used in `HasHeightShiftMajorant.of_pairing`.
+
+`HasDatumPacketEvaluation.planes` uses `exists_initialPairing`, the integrability of the initial kernel and regularity at large gaps to compute the Gram kernel on every sufficiently separated plane. After averaging over the compact variable, `sum_eq_zero_of_exponential` forces \(\sum_i u_i=0\) there. The same formula and `IsDecayDirection.positive` give strict positivity of the real exponent in every decay direction on such a plane.
+
+To extend the sum identity to a vector \(v\) on the weighted centre, take the initial plane \(u\) of an ordered path with all gaps larger than the separation threshold plus \(2\lVert v\rVert_\infty\). Both \(u\) and \(u+v\) meet the original threshold, so their difference has zero sum. The weighted centre is defined by \(\sum_i(d_i+1)v_i=0\). Applying the unweighted identity to \((d_j+1)e_i-(d_i+1)e_j\) gives \(d_i=d_j\). This proves `HasDatumPacketEvaluation.equalRanks` without any residue calculation.

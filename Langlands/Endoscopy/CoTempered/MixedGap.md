@@ -1,0 +1,7 @@
+# Descending through a gap in the mixed induction
+
+In the proof of AGIKMS, Lemma 7.6.2, the GL length $n$ can lie above a string of absent lengths of the tempered base. `MixedGapStatement` treats the string $n,n-2,\ldots,d+2$ on the line $b$, where $2\le d\le n$ and the endpoints have the same parity. The string is empty for $n=d$. The bottom length here denotes the length **after** the string. It can be the endpoint of the mixed block or a length already present in the base.
+
+`MixedGap.Steps` assumes the parameter of each tempered constituent induced by the full centered segment, the packet calculation `JacquetSpectrum.Top` at present blocks, and the following data at each length in the string. The block is absent from the base, the first Jacquet operators vanish on both the tempered base and the mixed head, the centered segment satisfies the one-step identities of `ECR.PairDerivative`, and the first Jacquet operator commutes with the fixed mixed standard module operator. The second power is twice the supplied divided derivative. These are explicit inputs to the calculation.
+
+If a constituent of the mixed standard module on an induced tempered label survives this string of divided derivatives, the chain of full derivatives on the tempered label is nonzero. If the bottom block is absent as well, one obtains `MixedEndpoint.Gap`, including the identification of the last full derivative's vanishing with vanishing of the undivided second power at that length.

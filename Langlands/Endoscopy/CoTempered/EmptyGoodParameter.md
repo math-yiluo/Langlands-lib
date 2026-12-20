@@ -1,0 +1,9 @@
+# The degree-zero good part
+
+`EmptyGoodParameterStatement` is the boundary calculation for the reduction of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, Lemma 7.1.1, pp. 119–120. It also works when the retained maximal induction has no presentation in the convention of `PacketTable.Presentation`. This occurs for a single line over split orthogonal degree zero.
+
+Start with `StarKeyData` and suppose the good blocks of the inducing key have total standard degree zero. Use one system `R` of [block parameters](BlockParameter.md) and one system `A` of [segment parameters](SegmentParameter.md). The inducing key and an ordinary tempered key \(y\) have packet trace presentations compatible with \(R\) in their indicated Weil coordinates. At \(y\) the L-representation \(\tau'\) is identified by `BlockParameters.AtKey`, which only needs the trace on the norm diagonal. The calculation itself requires no separate check of temperedness.
+
+Assume a GL model of degree \(b\) for the multisegment \(d\) obtained by concatenating the strings of the bad half, with the tensor identifications and segment twist rule of [the common GL parameter](BadParameter.md). Assume the blocks at \(y\) contain the images of the central segments of \(d\) together with their conjugate duals, with multiplicity. Each image has the segment's L-character. The original ordinary parameter has standard presentation by \(m+S.\mathrm{positive}(d)\) and \(\tau'\), for an arbitrary multisegment \(m\). Assume complete reducibility of the matrix actions of L-representations over this field.
+
+Then the original inducing degree is \(b+b\). The L-representation associated to the inducing Arthur parameter and the original ordinary L-representation have the same conjugacy class. With the original distinguished GL factor, the gamma quotient equals one on a punctured neighborhood of zero.

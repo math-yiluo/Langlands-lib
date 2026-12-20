@@ -1,0 +1,7 @@
+# Compact Levi logarithms
+
+`VoganThetaParabolic.compactIntersection` is the inverse image of the identity component of the ambient maximal compact group in the compact Levi. For root geometry associated to the character data, `HasRootGeometry.exists_parameter` writes each element of this subgroup as the value at one of a compact Levi one-parameter subgroup. This is an internal step in passing from a Lie intertwiner to compact group equivariance.
+
+The matrix group argument `exists_fixed_log` extends the commuting logarithm argument of `CompactCartanRegularCentralizer` to arbitrary Lie algebra vectors. Given $g$ in a connected compact matrix group $H$ fixing $X$, take the identity component $J$ of its centralizer in $H$. A logarithm in $H$ provides a path to $g$ in that centralizer, so $g\in J$. Also $X$ lies in the Lie algebra of $J$. Choose a maximal commutative subspace of the centralizer of $X$ in this Lie algebra. It contains $X$ by maximality and hence is maximal commutative in the whole Lie algebra of $J$. Since $g$ commutes with this subspace, the compact maximal torus theorem gives a logarithm of $g$ in it.
+
+Apply this to the matrix image of the connected compact model and the grading generator. The real normalizer description for the nonnegative grading identifies the Levi with the centralizer of that generator. All real multiples of the commuting logarithm exponentiate into the Levi. The logarithm is compact by the ambient involution and its exponential in the Levi is the given element.

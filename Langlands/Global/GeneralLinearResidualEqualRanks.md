@@ -1,0 +1,9 @@
+# Equal inducing ranks in the residual spectrum
+
+`residual_inducing_ranks_eq` proves that under the hypotheses of the residual Speh datum statement, any two of the inducing ranks \(n_i+1\) and \(n_l+1\) coincide. The conclusion in Lean is \(n_i=n_l\). This is a consequence of packet detection and the decay of the initial Gram integrals. It does not assume an interval expansion for general data.
+
+The proof first establishes `speh_or_equalRankPacketSupport`. Apply `speh_or_higherPacketDetection` with the equal-pair continuation from `cuspidalPairGrowth`. In the higher-packet case, `exists_datumNormTwists_class_match` matches the given inducing classes with twists of the detecting classes by an exponent \(s\), up to a bijection of slots. `exists_normalized_datumProfilePairing` and the inner product formula for that pairing realize `HasDatumPacketEvaluation` using a single profile and the pullback of a vector in the summand. The rank equality for this packet follows from `HasDatumPacketEvaluation.equalRanks`.
+
+If there is no obstructed equal-label inversion, the regular-plane expansion `expansion_of_noObstruction` gives a Gram expansion. Its height majorant and `HasHeightShiftMajorant.of_pairing` give the Speh shape of the twists, which transfers to the original classes by the slot bijection. The alternative `HasEqualRankPacketSupport` retains the matching, the equal-rank higher packet, an obstructed inversion, the spectral presentations with irreducible admissible components, and the exponential evaluation.
+
+Both alternatives imply equal ranks for the original inducing realizations. In the Speh case this follows by membership in the multiset of twists of a fixed class. In the packet case, apply the rank projection to the matching of classes. The final theorem `residualSpehDatum_of_equalRankEvaluations` reduces the full statement to proving the Speh shape of the twists in the second alternative. It leaves that shape as a hypothesis.

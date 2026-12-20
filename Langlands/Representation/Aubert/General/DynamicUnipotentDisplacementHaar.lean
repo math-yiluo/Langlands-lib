@@ -47,11 +47,10 @@ local instance displacementAmbientTopology : TopologicalSpace (RationalPoint k G
 local instance displacementAmbientTopologicalGroup : IsTopologicalGroup (RationalPoint k G.X) :=
   rationalPoint_isTopologicalGroup k G
 
-include hG in
 /-- Use the graded rational coordinates to present the displacement by a
 finite sequence of invertible vector displacements. Each matrix block is a
 block of `1 - Ad(m)` in the corresponding Lie coordinates. -/
-private theorem exists_displacementVectorFiltration
+theorem exists_displacementVectorFiltration_of_smooth (hs : Smooth G.X.hom)
     (hdet : unipotentDisplacementDeterminant hZ hU m ≠ 0) :
     ∃ (N : ℕ) (F : ℕ → Subgroup (RationalPoint k G.X)) (n : ℕ → ℕ)
       (q : ∀ r, F r → Fin (n r) → k)
@@ -70,10 +69,10 @@ private theorem exists_displacementVectorFiltration
       (∏ r ∈ Finset.range N, (LinearEquiv.det (D r) : k)) =
         unipotentDisplacementDeterminant hZ hU m := by
   classical
-  have : Smooth G.X.hom := hG.smooth
+  have : Smooth G.X.hom := hs
   have := isAffineHom_affineCoordinates G
-  have := AffineCoordinates.formallySmooth_algebra G hG.smooth
-  have := AffineCoordinates.finiteType_algebra G hG.smooth
+  have := AffineCoordinates.formallySmooth_algebra G hs
+  have := AffineCoordinates.finiteType_algebra G hs
   obtain ⟨n, dd, x, hd, -, hx, hbij⟩ := exists_aeval_bijective_cyclicTail
     (AffineCoordinates.corepresentation G) (cocharModelAction G χ) (idExponent_ne_zero (k := k)) 1
   have hg : m ≫ iZ.hom.hom ∈ (torusCentralizer χ).carrier _ :=
@@ -217,7 +216,7 @@ theorem map_dynamicUnipotentDisplacement
   have : SecondCountableTopology (RationalPoint k G.X) :=
     rationalPoint_secondCountableTopology k G
   obtain ⟨N, F, n, q, D, hF0, hFN, hFle, hFg, hqmul, hqker, hqc, hqo, hqs, hqD, hprod⟩ :=
-    exists_displacementVectorFiltration hZ hU m hG hdet
+    exists_displacementVectorFiltration_of_smooth hZ hU m hG.smooth hdet
   have hcover (x : (Dynamic.unipotent χ).carrier (Over.mk (𝟙 _))) :
       ∃ K : OpenSubgroup ((Dynamic.unipotent χ).carrier (Over.mk (𝟙 _))),
         IsCompact (K : Set ((Dynamic.unipotent χ).carrier (Over.mk (𝟙 _)))) ∧ x ∈ K := by

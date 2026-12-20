@@ -1,0 +1,7 @@
+# Multiplicities and standard data on a vertical induction
+
+`Langlands.Endoscopy.CoTempered.GoodPartStandardStatement` isolates the standard module calculation needed on both sides of the change of inducing parameter in AGIKMS, Lemma 7.1.1, pp. 119–120. It is a consequence of the occurrence criterion formulated in `BadInduction` and finite additivity of multiplicities.
+
+For a GL multisegment $d$ with ordered model $D$, `VerticalInduction` collects the models for induction by a GL class and for induction by the zero-midpoint part of $d$, with `TadicOccurrence` for these models. The latter is an explicit hypothesis, including in the full even orthogonal case. `SplitClass` records a nonempty finite splitting by intertwined inclusions and projections as in `Summands`, together with the formal sum of its irreducible classes, allowing repetitions.
+
+Let $v$ be the class of such a splitting for central induction from $\tau_0$. Then all coefficients are natural numbers and some coefficient is nonzero. Suppose $\gamma$ is a head for $D$, $\pi_0$ has standard data $(m,\tau_0)$, and $\gamma\rtimes\pi_0$ is equivalent to the model of an irreducible class $\pi$. For **each** $\sigma$ with $v(\sigma)\ne 0$, the class $\sigma$ embeds in the central induction and $\pi$ has standard data $(m+S.\mathrm{positive}(d),\sigma)$. This lets a comparison of two inductions select the central constituent to use without an additional uniqueness assumption.

@@ -38,3 +38,17 @@ uniqueness or matching at the exceptional places.
 `IsDetectingTensor.exists_weakLift_on` retains the nonzero sector weight of the summand given by `exists_lift_of_outside_sum`. At any prescribed place where the averaged covered factor satisfies `IsLiftCoefficient`, `IsLiftCoefficient.lift` gives the local conclusion for this same summand. Compact support and local constancy of the test come from the tensor and its covered regularity. Taking the prescribed set empty recovers `IsDetectingTensor.exists_weakLift`.
 
 `exists_weakLiftOn_of_pairs` takes detecting pairs at all finite places with the additional coefficient condition on a given finite set. It chooses the set of places used for detection large enough to include that set and both distinguished places. `HasOutsideUnits.exists_detectingTensor_with` preserves the coefficient condition there. The result is `IsWeakFixedCentreLiftOn`. This argument requires the indicated local pairs for the chosen set. In `exists_weakLift_of_orbitalCusp` the prescribed set is empty.
+
+`IsDetectingTensor.exists_weakLift_elliptic` takes a second finite set
+$Z_0$ where the averaged covered factors satisfy `IsEllipticPowerFactor`.
+For the very same nonzero term as in the lifting argument,
+`IsEllipticPowerFactor.starComponent` gives `HasEllipticStarComponent`
+at each of these places. Taking $Z_0$ empty gives the assertion about
+lifting alone.
+
+`exists_weakLiftElliptic_of_pairs` imposes both conditions on the local
+pairs and selects $Y$ containing both prescribed sets. Tensor assembly
+retains the conjunction of the two local implications. Thus a single
+weak lift matches at every member of $Y_0$ and has a nonzero character
+value at a normalized star lift over a regular elliptic power at every
+member of $Z_0$. The latter conclusion concerns character values only.
