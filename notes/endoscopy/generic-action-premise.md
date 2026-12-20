@@ -35,7 +35,9 @@ inputs.
    hypotheses together give `FixesGeneric`: the functionals form a line;
    Theorem 1.8.1(1), as `Ωw ∘ R b = Ω` for some nonzero `Ω`; and the
    compatibility `Ω ∘ P.map (A b) = Ωw` of the paired extension `A b` with the
-   functionals.
+   functionals. The module
+   `Langlands.Endoscopy.Tempered.SelfMapFixesGenericProof` proves it as the
+   theorem `selfMapFixesGeneric`.
 3. The compatibility in 2 compares two Jacquet functionals, each continued to
    zero along its own line of twists. The relevant statements are:
    - `Langlands.Endoscopy.GenericIntertwining.JacquetNaturalityStatement`, for
