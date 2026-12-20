@@ -26,6 +26,8 @@ results are its Lean declarations.
 
 - [The generic-action premise of AGIKMS Theorem D.2.1](../notes/endoscopy/generic-action-premise.md) — Reduces the scalar of the paired intertwining operator on the generic constituent to Whittaker-functional and open-cell statements and lists the inputs they keep as hypotheses.
 
+- [Untwisted derivatives in AGIKMS Remark C.4.6 and §7](../notes/endoscopy/unitary-derivatives.md) — Computes the divided coefficient under a first-step splitting hypothesis, gives a conditional rank-one test and traces the use of positivity, highest order and generator signs in §§7.2–6 and Appendix C.
+
 - [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covers, genuine local representations, multisegment classifications, exceptional representations, global Eisenstein series and their Whittaker coefficients, the scope of the compact-finite continuation and residue theorems, compact averaging for finite-place isotypy, and the local and global metaplectic correspondence.
 
 - [The centre and the meticity witness in the global metaplectic correspondence](../notes/covering/kp-global-lift.md) — Compares the finite-place forms of Flicker–Kazhdan §28, the conditional twisting obstruction and the trace hypotheses needed for uniqueness.
