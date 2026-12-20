@@ -1,0 +1,9 @@
+# Change of point group for the Aubert calculation
+
+`LocalGroup.Change L R` is a topological group isomorphism $e:L\to R$ taking the chosen Haar measure to the chosen Haar measure and identifying the distinguished subgroups. This internal construction lets one use the same smooth models on different realizations of the local group in the application to Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, §§4.4 and 5.4, pp. 88–89 and 102–103. The two group universes may differ. The carrier universe is unchanged.
+
+`label` sends the chosen representative of a label on $L$ to its pullback by $e^{-1}$ and then takes the admissible irreducible isomorphism class on $R$. Irreducibility and admissibility are preserved by continuous group equivalences. The chosen representative of the new class is isomorphic to that pullback. Applying the reverse pullback and canceling a pair of inverse pullbacks by `SmoothRep.pullbackSymmIso` reflects isomorphisms, proving `label_injective`.
+
+For a test $f$ on $L$, `test` gives $f\circ e^{-1}$ on $R$. `theta_label` follows from change of variables in the distribution character and invariance under the equivalence with the chosen representative. `models` takes the terminal object on the transported input and pulls it back along $e$. It preserves the rank, precomposes each distribution with `test`, and inherits separation by reflection of isomorphisms. The same cancellation proves that `label` commutes with taking the dual class (`label_dual`).
+
+For `computes`, membership in the distinguished subgroup is equivalent on the two sides. Thus each vanishing condition on $f$ holds on the corresponding component for $f\circ e^{-1}$. Apply the given signed trace formula there and use `JacquetLanglands.distribution_comp_continuousMulEquiv` for the terminal representation. This proves both formulas on $L$ without any additional measure factor.

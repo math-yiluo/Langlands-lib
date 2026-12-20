@@ -1,0 +1,19 @@
+# A cutoff comparison on regular pairs in rank two
+
+`KPRankTwoRegularCutoffStatement` is an internal analytic criterion for the twist-zero comparison. It combines the restricted integrals and Fourier errors of `KPRankTwoRestrictedCutoffStatement` with the regular archimedean pairs of `KPArchRegularPacketStatement`. This module states the criterion and does not establish the cutoff or character identities.
+
+## Covering operators
+
+Fix the number field, positive volume ratio $c$ satisfying `KPOrdinaryHaarScale`, covering data and a genuine discrete summand with the prescribed continuous automorphic central character on a finite nonzero invariant quotient. Fix a finite-dimensional Lie model for the pure archimedean subgroup $Γ$ with the listed topology assumptions. For every sufficiently large finite set $V$ with the stated outside tameness and fixed vectors, take outside Haar measures and an orthogonal irreducible decomposition $B$ of the covering discrete spectrum containing the summand. Require `TraceCentralLabels` and, in some Harish-Chandra atlas, the integrated central equations on the closed genuine label spaces. Each central element acts with one scalar per label on every subfamily of $B$, for all continuous actions and Haar measures as specified.
+
+Restrict to the prescribed central sector. Take the compatible local splittings, arbitrary Haar measures and the norm and continuity hypotheses in the statement. For real label $a$, manifold test $b$ and anti-genuine finite tuple $k$, the extended operator $Z(a,b,k)$ applies the outside projection, the integrated test $b$ and the finite product test in that order on the genuine label space. Assume trace class for all these operators.
+
+## Ordinary operators and cutoffs
+
+Choose continuous identifications of the finite completions with continuous inverses. For every system of positive projected Haar ratios $r_v$ as specified, require an ordinary orthogonal irreducible discrete decomposition $A$, real labels $d_0$ and a single positive archimedean scale $α$. The scale allows for the choice of Haar measure at infinity. The ordinary operator $T(a,g,f)$ applies projection to the closed sum at label $a$, then the restricted action of $αg$ and the transported tuple $f$, multiplied by `kpOrbitalWordScale V n r 1` divided by $c$.
+
+Compare for every label and all matched tests. At $V$ use componentwise `KPLinearOrbitalMatch` between $f$ and $k$. At infinity $b$ is anti-genuine with support in the regular semisimple locus in every coordinate and $g$ is a smooth compact kernel with function `kpArchRegularPullback C b.val`. Require heights tending to infinity, measurable cutoffs exhausting both quotients in measure, and two corrections satisfying `KPLineExpansion`. For each outside word, the difference of corrected cutoff traces is linear in the height up to an error tending to zero. The cover uses the scaled word after $Z$ and the ordinary side uses `ordinaryCutoffTrace` with the word after $T$. The heights and cutoffs work simultaneously for all words at those tests. Each correction permits a linear term, integrable summable families of constant-frequency and escaping-frequency Fourier terms, and a vanishing remainder.
+
+## Absolute character comparison
+
+Consider an outside-spherical member of $A$ with a weight of positive real part for some matched tests. For each irreducible unitary infinite factor occurring isometrically there, if its integrated trace on $αg$ is nonzero for some regular pair, require an irreducible unitary representation of $Γ$ with the specified compact subgroup. The absolute values of its integrated trace on $b$ and the ordinary trace on $αg$ must agree for every regular pair. This formulation uses the linear matching relation of `KPArchMatchedCharacterStatement` to allow a phase independent of the tests.

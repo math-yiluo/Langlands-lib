@@ -1,0 +1,7 @@
+# Extending the genuine covering packet expansion
+
+`kpCoverPacketLinear` proves `KPCoverPacketLinearStatement`. The proof retains the charts, the initial finite set, the outside data and the orthogonal decomposition supplied by `kpCoverPacketWords`. For the pure archimedean subgroup, `kpPureArchimedeanCover` supplies the topological properties and invariance of Haar measure under inversion. Composing its projection with the archimedean matrix coordinates gives a surjective local homeomorphism with finite kernel. Thus `kpArchCorrelationSpan` applies in the original charts.
+
+Fix the central labels, finite tests and local representations. For each packet index, `CharacterSeparation.exists_distribution_ne_zero` gives a test with nonzero trace at each exceptional place. Their product is nonzero. The operator obtained by putting the integrated archimedean test between the finite operators and the outside projection and then extending by zero is linear in that test.
+
+On a correlation the integrated test gives the adjoint product by `integrated_kpManifoldCorrelation`. Unitarity and genuineness of the label action give the same product on the projected correlation by `kpArchTestSquare_spec`. Consequently the square expansion satisfies all the hypotheses of `kpArchWordExtension`. Its conclusion supplies the linear factors, the summable selected weights and the word formulas. The equalities on projected correlations recover the original square factors.

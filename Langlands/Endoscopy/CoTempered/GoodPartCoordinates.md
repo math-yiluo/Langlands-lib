@@ -1,0 +1,7 @@
+# Common Weil coordinates for the two smaller parameters
+
+`GoodPartCoordinatesStatement` implements a parameter step in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, Lemma 7.1.1, pp. 119–120, with the scalar equation of Corollary 6.5.2. The source is `agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`.
+
+Start with [coordinates for the original marked equation](StarRealization.md) and a [presentation retaining the same GL block](GoodPart.md). The block catalog satisfies the common trace criterion of [the character comparison](GoodPartValues.md). A key $z$ is given for the tempered residual term in the smaller standard module. At odd Arthur length its parameter results from deletion of other-type blocks in the original tempered residual parameter.
+
+`GoodPartCoordinates` places the smaller inducing A-parameter and the tempered residual L-parameter in the same Weil group as the original local factors. It records agreement by traces, the original GL block with its two dimensions, and a possible index of the residual generator with dimension $ha$. At odd length the index identifies the prescribed Deligne block by traces in the good-type case and is absent in the other-type case. The assertion constructs these data before choosing representatives of packet members. The L-parameter of the smaller inducing **representation** is separate from both of these parameters.

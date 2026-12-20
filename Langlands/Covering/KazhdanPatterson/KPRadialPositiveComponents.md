@@ -1,0 +1,9 @@
+# Positive matching at the extra place of radial globalization
+
+`kpRadialPositiveComponents` globalizes a finite family of local linear components in the coordinates of `KPTraceCoverData`. Assume the base is totally complex, at least one input is supercuspidal and the additional finite place $w$ is distinct from the inputs and satisfies $|n|_w=1$. The conclusion of `KPRadialPositiveComponentsStatement` gives a cuspidal source with unitary central character, spherical at infinity, with a nonzero initial ordinary radial trace and integral fixed vectors away from the indicated finite places. The given components occur up to the twists in `RealizedTwist`. The additional component occurs with trivial twist and admits a matching test pair with positive linear trace and nonnegative trace on every covering term.
+
+## Derivation
+
+This refines `kpRadialComponents`. On the adic completion impose `KPPowerCutoff`, the condition of being the pullback of a translated compact character power. `kpPowerCutoffs` permits this choice in `kpRadialCutoffGlobalization`. As in the original globalization, radial detection gives sphericity at infinity and `kpLastPlaceTorsion` forces the remaining local central character to be trivial on roots of unity of order dividing $n$.
+
+Transport the additional square-integrable representation by precomposition with the inverse of the local group equivalence. Its central character agrees with the local restriction by the occurrence in the given presentation, so it defines a component with the identity twist. The pullback formula for the distribution gives nonvanishing on the translated power for the pushforward Haar measure. `distribution_ne_zero_of_haar` transfers this to the measure attached to the local splitting. Tameness now allows `kpTracePositivePair` to give the required signs and matching.

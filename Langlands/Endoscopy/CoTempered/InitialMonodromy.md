@@ -1,0 +1,7 @@
+# The products in the initial gamma quotient
+
+`InitialMonodromyStatement` is the finite product calculation in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §7.3, pp. 126–127. It starts with the explicit monodromy terms `Parameter.blockTerm`. Identifying these products with the two monodromy factors of the actual tensor parameters and cancelling their common Weil factor are separate steps.
+
+Let $q>1$, $R=\sqrt q$, and let $Z(b)$ be a finite multiset of nonzero complex spectral values for each class $b$ occurring in $\phi$. The GL factor has doubled weights $a_i=2i+1-n$ for $0\le i<n$. For length $d$ and doubled twist $c$, `initialBlock` multiplies the terms of length $d$ at $zR^{-(a_i+c)}$ over $i$ and $z\in Z(b)$. In `initialString` the length $d$ is exchanged to give terms of length one with doubled twists $2j+1-d$ for $0\le j<d$.
+
+The numerator `initialNumerator` uses the strings for all blocks of $\phi$. The denominator `initialDenominator` uses the twisted blocks of `initialTwists φ A`, where $A$ can be any subset of `initialEven φ`. We assume all lengths in $\phi$ are positive and all lengths over a class present at length one are odd. The denominator equals the product for the original untwisted blocks at every $s$. On a punctured neighborhood of zero it is nonzero and the quotient equals the product of `zetaBlock` over $\phi$. Products retain all multiplicities and the empty product is one.

@@ -1,0 +1,7 @@
+# Isolated classes of even multiplicity
+
+`InitialExchangeStatement` isolates the final calculation in Atobe–Mínguez, *The explicit Zelevinsky–Aubert duality*, Proposition 5.4, p. 398, used for the character in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, Lemma 7.2.2(2), p. 123.
+
+Let $b$ occur only at length one, with positive even multiplicity. All other length-one multiplicities are at most one. Every occurring block of length at least two has multiplicity one and vanishing full derivative. The assertion is that the Aubert dual is tempered with the same parameter, and its value at $(b,1)$ is the negative of the original generator value.
+
+The hypotheses are the derivative criterion, restriction of the old packet character under unitary induction $I$, commutation of Aubert duality with $I$, and `InitialRankOne`. The latter requires the given representation to occur in induction from a smaller tempered member under the stated isolation and multiplicity conditions. At a smaller parameter satisfying the multiplicity and vanishing conditions `InitialDiscrete` with $b$ absent, it requires two constituents with opposite values at the new generator, reciprocity for each, and the rank-one alternating formula $[\sigma]+[\widehat\sigma]=IF[\sigma]$ for a constituent, with $F$ the Jacquet operator at zero. These are explicit representation-theoretic hypotheses. The result does not assert the applicability of the rank-one formulas to a particular family of groups.

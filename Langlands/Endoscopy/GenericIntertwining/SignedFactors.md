@@ -1,0 +1,9 @@
+# Reading a signed spectral table from positive steps
+
+AGIKMS, arXiv:2410.13504v3, §2.5, pp. 44–48, uses the two possible signs of a pair of blocks and the classical maximal step for a single block. `SignedFactors` uses the direct and dual data of each such positive step to construct `ClassicalTable`. The single-block entries share their residual dimension and extension constant.
+
+For $i<j$, let $G_{ij,b}$ denote the factor for the root $e_i-(-1)^b e_j$. An ordered pair of signed blocks $(i,a),(j,b)$ represents $(-1)^a e_i-(-1)^b e_j$. Use the exclusive or of the signs to choose between the two positive roots. Use the direct Euler factor for a positive coefficient of the smaller index and the dual one for a negative coefficient. The definition `ordered` implements this rule also when $j<i$, with the coefficient of the smaller index now coming from the subtracted term. The diagonal is unused and takes the unit Euler factor. Only the positive-step epsilon entries are consumed, with the reverse-order entries set to one. For a single signed block the sign chooses the direct or dual data of both grades.
+
+`exchange` and `maximal` recover the supplied factors exactly. `reverse` checks the two orders and four sign choices to show that simultaneous sign reversal gives the same Euler factor as reversing the ordered pair. Since signed permutations commute with negation, this equality also holds after transport. Consequently `stable` constructs the stability required for the signed product cancellation from the pair weight comparisons for increasing indices with all signs and the single-block comparisons.
+
+This is a construction of the spectral table once duality is used to label opposite roots. Its interpretation for a parameter uses invariance under field conjugation and the identification of the negative block with the conjugate dual. The weight comparisons under a chosen Weyl action remain hypotheses.

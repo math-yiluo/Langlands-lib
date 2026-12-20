@@ -1,0 +1,5 @@
+# Independence of the choice of frame
+
+For a frame translated by $d$, `Frame.back` uses the element $(1,d^{-1})$ of the Weyl semidirect product to recover the initial outer frame. The corresponding toral coordinate is transported by $a(d)$ and the group coordinate by the pinned lift of $\beta(d)$. Compatibility of the weight actions makes the square of toral spaces commute, as seen on the linear generators of their coordinate rings.
+
+For two proposed values satisfying the normalization in the respective frames, take a lift in the translated frame and choose an affine presentation. Transport its split stabilizer point by the pinned lift. The ambient group formula identifies this as the required point in the initial frame. Pinned equivariance of the split comparison, evaluated at the transported character, then matches the transformation law of the twisted evaluation. This proves equality of all character values on affine lifts. `Agrees.change` uses the injectivity criterion for a root realization to conclude equality of the two points.

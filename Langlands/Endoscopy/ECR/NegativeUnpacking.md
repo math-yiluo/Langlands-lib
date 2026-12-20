@@ -1,0 +1,11 @@
+# Excluding an extra singleton after the negative string
+
+In Proposition C.5.1 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, p. 178, a further derivative of the residual representation at an exponent of the string would contradict the maximal order there. `NegativePacking.extra` proves the underlying rearrangement. `noExtra` and `noDistant` give the two exclusions used in that argument.
+
+Use the indices of `NegativePacking.word`. For $F(A,t)$ the induction begins with $[0,z]$ for the endpoints $z$ in $A$, then the factors of the list $t$. The remaining representation can vary. Thus `PrefixRules.cut` may leave the last singleton in the unspecified part after splitting it from a segment. The other rules identify the segment of length one with a singleton, split off the last singleton of a chosen nested segment, and commute a contained singleton in either direction. These local embedding and commutation properties are hypotheses.
+
+`through k i` records all completed segments of endpoint below $i$ together with $k_i$ copies of $[0,i]$. `peelRow` separates the last singleton from each of the longest segments. In the remaining multiset, the $k_{i+1}$ shortened segments and the $k_i-k_{i+1}$ segments already ending at $i$ restore the $k_i$ copies needed at the previous index. `unpack` therefore exposes the word of all singleton rows, preserving an arbitrary suffix.
+
+Suppose the additional singleton has index $j$. At every stage $i+1>j$ commute it to the left of one longest segment. Shorten that segment to endpoint $i$ and move the singleton back. Both commutations are valid under the same containment inequality $j\le i$. Iterating over the row gives `cutRow`. Descending to $j$ and then unpacking gives the original sequence through $j$ with one extra singleton at $j$. The hypothesis in `noExtra` excludes this prefix by the highest order at $j$.
+
+`noDistant` treats a predicate for a further singleton unlinked to every segment of the string, for example one off the exponent lattice or beyond $y+1$. Commuting it past one segment at a time leaves an exposed singleton, ruled out by maximality of $x$. The separate stop at $y+1$ and the passage from residual derivatives to embeddings are representation-theoretic inputs in the application.
