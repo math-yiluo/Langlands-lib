@@ -1,0 +1,9 @@
+# Uniform Hilbert–Schmidt estimates for smooth tests
+
+`BoundedSmoothTests I K` is a family of complex-valued smooth functions on a real normed space. The functions vanish outside `K`. The norm of each iterated Fréchet derivative has a bound independent of the index and the point, with a possibly different bound for each derivative order, including zero.
+
+When `K` is compact, let `ρ` be a continuous complex-linear map from `C(K,ℂ)` to operators on a complex Hilbert space. Suppose the image of the restriction of every smooth function vanishing outside `K` is Hilbert–Schmidt. Then `BoundedSmoothTests.uniform` gives one constant `C ≥ 0` bounding all the adjoint Hilbert–Schmidt norms on the family. More precisely, for a given Hilbert basis the sum of the squared norms of the images of any finite set of basis vectors under any of these adjoints is at most `C²`.
+
+This is an internal estimate for families of smoothing operators, derived by the closed graph theorem. First `hilbertSchmidt_adjoint_uniform` treats a continuous linear operator family on a Banach space with Hilbert–Schmidt values. The map sending a parameter to the sequence of images of the basis vectors takes values in the Hilbert space of square-summable families. Its graph is closed by continuity of each coordinate, so the map is bounded. Cyclicity for products of Hilbert–Schmidt operators transfers the estimate to the adjoint.
+
+To obtain the Banach space of parameters, `combine` takes absolutely summable complex coefficients on `I` to the corresponding series restricted to `K`. Uniform derivative bounds give smoothness by termwise differentiation. The series still vanishes off `K`, and the bound of order zero gives continuity into the uniform norm. Applying the first estimate to the composite with `ρ` and specializing to single-coordinate unit vectors gives the assertion. This argument uses no countability assumption on `I`.

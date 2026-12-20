@@ -1,0 +1,9 @@
+# Levi root sets over a fixed centre
+
+The commutants in J.-L. Waldspurger, *À propos du lemme fondamental pondéré tordu*, §6.3, pp. 161–162, (5)–(7) (`waldspurger-2009-twisted-weighted-fl`, SHA-256 `dd496bd6ad951eae5585496abe3d46ecff353f4ba1888c4400ac5ad39cc9a647`), use connected subtori in fixed dual centres. `RelativeLeviRootsStatement` gives the corresponding description by real equations. It applies to any finite set of characters, in particular the roots of the dual group written as coroots, including their images under changes of lattice coordinates.
+
+Let $a:E\to\operatorname{Hom}(Y_D,\mathbb R)$ be real linear, let $R\subseteq E$ be a subspace and write $b_i\in Y_D$ for the characters. `zeroRoots` of a subspace $U$ consists of the indices $i$ for which $a(x)(b_i)=0$ on $U$. `RelativeLeviRoots` indexes all such sets for $U\subseteq R$, with one index per distinct set. The space of an index $J$ is the simultaneous kernel in $R$ of the equations indexed by $J$.
+
+The statement gives finiteness, injectivity of the space map, and recovery of the root set by taking `zeroRoots` of that space. The `centralizer` operation applied to $U\subseteq R$ has root set `zeroRoots` of $U$.
+
+Suppose $Z$ is cut out in the dual torus by lattice equations and $a(R)$ is its space of real directions. A subset of the indices occurs precisely when it consists of **all** the characters trivial on some connected algebraic subtorus $S\subseteq Z$. Here `IsSubtorusCentralizer` expresses algebraicity by lattice equations and connectedness by $S=S^\circ$. The passage from $U$ to a subtorus uses the integral characters vanishing on $a(U)$, so there is no rationality hypothesis on $U$. This is an assertion about the root sets of centralizers. It does not supply group schemes for the resulting Levi subgroups.

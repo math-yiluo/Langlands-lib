@@ -1,0 +1,3 @@
+# A radius for the local field norm
+
+These lemmas express the numerical assumptions in terms of `LocalGalois.localNormedField`. Its norm order is the reverse of the order defined by `FML.ord`. When $\operatorname{ord}(p)=e$, the discreteness of the value group implies $\operatorname{ord}(z)\geq1$ for $\|z\|<1$, hence $\|z\|^e\leq\|p\|$. The norm of the residue characteristic is strictly less than one. In characteristic zero it is positive, so its real $(p-1)$-st root provides $0<R<1$ with $R^{p-1}=\|p\|$. The valuation topology also supplies the nonarchimedean ring structure used for summability.

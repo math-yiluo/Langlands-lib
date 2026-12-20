@@ -1,0 +1,7 @@
+# A common ordinary presentation for all inserted words
+
+`kpJointOrdinaryPresentation` records two descriptions of the operator on the ordinary canonical Hilbert space. The initial operator is a scalar times the product of a test action and the adjoint of a second test action. Both tests are fixed on the left by the standard compact at infinity and the first is also fixed at finite places outside the selected set. For each list of mixed powers, applying the corresponding word to the initial operator gives the joint convolution with that word inserted in the finite family. Its multiplier is the product of the word scale and a single scalar independent of the list.
+
+The definition combines the test hypotheses of the ordinary cutoff formula with the joint coordinates of `KPJointLinearTrace`. In `kpAmbientTest.presentation` the initial operator is the ambient test with archimedean kernel given by a compactly averaged correlation. The hypotheses on the finite data are matching, Schwartz regularity, and the unit condition. The common scalar is `kpJointLinearNormalization`.
+
+The proof first uses `kpAmbientTest.two_tests` for the initial factorization. Continuity and compact support of the initial full test follow by composing the archimedean and finite factors with the product coordinates. `kpJointFiniteData.linear_word_test` rewrites insertion as iterated convolution and applies `kpTraceInsertWord.test` to preserve these properties. The operator formula then follows from `kpAmbientTest.word_global` and associativity of scalar multiplication.

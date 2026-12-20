@@ -1,0 +1,7 @@
+# Finite scalar decompositions for covered blocks
+
+For a cover of degree $n$ and a block of size $r$ with $\gcd(n,r)=1$, take Bézout coefficients $A,B$ with $nA+rB=1$. The idele `blockScalarCorrection` of a determinant $a$ is $a^B$. This adapts `IsKPLeviPowerMap.correction` to the idele group.
+
+`hasSmallScalarLevels_of_coprime` treats an open, locally injective, surjective projection to the adelic linear group with a rational splitting. It assumes scalar lifts commute with the determinant-power subgroup. In a given identity neighborhood `exists_small_scalarLift` gives an abelian subgroup lifting the scalars of a finite idele level. Decompose $a^B$ by `finite_idele_scalar_representatives` into a representative, a principal idele, a level element and $y^n$. Lift the first three factors as scalar matrices, using the rational splitting for the second. Removing their product on the left leaves determinant $(y^r a^A)^n$. Commutators of the scalar lifts with arbitrary elements lie in the projection kernel because the projections are central.
+
+`KPTraceCoverData.hasSmallScalarLevels` applies this argument inside each covered Levi block. The block projection is open by `fullBlockHomeomorph` and the open projection in block rank. Local injectivity descends from the ambient cover. The scalar centralizer property follows from `blockScalar_commute_power`, and `IsKPLeviPowerMap.coprime` extracts the required coprimality from Mezo's first assumption.

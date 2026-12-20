@@ -1,0 +1,7 @@
+# Geometric Picard points and framed twists
+
+`PicardPointsTwistsStatement` compares the two descriptions of local Picard points used in the geometric component calculation of Ngô §3.9 and in counting. Let a valued field $F$ extend to the Laurent series field $K((t))$ of an algebraically closed field $K$. Fix an isomorphism from the power series disc to the spectrum of the latter valuation ring commuting with the two generic inclusions. The model `geometricModel` is the pullback of an integral model of a commutative group over $F$ along these changes of base. Assume this geometric model is commutative and smooth.
+
+There is a unique group isomorphism from generic points over $K((t))$ modulo the points integral over its valuation ring to the geometric Picard group of framed twists of the geometric model which takes each generic representative to the class of the corresponding loop. `MatchesPicardPoints` expresses this formula using the generic identification of the model.
+
+For any map to a second such model over the original valuation ring extending the generic identity, `geometricModelMap` gives the map of geometric models. The unique quotient homomorphism preserving generic representatives is surjective and corresponds under the two isomorphisms to extension of structure group along this map. This gives the comparison needed for projection from the neutral model to the full model whenever they satisfy the stated hypotheses.

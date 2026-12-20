@@ -1,0 +1,7 @@
+# Rational maximal tori meet every nonempty open set
+
+These lemmas reduce a question about topologically unipotent points to rational maximal tori. They use the canonical rational point topology over a nontrivially normed field $F$.
+
+In `ToralDensity.exists_mem_torus`, let $G$ be connected reductive and let $U$ be a nonempty open subset of $G(F)$. The theorem `QuadraticToralReduction.exists_stronglyRegular_fieldOpen` gives a nonempty Zariski open $V$ of $G$ on which the centralizer of each rational point is a maximal torus defined over $F$. By `ConnectedUnirationality.infinite_reductive_isUnirational` and `torusUnirationality`, $G$ is unirational. Transport $U$ to ring points by `rationalPointHomeomorph`. The theorem `dense_underlyingNormedPoint_of_unirational` then gives a point $g$ of $U$ whose underlying scheme point lies in $V$. Since $\operatorname{Spec}F$ has a single point, the entire image of $g$ lies in $V$. The element $g$ centralizes itself, so it belongs to the range on rational points of the maximal torus representing its centralizer.
+
+`ToralDensity.of_map` applies to any closed subgroup inclusion $j$ of affine groups. The induced map on rational points is an embedding by `isEmbedding_rationalPointMap`. If the $p^n$-th powers of $j(t)$ converge to the identity, the same holds for $t$, since the map respects powers and reflects convergence. This argument works for every natural number $p$.

@@ -1,0 +1,5 @@
+# The exponential radius on a torus
+
+`lattice_bound` transfers `WaldspurgerGroupBound` to the rank of the character lattice over a splitting field $L$. Choose a presentation of the split torus with finite index set $I$. Its character lattice is isomorphic to $I\to\mathbb Z$, of rank $|I|$. Base changing the presentation along a chosen embedding into an algebraic closure and composing with the original closed inclusion gives exactly the geometric split subtorus needed for the group bound.
+
+For a finite Galois splitting field, use `TorusBaseChange` to express a matrix root as an embedded character value or derivative. An embedding preserves the spectral norm because it preserves the minimal polynomial. The equivariance identities of `TorusValues` allow the use of `additive_estimate` and `multiplicative_estimate` on the finite free character lattice. Under the numerical and norm hypotheses, `torus_tangent_estimate` bounds the norm of a tangent eigenvalue by $R$ strictly whenever it is less than one. `torus_point_estimate` gives the same improvement for the distance of a point eigenvalue from one.

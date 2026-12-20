@@ -1,0 +1,7 @@
+# Small abelian lifts of finite ideles
+
+The map `finiteBlockScalar` inserts a finite idele with infinite components one and forms the scalar matrix of the chosen rank. The results here give the topological and arithmetic ingredients of a finite scalar decomposition for a block.
+
+For an open, locally injective projection to the adelic general linear group, `exists_small_scalarLift` constructs an abelian subgroup in any prescribed identity neighborhood. Choose a symmetric neighborhood $W$ whose square lies inside both the prescribed set and an injectivity neighborhood. By van Dantzig's theorem there is an open subgroup $V$ of the finite ideles whose scalar matrices land in the projection of $W$. The lifts of these matrices in $W$ form a group. Indeed their products belong to the injectivity neighborhood and therefore agree with the lifts there of the products. Injectivity also gives commutativity.
+
+For any such $V$ and positive $n$, `finite_idele_scalar_representatives` writes each idele as a member of a fixed finite family times a principal idele, the inclusion of an element of $V$, and an $n$th power. This uses `ideleClassPowerQuotientProfinite_proof` and the open map from finite ideles in `MetaplecticInducedFiniteRepresentatives`. Translates of the image of $V$ cover the compact quotient of the idele class group by powers. Lift the centers of a finite subcover to ideles and use the kernel description of the class map.

@@ -1,0 +1,5 @@
+# The compact relative boundary
+
+For a compact type $\tau$ and a module $C$ of the intermediate pair, `compactCoboundary` acts on the compact relative cochains with coefficients in $\operatorname{Hom}(\tau,C)$. Covariance of the Hom action follows from covariance of each module. Consequently the Chevalley–Eilenberg differential preserves group equivariance. The other relative conditions and the square-zero identity follow from `ChevalleyEilenbergSquare`.
+
+Let $P_n$ denote `compactTerm` in degree $n$. The identity of $P_n$ corresponds to a cochain with values in $\operatorname{Hom}(\tau,P_n)$. Its coboundary determines `compactBoundary`, a morphism $P_{n+1}\to P_n$, by the inverse of `compactTermEquiv`. The formula on generators consists of the alternating sum of Lie actions on $P_n$, the opposite type actions and the bracket terms with the bracket inserted in the earlier position. Postcomposition with a morphism commutes with each of these terms. Thus `compactTermEquiv_boundary` identifies precomposition by the boundary with the cochain differential. Applying this identity to the boundary itself proves that successive boundaries compose to zero.

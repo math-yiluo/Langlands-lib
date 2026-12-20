@@ -1,0 +1,11 @@
+# Common centers and the multiplicity of a segment
+
+The replacement of $\rho\boxtimes S_{2x+1}$ by $\rho\boxtimes S_{2x-1}$ in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Appendix C.3, p. 170 motivates the following calculation on the multisegments of general linear groups. The tempered application uses center zero. The calculation works at any common real center exponent $e$.
+
+`CommonCenter a e` requires `SegmentCenter.HasCenter` at $e$ for each segment of $a$. For a segment of length $l$, twisting its base by $(l-1)/2-e$ gives scalar-uniformizer norm one. The same holds for the last member twisted by $-(l-1)/2-e$. Strict decrease of the norm as a function of the twist shows that either endpoint and the center determine $l$, hence the entire segment. In addition, linkage would imply precedence in some direction and a gap of at least one between the centers. Thus `CommonCenter.unlinked` holds even with repeated segments.
+
+For a segment $\Delta$ of length greater than one and center $e$, `trimCopies a Δ hl` keeps the segments unequal to $\Delta$ and adds one open interior for each occurrence of $\Delta$. Length two gives an empty interior. A nonempty interior starts one twist higher and has length two less, so its center remains $e$. The filter and count identity `split_copies` recovers $a$ from its residual part and the repeated segment. By `CommonCenter.avoid` the residual part avoids both selected endpoints in their respective positions.
+
+`simpleHeadProduct` realizes a normalized product of unlinked segment heads as an irreducible admissible representation. It uses `unlinkedSegmentHeadProduct_isIrreducible` in positive rank and `rankZeroNormalizedProduct_isIrreducible` for the empty product. Admissibility follows from smooth irreducibility over a $p$-adic field.
+
+Given segment head products for $a$ and its trimmed multisegment, `centered_expansion` applies `headProduct_expansion` with the count $k$ of $\Delta$ in $a$. The endpoint realizations use the admissible irreducible test and its conjugate dual for the specified continuous field involution. The resulting ordinary expansion has simple source and target, including for $k=0$. The theorem assumes these segment data and makes no identification of them with the representations of a particular parameter.

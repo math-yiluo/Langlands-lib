@@ -1,0 +1,7 @@
+# Fixed Hecke pairs and continuous contributions
+
+`RankTwoMoments.SpectralCorrection V T` means that after subtracting a `LineTrace` from the function of mixed words $T$, the remainder is a sum of word evaluations on `FixedHeckePair V` with one coefficient family for all words. The empty word gives summability of the coefficients. Each fixed pair comes from two Hecke characters and has Hermitian parameters with trace of norm at most two outside $V$.
+
+This definition combines the two kinds of contributions in `KPRankTwoBorelContinuous`. For fixed terms the estimate on the trace and the norm-one determinant bound each word uniformly. Thus summable coefficients still give a summable family after multiplying by any word. In `SpectralCorrection.fixed`, summing over fibres of the outside parameter map collects repeated pairs, giving a common index independent of the test. Addition and subtraction follow from the corresponding series operations and `LineTrace.sub`.
+
+`KPRankTwoSelbergMoments.of_correction` assumes the discrete moment expansions for the two sides and a spectral correction for their difference on matching tests. It adds the entire type of fixed pairs to the ordinary auxiliary spectrum. By `IsHeckePair.blocks` each such pair consists of two rank-one blocks and is distinct as an isobaric datum from the distinguished singleton. The proof combines the two auxiliary coefficient families on a disjoint union and applies `LineMoments.of_traces`. This retains the continuous part in the line integral and allows unequal fixed terms on the two sides.

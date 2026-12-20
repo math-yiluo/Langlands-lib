@@ -1,0 +1,9 @@
+# Smooth approximation by tests over the regular locus
+
+`kpArchRegularApproximation` proves `KPArchRegularApproximationStatement`. The key observation is that the norm of `kpArchRootWeyl` is continuous everywhere and is smooth off its zero set. Indeed, each Weyl discriminant is continuous and invariant under conjugation. The Weyl product vanishes precisely when at least one projection is singular, by `kpRegular_of_discriminant`, positivity of the place multiplicities and the nonvanishing argument of `KPArchRegularSmoothProof`.
+
+For $m\in\mathbb N$ put $c_m(g)=\operatorname{smoothTransition}(m\lVert W(g)\rVert-1)$, where $W$ denotes the Weyl product. The transition is monotone with values in $[0,1]$. At a regular element the argument eventually exceeds one. Near any singular element the argument is strictly negative for fixed $m$. Thus the cutoff vanishes throughout a neighborhood of that element. In mixed coordinates the proof composes the local smooth Weyl product from `KPArchRegularSmoothProof` with the norm and transition on the regular set, and uses local equality with zero elsewhere.
+
+In the lifted charts the projection to mixed coordinates is smooth. Multiplying $b$ by $c_m\circ p$ therefore yields a smooth covering test $d_m$ supported inside the closed support of $b$. The neighborhood vanishing excludes all singular projections from the closed support of $d_m$. Since the coefficient group projects to the identity, $d_m$ has the same inverse character law. The theorem `kpArchRegularSmooth` supplies an ordinary smooth compact kernel for its weighted pullback. The projection identity in `kpArchRegularLift` turns its extra scalar into $c_m(g^n)$ at $g$.
+
+Finally, for a locally integrable $\Theta$, the norm of $b\Theta$ is integrable by compact support and dominates every $d_m\Theta$. By `kpArchRegularConull` the cutoff is eventually one at almost every covering element. Dominated convergence gives the claimed limit of integrals.
