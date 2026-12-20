@@ -1,6 +1,6 @@
 # Projection on the double cosets of the connected centralizer
 
-In Waldspurger, *Lemme fondamental pondéré pour l'endoscopie tordue*,
+In Waldspurger, *À propos du lemme fondamental pondéré tordu* (2009),
 §4.4, pp. 144–146, the index $a$ records a rational class after passage
 from the connected centralizer to the simply connected cover of its
 derived group. The integral on this class uses the projected point

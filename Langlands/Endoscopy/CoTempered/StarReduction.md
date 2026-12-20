@@ -1,0 +1,9 @@
+# The equation at a selected occurrence
+
+`StarReductionStatement` combines the selection in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, §6.4 (Lemma 6.4.2), with the proof of the scalar equation of Corollary 6.5.2 via §§7.1–7.6. It is a conditional reduction on a fixed table of packets.
+
+For an occurrence of the inducing representation, fix its parameter and standard module, the local splitting and the hypotheses of the highly non-tempered existence result. `StarSelection` records the selected summand with its marked standard module, both sets of parameter coordinates and the paired binary operator. Its last field identifies the occurrence for any diagram using that operator.
+
+Assume the indicated selection, parameter, induction and action results, the block trace comparison and the steps of the good-parity induction for a specified family. If the residual bad part is empty, require `PureCoordinates` at a selection. These consist of membership in that family, the Weil block presentations, parity consistency for repeated Weil labels, and a common naming of the irreducible Weil classes. Otherwise require `StarRemoval`, giving the parameters to be removed, range and semisimplicity hypotheses, induction comparisons for the smaller presentations and the split-plane boundary, and pure coordinates on the resulting good presentation whenever there is one.
+
+Then some `StarSelection` satisfies the scalar equation with the original Artin quotient and component values. The statement does not assume that the chosen representation is already of good parity. It leaves the packet comparisons, analytic and representation-theoretic inputs of the cited reductions explicit. The action on the summand also requires the specialized diagram.

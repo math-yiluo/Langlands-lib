@@ -1,0 +1,9 @@
+# Normalized products in the tempered rectangle
+
+AGIKMS, Theorem 6.5.1, Step 1, uses Proposition 1.7.2 at purely imaginary exponents. The construction here isolates the multiplication used at a single such parameter. It works whenever the normalized operators have values satisfying the indicated product hypotheses. It does not establish their analytic regularity.
+
+A `WeylValue` presents a map between two inductions as a same-Levi normalized operator followed by scaled left translation, expressed using two equivariant section isomorphisms. Its `op` includes both changes of coordinates. For a composable pair the `Product` relation specifies three lifts, the correction in the final Levi for their product, and compatible coordinates. The middle charts are inverse. At the final vertex the chart for iterated translation is the chart for the single lift composed with the map induced by the Levi correction. The relation also requires multiplication for the initial same-Levi family, conjugation of the families and the left scalar cocycle.
+
+`Product.comp` cancels the middle charts on each section and rewrites the last chart using its compatibility. `GenericIntertwining.NormalizedProductStatement` then gives the equality with the operator for the product lift.
+
+A `WeylSystem` assigns one such presentation to each available triple of source, target and Weyl element. It must supply a compatible presentation for every composable pair, with index $vu$ when $u$ is applied first. `WeylSystem.system` takes the graph of these operators. Proof irrelevance gives uniqueness and `Product.comp` gives closure under composition. `WeylSystem.tempered` uses six identifications with this graph to obtain `Rectangle.TemperedValues`, with the sorted arrow indexed by $w_2^{-1} u w_2$. The application still requires the actual lifts, coordinates, family compatibilities and the six identifications.

@@ -1,0 +1,15 @@
+# Standard images in a tempered packet row
+
+`StandardRowStatement` compares the decomposition used to globalize a parameter with the decomposition behind the packet table. It is a derived compatibility test for the standard images in Arthur and Mok and the occurrence notation in AGIKMS §§1.5–1.6.
+
+Take a `TablePlace` $P$ with `P.B.Presents P.x`. The simple representations in `LocalData` are defined on the local source for the Weil group of this very row, including its Deligne factor. `StandardRow` assigns distinct catalog blocks to the simple indices. It identifies the series, the alternating type for the ordinary series, the dimensions, the Arthur lengths (one), and the good parity test. For each block it requires equality of the trace of its representative at every element of the Arthur source with the trace of the supplied simple representation on the Langlands source. The full, inducing and residual multisets are identified using the three multiplicity functions in `LocalData`.
+
+Write $x$ for the word component. Require `Signs.Pattern` for the chosen regime and require $x$ to satisfy the determinant equation when imposed on raw signs. In the regular regime require `Reflects`, meaning that on every isomorphism class with two occurrences the sum of the two bits of $x$ is one. The regular pattern ensures every doubled index has good parity and therefore contributes such a class. The two exceptional regimes impose no reflection hypothesis. The statement concerns membership in `Signs.InSum` for the chosen regime.
+
+Then the local input class is tempered, and an even orthogonal row imposes the determinant constraint. Some representative of the input class has at every element the trace of the simple sum with the prescribed multiplicities. There is an identification `Signs.Classes` of the active coordinates with the good packet classes that sends each occurrence back to its catalog block. The class sums of $x$ are the active coordinates of a raw sign vector whose projection belongs to the required summation set. This criterion presupposes the standard block comparison and the condition on the word. It constructs neither the global representations nor a lift realizing the word.
+
+## Sources
+
+* Arthur, *The Endoscopic Classification of Representations*, §6.4, pp. 330–333, (6.4.1–4) and Lemma 6.4.1, `arthur-2013-endoscopic-classification`, SHA-256 `a6a625b1141e05d401b423d04709a5d72c638d4e452c87b98796750a05bf9c6d`.
+* Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv v5, §7.4, pp. 202–204, (7.4.4–9), Propositions 7.4.1 and 7.4.3 and Remark 7.4.2, `mok-1206-0882-v5`, SHA-256 `48be19203a9dc55ffc6df58f68e391490c8411afb0af6d72aa7edb8c5d6136df`.
+* Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §§1.5–1.6, component group presentations and the full packet quotient, `agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`.

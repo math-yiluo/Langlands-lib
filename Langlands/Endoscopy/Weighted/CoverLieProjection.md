@@ -1,6 +1,6 @@
 # Projection to the simply connected summand
 
-Waldspurger, *Lemme fondamental pondéré pour l'endoscopie tordue*,
+Waldspurger, *À propos du lemme fondamental pondéré tordu* (2009),
 §4.4, pp. 144–145, decomposes the Lie algebra of the connected
 centralizer into the Lie algebra of its centre and the Lie algebra of
 the simply connected cover of its derived group. The projection to the
