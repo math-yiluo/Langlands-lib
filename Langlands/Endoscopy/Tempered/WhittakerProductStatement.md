@@ -1,0 +1,36 @@
+# Products in the absolute Whittaker formula
+
+`Langlands.Endoscopy.Tempered.DirectProduct.WhittakerProductStatement` is a finite product calculation on supplied data over a nonarchimedean local field of characteristic zero. It is derived from the quasi-split formula of Kottwitz and Shelstad (KS), with the corrections for the Artin convention in KS2. It isolates the weight calculation needed for the product tests of AGIKMS. This file states the result.
+
+## Absolute normalization
+
+Use a pinning preserved by the twist, the product pinning upstairs and the same nontrivial additive character $\psi$ throughout. Each cycle permuted by the twist belongs to **one** factor. Write $V_G=X^*(T_0)^\theta\otimes\mathbb C$ and $V_H=X^*(T_{H,0})\otimes\mathbb C$ for the pinned lattices with their Galois actions as in KS pp. 64–65. Here $H$ is the endoscopic group before auxiliary extension. `WhittakerData` stores two equal-rank finite-image matrix actions. Its character is the difference of traces. `ActionBlocks` requires block matrices in product bases up to relabeling. In particular there is no permutation of summands by Galois. The fixed-lattice prescription applies within each summand since a tuple is fixed exactly when every entry is fixed.
+
+`Epsilon` supplies $\epsilon_L(-,\psi)$ on an additive subgroup of functions on the absolute Galois group containing the individual virtual characters. Only the law for zero and binary sums is required. For the intended inputs use the subgroup of virtual finite-image characters and Tate (3.4.2), (3.6.1), restricting to the Weil group. This is an external local constant, with continuity and the lattice interpretation of the actions to be verified in each realization. Neither its existence nor a characterization by these two laws alone is asserted. Trace of a block matrix yields the sum of the traces and hence supplies the argument of the product epsilon factor.
+
+For a strongly regular matching pair, `Pieces.reduced` uses [FixedFactors.artin](../Principal/GeometricVariation.md) with fourth term one. `Pieces.absolute` restores the fourth term for raw orbital integrals. Writing $A$ and $B$ for the two pairings, the result is
+
+$$
+ \Delta_A=\epsilon_L(V_G-V_H,\psi)(A B)^{-1}\Delta_{II}\frac{D_{G,\theta}}{D_H}.
+$$
+
+* For $A=\Delta_I^{\rm new}$ use the twisted splitting invariant and $s_{T,\theta}$ of KS2 §3.4. The Tate–Nakayama pairing is the special case of the complex pairing with trivial second group on the geometric side and trivial first group on the dual side (KS (A.3.14)).
+* For $B=\Delta_{III}$ take the absolute cycles $\operatorname{inv}(\gamma_1,\delta)$ and $A_0$ in KS p. 63. They use $T_{\rm sc}\to T_1$ and $\widehat T_1\to\widehat T_{\rm ad}$ with the twisted differentials. Use the pairing of KS (A.3.12) with the torus convention of KS2 §4.3. In particular the factors are inverted together and the epsilon factor is used unchanged.
+* `RootBlocks` identifies the Galois orbits of indivisible restricted roots with the disjoint union of those in the factors. This uses that a root of a direct product lives on one summand and that both actions preserve the summands. It identifies entire [root terms](../SimultaneousTransfer/Bifactor.md), including the $a$-data and $\chi$-data. KS Lemma 4.3.A groups the multipliable root with its double. In the four cases of MW pp. 32–33 the arguments are $(z-1)/a$, $(z^2-1)/a$, $z+1$ and $1$, respectively.
+* Each $D$ in the ratio is $|\det M|_F^{1/2}$ with the residue-normalized absolute value. For `LieQuotient` take $M=\operatorname{Ad}(\delta)\theta-1$ on $\mathfrak g/\mathfrak t$, where $T$ is the centralizer of the neutral twisted centralizer, and $M=\operatorname{Ad}(\gamma)-1$ on $\mathfrak h/\mathfrak t_H$ for the target. KS §4.5 uses the **full torus** $T$, even if the twist moves part of it. `LieBlocks` specifies the actual difference matrices in bases adapted to the direct sum. Their dimensions may vary and may be zero. The absolute value and square root are applied after the determinant.
+
+## Comparing the cohomological terms
+
+`PairingBlocks` uses [TorusComplex.Map and Natural](../Principal/TorusComplex.md) on [PairingTerm](../SimultaneousTransfer/Bifactor.md). For each projection $p_i$ and dual axis inclusion $j_i$ it requires adjointness on **all** cycles. The geometric projection must give the individual cycle up to a boundary. The total dual cycle is the product of the individual axis cycles up to a boundary. These are conditions on representatives in the complexes. The condition on regular cochains ensures that partial products are cycles. Bilinearity and descent then give a way to evaluate the pairing using the individual ones. The statement includes this assertion for the inverse pairing `deltaImp`, as well as multiplicativity of the Lie factors, the local constant, the reduced factor and the absolute factor.
+
+The last clause checks the relative convention separately. Given individual [bifactors](../SimultaneousTransfer/Bifactor.md) whose ratios agree with the individual reduced absolute factors, it requires the reduced product to satisfy the product bifactor's ratio law. Here the relative pairings need their own block data. This clause uses the single-factor ratio comparisons as inputs, respecting the warning in MW p. 33, Remark (3). It does not fix an absolute scalar by a ratio law or assert equality between the two orbital measure conventions. The absolute calculation is independent of this clause and applies even when a matching locus is empty.
+
+The mathematical inputs include the arithmetic pairings and their naturality, the identifications of the cycles, root and Lie data, and the pinned lattice actions and local constant. For direct products take compatible auxiliary choices separately in each factor, form the product tori and embeddings and concatenate bases. No normalized transfer weight on a product enters the hypotheses. This formulation does not construct endoscopic data from parameters or prove independence of auxiliary choices.
+
+## Sources
+
+* KS, *Foundations of twisted endoscopy*, `kottwitz-shelstad-1999-foundations-twisted-endoscopy`, SHA-256 `1363bde68b000fe9dbd8677e6da5cc65cf28449abb4f026b34dbde8c3068d6f3`, Lemma 4.3.A pp. 36–37, §4.5 p. 46, §5.3 pp. 62–65 and (A.3.12)–(A.3.14) pp. 137–138.
+* KS2, *On splitting invariants and sign conventions in endoscopic transfer*, `kottwitz-shelstad-1201-5658-v1-pdf`, SHA-256 `eaa0a8ab1e182e0297dd9b4e46c296fa370060a5f0c2d90136b4d925700a0904`, §3.4 p. 7, §4.3 p. 11, (5.4.1) and (5.5.2) pp. 14–15.
+* Tate, *Number theoretic background*, `tate-1979-number-theoretic-background`, Part II.pdf, SHA-256 `c890894fe19783890cc4def2c5bf92a18d71619acf8ba7005aefce4984fe70d6`, (2.3.2) p. 11, (3.4.2) p. 15, (3.6.1) p. 17.
+* MW, *Stabilisation de la formule des traces tordue*, vol. 1, `moeglin-waldspurger-2016-twisted-stabilization-1`, SHA-256 `2caeb9f86b89c55698bddaae60350c5dc69407bf9b694284302d0dbc90206f9d`, I.2.1 p. 28, I.2.2 pp. 32–33.
+* AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, `agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`, §1.10 p. 30, Lemma 6.3.1 pp. 106–107, Appendix F.7 p. 212.

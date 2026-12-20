@@ -1,0 +1,7 @@
+# Discreteness from coefficients on the power subgroup
+
+`KPTraceCoverData.mem_block_discretePart` applies the small scalar level criterion to the right action on a covered block's automorphic quotient. Assume the ambient rank is positive and Mezo's first arithmetic assumption holds. For any of the finite invariant quotient measures in `BlockQuotientMeasure`, a genuine vector belongs to the discrete part if it has `HasFiniteCyclicCoefficients` on the subgroup with determinant an $n$th power. The finite-dimensionality condition concerns coefficients obtained by operators commuting with that subgroup.
+
+`blockCoeffHom` specializes `coveredBlockCoefficient` to the KP extension. Its range is precisely the projection kernel by the single-block embedding formula. This is a finite central subgroup, and faithfulness of the coefficient character gives a nontrivial scalar for every nonidentity kernel element. A rational scalar lift central in the covered block acts trivially on the quotient since it can be moved to the left.
+
+For continuity of the orbit map, transport the topological group properties and closedness of the automorphic subgroup from block rank by `fullBlockHomeomorph` and `map_fullBlockEquiv_automorphicSubgroup`. As in `continuous_kpL2RightAction_orbit`, the joint action descends by an open quotient map and composition in $L^2$ is continuous for these measure-preserving maps. The remaining hypothesis of `HasSmallScalarLevels.mem_discretePart` is supplied by `KPTraceCoverData.hasSmallScalarLevels`.

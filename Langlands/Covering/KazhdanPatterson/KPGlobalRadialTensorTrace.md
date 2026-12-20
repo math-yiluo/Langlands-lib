@@ -1,0 +1,13 @@
+# Nonzero cuspidal traces for ordinary radial kernels
+
+`Langlands.TraceFormula.kpGlobalRadialTensorTrace` proves `KPGlobalRadialTensorTraceStatement`. Let $K$ be a totally complex number field and fix a positive rank $r+1$, a nonzero natural degree $n$ and a Borel Haar measure on $\mathrm{GL}_{r+1}(\mathbb C)$. In a finite set $S$ of finite places choose distinct places $v_0,w$. Prescribe Schwartz–Bruhat tests at the places of $S$ other than $w$, with vanishing constant terms at $v_0$. At each prescribed place assume the orbital integrals are nonzero for regular elliptic elements sufficiently near one and all compatible measures.
+
+For any neighborhood of one at $w$, there is a test there with closed support in the regular elliptic part of this neighborhood, and there is a choice of radial parameters at infinity, such that the tensor at index zero has nonzero cuspidal trace. More precisely, the integrated operator on the quotient by the positive scalar torus and rational points is trace class, has cuspidal image and has nonzero trace. The test is the integral unit outside $S$ at finite places. The same parameters give smooth compact representatives of all the ordinary powers `archLinearPower`. Only the initial trace is asserted to be nonzero.
+
+## Proof
+
+Use `kpRegularRationalOrbit` to find a determinant-one rational matrix regular elliptic at all places of $S$ and integral away from $S$. Impose the given orbital conditions and require its component at $w$ to lie in the interior of the given neighborhood. By `exists_archLinearPower_pos`, radii can be chosen so that the nonnegative ordinary kernels detect the infinite component of this point. The lemma `kpRadialKernels` packages their local smooth compact factors by `exists_archProductKernel`.
+
+Apply `kpFiniteOrbitIsolation` at $w$ with this initial kernel. The tensor has nonzero orbital integrals locally on the chosen class. The factor at $v_0$ gives the cuspidal trace class assertion by `kpCuspidalTensorTraceClass`. The isolated orbit contributes its orbital integral times a finite positive volume by `kpSingleRationalOrbitTrace`.
+
+As in `KPGlobalTensorTrace`, replace the factors in $S$ temporarily by indicators of compact open neighborhoods of the local rational points. The resulting tensor is nonnegative and strictly positive at the rational point. Its averaged orbital integral is nonzero by positivity and the elliptic centralizer integrability theorem. Applying `kpFinitePlaceOrbital` with the nonzero local orbital integrals proves the same nonvanishing for the original tensor. This gives the claimed trace.

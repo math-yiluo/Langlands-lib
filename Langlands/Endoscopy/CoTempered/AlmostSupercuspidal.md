@@ -1,0 +1,9 @@
+# Almost supercuspidal representations
+
+Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, Definition 7.2.1, p. 122, impose a unitarity condition on the general linear factors of normalized Jacquet modules.
+
+`IsAlmostSupercuspidal C π` requires that the smooth complex representation π of G be irreducible. For every maximal proper parabolic P in C, consider an irreducible subquotient ρ ⊠ σ of the normalized Jacquet module of π along P. Whenever ρ is irreducible and supercuspidal, it must admit an invariant positive definite Hermitian form (`IsUnitarizable`). The quantification uses smooth models in the same representation universe as π. `GeneralLinear.IsSupercuspidal` includes admissibility and tests vanishing of coinvariants along proper block parabolics and their conjugates.
+
+`ClassicalParabolics E G` supplies the parabolic subgroups of G and a choice of Levi coordinates for each maximal proper one. Maximality is for inclusion in the supplied set after removing G. In the source application this set must consist of **all** parabolic subgroups of the classical group of points over the local field, with the actual radicals and Levi coordinates. This is input data. The structure alone does not characterize parabolic subgroups intrinsically. A `ClassicalLevi` specifies the semidirect decomposition of P into M and a closed radical U and a topological group isomorphism from M to GLₖ(E) × H, with k positive.
+
+`ClassicalLevi.Occurs` uses `Aubert.General.normalizedJacquetFunctor` for U and M. Local profiniteness gives the open subgroup neighborhoods needed for this functor. Pull back the external tensor along the specified Levi isomorphism. The resulting M-representation must be irreducible and receive a surjective intertwiner from a subrepresentation of the Jacquet module. Thus occurrence is a subquotient condition and allows nonsplit extensions.

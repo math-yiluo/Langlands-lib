@@ -1,0 +1,9 @@
+# Exact interpolation on the regular archimedean locus
+
+`KPArchRegularInterpolationStatement` concerns smooth compactly supported anti-genuine tests $b$ on the pure archimedean subgroup of a rank-two cover with twist zero. Give the subgroup a finite-dimensional real Lie group atlas and a Borel Haar measure with the separation and countability hypotheses of the statement.
+
+Prescribe a finite family of locally integrable functions and a finite family of irreducible unitary representations admissible at the lifted Cartan maximal compact. For every starting index $N$, one can replace $b$ by a smooth compact anti-genuine test $d$ with the same integrals against all the given functions and the same traces in all the given representations. The closed support of $d$ is contained in that of $b$ and projects to regular semisimple elements at every infinite place. The ordinary pullback `kpArchRegularPullback` of $d$ is a smooth compact kernel.
+
+Specifically, $d$ is $b$ times a finite complex linear combination of the projected cutoffs `kpArchRegularCutoff` with indices $N+m$, where $m$ ranges over a finite set of natural numbers. The coefficients sum to one. Thus the test stays unchanged wherever all the selected cutoffs equal one. The coefficients need not be positive.
+
+This is an internal application of finite-dimensional interpolation, as in `KPRegularInterpolation` for finite places. Here `KPArchCharacterDensityStatement` supplies the additional locally integrable functions for character traces. One appends a constant coordinate to the vectors of integrals for the regular cutoffs. Convergence from regular approximation puts the desired vector in their closed linear span, which in finite dimensions equals their linear span. The linear graph in `KPArchRegularGraphStatement` keeps the resulting pair regular and matched.

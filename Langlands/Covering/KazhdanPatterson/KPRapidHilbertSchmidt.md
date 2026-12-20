@@ -1,0 +1,7 @@
+# Hilbert–Schmidt families for convolution factors
+
+`kpRapidHilbertSchmidt E H` is the complex submodule of operator-norm continuous families `S` on a normed additive group `E` with values in Hilbert–Schmidt operators on a complex Hilbert space `H` whose Hilbert–Schmidt norms decay rapidly. For every Hilbert basis indexed by a subset of `H` and every natural `q`, the norm computed in that basis is bounded by `C (1 + ‖x‖)⁻ᑫ` for some `C ≥ 0` independent of `x`. The submodule proof identifies this norm with the norm of the square-summable family of images of the basis vectors and applies the triangle inequality and scalar norm identity there.
+
+`kpRapidHilbertSchmidt_of_model` applies `SchwartzModelKernel.rapid` to show membership for compact-model operators under its individual fibre smoothing hypothesis. The submodule structure also covers finite linear combinations of such operator families.
+
+`kpRapidTrace_of_comp` places the pointwise composition of any two members in `kpRapidTrace E H`. The two families can be constructed separately. The proof uses the trace pairing bound for a product with an adjoint applied to the first family and the adjoint of the second. Cyclicity for products of Hilbert–Schmidt operators identifies the squared Hilbert–Schmidt norm of the adjoint with that of the original operator. The first family supplies the decay and the second supplies a uniform bound. This internal estimate applies directly to the ordered products in a convolution factorization.

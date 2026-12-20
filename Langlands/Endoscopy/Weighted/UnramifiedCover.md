@@ -1,0 +1,7 @@
+# Pinned groups and derived covers over a finite quotient
+
+The fixed dual centres and the nonstandard pair in J.-L. Waldspurger, *À propos du lemme fondamental pondéré tordu*, §6.3, pp. 159–170 (`waldspurger-2009-twisted-weighted-fl`, SHA-256 `dd496bd6ad951eae5585496abe3d46ecff353f4ba1888c4400ac5ad39cc9a647`) use a common Galois action. `UnramifiedCoverStatement` records how to use the finite quotient in these calculations.
+
+Let $k$ be a characteristic-zero nonarchimedean local field. Fix an `UnramifiedQuotient` of its absolute Galois group onto a finite group $\Gamma$. `UnramifiedPinning` identifies a based datum and its $\Gamma$-action with `pinningDatum` and the factored `pinningStar` of a group scheme with Galois pinning over the separable closure. Its `fixed` subgroup uses the full absolute Galois action. `IsCover` is `IsDiagramLieCover` for the given morphism of group schemes in these pinnings. In particular it includes a simply connected cover of the derived group, a torus map, root and coroot identifications and equivariance for the absolute action.
+
+The statement identifies the full fixed dual centre with the fixed centre computed using $\Gamma$, and gives stability of the simple roots. For each such cover its specified integral map sends coroots to the indicated coroots and intertwines the two cocharacter actions of $\Gamma$. Existence of the quotient and pinnings is part of the setup.

@@ -1,0 +1,7 @@
+# Partial Fourier transformation in the compact model
+
+For `a` in the square of a compact space `X`, let `L a` be a continuous real linear map from `V` to `U` and `u a` a point of `U`, both varying continuously with `a`. Let `f` be smooth and compactly supported on `U × E` with `U,E` finite-dimensional real inner product spaces equipped with their Borel structures. Suppose the functions `v ↦ f (L a v + u a,t)` vanish outside a common set `K` for all `a,t`.
+
+`SchwartzModelKernel.ofFourier` constructs a family of fibre tests. Its value at `ξ,a,v` equals the Fourier transform at `ξ` of `t ↦ f (L a v + u a,t)`, with Mathlib's real Fourier convention. The common vanishing property holds after transformation. If the `L a` have a continuous family `R a` of linear left inverses, `exists_slice_support` gives such a compact `K` by taking the image of `X × X` times the topological support of `f` under `(a,(w,t)) ↦ R a (w - u a)`.
+
+The derivative estimates are internal consequences of the joint Schwartz property proved by `SchwartzPartialFourier.transform`. More generally `ofAffine` restricts a joint Schwartz function to these affine slices assuming the stated vanishing property. In derivative order `k`, the chain rule contributes `k` copies of the map `v ↦ (L a v,0)`, each bounded in norm by the uniform norm of `L`. The norm of the spectral variable is at most the joint norm. Thus the Schwartz seminorm estimates give uniform bounds for all weighted derivatives required by `SchwartzModelKernel`.

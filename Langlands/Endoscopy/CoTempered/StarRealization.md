@@ -1,0 +1,11 @@
+# Packet and Weil coordinates for (⋆)
+
+These are internal identifications for the scalar equation of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, Corollary 6.5.2, pp. 118–119, and its application to good parity in §§7.1–7.2, pp. 119–125.
+
+`StarMember.ofKey` takes the local group, component quotient, paired packet and occurrence from a single packet table. `StarKeyData D B p` specifies the three occurrences for the summand, its inducing representation and the tempered part of the chosen standard module. The presentation `p` has a single GL factor. The inserted component uses the first of the two good copies, or zero if the block has the other type. In odd Arthur length the residual component is required to correspond to the Deligne factor of the GL block in the good case and to be trivial in the other case.
+
+`StarCoordinates` identifies the Weil group at each key with the Weil subgroup for the local factors, compatibly with a common identification over the ground field. The trace comparisons in `StarKeyData` concern the GL block, the inducing Arthur parameter and the tempered parameter of the standard module. They are identities at all group elements.
+
+`StarCaseRealization X T` requires the inducing key to have empty bad part. It realizes the good blocks by actual tensor presentations with trivial Deligne action, conjugate-self-dual Weil factor and the catalog dimensions. The labels inject into irreducible Weil classes and include the class of the GL representation. The multiset and each sign of `X` agree with the occurrences at the inducing key, with the parity test on lengths over the GL class. Positivity of the lengths and Weil dimensions follows by taking a preimage in this finite family and applying the catalog positivity fields.
+
+`StarCaseAt X B p a d` asks for these data at specified occurrences `a` and `d`. It does not assert existence for every presentation. Identifying the Langlands parameter of the inducing representation, constructing the highly non-tempered standard module, and comparing normalized operators on the induction require additional representation-theoretic arguments.

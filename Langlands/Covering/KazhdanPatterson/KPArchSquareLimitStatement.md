@@ -1,0 +1,9 @@
+# Regular approximations to projected squares
+
+`KPArchSquareLimitStatement` concerns the pure archimedean subgroup of a rank-two trace cover with twist zero. Fix a finite-dimensional Lie group atlas with the stated separation and countability assumptions, and a Haar measure on its Borel sets. For each smooth compact test $s$, let $B(s)$ be `kpArchTestSquare`, the projection of its autocorrelation onto the inverse coefficient character.
+
+A regular pair consists of an anti-genuine test on the cover whose projected support is regular semisimple at every infinite place, together with a smooth compact ordinary kernel given by `kpArchRegularPullback` of that test. For every $s$ one can take regular pairs $(d_m(s),u_m(s))$ independently of the representations. The covering test is $B(s)$ multiplied by the cutoff `kpArchRegularCutoff` at the projection. The ordinary kernel is the pullback of $B(s)$ multiplied by that same cutoff evaluated at the $n$th power.
+
+For each irreducible unitary representation $\pi$ admissible at the lifted Cartan maximal compact, write $q$ for its test trace. Then $q(d_m(s))$ tends to $q(B(s))$. For an ordinary irreducible unitary representation with test trace $t$, suppose the absolute traces agree on every regular pair and $t$ is nonzero on some such pair. Then $\pi$ is genuine for the specified character and $s\mapsto q(B(s))$ is a `KPManifoldTraceFactor`. A single scalar $z$ of modulus one satisfies $t(f)=zq(b)$ on every regular pair $(b,f)$, and $t(u_m(s))$ tends to $zq(B(s))$ for all $s$.
+
+This internal consequence of regular approximation, character densities and `KPArchMatchedCharacterStatement` is a pointwise assertion for each representation. Absolute character matching is a hypothesis. The assertion makes no claim of uniform convergence over the spectrum.

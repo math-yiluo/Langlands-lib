@@ -1,0 +1,7 @@
+# Ordinary cutoff periods for mixed Hecke words
+
+`ordinaryJointPeriod` integrates the ordinary diagonal kernel on a cutoff of the rational determinant-norm-one quotient. It uses the split average at infinity and the finite test with the letters of the word inserted. The integral is multiplied by the common scalar of the presentation and by `jointMomentScale` for that word. `ordinaryJointDiscrete` takes the trace on the discrete spectrum after the same word acts on the initial operator.
+
+`exists_ordinaryJointAsymptotic` chooses a maximal compact, Borel Iwasawa data and an infinite translation giving one family of cutoffs `splitQuotientCutoff` for all finite sets and presentations. It uses the norm-one Haar measure transported from scheme points and assumes the initial discrete compression is trace class. For each `kpJointOrdinaryPresentation`, the ordinary periods have `SpectralAsymptotic` with the given discrete trace. Thus after removal of a word-dependent slope the additional terms consist of unitary lines and fixed Hecke pairs.
+
+The construction applies `ordinaryJointCutoffExpansion` with the two factors of the presentation. `discrete_word_traceClass` propagates the trace-class hypothesis to all the inserted words. The operator identity in the presentation identifies the integral in that expansion for each word. The omitted measure tends to zero, so `ordinaryCutoffTrace_tendsto` supplies the discrete limit. `SpectralAsymptotic.of_expansion` combines this limit with the line and fixed terms.
