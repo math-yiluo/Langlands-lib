@@ -1,0 +1,9 @@
+# Two central signs in the odd empty case
+
+Lemma 7.1.3(3) of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), pp. 120–122, uses the two choices of tempered constituent when the GL length is odd and the GL line is absent from the inducing blocks. `JacquetCentralStatement` supplies the branch condition of `Setting.Inputs` for the actual summands of `JacquetAmbient.setting`.
+
+`JacquetCentral` requires a one-block presentation at the tempered key of the marked summand. The residual key and occurrence are those of the tempered tail in the inducing standard module. The inserted block has good type. The support hypothesis says that an old copy of this block would put a block on the GL line of the original inducing parameter. The central induction at this occurrence is identified by an equivalence of representations with induction of the central segment of Definition 6.4.1 against that tail.
+
+Assume the occurrence splitting with restriction of characters, injectivity of the old pairing, bijectivity of the new pairing and `TemperedSubset` at the new key. `RealizesSign` asks for a central constituent with the given sign on the first inserted copy and an ambient summand whose standard module has this tempered constituent as its tail.
+
+Under the odd and empty hypotheses, `ExistenceInputs` for the ambient induction and uniqueness of the tempered tail at fixed positive data, both signs are realized and two distinct highly non-tempered summands exist. The two signs here refer to the central induction. Their construction uses the extension of a character across two identical new blocks. The statement makes no identification of a central sign with an ambient sign and assumes availability of the central presentation.

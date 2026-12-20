@@ -1,0 +1,9 @@
+# Independence of the representative on the character dual
+
+`Langlands.TraceFormula.TwistedParabolic.CharacterStatement` expresses the choice independence in Labesse–Waldspurger, `labesse-waldspurger-2012-friday-morning-seminar`, `1204.2888.tex` SHA-256 `05ed4ee94565290cfd17270875e0febc0ab9683afa14101cca9873cea70611ae`, ch. 2 lines 4406–4420, 4495–4533. Compare Müller–Wakatsuki, `muller-wakatsuki-2607-18870-v3`, PDF SHA-256 `4394d09801144080ef2b3fd373731d6f7728082672b7713cbd7a8b56ed317f6a`, §2 pp. 4–5. `Global.ArthurParabolicSpaces.toCharacterDual` supplies the ordinary comparison map.
+
+For a connected reductive group over a number field, fix the maximal split torus and generic cocharacter, and the rational twisted space with a base point stabilizing the resulting minimal pair. For each standard P with standard Levi M the duals of their rational character groups are identified by the linear map induced by the inclusion of M into P. The statement asks for unique algebraic restrictions to P for every point in its rational normalizer and to M for every point in the simultaneous normalizer.
+
+All these parabolic restrictions must act identically to one another on the real character dual of P. The Levi identification must intertwine every Levi action with that common parabolic action and identify their fixed spaces bijectively. The same action on the parabolic dual must intertwine with the torus action under `toCharacterDual`, which must take `fixedA` bijectively to the fixed space of the parabolic action.
+
+The assertion about every point of the parabolic normalizer extends the formula for the Levi subset because changing the point multiplies it by a rational point of P, whose inner automorphism acts trivially on characters. The formulation uses the full maps to express this independence before taking their fixed vectors. The only hypotheses on the automorphism are those of the rational twisted space and the minimal pair.

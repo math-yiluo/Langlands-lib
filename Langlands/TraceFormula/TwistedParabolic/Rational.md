@@ -1,0 +1,9 @@
+# Rational parabolic and Levi subsets
+
+The setting is Labesse–Waldspurger, `labesse-waldspurger-2012-friday-morning-seminar`, `1204.2888.tex` SHA-256 `05ed4ee94565290cfd17270875e0febc0ab9683afa14101cca9873cea70611ae`, ch. 2 lines 4394–4409, 4449–4461 and 4495–4533. Compare Müller–Wakatsuki, `muller-wakatsuki-2607-18870-v3`, PDF SHA-256 `4394d09801144080ef2b3fd373731d6f7728082672b7713cbd7a8b56ed317f6a`, §2 pp. 3–4 for the component case. We use the standard parabolics containing the minimal parabolic. Müller–Wakatsuki also discuss a larger family containing the minimal Levi.
+
+`Sections G` is the group of rational points of the group scheme. `RationalSpace G X` retains the commuting simply transitive rational actions, a base point δ₀, and an algebraic automorphism θ over the field inducing its adjoint action. These data suffice for the rational calculation. The left chart identifies a point with gδ₀, so `adjoint` is Int(g) after θ. The induced action on sections is compared with the bitorsor action in `RationalStatement`.
+
+`normalizer` consists of rational points whose algebraic adjoint action preserves a subgroup functor on every test scheme. `parabolic` applies this definition to a standard parabolic, and `levi` asks simultaneously for preservation of its standard Levi. These sets can be empty. `translate` denotes the image under the left chart, so the formula for the normalizer as a translate is a separate assertion.
+
+`StandardAt` expresses standardness by containment of the minimal dynamic parabolic in a dynamic parabolic defined over the field. This is the formulation in `GroupScheme.StandardParabolicClassificationStatement`. `Stable` imposes preservation by θ on those functors. `StandardSubsets` consists of their nonempty normalizers where the input ranges over all of `StandardAt`, with no stability assumption. It uses the inclusion order on actual subsets of X.

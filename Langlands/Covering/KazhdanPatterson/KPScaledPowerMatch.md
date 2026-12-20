@@ -1,0 +1,13 @@
+# Orbital matching of small compact characters
+
+`KPScaledPowerMatchStatement` concerns the degree $n>0$ twist on $GL_{m+1}$ over a nonarchimedean local field of characteristic zero containing a primitive $n$th root of unity. The pairing may be the norm residue pairing or its inverse. The twisted cocycle must have the indicated values on the diagonal torus. For each local splitting datum, a neighborhood $W$ of one works for all faithful coefficient characters and all tests satisfying `IsScaledTest n W`.
+
+In detail, `HasScaledPowerMatch` expresses the original test as a left translate of a compact open subgroup character test $l$. A positive multiple of the sum of the scalar translates of $l$ by $\mu_n$ matches the coefficient sum of a compact open subgroup character test on the cover. The covering test is supported over determinants in the group of $n$th powers. Matching means `KPStarOrbitalMatch`, including the Weyl factors.
+
+## Derivation
+
+`kpScaledPowerMatch` combines `kpScaledPowerNeighborhood` and the two characters in `IsScaledTest`. Pull the second character back to the compact open subgroup on which the projection is injective. The intersection with the inverse image of the second character's subgroup gives the covering character subgroup. Since the second subgroup is the power image of the first, determinants on the support are powers.
+
+For an elliptic regular power $x^n$, if $x^n$ lies in this image, `exists_scalar_mul_of_same_elliptic_power` supplies a scalar translate of $x$ in the first subgroup. Exclusion of nonidentity scalar roots gives uniqueness. Scalar invariance of the star map and injectivity of projection leave just the identity term in the coefficient sum. The character identity on powers and the constant Weyl ratio now give pointwise equality. Outside the image both sides vanish. Apply this argument to all conjugates and integrate.
+
+For a nonelliptic regular power, the original element is also nonelliptic. Cuspidality kills the ordinary orbital integral. On the covering side each translate by a kernel element either misses the compact open subgroup throughout the orbit or meets it. In the latter case compatibility with conjugation and support of the second character identify its values on the orbit with those of the second character downstairs. The whole coefficient sum on that orbit is thus a constant times the second character evaluated on the projected orbit. Transport the quotient measure using equality of centralizers and apply cuspidality again. This derivation requires no restriction on the residue characteristic relative to $n$.

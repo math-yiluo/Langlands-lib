@@ -1,0 +1,7 @@
+# Exponentiating the twisted compact Levi intertwiner
+
+`VoganThetaParabolic.HasRootGeometry.model_intertwines` gives the group compatibility needed to use the Lie algebra map of `VoganLeviHighest` on the identity component of the ambient maximal compact group. Take a linear map from a compact Levi type into a type of the compact model that intertwines the Levi differential shifted by `transferTrace` with the model differential. If a model compact element maps to the image of a compact Levi element $k$, then acting by the model element on the output agrees with acting by $k$ on the input and multiplying by `transferDeterminant` at $k$.
+
+This is an internal consequence of the logarithm construction in `VoganCompactLog`. The compact Levi element is a time-one exponential. The real tangent vector in the model is obtained by `modelRealK` from the ambient real compact vector. The model Lie identification takes the corresponding simple tensor to the model simple tensor, and the time-one exponentials have the same image in the ambient group.
+
+For an input eigenvector of eigenvalue $a$, the intertwining identity makes its image satisfy the eigenvector equation of eigenvalue $b+a$, where $b$ is the trace shift. Applying `VoganCompactType.action_of_eigen` twice and splitting the exponential of the sum gives the identity on that eigenspace. Semisimplicity makes the eigenspaces span, and `transferDeterminant_exp` identifies the exponential of $b$ with the twisting character.

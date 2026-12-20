@@ -1,0 +1,7 @@
+# Two realizations of the fixed space
+
+The source for the fixed spaces is Labesse–Waldspurger, `labesse-waldspurger-2012-friday-morning-seminar`, `1204.2888.tex` SHA-256 `05ed4ee94565290cfd17270875e0febc0ab9683afa14101cca9873cea70611ae`, ch. 2 lines 4406–4420 and 4509–4545. Compare Müller–Wakatsuki, `muller-wakatsuki-2607-18870-v3`, PDF SHA-256 `4394d09801144080ef2b3fd373731d6f7728082672b7713cbd7a8b56ed317f6a`, §2 pp. 4–5 for the direct sums and actions on characters and cocharacters.
+
+`Restricts s p e` says that the ambient automorphism s and subgroup automorphism e commute with the inclusion p in the sense that `s ∘ p = p ∘ e`. The map used in `fixedDual e` acts on `Hom(X_F(H), ℝ)` by sending ℓ to the functional χ ↦ ℓ(χ ∘ e). This is covariant on the dual, matching the inverse pullback action on characters. Its fixed space is the kernel after subtracting the identity.
+
+For a based action b, `fixedTorus` is the fixed space for postcomposition of real cocharacters by its torus map. `fixedA J` intersects that kernel with the common kernel of the roots in J, Arthur's model of the parabolic space in the minimal space. `fixedRelative D J K` further restricts the underlying parabolic space to the span of the coroots of K. The interpretation as the relative space uses nested stable indices J ⊆ K. These models use `ArthurRelative.aSpace` and `ArthurRelative.relativeSpace` with the given relative reflection data D.

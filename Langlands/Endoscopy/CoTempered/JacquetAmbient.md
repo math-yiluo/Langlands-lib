@@ -1,0 +1,11 @@
+# The ambient packet in the same-type Jacquet steps
+
+This is a packet-table formulation of the setting of Lemma 7.1.3 in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), pp. 120–122. Both reductions in §§7.4–7.5, pp. 129–132, compare the value at the inserted generator on two different inductions.
+
+For a marked case `c`, `c.parts` is the type of summands of the induction over the very inducing occurrence of the marking. `c.highly` tests Definition 6.4.1 on the label of a summand using the original standard module of the inducing member. `ambientName` extends the inducing block names to the two new copies of the GL block, retaining separate indices.
+
+`JacquetAmbient` assumes good type and an assigned ambient Aubert row for the same duality as the inducing row. It requires good parity of the tempered source, a correspondence of the block occurrences and generators, agreement of the labels with the Weil names and lengths, and compatibility with the weight strings used in the overlap character. On the tempered side equal labels must represent equal block classes, and the packet pairing must separate occurrences. `dual` reads the individual tempered occurrence by applying the inverse assignment to the occurrence given by the induction splitting.
+
+`JacquetAmbientStatement` asserts the six conclusions in `Laws`. The parameter adds two copies of the GL block. The corrected values from Lemma 7.1.2 give the actual ambient pairing on each generator. The tempered characters restrict to the inducing character and distinguish summands. The selected summand is highly non-tempered and the value at the inserted block agrees with its marked component value. The intended deductions use the presentation's index equivalence, the overlap character, restriction in `Realizes` and the two occurrence correspondences.
+
+With these conclusions `setting` uses the actual splitting for `Setting`. The definition `mark` also takes the derivative and branch inputs `Setting.Inputs` of Lemma 7.1.3. The statement does not assert these inputs or the existence of the assigned rows.

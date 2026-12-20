@@ -1,0 +1,11 @@
+# Linked segment heads as inputs to the twisted GL complex
+
+The construction models the original short exact sequence used in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, Proposition 4.5.2, pp. 94–95. The factor with Arthur length two contributes a product of two linked segment heads. Replacement by the union and intersection describes its diagonal term. The module works for an arbitrary ordered linked pair with the stated product and replacement data. It does not require the original two segments to be singletons.
+
+`TwistedAubert.GLComplex.InputSequence D n X Y Z` keeps the actual two intertwiners and the short exactness of $0\to X\to Y\to Z\to 0$ on finite-length smooth representations of $\mathrm{GL}_n$. `InputSequence.linked` takes a product $d$ of length two in which the second segment precedes the first, its Langlands head $Z$, **any** surjective intertwiner $q$ from the product to $Z$, and a product $e$ of the segment heads on the union and optional intersection. It gives a sequence whose maps are
+
+$$e.\mathrm{induced}\xrightarrow{i}d.\mathrm{induced}\xrightarrow{q} Z.$$
+
+Indeed `linkedSegmentHeadKernel` identifies the kernel of this particular $q$ with the product for $e$. Composing the inverse isomorphism with inclusion gives $i$. Containment makes the replacement segments unlinked, including the case with empty intersection, so their product is irreducible. The quotient is irreducible by the head hypothesis. The length bound implies positive rank. The identity cover of the ordered product thus gives `ScalarEnd` by `scalarEnd_of_standardQuotient` and hence nonsplitting by `extensionOfScalarEnd`.
+
+`InputSequence.leftProduct` applies the binary normalized product with a fixed finite-length left factor, of arbitrary rank including zero. The functor acts on both maps and `binaryProductExactness` gives exactness. Irreducibility of the new ends and nonsplitting after induction require separate arguments. Given three compatible twisting operators for the same pinned twist, `InputSequence.pinned` uses the same intertwiners to construct `GLComplex.Sequence` for the three signed cut complexes. The identification with normalized packet actions and the description of the Aubert images are separate inputs.

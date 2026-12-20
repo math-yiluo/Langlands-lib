@@ -1,0 +1,9 @@
+# Normalized Frobenius reciprocity and the residual constituent
+
+The argument after Definition C.2.1 in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, pp. 167–168, passes from embeddings into induction to Jacquet occurrences. The following implication keeps the embedding of the residual factor, as needed when iterating on the inducing data.
+
+Fix a semidirect decomposition $P=MU$ inside a locally compact nonarchimedean group $G$, with $U$ closed and unimodular, and a topological group isomorphism $e:M\simeq L\times H$. Let $\pi,A,B$ be smooth complex representations of $G,L,H$ respectively. `InducedMap` asks for a nonzero intertwiner from $\pi$ into normalized induction of the pullback of $A\boxtimes B$. `of_embedding` obtains this condition from an embedding of an irreducible $\pi$ when the carriers are in a common universe large enough for induction.
+
+`descent` implements the forward direction of normalized Frobenius reciprocity for independent group and representation universes. Apply `Induction.smoothFrobeniusEquiv` to obtain a nonzero map on restriction to $P$. The half-modulus is trivial on $U$, so the map factors through the $U$-coinvariants. On $M$ the inverse half-modulus on normalized Jacquet restriction cancels the half-modulus on normalized induction. Evaluating the descended map on the quotient generators recovers the nonzero map.
+
+If $A$ is irreducible admissible and $B$ has finite length, `residual` transports this descent by $e^{-1}$ and applies `ResidualFactor.of_map`. It gives an irreducible $C$ embedded in $B$ with $A\boxtimes C$ a simple subquotient of the transported normalized Jacquet module. When that module has finite length, `residual_count` uses `compositionMultiplicity_pos_iff_isSubquotient` to give positive multiplicity for this same product. Reading it as a derivative requires the relevant parabolic and a comparison of the Jacquet multiplicity with the derivative operator.

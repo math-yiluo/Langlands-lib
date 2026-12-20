@@ -1,0 +1,7 @@
+# The mixed step below the ambient degree
+
+`StarPacketCStatement` is the application of Hypothesis 1.10.4 and the diagram to case (4c) of AGIKMS Lemma 7.2.3. Its inputs are `StarCaseCLemmas`, the packet hypothesis for the original ambient group, a case (c) chain and `StarLiftC`. Its conclusions are strict decrease of the ambient degree and `StarPacketMixed` for the original case. The latter includes the specialized commuting diagram at the smaller occurrence, the action on its splitting, the decrease in inducing dimension and the implication between scalar equations.
+
+`StarLiftC` requires the new presentation realizing the residual degree of the mixed replacement, the original GL factor, and the same tempered residual member and generator. It includes the parameter expansion, a marked occurrence with the actual paired map, column and analytic data, and the same-type comparison of §7.6 where applicable. `StarMixedModels` specifies the standard modules, diagonal packets and realized inductions, with their groups identified. The two tempered membership assertions, the finite realization of the operators, and the analytic inputs remain hypotheses.
+
+`StarMixedFacts` records the character and intertwining inputs up to the smaller ambient degree. The proof must obtain these from the original hypothesis and independence. `StarMixedModels.action` applies them to the individual keys in `MixedAction`, using the group identifications and the degree balance for the dual presentation.
