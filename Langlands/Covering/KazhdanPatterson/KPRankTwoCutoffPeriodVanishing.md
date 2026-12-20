@@ -1,0 +1,7 @@
+# Cancellation by a translation on the rational stabilizer quotient
+
+Let $\Gamma$ be discrete in a second countable locally compact Hausdorff group $G$ with two-sided Haar measure. Use the quotient measure compatible with counting measure. `cutoffConjugator` restricts a function on $G$ by pulling back a window on $\Gamma\backslash G$.
+
+In the setting of `KPRankTwoLiftedOrbitKernel`, let $Z$ be the centralizer of the projected rational element and $L=\Gamma\cap Z$. Suppose left translation by $a$ commuting with $L$ multiplies the test of the lifted conjugate by a constant $c\ne 1$. Assume that for every conjugator whose ordinary conjugate lies in the projection of the closed support, translation by $a$ preserves membership in the compact window. Then `projectedClassPeriod_zero_of_translation` shows the projected class period is zero.
+
+The proof unfolds the class kernel by periodization from $L$. To justify integrability on $L\backslash G$, take a compactly supported continuous function equal to one on the projected support. The compact support bound for its cutoff orbit in `KPRankTwoSplitCutoffOrbit` bounds the support of the cutoff lifted test on this quotient. The lifted test is bounded and continuous before cutting off. Thus the discrete quotient integration formula applies, giving the integral of the cutoff conjugator function on $L\backslash G$. Left translation by $a$ preserves that quotient measure by `conjugateMeasure` applied with the identity automorphism of $L$. The integral equals $c$ times itself and hence vanishes.

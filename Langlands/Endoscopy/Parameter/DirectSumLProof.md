@@ -1,0 +1,5 @@
+# Proof of closure under finite sums
+
+`Langlands.Endoscopy.Parameter.directSumL` proves `DirectSumLStatement`. Reindexing the block diagonal gives an algebra homomorphism from the product of matrix algebras. Compose the original family with this map, then lift the resulting group action to the units. Continuity on the Weil group follows from continuity of the block entries, both for the matrices and for their inverses. On the Deligne group the polynomial in a diagonal block is the original entry polynomial, and outside the blocks it is zero.
+
+For semisimplicity at a fixed Weil element, take the radical of the product of the minimal polynomials of the given block operators, as in `BlockSumParameter.isSemisimple_lmap`. Each minimal polynomial is squarefree and divides this radical. Polynomial evaluation in the product algebra works component by component, so the radical annihilates the tuple. The algebra homomorphism and the matrix-to-endomorphism equivalence carry the annihilating relation to the reindexed operator. The squarefree annihilator implies its semisimplicity.
