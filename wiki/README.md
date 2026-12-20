@@ -16,6 +16,7 @@ results are its Lean declarations.
 - [Source map for local intertwining and the Arthur–Mok classification](../notes/endoscopy/classification-sources.md) — Locates the AGIKMS v3 arguments, their hypotheses and the dependencies on transfer and stabilization.
 
 - [Interfaces for ordinary and twisted endoscopic classification](../notes/endoscopy/classification-interfaces.md) — Compares conventions, specifies local and global maps and separates the steps of induction on standard dimension.
+- [Twisted spectral estimates and the normalized discrete terms](../notes/trace-formula/twisted-spectral-estimates.md) — Compares the two versions of Parab with Müller–Wakatsuki, derives the projected derivative bound and distinguishes the character, Fourier and geometric hypotheses.
 
 - [Real twisted character relations in Appendix E](../notes/endoscopy/real-character-relations.md) — Explains the outer coset trace for even special orthogonal groups, the two globalizations for tempered transfer and the effect of varying the principal L-embedding on both character and transfer factor.
 
