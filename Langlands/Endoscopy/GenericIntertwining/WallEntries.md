@@ -1,0 +1,7 @@
+# Integral entry tests at a wall
+
+For the maximal steps of AGIKMS v3, §§2.1–2.3, the measure comparison uses the same compact test in the inner and ambient intertwining integrals. `CompactModel.IntegralLift` gives sufficient data for constructing this test. It asks for a smooth model and a common commutative integral group through which the cocharacters of the chosen torus lift. The compact subgroup must agree with ambient integral points on the unipotent radicals of these cocharacters.
+
+`WallData.ChosenLift.nonempty_chart` applies the integral centralizer theorem to the wall cocharacter and the actual transported target. Their lifts commute because both factor through the commutative group. The isomorphism `innerTransport` identifies the inversion subgroup with the target radical inside the wall Levi and keeps the point in the ambient group unchanged. This transfers the level test to the chosen representative.
+
+`RootEntries.integral` uses the prescribed scalar Haar measure, with a copy of the ring of integers as the compact open test in each position. `ChosenLift.entries` computes the cardinality of the positions for the singleton inversion set and reindexes the chosen homogeneous chart. This constructs the `EntryChart` used by `ChosenLift.step` whenever the supplied count at the crossed label equals the chart dimension. The result leaves the integral lift, count agreement and the analytic hypotheses of that step to be established in applications. The scalar measure is arbitrary here.
