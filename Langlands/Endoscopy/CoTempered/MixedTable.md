@@ -1,0 +1,7 @@
+# The two inner tempered packets
+
+In the situation of AGIKMS §7.6, pp. 134–136, the standard modules on the hatted side have tempered inducing representations in two packets, before and after adjoining the GL pair. `MixedTableStatement` records consequences of their realization in a common table for use with `MixedLabelStatement`.
+
+The inner presentation has one good GL factor with block name $(b,n)$. Its two inserted places have that name, and the other places keep their names. Each `Fiber` has a tempered key of good parity and its naming distinguishes distinct blocks. The occurrence correspondence of the presentation realizes the induction and restricts the pairing. The two `MixedHead.Family` objects describe the standard modules on distinct output groups. For a given parameter, `Fiber.Covers` assumes that each constituent detected by the induction operator on an input with this parameter occurs in the standard module of the same tempered occurrence. Only the base parameter $\phi$ and its extension by two copies of $(b,n)$ are tested.
+
+The conclusion identifies the tempered label uniquely from a standard quotient in these families. Every detected constituent on the specified parameters is tempered or is the corresponding quotient. On each ambient tempered occurrence the value at $(b,n)$ is the sign at the first inserted place. The inner induction adds exactly the two indicated blocks and preserves the generator values on the old parameter. These assertions allow repeated blocks.

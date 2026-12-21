@@ -1,0 +1,7 @@
+# Integral models of the pinned torus
+
+For a pinned group over $F$ with integral model $H$, `LiePinnedModel` consists of a closed relative torus $T_0$ in $H$ and an isomorphism of its generic fibre with the pinned torus intertwining the two inclusions. Let $L/F$ be the given local extension and $E$ its inertia fixed field. `Splits` asks that $T_0$ split over the integers of $E$, formed by restricting the valuation of $L$.
+
+From this one splitting, `generic_split` gives splitting of the pinned torus over $E$. It uses the tower comparison for base change and the given generic isomorphism. The valuation on $E$ is a restriction, so its integers map into the integers of $L$ compatibly with the maps from the integers of $F$. Base change in this second direction gives `integral_split`.
+
+`nonempty_integral` constructs [the pinned integral comparison](LiePinnedIntegral.md). It uses the affineness and smoothness of a relative torus to regard $T_0$ as a model of its own generic fibre. After choosing integral split coordinates over $L$, the inverse coordinate isomorphism followed by the inclusion in the extended model is a closed subgroup. `IntegralModel.genericSplitTorusHom_baseChange` identifies its generic homomorphism. The defining square of `LiePinnedModel` then shows that this homomorphism is the desired pinned inclusion in those coordinates. [The generic comparison](LiePinnedGeneric.md) supplies the character basis and the point identities.

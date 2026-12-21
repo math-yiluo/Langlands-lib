@@ -1,0 +1,7 @@
+# A Jacquet coefficient with fixed tail
+
+The ordered embeddings in AGIKMS §§7.4–7.6, especially the display on p. 133 after taking the Aubert dual, use $k$ copies of a negative cuspidal twist at the bottom length $d$ followed by one twist at each length $d+2,\ldots,d+2s$. The exponents are $(1-d)/2-i$ for $0\le i\le s$. In the notation of `NegativeExtraction.Line` the first exponent is $x+z$ with integral $z$.
+
+`JacquetWord.product` is the iterated normalized GL product, including a final finite-length factor $D$ of rank $n$. The induction $I_n(D)$ with the fixed classical data of the line is assumed irreducible. The irreducible $\pi$ embeds in the induction of the entire product. The rank bound covers this induction and all the smaller groups. `Line.Reads` identifies a single negative derivative with the normalized Jacquet multiplicity on the indicated lengths.
+
+`JacquetWordStatement` gives nonvanishing of the coefficient of $I_n(D)$ after the ordered undivided derivatives of $\pi$. When Aubert exchange holds on the same lengths, it also gives nonvanishing between their images under the specified permutation. This includes $s=0$ and allows any $k$. In case (4c) take $k=m-1$ and $s=(t-d)/2$. Then the positive word on the code of a tempered label is `MixedTail.word` when the positive operators are those of the corresponding Jacquet spectrum. The embedding, finite length, irreducibility and operator identifications are inputs.
