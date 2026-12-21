@@ -1,0 +1,7 @@
+# From a comparison on finite sets of places to lift existence
+
+`KPRadialProductStatement` asks for `ProductComparison` on a finite set of finite places in the totally complex setting of `KPRadialRegularStatement`. Two distinct indices carry fixed Iwahori pairs. A third index requires regular matching. There and outside the finite set the degree is a unit and the ordinary representation has integral fixed vectors. At each remaining index there is a realized twist. The ordinary weights use `modelWeight` throughout. The infinite component has the spherical and radial nonvanishing conditions of `RadialRegular`.
+
+`kpRadialProductReduction` proves that this statement suffices for `KPSquareIntegrableLiftExistenceStatement`. The proof uses `kpRadialRegularReduction`. Give the regular place, the two fixed places and the free family the respective labels `none`, `some (inl j)` and `some (inr i)`. Their disjointness and the two injectivity hypotheses identify the labels with a finite set of places. Transport the components and test functions successively by the equivalence for dependent products. The hypotheses on the unit degree and on fixed vectors follow from the corresponding conditions away from the original families.
+
+`ProductComparison.reindex` brings the comparison back to the labels. `modelWeight_twist` identifies the ordinary weights with the twisted linear weights at every label except `none`. Applying `ProductComparison.separate` now gives the required regular test comparison. This argument uses the product identity as a hypothesis.

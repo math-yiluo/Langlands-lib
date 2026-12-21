@@ -1,0 +1,9 @@
+# Restricted product of the local determinant-power groups
+
+`KPTraceCoverData.finitePowerMap` presents `finiteIdelePower` as a continuous homomorphic image of a restricted product. This construction permits the application of restricted product coefficient criteria to the kernel of the infinite projection.
+
+`localFinitePower` is the preimage of the determinant-power subgroup at a finite place and the kernel of the covering projection at an infinite place. The levels are the preimages of the distinguished levels of the full local covers. Keeping the kernels at infinity allows all lifts with trivial infinite linear projection. `restrictedSubgroupMap` includes this restricted product in the product of the full local covers, using the induced levels to give continuity and retaining the single-coordinate maps.
+
+The local condition suffices for an idelic determinant power. In `idele_root_of_places`, choose local roots of the given idele. At every finite place where the idele is integral its root is integral by the norm formula for powers. Thus the family defines an adele and its power is the given idele by evaluation. An element with an invertible positive power is invertible, giving an idele root. Applying this to the determinant via the compatibility of evaluation with the adelic projection proves `adelicPower_le_idelePower`, converse to `idelePower_le_adelicPower`.
+
+Composing `restrictedSubgroupMap` with the covering quotient map now lands in `finiteIdelePower`, since at infinity every projected coordinate is the identity. Conversely, choose any lift under the covering quotient of a member of `finiteIdelePower`. Its finite coordinates satisfy the local determinant condition by `idelePower_le_adelicPower` and its infinite coordinates lie in the local kernels by evaluating the infinite projection. This proves surjectivity. The restricted codomain inherits continuity of both maps in the composition.

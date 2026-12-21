@@ -1,0 +1,7 @@
+# Coroot evaluations of a signed chamber
+
+`Cartan.corootValue` is the type C or D coordinate formula for a normalized coroot. The root $2e_j$ has coroot $e_j^\vee$ and the roots $e_j\pm e_i$ have coroots $e_j^\vee\pm e_i^\vee$. `Frame.StandardCoroots` asks for these entries on the individual coordinate forms, using `compactCartanCorootEvaluation`. The normalization matters because the underlying `rootPairing` uses the trace form of the realization.
+
+These definitions connect `ProductRealFrame` to the regularity condition of `ProductRealLift`. `Chamber.signed` extends the orientation flags from the planes and applies them to the full increasing list of weights. Its absolute values recover the list. Consequently a sum or difference at distinct indices cannot vanish, even if the first weight is zero. The single-coordinate case occurs only for odd standard degree, when all weights are positive. This proves `Chamber.coroot_ne`.
+
+`Frame.parameter_eq_sum` reindexes the plane sum by the chamber embedding. Missing coordinates contribute zero by `Chamber.extra`. Applying the linear functional of `CompactCartanCorootEvaluation` and summing the prescribed entries gives `Frame.parameter_coroot`. A vanishing trace pairing would force the normalized evaluation to vanish too. `Frame.regular` uses the indexing of the positive roots and `rootPairing_neg` on a compact Cartan to include both signs of every root.
