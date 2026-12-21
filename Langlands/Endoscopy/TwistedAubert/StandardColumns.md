@@ -1,0 +1,9 @@
+# Terminal comparison for an ordered cuspidal product
+
+`GLComplex.Columns` describes a realization of the middle representation of a cut sequence as the normalized induction of an ordered list of actual supercuspidals. The order is Zelevinsky precedence order for the associated singleton segments. This is an internal way to isolate the classification argument in the passage from Lemma 4.1.4 to Proposition 4.1.3 of AGIKMS (pp. 81–82, 84–88).
+
+Let \(X\) be the irreducible submodule in the sequence and \(P\) an irreducible quotient of the middle representation \(Y\). Each singleton factor is both a segment socle and a segment head. Transporting the injection and the surjection across the realization exhibits \(X\) as a Zelevinsky label and \(P\) as a Langlands head for the same multisegment. `Columns.dual` applies graded adjusted Aubert duality to these two classes. `Columns.once` transports the coefficient of \(P\) in the induction across the involution. It becomes the coefficient of the Zelevinsky label in the corresponding socle product, which equals one.
+
+`Columns.ordinaryImage` takes the homogeneous component of the graded equality and removes the support sign, giving the ordinary Aubert image up to sign. Consequently the terminal quotient of \(X\) is equivalent to \(P\) at any prescribed support. Its intertwiner is nonzero by irreducibility of \(P\).
+
+In positive degree the tensor of the inducing factors is cuspidal. `Columns.detects` now applies `Sequence.detects` with the multiplicity and terminal map proved above. Under the geometric filtration hypothesis `Y.Geometric sizes` and compatibility of the quotient map with the given operator, the detected scalar is \((-1)^r\), where \(r\) is the number of pairs in `sizes`. `Columns.terminalComparison` uses the support furnished by the induction itself. The geometric filtration and the actions compatible with the submodule and quotient remain hypotheses.

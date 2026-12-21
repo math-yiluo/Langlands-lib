@@ -1,0 +1,9 @@
+# Symmetry and duality of archimedean tensor factors
+
+`ComplexBlocks.conjugateDual` is the involutive permutation of block lists given by duality followed by conjugation. The two operations commute and each squares to the identity. Applying the permutation to both arguments gives the factor of the dual tensor by `conjugateDual_pair`.
+
+The signed product in AGIKMS, arXiv:2410.13504v3, §§2.2–2.3 uses exchanges with a dual block and, in the unitary case, a conjugate dual block. This module derives identities for that calculation from the explicit archimedean tensor rules of `Langlands.LocalFactor.ArchimedeanPairFactor` and the Tate factors of `ArchimedeanPresentation`. The equalities of `RegularL` concern the entire reciprocal functions, so they also apply to their regular values at one.
+
+For both real and complex block lists, `pair_dual` identifies the dual of the tensor list with the tensor of the dual lists, in the original order. The proof inverts characters, negates exponents and, for complex characters, negates angular weights. It uses compatibility of inversion with pullback along the complex norm and conjugation. The `factor_perm` and `pair_perm` lemmas use permutation invariance of the finite products.
+
+`pair_comm` compares the factors after transposing the two lists. It writes the reciprocal as an iterated product over the two sets of entries and swaps the products by induction. For real pairs the only asymmetric block formula occurs in the tensor of two induced characters. The second induced summand has angular weight $m-n$ in one order and $n-m$ in the other. Their absolute values agree, and the radial exponents add in either order. For complex lists `pair_conjugate` similarly uses invariance of the absolute weight under simultaneous sign reversal. `conjugate_conjugate` and `dual_conjugate` verify the corresponding operations on the complex lists themselves.

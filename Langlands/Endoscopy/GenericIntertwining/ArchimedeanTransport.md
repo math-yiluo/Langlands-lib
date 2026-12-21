@@ -1,0 +1,11 @@
+# Transport of archimedean block lists under a signed permutation
+
+This module derives hypotheses of the signed cancellation in AGIKMS, arXiv:2410.13504v3, §§2.2–2.3 from permutation identities for lists of Weil blocks. The two grades use the tensor and second constituent of Lemma 2.2.2 (pp. 40–41). The pair steps use the exchange formula of Lemma 2.2.1 (p. 39).
+
+Write $X_i$ for the general linear parameters, $Y$ for the residual parameter, and $Z_i$ for the supplied second grades. `RealBlocks.assembly` and `ComplexBlocks.assembly` use parameters over the ground field. For a negative index the signed list is the dual. `ComplexBlocks.unitaryAssembly` takes complex lists $X_i,Y$ and real lists $Z_i$. A negative index acts on $X_i$ by conjugate duality and on $Z_i$ by duality. Both the pair tensor and the tensor with $Y^\vee$ are induced to the reals using `archimedeanProduct` for the induction formula. In each case the inversion fields of the single-block steps are inputs.
+
+`Preserved` requires that acting by the specified signed permutation preserves each signed block list up to permutation of its entries. `PreservedUnitary` makes this requirement with the conjugate dual. The residual parameter is required to agree with its dual up to permutation, with the unitary variant comparing the conjugate to the dual.
+
+The proofs use `ArchimedeanSymmetry`. For signed indices $i,j$ the direct factor of the tensor is that of $X_i\otimes X_j^\vee$. Transposition gives its dual factor. Simultaneous sign reversal gives the transposed factor, using simultaneous conjugation invariance in the unitary case. The residual lemmas identify the weight at each sign with the product at one for the signed tensor with $Y^\vee$ and the signed second grade. At negative indices this uses the residual permutation assumption. Permutation invariance of the individual factors and both tensor inputs now gives `RealBlocks.stable`, `ComplexBlocks.stable` and `ComplexBlocks.unitaryStable`. These imply the stability needed by `Assembly.extends_one`.
+
+List transport is sufficient for this calculation. The identification of $Z_i$ with the required functor of $X_i$, the deduction of the list hypotheses from a stabilizer of inducing representations and the geometric inversion fields lie outside these results.

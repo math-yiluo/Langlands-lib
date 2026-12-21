@@ -1,0 +1,5 @@
+# Continuation and heredity at finite places
+
+`Formula.compare` compares two scalar specializations in the common coordinates of `FiniteLocal.Line`. Suppose their input functions agree on $w^{-1}Nx$. At each parameter in the common punctured convergence germ, the descended scalar integrands agree by quotient induction. Equality of integrals and cancellation of the eventually nonzero normalizing factor identify the two normalized functions there. `LocalCoefficientGerm.continueOn` with coefficient one carries this equality to a punctured germ at zero. Continuity at zero identifies the specializations, even if the factor itself has a zero or a pole there. The identically zero integral in `formula_zero` allows the same argument to determine support.
+
+`separate` uses injectivity of evaluation into the smooth bidual for groups with cofinal compact open subgroups. `GenericData.heredity` applies `Whittaker.bruhatHeredity` to the specified parabolic, projection and half modulus, so that the smooth inducing packet controls the Whittaker spaces on the connected inductions. The input and motivation for these calculations are given in `FiniteLocalDetectionStatement`.

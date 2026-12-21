@@ -1,0 +1,9 @@
+# Specialization over a valuation ring
+
+`specialization` assumes a proper family with reduced curve families over algebraically closed points, a finite relative divisor bounding all simultaneous normalizations and a finite group acting on the family and preserving that divisor. It proves the specialization inequality with a finite free coefficient lattice.
+
+In `valuation_le` the first point lies over the fraction field of a valuation domain. Take bounded normalizations realizing the two defects by `realize`. Extend the generic numerator by `SerreDelta.extend_numerator`, which uses schematic closure. The resulting flat numerator defines a finite bounded blowup over the family by `finite_blowup`. Its quotient sections form a finite free module over the valuation domain by `finite_sections` and `free_sections`.
+
+Each group element preserves the pulled back denominator. `stable_numerator` and `lift_action` give an endomorphism of the blowup above that element. Transport by the lift of the inverse gives a linear operator on the quotient sections. `Fibre.compare` identifies the generic scalar extension equivariantly with the sections for the chosen generic normalization since the numerators agree. On the other fibre it gives an equivariant injection into the sections for the chosen normalization. The fraction field is flat, so `diagonal_le` compares the dimensions including the dual lattice coefficients. This calculation needs neither averaging nor any restriction on the group order.
+
+For the general inequality take `SerreDelta.valuation_bridge` for the given specialization. It keeps the first field and compares the second point after a common extension. Compose the latter lifts with the spectrum of an algebraic closure of that extension. `fibrewiseDefectExtensionInvariant` identifies its defect with the original second value, and `valuation_le` applies.

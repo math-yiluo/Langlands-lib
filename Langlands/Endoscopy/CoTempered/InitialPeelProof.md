@@ -1,0 +1,13 @@
+# Proof of removal of the additional pairs
+
+`initialPeel` proves [InitialPeelStatement](InitialPeel.md), an intermediate step for the identification $\tau'=\tau$ in the proof of AGIKMS, Lemma 7.2.2(3), pp. 123–124. A segment $[0,y]_c$ is recorded as $(c,y,y+1)$ and the point $[i,i]_b$ as `initialPoint b i` $=(b,2i,1)$. The middle entry is the doubled midpoint. Write $[q]$ for the basis vector at $q$ and $D'_{b,2i+1}$ for `D' b (2*i+1)`, the operator at exponent $-i$.
+
+The proof is by induction on $k$. For $k=0$ the multiset `initialExtra b 0` is empty and `pairJacquet D' b 0` is the identity, so $p=q$ satisfies the conclusion.
+
+**One removal (private lemma `step`).** Let $k>0$ and suppose the segments of $q$ are $[k,k]_b$ together with a multiset $\Delta'$. Every entry of $\Delta'$ has positive doubled midpoint. Every entry of $\Delta'$ other than $[k,k]_b$ whose doubled midpoint is at least $2k$ is some $[0,y]_c$. `InitialOpposite.listed` gives a list $l$ of these segments with nonincreasing doubled midpoints and `emb q l (res q)`. Every entry before the first copy of $[k,k]_b$ in $l$ has doubled midpoint at least $2k$, so it is some $[0,y]_c$ with $y\ge 2k$. The private lemma `pull` moves the point to the front by repeated use of `InitialOpposite.swap`, which applies because $0<k$ and $2k\le y$. The remaining entries keep their order: the new list is $[k,k]_b$ followed by `l.erase (initialPoint b k)`. `InitialOpposite.remove` gives $p$ with $[p]\le D'_{b,2k+1}[q]$ and an embedding of $p$ for the remaining list with the same residual representation. That list still has positive nonincreasing doubled midpoints, so `InitialOpposite.standard` identifies the segments of $p$ with $\Delta'$ and gives `res p = res q`.
+
+**Induction step.** For $k+1$, write $s=[k+1,k+1]_b$. The segments of $q$ are $s$, $s$ and $\Delta+{}$`initialExtra b k`. Each entry of $\Delta$ is some $[0,y]_c$ with $y>0$. By the private lemma `extra`, each entry of `initialExtra b k` is some $[i,i]_b$ with $1\le i\le k$, of doubled midpoint $2i<2(k+1)$. Hence the hypotheses of `step` hold for the first copy of $s$, and again for the second. Two applications give $t$ with
+
+$$[t]\le D'_{b,2k+3}D'_{b,2k+3}[q],$$
+
+where the segments of $t$ are $\Delta+{}$`initialExtra b k` and `res t = res q`. The induction hypothesis gives $u$ with $[u]\le{}$`pairJacquet D' b k`$[t]$, segments $\Delta$ and `res u = res q`. By definition `pairJacquet D' b (k+1)` is `pairJacquet D' b k` composed after $D'_{b,2k+3}$ squared. Each operator is additive on formal sums with natural coefficients, hence monotone (private lemma `monotone`), so the inequalities compose to $[u]\le{}$`pairJacquet D' b (k+1)`$[q]$.
