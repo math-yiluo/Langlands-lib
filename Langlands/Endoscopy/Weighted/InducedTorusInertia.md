@@ -1,0 +1,7 @@
+# Inertia and the induced barred group
+
+In Waldspurger §5.4, p. 155, the compact character must detect ramification for the barred endoscopic group selected by the lift. `PinnedLieTarget.InducedTorus` gives the lattice comparisons with `EllipticRootFamily` for a chosen lift and a chosen barred Levi. It specifies the lift representative, the ambient parameter and projection maps, the Levi coroot system and its torus, and the torus and coroot system of the induced group. These are comparison data between two descriptions of the groups.
+
+The chosen central element projects to a representative of the projected lift. `evaluation` computes the restricted parameter there. Using the defining coroot formula `BarredRow.inducedRoots`, `coroot_iff` identifies exactly the coroots of the Levi on which this parameter evaluates to one. The torus square supplies both directions, including the restriction to the selected Levi. `matchesRoot_iff` recovers the root as well as the coroot, by uniqueness of the coroot index and the matching in `DiagramRootCover`.
+
+This gives the reflection subgroup condition used by `DiagramAmbient.inertia_obstruction` directly from the induced group. `nontrivial` applies detection on the integral torus and transfers its witness to the actual pinned torus. `detects` uses the star action on the barred pinning to obtain a single integral element with nonidentity character value and the transformation formula for every rational Lie vector. This route does not require the separate description `HasDiagramFirstRoots`.

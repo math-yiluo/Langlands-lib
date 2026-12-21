@@ -1,0 +1,7 @@
+# Integral coordinates for a radical in a Levi subgroup
+
+The reduction of intertwining integrals to a larger Levi in AGIKMS v3, §§2.1–2.3, calls for compatible compact open sets in the ambient group and the subgroup. This module gives a sufficient geometric construction for the entry coordinates in this comparison.
+
+`IntegralChart.nonempty_closed` starts with a closed representative $D\to G$ and a compatible closed immersion of integral models, with smooth source model. For a cocharacter over the integers in the source, its generic unipotent subgroup in $D$ is the inverse image of the corresponding unipotent subgroup in $G$. `restrict` applies the homeomorphic group identification of rational points to these subgroups. The integral points of the closed model are the inverse image of the ambient integral points, so the chart provided by `nonempty_of_model` transfers with the original level.
+
+`IntegralChart.nonempty_centralizer` applies this construction to the centralizer of an integral cocharacter in a smooth affine model. The second integral cocharacter is assumed to take values in this centralizer. Factoring it through the smooth centralizer model gives the required chart on the intersection of its generic radical with the first generic centralizer. The level in the conclusion is cut out in the original ambient group. A choice of integral lifts for a prescribed generic pair is separate from this assertion.
