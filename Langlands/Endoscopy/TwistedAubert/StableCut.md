@@ -1,0 +1,7 @@
+# The unsigned operator at a stable cut
+
+In the argument of AGIKMS §4.3, pp. 85–86, the unsigned action on a stable parabolic term is induced from the twist on the Jacquet module. `GLComplex.stableChange` identifies the reflected source with the original cut using stability. `termOp_stable` proves that the actual diagonal operator of the unsigned complex is the normalized pullback for this change. In the proof, the projection after the single-coordinate inclusion evaluates at that same cut.
+
+`inflated_actions` uses the compatibility of the change on parabolic values and the section of the Levi projection. This gives the action laws for the paired flag of `QuotientDomains` after inflation from the Levi. The Jacquet module is smooth, and precomposition by the continuous projection preserves smoothness. `paired` and `paired_actions` use compact open subgroups in the general linear group and closedness of the parabolic to apply the normalized induction construction.
+
+`weylFlag_of_domains` constructs the Weyl flag at this cut provided the enlarged evaluations are given, their permutation has the specified double cosets, the proper Jacquet grades vanish, and `FixedPieces` holds. The vanishing passes to induced functions pointwise. `FixedPieces` compares the induced action on each fixed whole cell with the original action by matching stable series. The analytic and fixed-piece comparisons remain hypotheses of this construction.

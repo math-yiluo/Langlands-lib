@@ -1,0 +1,9 @@
+# The full Jacquet string in scalar induction
+
+`JacquetInputsA` describes the smaller packet presentation in case (a) of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), Lemma 7.2.3 and §7.4, pp. 124–125 and 129–131. The bottom derivative has order $m$ and is followed by $(t-d)/2$ derivatives of order one. Here $d$ and $t$ are lengths, so each increase in length is two.
+
+The input at a tempered occurrence $τ$ includes a smaller rank and source at a target with occurrence $τ$, a standard module recovery model, range and existence inputs, and trace and block data. It requires the ambient comparison only in good type, for the realization selected with the specified target duality. It also specifies the common Weil model, agreement on retained segments and the tempered pair, the smaller Arthur and ordinary shapes, and infinitesimal agreement at the smaller rank.
+
+`lift` takes the full-string condition and the equality of the parameter at $τ$ with `residualA`. The equality gives retention by `JacquetBlocks.retainsA`. With the indicated general statements, `JacquetSelection.select` and `choice` construct the smaller packet member. Its parameter and factors identify the inputs to `JacquetChoice.liftA`, which supplies the required mark comparison and gamma models. The occurrence equality transfers this lift back to $τ$.
+
+`even` gives the case (a) lift required for each chain and each actual derivative in the noninitial branch. The hypotheses allow either `JacquetInputsA` at this occurrence or `JacquetEndpoint.Boundary` for the empty parameter with GL Arthur length one. The latter case uses `Boundary.lift` with the derivative and parameter equalities directly. Both alternatives are conditional on the representation data and general statements in the theorem.

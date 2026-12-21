@@ -1,0 +1,9 @@
+# Differentiation of orbits in the smooth Hilbert topology
+
+`HilbertSmooth.action R π` restricts a Hilbert representation to its smooth vectors. These lemmas give the orbit calculus for constructing smooth sections from the Hilbert realization of the induction of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.3, printed pp. 17–18 (`agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`). They work for an arbitrary Hilbert representation of a real reductive group.
+
+The adjoint identity $dπ(X)π(g)=π(g)dπ(\operatorname{Ad}(g^{-1})X)$ moves the final letter of a derivative word to the input vector. Expanding the transformed direction in a real basis gives `derivative_append_action`. Induction on the word then proves joint continuity of the action and differentiability at zero in every Hilbert coordinate along $g=\exp(tX)$. The scalar coefficients in these expansions are continuous, and differentiable along this curve, by the corresponding properties of the adjoint action.
+
+`tendsto_of_derivative` lifts coordinatewise differentiability of any curve to convergence of the difference quotients in the smooth topology. The product limit belongs to the closed image of `HilbertSmooth.coordinates` and the empty coordinate uniquely determines it. Thus `tendsto_action` identifies the derivative of the exponential orbit as `operator R π X x` in the full word topology.
+
+For a continuous complex linear map $L$ out of the smooth vector space into a normed space, $g\mapsto L(π(g^{-1})x)$ is smooth along the group's one-parameter subgroups. Right differentiation along $X$ replaces $L$ by $L\circ dπ(-X)$. Iteration gives `iteratedRightDerivative_inverse_action`, with `inverseWord` recording the resulting operator in reverse order.

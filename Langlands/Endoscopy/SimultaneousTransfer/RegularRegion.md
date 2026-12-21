@@ -1,0 +1,9 @@
+# Support subspaces in an elliptic descent neighborhood
+
+`LocalFamily.RegularRegion` gives a sufficient support criterion for the regular transfer input of `Diagram.FourierDescent`. It models the use of regular elliptic inversion inside a descent neighborhood in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. I, I.4.12, pp. 97–100, (4)–(11).
+
+The source submodule `source` consists of cuspidal classes admitting a test supported in `domain`. Inside that domain one takes an open set `regular` disjoint from all rational conjugates of the specified proper Levi rows. This avoidance is needed only on the smaller open set. For a test supported there the weighted orbit restrictions at the proper rows vanish pointwise, so the constant terms vanish in the quotient by `cuspidal_iff`. This proves `of_regular`.
+
+The geometric inputs include a set of class parameters with local regular sections through finite blocks for this open set. For each top datum `tests` requires that all nonzero values of the auxiliary test project to parameters in some compact subset of that set. `elliptic` takes the image of these tests in each stable quotient and imposes invariance there under all top symmetries. These subspaces depend on the chosen region. The name `elliptic` denotes this local model and makes no assertion that the chosen parameters exhaust the full regular elliptic set.
+
+`support` uses the actual stable sum. If a parameter lies outside the compact bound, projection of the twisted action and stable invariance of the parameter show that every summand has identically zero integrand. Taking the finite union of the compact bounds gives `ClassChart.regularSupport`. Finally `regularTransfer` applies the gluing result of `RegularLifting` over a Hausdorff zero-dimensional class space. For a compatible family satisfying the row and interpolation laws and admitting individual transfers, each member of `elliptic` has a preimage in `source`.
