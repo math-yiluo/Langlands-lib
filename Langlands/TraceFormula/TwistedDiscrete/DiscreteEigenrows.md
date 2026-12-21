@@ -1,0 +1,11 @@
+# Counting discrete eigenrows at finite level
+
+Müller–Wakatsuki, Theorem 11.1, decompose the spectral space into discrete representations and compact types, then restrict to finite level in the estimate of (11.2). This module derives a sufficient criterion for the level resolutions used by `CountedDiscreteSpectrum`. It works directly with smooth coefficient eigenrows and counts multiplicities without choosing labels for irreducible representations or compact types.
+
+`discreteEigenblock` intersects an eigenspace with the vectors in the discrete part fixed by the given finite level. Orthogonality for distinct scalars follows by restriction from `smoothEigenblock_orthogonal` for a norm-preserving representation. At a fixed level `EigenrowBound` asks for a bound $C R^b$ on the size of every finite orthonormal family in these blocks with absolute eigenvalues at most $R$, for $R\ge 1$.
+
+* `EigenrowBound.finite` applies this bound at $1+|s|$ inside a single block. Taking orthonormal bases of the spans of finite linearly independent families bounds their cardinalities and hence the rank. This step needs no completeness of the block.
+* `EigenrowBound.counting` combines orthonormal bases over any finite set of scalars with $1+|s|\le R$. The empty family also gives $C\ge 0$. Thus the same constants control the sum of the dimensions in `SpectralCounting`.
+* `discreteEigenblock_dense` projects onto the closed subspace of level-fixed discrete vectors. The infinite group and its inverses preserve that subspace since finite and infinite factors commute. Orthogonal projection therefore commutes with the infinite action. Moving the projection to the other slot of a coefficient preserves its smoothness and eigenvalue equation. Projecting the dense span gives the desired density at that level.
+
+`CountedDiscreteSpectrum.of_dense` combines these arguments. It assumes a Hilbert space, a norm-preserving action, directions in the norm-one subgroup, containment of the discrete part in the closed span of the smooth eigenrows, and `EigenrowBound` at every compact open level. The constants and exponents may depend on the level. The density and polynomial bounds for automorphic representations are inputs to this construction.

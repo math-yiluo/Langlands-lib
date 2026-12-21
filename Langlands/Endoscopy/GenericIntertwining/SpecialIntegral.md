@@ -1,0 +1,7 @@
+# Choosing a special compact and integral charts together
+
+`CompactModel.exists_integral` proves existence of a compact open subgroup with `CompactModel.IntegralLift` for every connected reductive group over a nonarchimedean local field and every prescribed maximal split torus. `withIntegral` chooses the two objects together. This is a supporting construction for the changes of variables and measures in AGIKMS v3, §§2.1–2.3. It allows `ChosenLift.integralChart` to use the same subgroup as the Weyl representatives and induction by stages.
+
+The proof uses `Geometry.Building.bruhatTitsAvailability` and `validAssignmentTorusRebasing`. It chooses a special vertex in the resulting apartment, then uses the special compact properties and Iwasawa products at this vertex. For the integral lift, the singleton vertex index supplies a smooth full model whose integral points are exactly the compact stabilizer. Its integral split torus maps into the relative identity component. `liftOfTorus` composes with the inclusion into the full model and lifts each cocharacter by the base change equivalence for split tori. The generic compatibility of both arrows identifies the composite cocharacter. This retains one commutative integral group for all the lifts, as needed for the wall centralizer argument.
+
+The result selects a compatible compact. It does not assert that every compact with Iwasawa products has this model, or determine the scalar coordinate count of a wall.
