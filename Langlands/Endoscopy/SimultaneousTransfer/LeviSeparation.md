@@ -25,7 +25,9 @@ that $\tau_1$ preserves the range of $P$ on every test scheme. Indeed, the
 multiplication isomorphism gives the two factors of each point on that same
 test scheme, and the inverse automorphisms satisfy the inverse squares.
 
-`invariantCocharacter` starts with `parabolicDynamic` and the realization
+`LeviPerturbation.invariantCocharacter` gives a central cocharacter of $M$
+fixed by $\beta$ whose composite with the inclusion presents $P$.
+The proof starts with `parabolicDynamic` and the realization
 of this parabolic by a central cocharacter of the given rational Levi in
 [`OriginalLeviCocharacter`](../../GroupScheme/Rational/OriginalLeviCocharacter.md).
 Call that cocharacter $\psi_0$. Each $\psi_n=\beta^n\circ\psi_0$ is central,

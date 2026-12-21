@@ -1,0 +1,9 @@
+# Archimedean exchange factors
+
+This is the scalar calculation for the block exchange in AGIKMS, arXiv:2410.13504v3, Lemma 2.2.1 (p. 39), with the induction convention of Remark 2.6.1 (pp. 51–52). `TensorGrade` places one tensor constituent over its field of definition next to its induction to the ground field. It records equality of direct and dual $L$-factors and the epsilon correction $u=\lambda^n$ for rank $n$ before induction.
+
+`ofReal` and `ofComplex` take the blocks of `ArchimedeanGrades` with the identity field extension. `ofInduced` takes complex blocks over a real ground field, uses the trace character and compatible measure upstairs, and applies `ComplexBlocks.epsilon_eq` with the induction formula in `ArchimedeanProductStatement`. For an exchange of $X$ and $Y$ use `X.pair Y.dual`. The two rank lemmas reduce its rank to the product of the two original dimensions, using invariance of rank under duality and the dimension formulas for lists of real and complex Weil blocks.
+
+For slope $d\ne 0$, `line` uses the ground field factors at $t+dz$ and prescribes one split inversion root over the tensor field per dimension. The Weyl product is $u$. By `gamma_eq` the first grade contributes $u\gamma(dz)$ in the ground field. `shahidi_eq` cancels $u$ with the inverse Weyl factor. `matches_step` uses both $L$ evaluations and the epsilon formula to remove the same unit from the Arthur scalar. `product_limit` therefore gives the ratio $L(1,\rho^\vee)/L(1,\rho)$ for the product of the Shahidi expression and the Arthur normalizing factor. This argument uses the punctured germ even when the reciprocal $L$-factor vanishes at zero.
+
+The additive character is fixed throughout each calculation. To use (S1′) one takes the opposite character for both the Weyl product and the gamma factor. The geometric identification of the roots and the initial integral identity are separate inputs.

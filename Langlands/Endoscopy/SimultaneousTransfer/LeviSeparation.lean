@@ -419,7 +419,7 @@ variable [TopologicalSpace F] [IsAffine G.X.left] [IsAffine M.X.left]
 
 open CommGroupScheme in
 /-- Sum one full orbit of a presenting central cocharacter in a split component. -/
-private theorem invariantCocharacter :
+theorem invariantCocharacter :
     ∃ ψ : 𝕋 ⟶ M, IsCentral ψ ∧ ψ ≫ β.hom = ψ ∧
       (Dynamic.parabolic (ψ ≫ L.levi ≫ L.incl)).IsRepresentedBy L.incl := by
   classical

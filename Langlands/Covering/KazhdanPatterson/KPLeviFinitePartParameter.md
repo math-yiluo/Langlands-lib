@@ -1,0 +1,9 @@
+# A finite-place criterion for proper Levi parameters
+
+For a genuine irreducible Levi summand `S`, choose KP cover data `Y i` in each block size $l_i+1$. The condition `S.HasFinitePlaceCoefficients Y` concerns only $l_i>0$. In each such block it asks for a nonzero vector with finite cyclic coefficients on the kernel of the infinite projection inside the determinant-power group. The action is through `idelePowerBlockEquiv` and then `powerBlockInclusion`. The vector may depend on the block.
+
+A surjective homomorphism detects the cyclic coefficient condition. Choosing a section of the underlying function gives a linear map on coefficient functions that recovers each coefficient downstairs. The image of the finite-dimensional space upstairs remains finite-dimensional. This proves `HasFiniteCyclicCoefficients.of_surjective` and permits passage through the block equivalence in `finitePart_equiv`.
+
+Continuity of the inclusion after the equivalence follows from `continuous_fullBlockEquiv` and its restriction formula. Each block size is bounded by the sum of all the sizes, so the coprimality hypothesis holds in each block. The action on the summand is continuous, irreducible and norm preserving, and the image of each determinant-power subgroup generates the covered Levi together with its centralizer. Thus `higher_of_finitePlaces` applies the archimedean factor argument of `KPLeviInfiniteCoefficients` in each block of size at least two.
+
+Finally `KPLeviParameter.of_finitePlaces` assumes the local induction condition `S.Induces V u`, the finite-place condition above and the ambient hypotheses of `KPLeviParameter.of_separateCoefficients`, including a proper block shape. It treats singleton blocks by `separate_of_higher` and applies that parameter criterion. The finite-place bounds and local induction are hypotheses of this result.

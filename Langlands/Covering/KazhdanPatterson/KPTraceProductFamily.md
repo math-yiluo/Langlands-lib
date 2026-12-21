@@ -1,0 +1,7 @@
+# Finite products of local trace distributions
+
+`KPTracePlace.ProductTests` fixes the tests on a subset of the finite index type, requires matching everywhere else, and imposes regular matching at a distinguished index. `ProductComparison` asks for a single family of tuples of genuine terms and natural multiplicities giving the ordinary product as a convergent sum of weighted covering products on all these tests. The functions on the ordinary side are parameters.
+
+This formulation comes from applying `kpTraceSimplePowers` to a family of finite products. In `ProductComparison.of_powers` the ordinary infinite operator satisfies the linear powers and symmetry hypotheses. The covering factors have power values with a uniform bound. Given the odd power identities with the same nonzero scale as in the ordinary powers, apply the simple spectral value theorem with the subtype of allowed test tuples as parameter. Evaluate the multiplicities at the resulting common spectral value and cancel the scale. The power identities are hypotheses here.
+
+`reindex` transports the test family through a dependent function equivalence and rewrites each product by the index equivalence. For `Option (Bool ⊕ V)`, `separate` puts the regular test at `none`, the two fixed tests on the left summand and the free tests on the right. Splitting both products gives `RegularTestComparison` when the ordinary weights on the two summands agree with the twisted linear weights.
