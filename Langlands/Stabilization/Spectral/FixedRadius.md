@@ -1,10 +1,13 @@
 # Summation at fixed radius
 
-The last part of X.5.1 of Mœglin and Waldspurger, *Stabilisation de la
-formule des traces tordue*, vol. 2, printed p. 1206, groups the discrete
-distribution by the radius of the infinitesimal character and sums over
-the outside Hecke characters. For the test extended by the outside unit
-the formula at height zero is
+Mœglin and Waldspurger, *Stabilisation de la formule des traces tordue*,
+vol. 2, X.5.1, printed p. 1206, decompose the discrete distribution at
+height zero over all pairs $(\nu,c^V)$. Their $t$ in $\rho_{t\text{-disc}}$
+on p. 1203 designates discreteness in the trace formula. In X.5.2 on
+p. 1207 they discuss omitting a separate sum over the imaginary part of
+the infinitesimal character. Here we additionally group the terms by a
+radius function. For the imaginary-part norm and the test extended by the
+outside unit, the group of terms at radius $t$ is
 $$
  I^{\tilde G}_{\mathrm{disc},t}
  =\sum_{\|\operatorname{Im}\nu\|=t}\ \sum_{c^V} I_\nu(c^V,0,f_V).

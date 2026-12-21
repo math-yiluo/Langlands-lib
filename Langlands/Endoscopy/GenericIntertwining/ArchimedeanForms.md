@@ -1,0 +1,9 @@
+# Real reductive realizations from form equations
+
+The matrix groups of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, §§1.1–1.2 and Appendix A.3 (`agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`), have form equations on the general linear group. This construction uses the polynomial hull definition in `RealReductive.Basic`. It extends the bilinear argument of `RealReductive.Instances.Unitary` to forms with two commuting involutions.
+
+An `IsometryModel` describes a specified subgroup $U$ of the units of a finite-dimensional real algebra. Its defining equation is $\sigma(g)Jg=J$. Here $\sigma$ and $\dagger$ are commuting real algebra anti-involutions, $\dagger$ is positive and $J^\dagger=J^{-1}$. In particular $J$ need not be self-adjoint. Applying $\dagger$ gives $g^\dagger J^{-1}\sigma(g^\dagger)=J^{-1}$, which proves stability under $\dagger$ by multiplication in the unit group.
+
+The real polynomial equations test $\sigma(X)JX-J$ against every real linear functional. Each test is the diagonal of a bilinear map plus a constant, and separation by the dual gives the common zero set on units. `full` realizes $U$ with this hull. `realize` and `inclusion` give any open, dagger-stable subgroup of $U$ the same hull and an `OpenRealization` in $U$.
+
+`ClassicalForm.bilinear` takes $\sigma$ to be transpose and $\dagger$ conjugate transpose for matrices over an `RCLike` field. Its inputs include positivity of $\dagger$ and $J^*J=1$. Taking determinants shows $\det g=\pm1$. The determinant-one subgroup is open since it excludes precisely the determinant $-1$ fiber. Stability under $\dagger$ follows by conjugating the determinant. `specialGroup` and `specialInclusion` therefore apply to the full determinant-one subgroup, including all of its topological components.
