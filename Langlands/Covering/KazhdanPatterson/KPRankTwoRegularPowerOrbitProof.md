@@ -1,0 +1,11 @@
+# Proof of the normalized power-orbit comparison
+
+`kpRankTwoRegularPowerOrbit` proves `KPRankTwoRegularPowerOrbitStatement` by identifying the two split averages and applying `jointPowerComparison_of_factored`.
+
+First `factors_extended` inserts the standard tail units at infinity. Their coefficient law and the assumed finite coefficient law give the local covariance. The unit determinant condition in `kpJointFiniteData` suffices for the eventual normalization because the lifted levels project into the integral group almost everywhere.
+
+Next `factor_on_family` restricts a family of local covering elements to the infinite places and their complement. The first restriction gives `kpArchAssembly`. The second has trivial infinite projection by the idempotent formula for the projection of a restricted family. The product of the two images under `coverMap` recovers the full input. Apply the prescribed kernel factorization and evaluate the finite tensor by `finiteCoverExtension_eval`. Each auxiliary infinite factor is one at the identity. This leaves the finite product unchanged under left multiplication by an arbitrary pure infinite input.
+
+On a norm-one representative the ordinary split formula follows from `kpJointFullLinearTest_normalized`. On the covering side the scalar coordinate is one. If the quotient coordinate is $m$, the inverse split map at $(t,m)$ is the original representative multiplied on the left by the lift $z(t)$. The substitution in `kpSplitIntegral_eq_pow` produces the factor $n$, which cancels the normalizing divisor. Applying `factor_on_family` then moves the finite product outside the integral.
+
+Finally `kpArchRegularSplit` chooses a single family of signs at the given rational root. Its restricted representative gives the required finite matches by `kpTraceFiniteMatch.to_place`. For the infinite block, take the Weyl products inside the two orbital integrals. At each tuple of centralizer cosets the split identity applies, since `starOrbit_out` identifies the corrected coordinates with conjugates of the chosen representative. These are precisely the inputs of `jointPowerComparison_of_factored`, which supplies a common finite threshold for the two orbital factorizations and the unweighted local comparisons.

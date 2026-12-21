@@ -1,0 +1,7 @@
+# Paired conjugators to tori of maximal split rank
+
+`FacetMaxTorusStatement` starts with two charts with common transport and a common normalization by words, under the Waldspurger prime bound for an upper bound on the character rank. There exist paired geometric transporters $g,g'$ such that the new chart tori contain maximal split tori of the respective rational groups. The conjugated charts realize a common transport. In those charts $g^{-1},g'^{-1}$ are also paired transporters.
+
+The inverse condition records the original torus in the new coordinates. Indeed the new coboundary of $g^{-1}$ is $g(g^{-1}\sigma(g))^{-1}g^{-1}$. Reversing the normalizer product therefore involves the inverses of the same rank-one lifts, conjugated into the new chart, together with torus factors. This formulation keeps all absolute root labels, without specifying a position through which the new apartment must pass.
+
+This is an auxiliary existence assertion motivated by Waldspurger, *Endoscopie et changement de caractéristique* (preprint), §§5.1–5.2, pp. 48–50, and *Endoscopie et changement de caractéristique. Intégrales orbitales pondérées*, §§6.6–6.8, pp. 1802–1804. A choice of split directions in the centralizer is needed in addition to the torus giving the toral vector. The matching of normalizer corrections makes it possible to use the change inside a larger group and still compare the descent data on all roots.

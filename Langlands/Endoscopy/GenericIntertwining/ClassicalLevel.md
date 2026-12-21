@@ -1,0 +1,7 @@
+# A common special compact for lifts and flat sections
+
+The compact realization of normalized induction in AGIKMS v3, §1.2, and the passage through intermediate parabolics in §§2.1–2.3 use the same compact subgroup at different stages. This module supplies a choice over a nonarchimedean local field. It makes no assertion about matching a prescribed pinning or a prescribed maximal compact.
+
+For a connected reductive group and a given maximal split torus, `RationalWeyl.CompactModel.atTorus` chooses a generic cocharacter and uses `HarishChandraSchwartz.hasSpecialPacketCompact` in that apartment. The special vertex gives compactness, relative Weyl representatives and the standard parabolic factorizations at the chosen level. The product family gives Iwasawa products for **every** dynamic parabolic at that very subgroup. In particular `iwasawa` writes each rational point as a parabolic element times a compact element. By covariance, `sections_ext` reduces equality of normalized sections to their values on the compact subgroup.
+
+The three specializations use the diagonal maximal split tori of the split symplectic group and the identity components of the split even and odd orthogonal groups. For both orthogonal groups the hyperbolic index type is required to be nontrivial. These are the tori on which `BlockWeights` computes the signed block pairings. Selecting a representative in the level does not determine its normalization by root vectors.

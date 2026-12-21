@@ -1,0 +1,7 @@
+# Continuing the inner Jacquet functional in the outer integral
+
+The comparison with a smaller Levi in AGIKMS v3 §2.3, pp. 41–42, uses the Whittaker functionals defined by continuation in §1.8, p. 27. The inner Jacquet integral may require continuation at a point where the outer integral is still absolutely convergent. This module gives sufficient conditions for the outer integral to represent the refined functional there.
+
+For an open connected chamber $B$ inside both domains of continuation, assume $B$ meets the intersection of the two open convergence regions. `outerKernel` evaluates the continued inner functional on the level section at $n^{-1}w_P$ and includes the inverse character. `OuterBounds` requires measurable slices, pointwise holomorphy almost everywhere, and an integrable majorant on a neighborhood of each parameter, for each flat family. These estimates are inputs.
+
+`CellProduct.heredity` uses `Langlands.Analysis.dominatedHolomorphicIntegral` to obtain absolute convergence and holomorphy of the outer integral throughout $B$. On the common region `CellProduct.outer_of_continues` gives equality with the refined Jacquet functional by Fubini under the product chart and measure hypotheses. The holomorphic identity theorem gives equality on $B$. Finally, `flat_through` allows the comparison on an arbitrary section at a prescribed parameter. Given flat lifts at zero for every parametrization, it swaps that parameter with zero, takes a lift and swaps back. Only constancy of the compact restriction is involved in this reindexing.
