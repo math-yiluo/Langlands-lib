@@ -1,0 +1,9 @@
+# Gluing a regularly supported inverse transfer
+
+`LocalFamily.ClassChart.regularLift` proves a sufficient criterion for lifting a top-invariant target by a single test with prescribed support. It is derived from the regular elliptic part of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. I, I.4.12 p. 97 (4), using clopen localization as on p. 100.
+
+Fix a Hausdorff zero-dimensional class parameter space and an open subset $U$ of the rational source twist. The condition `regularSupport` requires a compact set of class parameters containing those of all nonzero regular rows of the target. Every parameter of that compact set must admit the local sections of `RegularSections`, with the source representatives in $U$. The other hypotheses are `RowLaws`, `RegularLaws`, compatibility of the family and existence of the individual top transfers.
+
+The space `SchwartzBruhat.supportedIn U` is preserved by `cutSupported`, multiplication by the indicator of the inverse image of a clopen in parameter space. Its regular rows obey the cutoff rule by `row_pull`. At each point of the compact set, `RegularBlock.prescribe` gives a test in this subspace matching all the selected row values. Both the transfer of this test and the given target are invariant under the top symmetries, so `RegularSections.agree` extends this agreement over an open neighborhood. On the open complement of the compact set the zero test works. The proof invokes `glueEvaluations` within the support subspace to get a single solution. Stable determination by ambient-regular rows gives equality of the target classes.
+
+`regularTransfer` gives the preimage condition used in `Diagram.FourierDescent` whenever the source submodule contains the classes of these tests and the designated elliptic target submodule satisfies the hypotheses above. The construction assumes the local geometry and individual existence and does not assert those inputs for arbitrary endoscopic data.

@@ -1,0 +1,9 @@
+# A fixed smooth compact model for real induction
+
+For the smooth normalized induction of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.3, printed pp. 17–18 (`agikms-2410-13504-v3-pdf`, SHA-256 `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`), the exponent can vary while the compact realization stays fixed. In the left translation convention of `Induction`, `SmoothModel.smoothCompactEquiv` takes a section $F$ to $F|_K$. This is a complex continuous linear equivalence for unitary inducing Hilbert data and any complex exponent. The inverse recovers a section with exactly the specified compact values.
+
+`SmoothModel.SmoothCompact` is the image of restriction from smooth induction at zero. Its topology is transported from the smooth section topology at zero by `coverInducedCompactRestrictionHomeomorph` for the identity cover. In particular the word derivatives used for this topology include directions transverse to $K$.
+
+The continuity argument works for all linear maps between the smooth inductions of two parabolics of the same group with unitary coefficients. The basis word embedding has closed image by completeness, giving complete metrizability and hence the Baire property. The target embeds linearly and continuously into the product of the inducing spaces over $K$ by evaluation. By `frechetClosedGraphLift`, continuity into this product implies continuity into the target itself, since the product is Hausdorff and restriction is injective. This proves `ParabolicPair.continuous_smoothInduction_of_compact`.
+
+The algebraic `flatTransport` of `ArchimedeanFlat` preserves each compact value. Applying the criterion in both directions gives `flatTransportEquiv`. Composing with the compact equivalence at zero yields `smoothCompactEquiv` at every parameter.
