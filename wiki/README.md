@@ -9,6 +9,8 @@ results are its Lean declarations.
 
 ## Notes
 
+- [The conjugation scalar on lifted twisted normalizers](../notes/errata/waldspurger-2012-formule-traces-locale-tordue.md) — The two normalizer actions in Waldspurger §2.8 and a split real torus calculation give the inverse character in transport of lifts for MW IV.1.4.
+
 - [The Lie algebra fundamental lemmas and the Hitchin fibration](../notes/ngo/lie-fundamental-lemma.md) — Maps Ngô's local, support and stabilization results to their geometric inputs and identifies the elliptic comparisons used in weighted endoscopy.
 - [Conventions for Ngô's Lie algebra comparisons](../notes/ngo/conventions.md) — Tracks characteristic bounds, centralizer measures, discriminant orders, perverse indices and Frobenius factors through the mass identities.
 - [Frobenius and character weights in Ngô's quotient counts](../notes/ngo/quotient-counts.md) — Relates the two Frobenius conventions in §8.1 and Appendix A.3 to the Lean formulas for rational torsors, stack twists and lattice quotients.
