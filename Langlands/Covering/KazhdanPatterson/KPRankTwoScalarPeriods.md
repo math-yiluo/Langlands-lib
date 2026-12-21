@@ -1,0 +1,9 @@
+# Scalar periods on exhausting windows
+
+Let $K$ be a number field containing a primitive $n$th root of unity, and take a rank-two cover with twist zero. `ordinaryScalarPeriod` and `coverScalarPeriod` are the sums over the scalar indices in the respective finite class supports. Each uses the same ordinary quotient measure.
+
+Assume the value of the covering test on the rational lift of $b^n I_2$ equals the value of the ordinary test at $bI_2$ for each $b\in K^\times$. The support criteria in `KPRankTwoScalarClasses` and `KPRankTwoCoverScalarKernel` make the ordinary scalar support the full preimage of the covering scalar support under $b\mapsto b^n$. Each nonempty fibre is a translate of the $n$th roots of unity and has cardinality $n$. `sum_scalarPowerFibres` expresses this counting rule as a finite sum identity. The two scalar kernels on these entries are constant with the same value. Consequently `ordinaryScalarPeriod_eq` identifies the ordinary scalar period on every window with $n$ times the contribution of the powers on the covering side.
+
+For compact windows eventually containing each point, `tendsto_coverScalarClassPeriod` gives convergence to the integral of the full scalar kernel. The quotient has finite measure by transport of the finite volume theorem for the connected reductive general linear group. The covering scalar kernel is continuous and bounded by the supremum norm of the test, so dominated convergence applies to the indicators of the windows. Summation gives `tendsto_coverScalarPeriod` independently of any matching condition.
+
+For an anti-genuine covering test and a right invariant quotient measure, the limiting integrals at nonpowers vanish by `integral_coverScalarKernel_nonpower`. Thus, under scalar matching, `tendsto_scalarPeriodDifference` gives limit zero for the ordinary scalar period minus $n$ times the entire covering scalar period.

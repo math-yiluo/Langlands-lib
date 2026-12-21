@@ -1,0 +1,7 @@
+# A degree shift for a locally nilpotent denominator
+
+Let $r:P\to Q$ be a map of Harish-Chandra pairs, and let $D$ be a `WeightDenominator` for $P$ with Lie element $Y$. The condition `D.NilOnTests r` says that $r(Y)$ acts locally nilpotently on every test module for $Q$ in the specified universe. Suppose
+$$0\to A\xrightarrow{a}B\xrightarrow{b}C\to0$$
+is exact in pair modules, with $Y$ acting bijectively on $B$. Then `NilOnTests.shift` carries any representative $H$ of the degree $n$ derived right adjoint of $C$ along $r$ to a representative of the degree $n+1$ derived right adjoint of $A$.
+
+The argument is an internal application of `VoganLocalizedResolution` and `VoganResolutionFiber` to changes of polarization. Take a resolution $I$ of $B$ preserving invertibility and a resolution $J$ of $C$ witnessing the given derived value, with termwise right adjoint $M$. Lift $b$ to a comparison $I\to J$. Its homotopy fiber resolves $A$. A map from a restricted test module to $I^k$ is zero, since the action on the source kills each vector after finitely many iterations and the action on the target is injective. Consequently the right adjoint of $I^{k+1}\times J^k$ is represented by $M^k$ with first counit component zero, and that of $I^0$ by the zero module. These counits commute with the differentials, so the resulting complex is `M.delay`. Its degree $n+1$ cycles and boundaries agree with those of $M$ in degree $n$, including $n=0$ where the incoming differential is zero.
