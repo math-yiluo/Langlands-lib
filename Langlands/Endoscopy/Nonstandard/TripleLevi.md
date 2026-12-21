@@ -1,0 +1,13 @@
+# Standard Levi subgroups under nonstandard correspondence
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, I, III.6.4, pp. 383–384, between (1) and (2) (`moeglin-waldspurger-2016-twisted-stabilization-1`, SHA-256 `2caeb9f86b89c55698bddaae60350c5dc69407bf9b694284302d0dbc90206f9d`), specify the bijection of standard Levis induced by $j_*$ and apply the stable correspondence to these Levis. `TripleLeviStatement` gives the root and Lie class content of this assertion. The conventions for $j_*$ and positive systems are those of [Triple](Triple.md), following Waldspurger, *L’endoscopie tordue n’est pas si tordue*, §1.7, pp. 13–14, especially the lemma on Borel pairs (`waldspurger-endoscopie-tordue-2006-manuscript`, SHA-256 `5d4b25c8b67140aad537efaba3fe509b842ea381c4c9d428f63560ac68a3daae`).
+
+Over a characteristic-zero field $F$ with algebraic closure $K$, take a `LeviTriple A B`. For `DominantFixed` a cocharacter $\mu$ is integral, dominant in the chosen chamber and fixed by the star action. `StandardRoots A S` means that for such a $\mu$ the full set of absolute roots of the Levi is
+$$
+ S=\{\alpha\mid\langle\alpha,\mu\rangle=0\}.
+$$
+This includes the whole group at $\mu=0$. For the root bijection $\tau$ from $B$ to $A$, the statement identifies `StandardRoots A S` with `StandardRoots B` on $\tau^{-1}S$. This describes a bijection since $\tau$ is invertible. The indexing uses only the vanishing set, so clearing positive denominators in $j_*\mu$ does not affect it.
+
+Each such pair is to be realized by two `Weighted.DiagramStandardFace` inclusions $m:M\to A$ and $n:N\to B$ over $F$, with the specified images of their root embeddings. These are centralizers of rational cocharacters and retain the full torus. For **any** such matching inclusions the statement asks for a `LeviTriple M N` satisfying `LeviTriple.Restricts`. Thus $n_*j_{*,M}=j_*m_*$ on rational cocharacters, the root identifications commute with both embeddings, and $b_M(i)=b(n(i))$.
+
+For every restriction the induced maps on geometric torus Lie algebras commute with the inclusions. In character coordinates the inclusions act by precomposition with the character pullbacks. Finally let $Y\in\mathfrak m(F)$ belong to a toral class whose parameter is regular for $A$. If $Y$ and $Z\in\mathfrak n(F)$ [correspond](TripleClasses.md) in the Levis, then $dm(Y)$ and $dn(Z)$ correspond in the ambient groups. Ambient regularity is needed because the graph here concerns only regular semisimple elements. This last assertion spells out the functoriality of the toral description in §1.7. No assertion about the distribution spaces in III.6.4 (1)–(2) is included.

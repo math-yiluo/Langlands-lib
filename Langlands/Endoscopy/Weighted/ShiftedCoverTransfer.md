@@ -1,0 +1,11 @@
+# Transfer on the shifted diagram representatives
+
+This module combines the shifted rational class with the pinned transfer comparison of Waldspurger §5.4, (5) to (6), pp. 154–155. It uses the `PinnedAlignment` between the matched expansions and the common Levi of the centralizer cover.
+
+`ShiftedMatch` identifies the inner toral point of a contributing `ShiftedClass` with the point of the matching diagram and compares the barred actions. Its `Presentation` specifies the ordinary class coordinates and a left inverse for the central shift. The shift bijection gives `lifts`. The representatives therefore exhaust the pinned stable orbit. The matching of the toral points and the nonvanishing criterion for the rational Lie factor show that each representative has nonzero factor.
+
+`comparison` reads the argument of the rational Lie factor from the point of the integral on any face. The scalar is the one computed by `PinnedAlignment.aligned`, independent of the class and transporter. `unique` and `normalized_iff` use nonvanishing to recover this scalar from any one class. `hyperspecial` uses the Frobenius test and the root, pinning, coset and relative comparisons in `PinnedAlignment.Normalization` to give the equality with scalar one at the supplied inverse transporter.
+
+`PinnedLieTarget.AdjointModel` gives a standard Levi, a central isogeny to the adjoint group, a rational chamber, an integral pinned torus and a common Galois stage containing its unramified splitting field. The simple root and torus maps construct the covering face. The integral coordinates come from `SplitStage.atStage`. For each integral torus element `permutes` gives one permutation and its ambient orbit relation. The Lie factors and all the group coefficients transform by the same character, since the scalar for each twist can be taken outside the permutation.
+
+Under the first root description, nontrivial separable inertia on the barred pinning makes the character nontrivial by `ramified_iff` and the compact torus criterion. `vanishes` combines this with the integral expansion, comparison of sums, compatible actions on the cells and standard row measures. The existence of these integral comparison inputs and of a matching alignment is outside this result.

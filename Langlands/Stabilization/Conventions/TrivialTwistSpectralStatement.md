@@ -1,0 +1,13 @@
+# The discrete distribution in the identity chart
+
+`TrivialTwistSpectralStatement` specializes the operator expression in `Langlands.TraceFormula.TwistedDiscrete.NormalizedDiscrete`. Its sources are Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 2, X.5.1, pp. 1204–1206, in particular (1) and the Fourier integral on p. 1206, and Arthur, *The endoscopic classification of representations*, §3.1, pp. 124–125, (3.1.1)–(3.1.2). The comparison here retains the regular classes and the Haar and Fourier coordinates of `NormalizedDiscrete`. See `ProperLevi.Weight` for the inverse normalizer order in this convention.
+
+Take a connected reductive group over a number field with the affine and finite type hypotheses in `Datum`. Put $\theta=1$, $\omega=1$ and use the identity as origin, so $a=1$. Choose the identity for the isometry $U$ implementing the main twist. This choice is part of the normalization since covariance still allows scalar phases. Then the action on heights is the identity, the auxiliary character $\xi$ is trivial, the central determinant is one and the main action is ordinary right translation on automorphic $L^2$. The fixed-space projection $q$ and inclusion are inverse in both orders.
+
+For any compatible proper terms, each transfer preserves the indicated spaces of forms and on their evaluations sends $\phi(g)$ to $\phi(d^{-1}g)$ for the chosen regular representative $d$. Given finite indexing of the Levis and their regular classes, a level, a finite set of finite places and an integrable adelic test $f$, set $e(y)=\exp(2\pi i y)$. The normalized test becomes the integrable family
+$$t_p(g)=e(-\langle qH_G(g),p\rangle)f(g).$$
+For every label $s$ and $p$, the weighted trace becomes the sum $T_s(p)$ of the trace of the main compression of the integrated action against $t_p$ and the selected proper traces for $t_p$, each multiplied by
+$$w(M)^{-1}|\det(d-1\mid\mathfrak a_M/\mathfrak a_G)|^{-1}.$$
+Here `LeviDatum.det` supplies the determinant, and the intertwiner in each proper compression remains in place. The coefficient at $X$ is $\int e(\langle X,p\rangle)T_s(p)\,dp$. For any label set and radius function, `atRadius` is the sum of $\int T_s(p)\,dp$ over the labels in that set of the specified radius.
+
+These identities follow by specialization of the selected operators, using the positive split centre to detect both the whole height space and the character on the quotient by the norm-one subgroup. They concern the total trace, integral and sum operations. They do not assert trace class, convergence of the spectral expansion or the construction of the proper terms.

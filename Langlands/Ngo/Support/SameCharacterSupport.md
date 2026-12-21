@@ -1,0 +1,11 @@
+# Support in a fixed character
+
+This conditional form of Ngô, *Le lemme fondamental pour les algèbres de Lie*, Proposition 7.2.3, p. 114, is designed for the applications on pp. 132–133. Work on the geometric base $S$. Write $A$ for the unshifted direct image, $B$ for its chosen character complex and $d$ for the relative dimension.
+
+`IsCharacterPiece` is the largest direct summand of $H(A)$ with eigencharacter $\kappa$ under an action of a finite commutative group $\Gamma$. Here $H$ is either perverse cohomology or ordinary cohomology. It asks for a split inclusion with eigenvalue $\kappa(g)$ for every $g$, through which every eigenmap factors. The scalar is induced by tensoring with the endomorphism of the unit pulled back from the geometric point. The convention for the action is pullback. The eigenvalue uses $\kappa$, without inversion.
+
+`CharacterRealization` requires $B$ to be a retract of $A$, with each perverse degree and ordinary degree $2d$ realizing the specified largest summands for the **same** $\kappa$. It does not ask for a strict action on $A$. Realizing the component action through a finite quotient of a constant group and constructing such a complex are separate geometric inputs.
+
+`SameCharacterSupportStatement` allows the input perverse isotypic object $P$ and the top ordinary isotypic object $Y$ to be chosen independently of the realization. It assumes `OrdinaryCeiling` for $A$ and `GeometricFactorSplitting` and `SectorSymmetry` for $B$. Given a simple subquotient of $P$ of closed support $Z$, take the minimum $\delta$ on $Z$ of the defect relation `D`. For a group scheme one uses `HasAffineDimensionAt`. For a Picard stack one can use its actual defect strata. `SupportGeometryAt` asks for the dimension formula, generic lisse description and free exterior action at this support, as in `SupportEstimate`.
+
+The conclusion `WeakSupportAt` gives $\operatorname{codim}(Z)\le\delta$ and, at equality, an ambient open meeting $Z$ on which a nonzero local system pushed forward from the intersection is a direct factor of $Y$. Neither a regularity bound on all strata nor an arithmetic decomposition is assumed. The realization of the stated hypotheses for a particular fibration remains necessary.

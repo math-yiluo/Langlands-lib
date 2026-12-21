@@ -1,0 +1,9 @@
+# Weil labels for the tempered and ordinary rows
+
+`StarFieldLabelsStatement` is a conditional comparison for the initial case of equation (⋆) in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §7.3, pp. 126–129. It expresses the block labels in the coordinates used for the ordinary segments. This is an internal formulation of the comparison needed when applying Lemma 7.2.2.
+
+Fix a marked packet case, a common field model of the block catalog at its place and packet coordinates. Assume presentations for all keys and a single permutation of the catalog that exchanges the two special linear arguments of the characters and preserves good type at every key. Assume that the embedding of Weil names into the irreducible Weil classes is surjective.
+
+`StarFieldModels.temperedLabels` uses the exchanged block. Its length is the Arthur dimension of that block. Its name is read from the Weil restriction of the first factor, using the inverse of the given embedding for irreducible restrictions. The table uses the distinguished name as a default for other restrictions. Only labels at tempered keys are asserted to realize the required characters.
+
+The conclusion gives the block trace catalog and linear independence of the block characters at every key. Compatible Weil coordinates exist at each key. At every tempered key and for every such coordinate system, the labels give positive lengths and irreducible Weil representations whose characters, multiplied by the corresponding special linear characters, recover the original block characters. There is also an `InitialSegmentLabels` assignment using the same embedding, correct on every ordinary Weil representation and taking the marked representation to the distinguished name.

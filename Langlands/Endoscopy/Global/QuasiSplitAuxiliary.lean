@@ -1,0 +1,221 @@
+import Langlands.Endoscopy.Global.Auxiliary
+
+/-! # Quasi-split auxiliary central extensions and L-embeddings of realized endoscopic data -/
+
+noncomputable section
+
+open CategoryTheory AlgebraicGeometry
+open scoped CategoryTheory.MonObj ValuativeRel
+open Langlands.Global Langlands.GroupScheme Langlands.GroupScheme.AlgebraicFundamentalGroup
+open Langlands.Stabilization.Geometric Langlands.Stabilization.Elliptic
+open Langlands.Endoscopy.Data Langlands.Endoscopy.Generic Langlands.Endoscopy.Parameter
+
+set_option autoImplicit false
+
+namespace Langlands.Endoscopy.Global
+
+variable {F : Type} [Field F] [NumberField F]
+
+namespace Realization
+
+variable {S : Setting F} {D : S.Datum} (R : Realization D)
+
+/-- Auxiliary data for a realization `R` of an endoscopic datum by `G'` (Arthur, *A stable
+trace formula I*, §4, p. 58): a central extension `G̃' → G'` by an induced torus `C̃'` with
+simply connected derived group, an L-embedding `ξ̃' : 𝒢' → ᴸG̃'`, and a character `λ̃'` of
+`C̃'(𝔸)/C̃'(F)`.
+
+* `base` is `G'` as a global K-group with one component, identified with the realizing group
+  by `baseIso`; `H` is `G̃'` and `extension` is the extension, whose kernel
+  `extension.globalKernel` is the induced torus `C̃'` with its local models.
+* `simplyConnected`: the derived group of `G̃'` is simply connected; `quasiSplit`: `G̃'` is
+  quasi-split, as is `G'`.
+* `galoisL` is the Galois form of the L-group of `G̃'`, with dual models of the components.
+* `embedding` is `ξ̃'`, defined on `𝒢'` with values in the Weil form of `ᴸG̃'`: a continuous
+  injective homomorphism over `W`. On `Ĝ'` it is the embedding `Ĝ' → Ĝ̃'` dual to the
+  projection: for some maximal tori `T̃' ⊂ G̃'`, `T' ⊂ G'` and a map `f : T̃' → T'` of tori
+  compatible with the projection, `ξ̃'` sends the dual torus embedding of `T'` to that of
+  `T̃'` composed with the dual of `f`.
+* `kernelCharacter` is `λ̃'`. -/
+structure QuasiSplitAuxiliary where
+  base : GlobalKGroup F
+  baseIndex : Subsingleton base.Index
+  baseIso : ∀ k, (base.component k).G ≅ R.group.G
+  H : GlobalKGroup F
+  extension : GlobalCentralExtension H base
+  simplyConnected : ∀ i, IsIso (H.component i).π
+  quasiSplit : ∀ i, IsQuasiSplit (H.component i).G
+  galoisL : MatrixLGroup (Field.absoluteGaloisGroup F)
+  dualModel : ∀ i, DualModel F (H.component i).G galoisL
+  embedding : D.datum.group →* ComplexGL galoisL.n × S.W
+  continuous : Continuous embedding
+  lies_over : ∀ x, (embedding x).2 = x.1.2
+  mem : ∀ x, ((embedding x).1, S.projection (embedding x).2) ∈ galoisL.group
+  injective : Function.Injective embedding
+  dual : ∃ (i : H.Index) (a : Choice F (H.component i).G) (b : Choice F R.group.G)
+    (f : a.torus ⟶ b.torus),
+    CommGroupScheme.groupHom f ≫ b.inclusion =
+      a.inclusion ≫ extension.map i ≫ (baseIso (extension.index i)).hom ∧
+    ∀ (z : TorusDualPoints b) (hz : (R.dualModel.embed b z, (1 : S.W)) ∈ D.datum.group),
+      (embedding ⟨(R.dualModel.embed b z, 1), hz⟩).1 = (dualModel i).embed a
+        (dualPullback a b ((CommGroupScheme.baseChange
+          (algebraBaseMap F (AlgebraicClosure F))).map f) z)
+  kernelCharacter : extension.globalKernel.Character
+
+namespace QuasiSplitAuxiliary
+
+variable {R} (A : R.QuasiSplitAuxiliary)
+
+/-- The projection `G̃' → G'` on a component. -/
+def projection (i : A.H.Index) : (A.H.component i).G ⟶ R.group.G :=
+  A.extension.map i ≫ (A.baseIso (A.extension.index i)).hom
+
+/-- Each component of the base is quasi-split, being isomorphic to the quasi-split `G'`. -/
+theorem quasiSplit_base (k : A.base.Index) : IsQuasiSplit (A.base.component k).G :=
+  IsQuasiSplit.of_iso (A.baseIso k) R.quasiSplit
+
+/-- `G̃'` has one component. -/
+theorem subsingleton_index : Subsingleton A.H.Index :=
+  ⟨fun _ _ => A.extension.bijective.1 (@Subsingleton.elim _ A.baseIndex _ _)⟩
+
+/-- The component index of `G̃'`. -/
+def index : A.H.Index := Classical.choice A.H.nonempty
+
+/-- The group `G̃'`. -/
+abbrev group : Component F := A.H.component A.index
+
+/-- The index of the local component of `G̃'` at `v`. -/
+def localIndex (v : Place F) : (A.H.localGroup v).Index := (A.H.localization v).index A.index
+
+/-- The local group `G̃'_v`, the unique component of the local K-group of `G̃'` at `v`. -/
+def localTarget (v : Place F) : Component (AtPlace F v) :=
+  (A.H.localGroup v).component (A.localIndex v)
+
+theorem localIndex_eq (v : Place F) (j : (A.H.localGroup v).Index) : j = A.localIndex v :=
+  @Subsingleton.elim _ (@subsingleton_localIndex F _ _ A.H A.subsingleton_index v) _ _
+
+/-- The identification of `G̃'_v` with the base change of `G̃'`. -/
+def localIso (v : Place F) :
+    (GroupScheme.baseChange (algebraBaseMap F (AtPlace F v))).obj A.group.G ≅
+      (A.localTarget v).G :=
+  ((A.H.localization v).component A.index).iso
+
+/-- The projection `G̃'_v → G'_v` of group schemes over `F_v`. -/
+def localProjection (v : Place F) : (A.localTarget v).G ⟶ R.localGroup v :=
+  (A.localIso v).inv ≫
+    (GroupScheme.baseChange (algebraBaseMap F (AtPlace F v))).map (A.projection A.index)
+
+/-- The projection `G̃'(F_v) → G'(F_v)` on points. -/
+def localProjectionPoints (v : Place F) :
+    (A.localTarget v).points →* rationalPoints (R.localGroup v) :=
+  rationalPoints.map (A.localProjection v)
+
+/-- A point of `G̃'(F_v)` is a strongly `G`-regular image of a point `y` of the local component
+`G_{v,j}(F_v)` when its projection to `G'(F_v)` is. -/
+def IsImage (v : Place F) (y' : (A.localTarget v).points) (j : (S.G.localGroup v).Index)
+    (y : (S.localComponent v j).points) : Prop :=
+  R.IsImage v (A.localProjectionPoints v y') j y
+
+/-- The auxiliary data are unramified at the finite place `v`:
+* the local groups `G̃'_v` and `C̃'_v` are unramified;
+* the chosen compact open subgroup `K̃'_v` of `G̃'(F_v)` is hyperspecial: it is the group of
+  integral points of a reductive integral model of `G̃'_v`;
+* the projection maps `K̃'_v` onto the chosen compact open subgroup `K'_v` of `G'(F_v)`;
+* every inertia element `w` at `v` has a lift in `𝒢'` over the localization of `w` whose image
+  under `ξ̃'` acts trivially on `Ĝ̃'`. -/
+def IsUnramifiedAt (v : FinitePlace F) : Prop :=
+  IsUnramifiedGroup v (A.localTarget (.inr v)).G ∧
+  IsUnramifiedGroup v (A.extension.globalKernel.localTorus (.inr v)).Z.toGrp ∧
+  (letI := FiniteCompletion.valuativeRel v
+    ∃ M : IntegralModel 𝒪[FiniteCompletion F v] (FiniteCompletion F v)
+        (A.localTarget (.inr v)).G,
+      IsReductive M.group ∧ M.integralPoints = A.H.integral v (A.localIndex (.inr v))) ∧
+  (A.H.integral v (A.localIndex (.inr v))).map
+      (rationalPoints.map ((A.extension.localExtension (.inr v)).map (A.localIndex (.inr v)))) =
+    A.base.integral v ((A.extension.localExtension (.inr v)).index (A.localIndex (.inr v))) ∧
+  ∀ w ∈ S.weilInertia v, ∃ x : D.datum.group, x.1.2 = S.localization (.inr v) w ∧
+    ∀ y ∈ A.galoisL.dual, (A.embedding x).1 * y * (A.embedding x).1⁻¹ = y
+
+/-- The auxiliary data are unramified at every finite place outside `V`. -/
+def IsUnramifiedOutside (V : Finset (Place F)) : Prop :=
+  ∀ v : FinitePlace F, (Sum.inr v : Place F) ∉ V → A.IsUnramifiedAt v
+
+theorem IsUnramifiedOutside.mono {V V' : Finset (Place F)} (h : A.IsUnramifiedOutside V)
+    (hV : V ⊆ V') : A.IsUnramifiedOutside V' :=
+  fun v hv => h v (fun hvV => hv (hV hvV))
+
+/-- The adelic points of the kernel `C̃'`. -/
+abbrev KernelPoints := AdelicGroupPoints F A.extension.globalKernel.Z.toGrp
+
+variable (Z : GlobalCentralTorus S.G)
+
+/-- The inverse image `Z̃'` of a central induced torus `Z` of `G` in `G̃'` (Arthur, *A stable
+trace formula I*, p. 58), with the canonical extension of `λ̃'` to it.
+
+* `embed` is the central embedding of `Z` in `G'`;
+* `torus` is `Z̃'` as a central induced torus of `G̃'` with its local models;
+* `project : Z̃' → Z` and `inject : C̃' → Z̃'` are compatible with the embeddings, and
+  `Z̃'` is the fibre product of `G̃' → G'` and `Z → G'` on each component;
+* `extendedCharacter` is a character of `Z̃'(𝔸)/Z̃'(F)` restricting to `λ̃'` on `C̃'`. -/
+structure Central where
+  embed : Z.Z.toGrp ⟶ R.group.G
+  central : IsCentral embed
+  closed : IsClosedSubgroup embed
+  torus : GlobalCentralTorus A.H
+  project : torus.Z ⟶ Z.Z
+  inject : A.extension.globalKernel.Z ⟶ torus.Z
+  inject_embed : ∀ i,
+    CommGroupScheme.groupHom inject ≫ torus.embed i = A.extension.globalKernel.embed i
+  preimage : ∀ i, IsPullback (torus.embed i) (CommGroupScheme.groupHom project)
+    (A.projection i) embed
+  extendedCharacter : torus.Character
+  restricts : ∀ c : A.KernelPoints,
+    extendedCharacter.character (affinePointsTarget A.extension.globalKernel.Z.toGrp
+      (CommGroupScheme.groupHom inject) (CommAlgCat.of F (Adeles F)) c) =
+      A.kernelCharacter.character c
+
+variable {A Z}
+
+namespace Central
+
+variable (C : A.Central Z)
+
+/-- The points of the local model of `Z̃'` at `v` are central in `G̃'(F_v)`. -/
+theorem localPoints_mem_center (v : Place F) (z : C.torus.LocalPoints v) :
+    rationalPoints.map ((C.torus.localTorus v).embed (A.localIndex v)) z ∈
+      Subgroup.center (A.localTarget v).points :=
+  ((C.torus.localTorus v).central (A.localIndex v)).map_mem_center z
+
+/-- `ζ̃'` is the product of the extension of `λ̃'` with the pullback of `ζ` along `Z̃' → Z`. -/
+def IsTargetCharacter (ζ : Z.Character) (ζ' : C.torus.Character) : Prop :=
+  ∀ z, ζ'.character z = C.extendedCharacter.character z *
+    ζ.character (affinePointsTarget C.torus.Z.toGrp (CommGroupScheme.groupHom C.project)
+      (CommAlgCat.of F (Adeles F)) z)
+
+/-- The target character is unique. -/
+theorem IsTargetCharacter.unique {ζ : Z.Character} {ζ₁ ζ₂ : C.torus.Character}
+    (h₁ : C.IsTargetCharacter ζ ζ₁) (h₂ : C.IsTargetCharacter ζ ζ₂) : ζ₁ = ζ₂ := by
+  obtain ⟨χ₁, p₁⟩ := ζ₁
+  obtain ⟨χ₂, p₂⟩ := ζ₂
+  have : χ₁ = χ₂ := ContinuousMonoidHom.ext fun z => (h₁ z).trans (h₂ z).symm
+  subst this
+  rfl
+
+/-- The local components of the target character: on `Z̃'_v`, `ζ̃'_v` is the restriction of
+`ζ̃'` (`GlobalCentralTorus.Character.localCharacter`). -/
+theorem IsTargetCharacter.localCharacter {ζ : Z.Character} {ζ' : C.torus.Character}
+    (h : C.IsTargetCharacter ζ ζ') (v : Place F) (z : C.torus.LocalPoints v) :
+    letI : IsAffine C.torus.Z.toGrp.X.left := C.torus.induced.isAffine
+    ζ'.localCharacter v z = C.extendedCharacter.localCharacter v z *
+      ζ.character (affinePointsTarget C.torus.Z.toGrp (CommGroupScheme.groupHom C.project)
+        (CommAlgCat.of F (Adeles F)) (AdelicGroupPoints.ofPlaceContinuous F C.torus.Z.toGrp v
+          (C.torus.toPlacePoints v z))) :=
+  h _
+
+end Central
+
+end QuasiSplitAuxiliary
+
+end Realization
+
+end Langlands.Endoscopy.Global
