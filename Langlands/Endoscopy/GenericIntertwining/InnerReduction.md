@@ -1,0 +1,7 @@
+# Reduction from the full inner radical integral
+
+In the induction by stages of AGIKMS v3, §§2.1–2.3, fix a representative in a compact subgroup of the common outer Levi and the subgroup identification `Refinement.FullRadical`. Let η be the chosen measure on the complementary subgroup. The target radical is assumed to be a limit of compact subgroups. The ambient group is second countable, locally compact and nonarchimedean, with its Borel measurable structure.
+
+`InnerIntegral` requires the smooth weak integral of each inner section at the identity over the full target radical of the inner parabolic, with the measure transported from η. Its value is the given inner operator evaluated at the identity. `realizes_induce_iff` first uses the normalized slice comparison `hasWeylIntegral_induce_iff`. Compactness of the representative makes the outer half modulus one. Changing variables by `FullRadical.integral_iff` now proves equivalence with the ambient integral formula at **all** points for the induced operator, using the quotient measure from η.
+
+For a closed inducing Levi, `reduces` uses that equivalence to supply the ambient formula in the singleton case of `WeylReduction`. It requires the two outer Jacquet formulas on one common cell and the inner coefficient identity. It gives `Lift.Segment.Reduces [C]` for the induced operator. The inner coefficient and the outer formulas are separate inputs.

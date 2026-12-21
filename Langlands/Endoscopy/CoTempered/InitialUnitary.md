@@ -21,6 +21,9 @@ p. 398, `atobe-minguez-explicit-zelevinsky-aubert-2023-pdf`, file
 The latter argument treats split odd special orthogonal and symplectic groups.
 The implications here use the indicated laws as hypotheses.
 
+* `InitialRankOne.atMember` gives the splitting and the alternating identity
+  together for a specified constituent of induction from a discrete member
+  lacking the class. This is the form used when removing the last pair.
 * `InitialZero.of_unitaryLine` obtains the residual member and the coefficient
   $m>0$ of the divided power from `UnitaryLine.selfDual`. For
   $k=\lfloor\mathrm{mult}(b,1)/2\rfloor$ it uses $n=k!m>0$ in

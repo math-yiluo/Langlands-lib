@@ -22,6 +22,14 @@ def InitialIsolatedSplit {W U : Type*} (S : DerivativeSystem W) (j : S.Rep ↪ U
 variable {W : Type w} {U : Type u} {S : DerivativeSystem.{w,v} W} {j : S.Rep ↪ U}
     {b : W} {F I : Module.End ℕ (U →₀ ℕ)} {a : Equiv.Perm U}
 
+/-- The two rank-one identities over a specified constituent of the induction. -/
+theorem InitialRankOne.atMember (R : InitialRankOne S j a b F I) {t σ : S.Rep}
+    (ht : InitialDiscrete S t) (hb : ∀ d, (b,d) ∉ S.param t)
+    (hi : single (j σ) 1 ≤ I (single (j t) 1)) :
+    InitialIsolatedSplit S j b F I t ∧
+      single (j σ) 1 + single (a (j σ)) 1 = I (F (single (j σ) 1)) :=
+  ⟨R.split t ht hb,R.alternating t ht hb σ hi⟩
+
 /-- For the reduction it suffices to retain the positive ordinary coefficient. -/
 theorem InitialZero.of_unitaryLine
     (L : UnitaryLine S j F I (Multiset.replicate 2 (b,1)) 2) : InitialZero S j F b := by

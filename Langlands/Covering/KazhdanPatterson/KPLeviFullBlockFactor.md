@@ -1,0 +1,7 @@
+# A covered block and its centralizer generate the adelic Levi
+
+Let $i$ be a block of rank $m$ and assume $\gcd(n,m(1+2c)-1)=1$. Then `fullBlockFactor` proves that every element of the covered adelic Levi is a product of an element centralizing the entire covered block $i$ and an element of that block.
+
+For $x$ in another covered block $j$, `blockCommutatorLift` chooses a lift $z$ in block $i$ of the scalar idele obtained by raising the determinant of the projection of $x$ to `blockCommutatorExponent n m c`. Surjectivity of `coveredBlockProjection` provides this lift. Against any $y$ in block $i$, the commutators of $x$ and $z$ agree. Indeed, lift the three elements to the restricted product. Evaluation at each place preserves determinants, scalar matrices and individual block embeddings, so `place_block_correction` gives equality there. Passing through the cover map gives equality in the adelic group. Hence $z^{-1}x$ commutes with $y$, as proved by `commute_blockCommutatorLift`.
+
+Since $z^{-1}x$ commutes in particular with $z$, the element $x$ lies in the image of the product homomorphism from the centralizer times block $i$. That image therefore contains every individual block. As in `surjective_enlargedPowerProduct`, choose block lifts of the Levi coordinates and take their ordered product. This matches the original element up to a central coefficient, which already belongs to block $i$. The product homomorphism is thus surjective.

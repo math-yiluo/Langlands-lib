@@ -1,0 +1,7 @@
+# The support filtration and proper source intersections
+
+AGIKMS §4.3, pp. 84–86 uses the geometric filtration on the Jacquet module of an induced representation and then induces back to the ambient group. `SupportOrder` specifies an open initial ordering of the parabolic double cosets, with the minimal permutation indexing each cell. `exists_order` uses the finite orbit ordering, parabolic Bruhat bijection and minimal representative results in the Library for $\mathrm{GL}_n$ over a $p$-adic field, $n>0$. The order can be chosen separately for each pair of standard block shapes.
+
+`jacquet` is the object filtration obtained from `parabolicJacquetSupportFiltration` at the inducing representation. If the actual intersection contains the entire source Levi, it contains its permutation matrices. The permutation membership criterion then gives `whole` on the Weyl groups. Thus if `whole` fails the standard source refinement has proper parabolic, and the quasicuspidality hypothesis kills the corresponding geometric piece. `jacquet_vanish` applies the graded isomorphism for this support filtration to deduce vanishing of the actual quotient.
+
+`inducedSteps` filters the normalized induced object by requiring every function value to belong to the corresponding Levi subspace. A zero quotient makes two consecutive subspaces coincide, so the two pointwise conditions coincide as well. This proves `induced_vanish` for the filtration after induction. The result makes no assertion about regularity or twisting on the surviving quotients.
