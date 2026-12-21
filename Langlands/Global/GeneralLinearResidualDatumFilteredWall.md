@@ -1,0 +1,11 @@
+# One matched wall suffices for Speh shape
+
+`HasDatumPacketEvaluation.speh_of_at_most_one_pair` proves Speh shape when $b>1$ and at most one pair $j<h$ has equal source labels and $s_j-s_h=1$. No ordering of the real parts of $s$ is assumed.
+
+`filteredBlocks` multiplies every block coefficient by `wallMultiplier J t`. This is the spectral action of finitely many height differences. Each factor is bounded on strips of bounded real parts by the triangle inequality and the norm formula for the complex exponential. Thus multiplying both the coefficients and the cleared numerators preserves `IsDominantNumerator`.
+
+Choose $J$ to consist of all dominant pairs except $(j,h)$. On any crossed wall belonging to $J$ the multiplier vanishes and so does its `dominantEntry`. On the retained wall `wallMultiplier_factor` factors out exactly `dominantCofactor`. The cofactor has nonzero values on the crossing plane by `IsDominantWall.cofactor_bound`. The residue coefficients on that plane therefore agree with the product of the bounded holomorphic factor and the original cleared numerators. This product satisfies `HasRegularPlaneSegment` on the segment to any other ordered plane in the same joined chart. The real slots along the segment are ordered convex combinations with uniformly bounded absolute values.
+
+If $j$ has a predecessor or $h$ a successor, choose that interior end with its sign. `realSlots_zero_of_wall` identifies the offsets and `IsInteriorWallEnd.profile` supplies the new plane. The contour identity `HasRegularPlaneSegment.entry_eq` and `groupedEntry_wallBound` put the retained contribution in `gramWallBound`. The zero plane satisfies the same bounds. Summing the jumps by `HasDominantBounds.path` proves `IsDominantNumerator.filtered_path_bound` for the entire multiplied integral.
+
+Finally, a non-Speh evaluation would have an interior resonance by `interior_resonance`. If that is the only matched pair, all factors in the product may be chosen nonzero at $s$. On the initial plane the gaps exceed two, so `multiplier_segment` supplies polynomial bounds for every partial product there. `exists_gram_of_wallMultiplier` then gives a Gram kernel in `gramWallBound` with the same exponential evaluation. The strict inequality in `strict_of_gramWallBound` contradicts `sole_pair_endpoint`.
