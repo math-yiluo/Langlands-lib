@@ -1,0 +1,7 @@
+# Smooth radial transfer of a spherical function
+
+For a positive integer $n$, `smooth_radialTransfer` shows that `radialTransfer n` takes smooth complex-valued functions on the invertible two-by-two matrices, invariant under both left and right unitary multiplication, to smooth functions. All derivatives here are over the reals. The assertion applies over either archimedean field and requires no support condition.
+
+The construction uses the radial profile from `KPArchRadialTransfer`. Write $r$ for the excess of `project g`, $t=\mathrm{gapInv}(r)$ and $b=\mathrm{rootGapFactor}(n,r)$. The new representative `radialRoot` dilates `gramLift b g` by the logarithmic scale $\log(\mathrm{radius}(g))/n$. Its determinant-one part has excess $b^2r=\mathrm{gap}(t/n)$ by `excess_gramLift` and `rootGapFactor_sq`. Thus `eq_profile` evaluates the spherical function on this representative exactly as on `radialRep` with multiplier $1/n$.
+
+The logarithmic radius is smooth because the determinant never vanishes. `smooth_gramLift` and `contDiffOn_rootGapFactor` give smoothness of the determinant-one part, and multiplication by the positive central scale preserves smoothness. This proves `smooth_comp_radialRep` for the test evaluated on the radial representative. For the weight, `contDiffOn_powerJac_root` gives smooth dependence on nonnegative excess, and positivity of the Jacobian permits inversion. Multiplication by this weight proves the claim, including at the compact orbit.

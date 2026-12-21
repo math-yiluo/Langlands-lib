@@ -1,0 +1,7 @@
+# Assembling the tensors for an odd power comparison
+
+`ProductAssembly` specifies an ordinary tensor and a covering tensor for each allowed tuple of finite tests and each odd index. On the finite set their values are the selected local functions with given scales. At infinity the ordinary factors multiply to the prescribed smooth compact kernel and the covering factors agree with a prescribed family. The tensors satisfy the factor, matching and auxiliary conditions used for isolation.
+
+`productAssembly` applies `uniformAssembly` to the range of an injection from the two booleans. The two distinct places have fixed integral pairs. The hypotheses include a restricted tensor realization, triviality on the positive split factor, the cuspidal central character, the outside centre condition, and outside fixed vectors and tameness. The conclusion chooses positive finite scales and positive complex-place rescalings before varying the radial parameters, distinguished index and finite tests.
+
+At index $2j+1$ use `uniformAssembly` with parameter $2j$. The regular matching condition supplies regular power support and regular projected support. `HasArchPowerFactors.linearTensor` identifies the ordinary product at infinity. Applying `archScale` leaves the finite covering factors unchanged and gives exactly `radialCoverFamily` on the infinite places. The comparison of the two resulting spectral weights is separate.

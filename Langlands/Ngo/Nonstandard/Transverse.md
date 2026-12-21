@@ -1,0 +1,13 @@
+# Graded lisse comparison from torsors at finite points
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§8.8.3–5, compares the stable graded local systems on the transverse locus using the action of a Picard group, point counting and Chebotarev. This module gives a criterion for graded lisse sheaves using finite type scheme actions over the residue fields.
+
+Fix a finite ground field and a prime different from its characteristic. `TransverseAt` asks at a finite point for two realizations `TorsorStalk` over its residue field and a finite surjective homomorphism from the first neutral group to the second. In each realization a commutative group scheme acts simply transitively on geometric points of a smooth proper scheme of fixed dimension. Both schemes are of finite type. The theorem `hasCompactWeights_of_smooth_proper` gives purity in each cohomological degree. An identification of each lisse stalk at the chosen lift with the corresponding translation invariants takes geometric Frobenius of the point to the stable operator.
+
+`TorsorStalk.trace_eq` transports the traces by the two linear equivalences. The torsor calculation for all positive powers and degree separation by purity, combined in `stableCharpoly_eq_of_smooth_proper`, give equality of the characteristic polynomials degree by degree. Applying `stable_trace_pow_eq` at exponent one proves equality of the two lisse traces in each degree.
+
+`common_lisseModel_of_transverse` assumes connectedness, monodromy equivalence and density of the finite point Frobenius classes at a fixed geometric base point. It applies `common_lisseModel_iff_pointTrace` in each degree and chooses a single family of common semisimple lisse models. `regular_common_lisseModel_of_transverse` supplies the monodromy equivalence for a connected regular Noetherian scheme. The comparison assumes the stated density and geometric realizations. It does not construct a Hitchin fibration or prove a support theorem.
+
+There is also a version with an arithmetic hypothesis on finite étale Galois covers. `TorsorStalk.powerTrace_eq` transports every power using the ring isomorphism given by conjugation and applies degreewise equality of traces of powers. Thus `transverse_common_model_of_twistedPoints` can use `common_lisseModel_iff_powerTrace` with zero cutoffs. In this version the existence of twisted points on the covers suffices, with no density hypothesis on the first powers alone.
+
+For a smooth connected base of finite type over the ground field, `smooth_common_lisseModel_of_transverse` uses `smoothMonodromy_equivalence` and `twistedPointCondition_of_smooth` in the all-extensions argument. In this case the geometric realizations at the finite points suffice for the common graded lisse model.
