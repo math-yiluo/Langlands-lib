@@ -1,0 +1,9 @@
+# Auxiliary isolation with changes of the lifted level
+
+Fix the selected finite places $S_0$. `AuxiliaryTail` requires the ordinary central character to be trivial on the integral centre at every finite place outside $S_0$. It requires matching of the averaged factors on $S_0$ and at infinity. There must be a finite set of places containing $S_0$ with local tests on this set and `TameOutside` beyond it. In particular the exceptional set for the covering character may be larger than $S_0$.
+
+This condition combines the finite exceptional set of `MatchingWithTail` with the matching used by `auxiliaryWordOperators`. The auxiliary support and regularity conditions enter separately.
+
+* `AuxiliaryTail.words` enlarges the exceptional set by the places of an ordered word. Away from the word both factors are unchanged. On the word one gets local tests from `wordFactors_continuous`. This lemma also supplies matching at every finite place outside $S_0$, including the places of the original exceptional set, assuming the local word matching and continuity hypotheses.
+* `RealizesTensor.auxiliaryWords` applies this result to the corrected units. Continuity follows from the adelic character and the corrected coordinate homeomorphisms. `correctedSphericalPair` and `correctedWordMatch` give the local identities under spherical transfer in rank at least two.
+* `RealizesTensor.isolateAuxiliary` assumes in addition `AuxiliaryConditions`, the cutoffs and compatible measures, and an orthogonal decomposition of the discrete spectrum. It applies `auxiliaryWordOperators` to compare traces at all words. The ordinary unit fixes the image on the ordinary side and `CorrectedPlaces.fixed` gives the covering fixed image in the changed coordinates. `CorrectedPlaces.wordIsolation` now gives the sum of covering compression traces above one ordinary class in its central Satake fibre, equal to the ordinary class weight.

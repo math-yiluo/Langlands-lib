@@ -1,0 +1,9 @@
+# The stable partition of the rational sum
+
+In Kottwitz, *Stable trace formula: elliptic singular terms* (1986), §9.3, p. 392, an inner twisting $\psi:G_0\to G$ from a quasi-split form is fixed. In (9.6.1) on p. 394 the rational sum is grouped by the stable classes in $G_0(F)$. `RegularInnerFormStatement` gives the geometric facts for this step in the strongly regular elliptic part. It also applies to the central classes of a torus, which §9.5, p. 393, omits from the starred sum.
+
+`RegularSetting` has $J=G_0$, the twisting `e`, and a choice `a` for $G$ including a maximal torus and the derived subgroup. It requires $G$ connected reductive with simply connected derived subgroup. Existence of this setting with any such choice is part of the statement. For both groups the derived subgroup remains simply connected under any choice, and `groupTau`, the relative factor $\tau_1$ computed at that choice using the dual centre, has the same value.
+
+The map $z\mapsto[\psi(\gamma_0)]$ to geometric classes is injective, with $\gamma_0$ the representative for $z$. Every rational strongly regular elliptic representative in $G$ belongs to one of these geometric classes. In the other direction, every rational section in such an image class admits a strongly regular elliptic presentation in $G$. The assertion allows classes with no rational lift in $G$.
+
+For such a presentation, `Transports` requires an $F$-isomorphism of tori taking the reference element to the given element, induced on geometric points by $\operatorname{Int}(g)\circ\psi$ for $g\in G(\bar F)$. The inner twist of the connected centralizer in the argument following (9.6.1) is an isomorphism here because the centralizer is a torus. Finally, `datum` uses the same section and twisting for the obstruction of §§6.2–6.5, pp. 381–383. The statement requires that these data satisfy `IsRegularElliptic`, including liftability of the discrepancy to the derived group.

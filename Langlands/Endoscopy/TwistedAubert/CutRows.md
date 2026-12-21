@@ -1,0 +1,7 @@
+# Reflected rows of a standard Levi
+
+For a reflection-stable cut set \(s\), `ColumnOrbits.fixedStandard` identifies the fixed whole-column Weyl representatives for the Levi of `shape s` with `P.AtCut s`. The source data are a system of paired and fixed columns and a permutation acting on the source coordinates as prescribed on blocks. On the target coordinates the permutation is the long element. This specializes the fixed-cell description in `RowCuts` to the standard Levi subgroups used in AGIKMS §4.3, pp. 86–87.
+
+Each cut following block \(j\), with indexing from zero, has coordinate one less than the offset of block \(j+1\). The reverse block shape has complementary offsets. Thus reversing the shape reflects its cuts, and injectivity of the cut parametrization makes the shape symmetric for stable \(s\). Coordinate reversal then induces block reversal and corresponding blocks have equal sizes.
+
+`RowOrbits.standard` labels the rows of a symmetric shape of length \(t\) by their distance from the nearer end and a Boolean side. A middle row has label `none`. Decoding the position proves injectivity and reversing the position flips the side. The first \(\lfloor t/2\rfloor\) interior boundaries enumerate all cuts weakly to the left of their reflections, by strict monotonicity of the cut coordinates. Summing the corresponding row masses through an index is a sum over the initial interval of block positions, hence the block offset there. This proves `RowOrbits.standard_fits` and allows application of `ColumnOrbits.fixedAtCut`.

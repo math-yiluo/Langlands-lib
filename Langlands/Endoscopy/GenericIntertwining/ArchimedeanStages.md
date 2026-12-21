@@ -1,6 +1,6 @@
 # The local coefficient under smooth induction in stages
 
-AGIKMS v3 §2.1 reduces a coefficient for a step in a Levi subgroup to the inner coefficient by passing through the outer Jacquet integral. Here the operators use the convention of §1.7 on inverted sections and the smooth realization of `ParabolicPair.levelSection`. Write $P$ for the outer pair and $Q,S$ for the two pairs in $M_P$.
+AGIKMS v3 §2.3, p. 42, identifies the coefficient for a step in a Levi subgroup with the inner coefficient. This module derives the comparison from the outer Jacquet integral. Here the operators use the convention of §1.7 on inverted sections and the smooth realization of `ParabolicPair.levelSection`. Write $P$ for the outer pair and $Q,S$ for the two pairs in $M_P$.
 
 The source level at $g$ takes $F$ to $m\mapsto F(gm)$. `WeylLift.targetLevel` does the same on the ambient output. It uses `ambient_parameter` to pass to the split exponent obtained by first transporting the inner parameter. `kernel_quotientEquiv` evaluates both kernels at each inner representative $y$. Both give $F(gmy^{-1}w)$. Under the explicit measure-preserving hypothesis on `quotientEquiv` and realization of both absolute integrals, changing variables therefore gives
 

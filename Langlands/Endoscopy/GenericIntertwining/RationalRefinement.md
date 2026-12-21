@@ -1,0 +1,9 @@
+# Restriction of the compact model in normalized induction by stages
+
+This is the group and compact model part of the reduction in AGIKMS v3, §§2.1–2.3, with the flat realization of §1.2. Work over a nonarchimedean local field with a connected reductive group. For compatible nested dynamic cocharacters χ and ψ write their parabolics as P and Q, and the Levi and radical of Q as L and U.
+
+* `outer` uses the continuous Levi projection and closed subgroups of rational points. Unimodularity of the radical follows from containment of compact subsets in compact subgroups. `stages` uses the nested dynamic decomposition to build the refinement of Q by P. The inner parabolic is literally P intersected with L. This supplies the input to the normalized induction equivalence `Refinement.expand`.
+* For a compact model with ψ on its chosen torus, `CompactModel.projection_mem` applies the semistandard compact factorization to the Levi and unipotent factors of an element of Q in the compact subgroup K. Then `innerModel` writes an element of L as p k by ambient Iwasawa. Since k belongs to Q, projecting this identity to L gives an inner Iwasawa decomposition. The projection of p still belongs to P because U is contained in P, and the projection of k belongs to K intersected with L.
+* `CompactModel.flat` applies the flat induction theorem to an exponential twist given by a continuous additive height on the Levi. Closedness, continuity of projection, compactness, openness and the product hypothesis are all supplied for this K. The extension agrees with the prescribed section at any chosen parameter.
+
+These constructions give geometric and flat-section inputs for the Jacquet comparison. Convergence of a Jacquet integral and continuation of its scalar values require separate analytic arguments.

@@ -1,6 +1,6 @@
 # Composition of Weyl integrals on smooth sections
 
-AGIKMS v3 §1.7 (pp. 24–25) defines the unnormalized operator on a quotient of the target unipotent radical. The reduction in §2.1 needs multiplication of these operators. This module derives the integral calculation for the smooth induction model of `ArchimedeanModels` in an absolute convergence region.
+AGIKMS v3 §1.7 (pp. 24–25) defines the unnormalized operator on a quotient of the target unipotent radical. The reduction in §2.3 (p. 41) needs multiplication of these operators. This module derives the integral calculation for the smooth induction model of `ArchimedeanModels` in an absolute convergence region.
 
 Write $N_P$ for `radical P`. With $F(g)=f(g^{-1})$, the expression $f(w^{-1}ug^{-1})$ becomes $F(gu^{-1}w)$. Right $N_P$-invariance follows from the section law with identity Levi and zero split parameter. Thus for $u,v\in N_Q$ with $w^{-1}vu^{-1}w\in N_P$ the two values coincide. `WeylLift.kernel` descends this function to $(N_Q\cap wN_Pw^{-1})\backslash N_Q$. `WeylLift.Realizes` requires Bochner integrability and equality with the given smooth operator on every section at every point.
 
