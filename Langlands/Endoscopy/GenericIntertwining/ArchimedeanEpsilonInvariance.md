@@ -1,0 +1,5 @@
+# Presentation independence of the archimedean epsilon multiplier
+
+`ArchimedeanEpsilonInvarianceStatement` compares two finite block presentations of a single continuous finite-dimensional complex representation of the complex or real Weil group. It asserts equality of their epsilon factors at every spectral parameter, using the same additive scale and positive Haar scale in `Langlands.LocalFactor.ArchimedeanPresentation`. Both presentations include invertible intertwiners. The real blocks include inductions of weight zero.
+
+This is an auxiliary assertion for the epsilon cancellation in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, Appendix A.6, Lemma A.6.1, pp. 151–156. The passage from opposite dual weights to arbitrary presentations motivates the assertion. In particular it allows replacing the adapted presentations in `ArchimedeanClassicalStatement` by the original ones at the central point. Existence of presentations and invariance of L-factors are separate questions.

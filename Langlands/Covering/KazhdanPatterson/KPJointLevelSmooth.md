@@ -1,0 +1,7 @@
+# Smooth archimedean kernels at a fixed finite level
+
+`jointArchChart` equips the pure archimedean cover with the atlas pulled back along the covering projection in matrix coordinates. The projection is smooth in this atlas by the lifted chart construction. The Lie group property follows from `kpArchRegularSmooth`.
+
+`HasSmoothLevelBounds` asks that for each compact open subgroup of the finite cover, the level average of every smooth compact archimedean kernel be Hilbert–Schmidt on genuine discrete inputs. For a single factor this estimate follows from the hypotheses of `CoverPeriodModel.HasSquareBound.levelAverage`.
+
+`genuineLevelTraceClass_of_smooth` deduces trace class at every joint level for each smooth compact kernel, assuming `HasSmoothLevelBounds`, a nonempty finite set with tame complement, and local splitting data at its places. The integrated archimedean action is linear on manifold tests. Continuity of the action follows from continuity of the orbits and isometry in the vector argument. The pure archimedean projection followed by the matrix coordinates is surjective, locally a homeomorphism and has finite kernel. Its source has inversion-invariant Haar measure, so `kpArchCorrelationSpan` puts every manifold test in the span of correlations. For each such correlation `integrated_kpManifoldCorrelation` identifies the action with $T^*T$ for a smooth compact factor $T$. The assumed estimate applies to this factor. Induction over the span now gives the hypothesis of `genuineLevelTraceClass_of_averages`.
