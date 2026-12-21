@@ -1,0 +1,11 @@
+# Proof of the degree restrictions for the critical comparison
+
+`Langlands.Endoscopy.Tempered.criticalDegree` proves `CriticalDegreeStatement`. The argument uses the identifications of a standard row, elementary degree arithmetic and the given `Spectrum.Tests`.
+
+For every multiplicity function $m$, expansion of the sum of degrees of the replicated global entries gives $\sum_j m(j)\operatorname{rank}(j)$. Expansion of the table dimension of the replicated catalog blocks gives the same expression by `StandardRow.dim`. Use this equality three times. The full row and `Assembled.degree_eq` give the local degree, the inducing row gives the sum over the original ordered GL blocks, and the residual row gives the degree at the residual key. The places identify the global degree. Generation of the two parts follows by taking the indicated multiplicities in `Assembled.generated`. Membership in any generated sum gives a seed entry by `Assembled.support`, so the degree bound reduces to `LocalData.smaller`.
+
+Choose a repeated constituent. Its residual multiplicity is at most one, hence its GL multiplicity is positive by the splitting equation. Its summand is positive and bounded by the whole inducing sum. The equation for the degree of a Levi now gives strict inequalities for the inducing sum and residual degree. The empty presentation would have the original key as residual, contradicting strict descent. Each GL block dimension is bounded by the inducing sum.
+
+For the chosen representative, `Classification.localFactors` supplies additivity at the two twisted keys and strict descent for nonzero class. Additivity gives the two tests for strict descent by positivity of the complementary degree. The source has positive degree. Use `PacketTable.components` there and on each positive-degree target factor, rewriting the factor parameters by the two `Side.eq` fields and the kinds by `PacketTable.group_eq`.
+
+Finally, the count in `Assembled.mult` of the repeated entry contradicts the nodup condition of ellipticity. Every lift with standard image equal to the seed has generated support and the required total degree. With the finite-center hypothesis, apply `ArchTests.c` to that very lift and use `Spectrum.Tests.mokC` and the series identification for the stronger all-places conclusion.

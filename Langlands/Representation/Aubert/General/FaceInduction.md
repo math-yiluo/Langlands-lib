@@ -1,0 +1,7 @@
+# Evaluating induction in stages on a conjugated face
+
+This is an auxiliary construction for the normalized terms of the Aubert complex in AGIKMS, Appendix B.1–B.2. Let $Q=M\ltimes N$ in $G$ have continuous projection, with $N$ closed and of trivial internal modulus. Fix topological group coordinates $b:B\simeq M$ and write $p=b^{-1}\operatorname{pr}_M$. Suppose $nTn^{-1}=b(R)N$ for $R\le B$. Then $nTn^{-1}$ is contained in $Q$ and is the inverse image of $R$ under $p$. The map `fineProject` takes $t\in T$ to $p(ntn^{-1})\in R$.
+
+For a coefficient representation $\sigma$ of $R$, write $\chi$ for the half modulus of $Q$ in the coordinates $b$. The representation equivalence `flatten` goes from smooth induction from $Q$ of the inflation of smooth induction from $R$ of $\sigma$, twisted on $Q$ by its half modulus, to smooth induction from $T$ of the pullback of $\chi|_R\otimes\sigma$ along `fineProject`. In particular, the inner induction here uses whatever normalization is already in $\sigma$.
+
+The proof first moves the outer half modulus into the inner induction by the character twist equivalence. This uses factorization of the modulus through the projection. The continuous Levi section of $p$ then permits smooth induction in stages. Finally we translate sections to the subgroup $T$ by conjugation. The twist contributes $\chi(1)=1$ upon evaluation, so `flatten_eval` gives the resulting section at $g$ as $f(ng)(1)$.

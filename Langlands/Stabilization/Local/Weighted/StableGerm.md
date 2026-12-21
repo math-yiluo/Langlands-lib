@@ -1,0 +1,9 @@
+# Stable regular evaluations and cutoffs
+
+The definitions isolate the test-space data in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.5.4 (pp. 129–130) and II.2.2 (pp. 261–262), for a quasi-split inner twist over a non-archimedean field. Work in fixed measure coordinates, with `A.Q` the invariant test quotient and `A.eval i` a rational regular orbital evaluation.
+
+* A row `s i` is a finitely supported family of complex coefficients. In the intended application it sums the rational orbital evaluations in the stable regular class of `i` with the chosen orbital measure normalizations. `stableRow A s i` is the resulting linear form. `stableSpan A s V` consists of finite linear combinations of rows with indices in `V`.
+* `stableKernel A s` is the common kernel of those evaluations over **all** indices. It models the kernel of the passage from invariant to stable tests, $I\to SI$. Its annihilator `stableDual A s` consists of the forms that factor through the quotient. Intersecting with `supportedOn A p C` imposes the geometric support condition of I.5.4.
+* `StableCutoffs A s p C` expresses the two uses of the neighborhood construction of I.4.6 in this setting. Every neighborhood of `C` in the parameter space contains a neighborhood `W` such that membership of `p i` in `W` agrees with membership of `p j` for every index `j` occurring in row `i`. For each test there is a test with unchanged regular evaluations over `W` and zero evaluations outside. In I.5.4 one obtains this operation by multiplying a test function by the characteristic function of a clopen neighborhood saturated for stable conjugacy on the regular locus.
+
+The rows and the cutoff property are inputs. The definitions only use their action on invariant tests and do not construct a twisted space or choose measures.

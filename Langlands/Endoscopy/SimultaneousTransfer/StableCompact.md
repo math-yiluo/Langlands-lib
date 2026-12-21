@@ -1,0 +1,7 @@
+# Uniform compactness for the projected orbits
+
+Fix a regular point $p$ upstairs with full centralizer torus $Z$. Choose a geometric point $t$ implementing the twist by inner conjugation. Then $pt$ belongs to $Z$ over the algebraic closure, since twisted conjugation of $p$ followed by multiplication by $t$ is ordinary conjugation of $pt$. For a point $q$ in the slice, $qp^{-1}$ belongs to the same torus, so $qt$ does too.
+
+Over the algebraic closure choose a closed linear embedding of the group downstairs. Diagonalize its restriction along $Z\to J\to H$ by the split torus weight decomposition. Conjugating matrices by this fixed change of basis preserves the closed embedding on points. Composing with extension of rational points and right multiplication by the projection of $t$ gives a closed embedding $A$ of the downstairs rational points into the general linear group. Here `closed_extend` applies since the local field is complete and embeds isometrically for the spectral norm.
+
+For $q$ in the slice, both $A(\pi(q))$ and its inverse are diagonal. The formula for untwisting and naturality of scalar extension identify $A(\pi(q^x))$ with the ordinary matrix conjugate of $A(\pi(q))$ by the image of $\pi(x)$. Thus `MatrixRecovery.compact_conj` applies with the downstairs rational points as parameter space. Taking a compact preimage by $A$ gives `compact_orbit`. In particular the compact condition need only be imposed downstairs, even if the kernel of the projection is noncompact.

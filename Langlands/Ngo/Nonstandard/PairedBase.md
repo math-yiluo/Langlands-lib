@@ -1,0 +1,9 @@
+# The common generically regular Hitchin base
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§1.12.5–6, 4.18 and 8.8.1 identify the characteristic bases of paired groups. This module constructs the identification from the toral data and checks its restriction to the generically regular open. It also applies the [comparison of twisted cameral covers](../Hitchin/PairedTwist.md).
+
+`PairedCoefficients X` records the rational pairing, the characteristic bounds, a common outer torsor over $X$, compatible actions, the two toral twists with their framed comparison, and the scalar dilations. The scalar actions are intertwined by `toralTwistEquivariance`. `pairedUnits` supplies the units for `toralDescent`, including the alternative of two empty root systems. This gives a commuting square for the quotient maps and identifies the regular opens.
+
+For a line bundle $D$ on $X$, `coeffIso` transports the Chevalley isomorphism through the scalar twists. In each line frame its map is the original map of Chevalley schemes. Since framed tests determine the twisted open, `coeffIso_regular` identifies the twisted regular opens. For any parameter, `cameralIso` applies the twisted commuting square to the defining pullbacks. The comparison uses the entire cameral covers and requires no regularity assumption on the parameter.
+
+If both section functors have representing schemes, `baseIso` identifies these schemes and `evaluation_baseIso` identifies their universal sections. When $X$ is smooth over the field, generic regularity is the open image of the regular locus in the family. Formation of this open commutes with pullback. Applying this to `baseIso` and using `coeffIso_regular` gives `baseIso_regular`. Restricting the isomorphism yields `regularIso` over the field, with the stated formulas for the inclusions and the restricted universal parameters. This step does not compare the component groups of the Picard stacks.

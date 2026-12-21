@@ -1,0 +1,9 @@
+# Existence criterion, uniqueness and equisingular vanishing
+
+`WeightedGermLaws` isolates the linear argument for the maximal Levi term in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, II.2.3 and II.2.6. Take a source filter $F$ on distributions, a finite set of target parameters, and the maps $I,P$ of `WeightedGerm`.
+
+* An expansion exists exactly when the two maps agree locally on every locally vanishing test. When this holds, `weightedProjection` gives a representative. The testwise condition handles the difference between a test and its image under a splitting of the local quotient.
+* If the target local test space is finite-dimensional, every expansion gives the same germ `weightedShalika`. Equality here uses one neighborhood for equality of distribution-valued maps. In the finite sum `properLeviTerms`, replacing each lower representative by one with the same germ leaves `weightedShalika` unchanged.
+* For the vanishing step of II.2.3(1), suppose the source center $D$ is finite and $F$ refines `nearClasses` at $D$. Assume the distributional form of the local representation in II.1.7(4), p. 199. For each ambient test $f$ there is a source test $f'$ such that $I(\gamma)(f)=\gamma(f')$ near $D$. Assume also that the proper sum agrees on $F$ with $I\circ g_0$ for a representative of the ordinary germ at $D$. This is what remains in the proper sum when $M\ne G$ and the terms for $M\subsetneq L\subsetneq G$ vanish by induction. Then zero completes the expansion and, for finite-dimensional target local tests, the extracted germ is zero.
+
+These are statements about linear maps on test-space duals. Proving the locality condition for the invariant integrals requires the analytic input cited in II.2.3. The criterion itself does not supply that input or the endoscopic transfer identities of II.2.6.

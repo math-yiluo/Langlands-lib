@@ -1,0 +1,7 @@
+# The Langlands head of a row from its Weil–Deligne blocks
+
+`BlockLabel c₀ D M` means that a decomposition of the geometric parameter $D$ into uncentered special blocks gives $M$ by applying the supercuspidal map $c₀$ to the initial Weil classes. This is the multisegment in `Correspondence.IsAssembledFrom` with the automorphic object left out. Its degree is the rank of $D$.
+
+`assemblyOfFull` compares the assembly of the supercuspidal correspondence with an arbitrary full geometric correspondence using the uniqueness of the latter. For any chosen block decomposition, `BlockLabel.realize` takes a Langlands head of its multisegment and represents that head by an automorphic object. The class of this object satisfies the assembly relation. Uniqueness of the assembled class and classification by Langlands heads then show that the label is independent of the decomposition. The same argument transports the head to any object in the prescribed class.
+
+For the GL rows used in the mixed comparison of AGIKMS, Corollary 4.5.3 and §7.6, `artinWD` first passes from the local L-parameter to the geometric Weil–Deligne class and then takes its dual, as in `GLNormalization.artinMap`. `HasParameter.head` specializes the preceding transport to the given row. It requires a computation of the block label for a parameter satisfying the row's trace identity. No compatibility of the auxiliary isomorphism with the pinned action is needed for this ordinary head calculation.

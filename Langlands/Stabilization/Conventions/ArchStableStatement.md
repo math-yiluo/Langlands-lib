@@ -1,0 +1,11 @@
+# Smooth auxiliary data and stable forms
+
+Arthur, *The endoscopic classification of representations*, §3.2, pp. 131–133, fixes auxiliary data. Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, I.2.4, p. 34, define the stable quotient by imposing vanishing of all strongly regular stable orbital integrals. In I.2.5, p. 38 the rule $g(q)=\widetilde\lambda_{12}(p,q)f(p)$ on paired lifts induces an identification of stable quotients. `ArchStableStatement` gives a comparison in the real and complex test spaces of `Endoscopy.Transfer.Archimedean`. The two extensions are identified downstairs by `ChartIso`. The input on tests is a linear equivalence $e$ with this pointwise rule, as in `ArchAuxiliaryStatement` with the corresponding identification of the bases.
+
+Here $SO$ is the **raw** `stableOrbitalIntegral`, integrated on the full centralizer quotients upstairs. Multiplying each row by a nonzero discriminant factor leaves its kernel unchanged. The comparison assumes that corresponding cosets, represented by conjugators with the same image under the identification downstairs, give a measurable equivalence preserving the quotient measures (`AlignedOrbitMeasures`). Write $w=\widetilde\lambda_{12}$. As in the two invariance laws in `Transition.Aligned`, $w$ is unchanged by paired rational conjugation and by simultaneous geometric conjugation in the fibre product. These are conditions on the measures and the multiplier, independent of the tests.
+
+For a pair $(p,q)$ regular upstairs and downstairs, every rational transversal $R$ for $p$ has a corresponding transversal $L$ for $q$ giving
+$$
+SO_{q,L}(ef)=w(p,q)SO_{p,R}(f)
+$$
+for all $f$. This part uses the integral as defined in Lean and asserts no convergence. For arbitrary fixed families of transversals, assume independence of the target sum from the transversal, density of the paired locus on both sides and continuity of the two families of orbital integrals for each test on the regular locus. Then $e$ identifies the common zero spaces. A linear form $\delta$ vanishes on the first common zero space exactly when $\delta\circ e^{-1}$ vanishes on the second. Thus the contragredient identifies the stable forms in the algebraic duals. The continuity and density conditions specify what is needed here to pass from regularity downstairs to all regular points upstairs.

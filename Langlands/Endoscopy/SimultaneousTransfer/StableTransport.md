@@ -1,0 +1,9 @@
+# Transport between nearby stable classes
+
+`RegularSlice.Same p q` means that the ratio $q p^{-1}$ centralizes $p$ for the twisted action. We work with regular points. The geometric stabilizer at $p$ is commutative, so every element fixing $p$ commutes with the ratio and fixes $q$. The inverse ratio fixes $q$, giving the reverse inclusion. Thus two geometric conjugators give the same image of $p$ exactly when they give the same image of $q$.
+
+In particular, if $p^x$ is rational, comparison of $x$ with each Galois conjugate shows that $q^x$ is rational. The geometric regularity and descent results in `StableRepresentatives` give a regular point there. Its ratio to $p^x$ is the conjugate of the original ratio, hence belongs to the corresponding stabilizer. This proves `transport`.
+
+For each fixed $x$ as above the rational images tend to $p^x$ as $q$ tends to $p$. Indeed extension to the algebraic closure with its spectral norm is a closed embedding on affine points by the coefficient embedding theorem and the comparison of base changed points with coefficient points. Conjugation upstairs is continuous.
+
+`sum_near` applies this observation simultaneously at finitely many rational representatives of the stable class of $p$. It matches each representative $p^x$ to the representative of the rational orbit of $q^x$. Equalities of images under geometric conjugators, including after multiplication on the right by rational elements, transfer in both directions. This proves injectivity. For surjectivity start with any representative $q^z$, descend $p^z$ and use the covering property at $p$ to write it as a rational conjugate of some $p^x$. The same rational conjugation works at $q$. Rational invariance and local constancy on each slice therefore imply equality of the two finite sums.
