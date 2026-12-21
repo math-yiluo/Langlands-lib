@@ -1,0 +1,11 @@
+# The penultimate derivative in the induction on packets
+
+`starPacketB` proves the conditional packet reduction of `StarPacketBStatement` for case (b) of AGIKMS, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), §7.5, pp. 131–132. Let $d=2x+1$ be the bottom length in the chain and $m>1$ its odd multiplicity.
+
+The proof reads the inducing character on the assigned Aubert row via `JacquetSwap.values`. At $d=2$ the formal value at zero is $1$, so the generator value at two is $-1$. At $d>2$ the correction factors at $d$ and $d-2$ coincide by parity and are nonzero. Equal generator values would therefore force a sign whose square is one to equal its negative. In either case the Jacquet criterion gives vanishing at order $m$.
+
+The odd rule, applied with the table's top derivatives and `JacquetTable.Previous`, gives an occurrence of the derivative of order $m-1$ with multiset `residualB`. One copy at $d$ remains. The other $m-1$ copies move to $d-2$, or disappear when $d=2$. The lifting hypothesis applies to this occurrence and multiset.
+
+For the scalar comparison we give the smaller parameter the dimension function of the larger one. Its degree is unchanged by agreement on the support. The proof reads the type test from `starGenerator` at both presentations. In the same-type case it uses each `JacquetMark` with the corresponding packet's function of generator values, checking the pairing law on the assigned row. The neighbor hypotheses still hold since they use only the blocks, derivative chains and marked summands. Identification of the tempered member and its generator gives equality of residual values.
+
+The lift supplies the splittings of `StarChangeB`, with the same summand `Q` removed in both parameter comparisons. These splittings, the marked data and the derivative identity give `JacquetSpectrumB` on the original table. Applying `JacquetSpectrumB.toData` and the assumed `JacquetCaseBStatement` with `SumGammaStatement` gives strict decrease of the inducing dimension and the implication from the smaller scalar equation to the original one. The smaller marked packet witnesses the family alternative of `Smaller` because the change of dimension function leaves its `StarData` unchanged.

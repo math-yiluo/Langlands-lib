@@ -1,0 +1,9 @@
+# Lists of simple constituents
+
+This is an auxiliary length category construction for the passage from trace functions to arithmetic semisimplifications in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.8.8. Repeated simple constituents contribute with multiplicity to the trace.
+
+For an abelian category $C$, `factorSum` takes a finite list of isomorphism classes in `Skeleton C` to a right-associated biproduct of representatives ending in the zero object. The empty list gives zero. `factorSumAppend` gives the isomorphism between the sum for a concatenated list and the biproduct of the two sums, by induction and associativity. `factorSum_perm` handles adjacent transpositions by reassociating and interchanging two summands, then uses the generators of list permutation.
+
+`FactorList P K l` records a [semisimplification](Semisimplification.md) of $K$ by the sum for $l$, with a simple representative satisfying $P$ for every listed class. For a category with length induction, `exists_factorList` applies [induction with conditions on simple subquotients](../../Geometry/Perverse/PureConstituentsProof.md). A simple object gives a singleton list, using its isomorphism with the chosen representative. An extension concatenates the lists and splits the comparison sequence by a binary biproduct. This works with a property $P$ imposed on the simple subquotients of the original object.
+
+If two lists are permutations, `FactorList.common` transports the first semisimplification through the isomorphism of sums to give a [common semisimplification](../Nonstandard/SplitExtension.md). Finally `FactorList.sum_eq` computes any isomorphism-invariant function additive on short exact sequences with values in an abelian group. Its value at $K$ is the sum over the representatives in $l$. Indeed it agrees on the semisimplification, adds on biproducts by the split short exact sequence and vanishes at zero by cancellation.

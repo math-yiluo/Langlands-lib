@@ -1,0 +1,9 @@
+# Passing the standard sign to the packet extension
+
+This is a reduction of the GL normalization in AGIKMS §5.4 to the standard module calculation of Proposition 4.1.3 and Lemma 4.1.4 (pp. 81–82, 84–88). The input to `GLComparison.normalized_of_columns` includes a positive standard degree, a pinned GL involution, an ordered induction of supercuspidals, an embedding of the original row, and a surjection onto the new row. Both maps commute with the prescribed twisted actions. The hypotheses also include the geometric filtration of the inducing model and a labeling of the infinitesimal classes by dual pairs and distinct fixed points.
+
+`GLComplex.Embedding` records the injection and its compatibility with the two actions. Its range is stable in both directions because the operator on the input is invertible. `Embedding.sequence` constructs the quotient operator, verifies its covariance on representatives and takes the signed cut complex of this quotient. This supplies the third term of the exact sequence used in the multiplicity argument.
+
+`Embedding.detects` takes a separate surjection onto the desired irreducible representation. The quotient by its kernel is a smooth model in the same universe as the induction. Pull the target operator back to that quotient, apply `Columns.detects` and carry the nonzero vector and its equation forward by the first isomorphism theorem. This works for a target in any coefficient universe.
+
+For a packet comparison the original row supplies input irreducibility, and the target row supplies quotient irreducibility and the Haar measure. If \(P\) lists one class per dual pair, `Labeling.pairCount_eq` identifies the exponent of the packet sign with \(P\)'s cardinality. The geometric sizes have exactly this many pairs. The detected scalar therefore gives `Normalized` for the actual distribution `Y.cuts` using `GLComparison.normalized`.
