@@ -1,0 +1,5 @@
+# Ratio of the adjusted trace multipliers
+
+`ScaledProductComparison` expresses the product of the ordinary test values as a summable family of products of covering test values, each weighted by a natural multiplicity and the same complex number. The terms and multiplicities are fixed over the allowed test tuples. `ScaledProductComparison.natural` absorbs a natural common factor into the multiplicities.
+
+`ProductCompressions.scaled` computes this common factor from the compression identities and the two families of powers. Write $l,s$ for the ordinary and covering trace weight multipliers and $a,b$ for the corresponding power scales. Assume $l\ne0$. Use `CoverPowers.values` to get power values and multiplicity functions for every genuine summand. Divide the compression identities by $l$ and insert the covering weight formula. The resulting power sums have coefficient $sb/l$. Application of `kpTraceSimplePowers` to the family of all allowed tuples isolates one simple ordinary spectral value and divides that coefficient by $a$. This gives the ratio $sb/(la)$. Its integrality is a separate question.

@@ -1,0 +1,7 @@
+# Transporting the quotient measure to the inner radical
+
+This module gives a measure comparison used in the maximal reduction of AGIKMS v3, §§2.1–2.3. In a pair of refinements of one outer parabolic let the representative lie in the outer Levi. Assume a closed complement in the ambient target radical for the subgroup divided out in the intertwining integral. `Refinement.FullRadical` requires this complement to identify by a continuous group isomorphism with the **entire** target radical inside the Levi, keeping each ambient group element fixed.
+
+The complement parametrizes the ambient quotient. Composing with the quotient comparison of induction in stages and the inverse subgroup identification gives `chart`. Its formula on every element of the inner radical is precisely the canonical quotient map, hence this map is a homeomorphism here. The topology argument uses local compactness and second countability.
+
+`innerMeasure` pushes the original measure along the subgroup identification and `haar` proves preservation of the Haar property. `map_quotient` proves equality of the two pushforwards to the inner quotient by composing the maps. `integral_iff` uses this equality and change of variables for smooth weak integrals, with descent on the quotient supplied by the inverse chart. It gives equivalence of the full convergence and value assertions for any test function and evaluation point. The original measure can have any normalization, and the inner measure inherits it without an additional scalar.

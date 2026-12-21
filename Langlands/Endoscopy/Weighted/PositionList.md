@@ -1,0 +1,9 @@
+# Common finite lists of positions
+
+`PositionList j K S p` records that the double cosets $j(H)p_iK$, indexed by a finite ordinal, are pairwise disjoint and cover $S$. They may contain elements outside $S$. This is the form of the support and disjointness inputs to `PositionLieStatement`.
+
+The elementary double-coset rules `mem_self`, `eq_of_mem` and `disjoint_of_ne` use the group laws to replace a representative by any element of its double coset. They apply even when $j$ has a kernel.
+
+`PositionList.finite_of_closed` uses a continuous action of a sigma-compact topological group on a locally compact Hausdorff space. Suppose $x$ has closed orbit, $j(H)$ is its stabilizer, $U$ is compact, and $K$ is open. Only finitely many double cosets occur among the $g$ with $g^{-1}x\in U$. Indeed `RationalLie.closedOrbitEmbedding` makes the inverse image of $U$ in $j(H)\backslash G$ compact. The images of the open sets $aK$ cover this quotient. In a finite subcover of the inverse image each member corresponds to a single double coset. This supplies a finiteness criterion for position localization, using the orbit of the leading element.
+
+`PositionList.exists_paired` allows any relation on representatives in two groups. Assume its domain meets only finitely many double cosets, and that on related pairs equality of the double cosets in one group is equivalent to equality in the other. If the represented double cosets on each side cover the respective specified sets, the theorem gives two position lists with common finite index and related representatives at each index. The proof enumerates the image of the domain under the first double-coset map and chooses a related pair above each member. The equivalence on coset equality transfers both injectivity and coverage to the second group. The construction also works for the empty relation and empty support sets.

@@ -1,0 +1,9 @@
+# Moving test functions within central orbits of a finite quotient
+
+Let $E$ be a Hausdorff topological group with centre $Z$, let $d:E\to A$ be a locally constant homomorphism to a finite group, and let $\omega$ be a continuous complex character of $Z$. For each $a\in d(Z)$ choose $z_a\in Z$ mapping to $a$. Put $z_a=1$ for other $a$. For a compactly supported locally constant function $f$, write $f_a$ for its restriction to the class $d^{-1}(a)$ extended by zero. The function `kpCentralClassTest` is
+$$f'(x)=\sum_{a\in A}\omega(z_a)f_a(z_a x).$$
+It is again locally constant and compactly supported. The construction is designed for the finite quotient given by the determinant modulo powers on a local cover.
+
+* `average` proves that $f'$ and $f$ have the same central average against $\omega$ on the whole group. For each summand, change the central integration variable $z$ to $z_a z$. The compensating character factor gives the average of $f_a$. Compact support and closedness of the centre give integrability for the finite sums.
+* `supported` shows that for $x\in\ker d$, the value $f'(zx)$ vanishes for $z\in Z$ with $d(z)\ne 1$. Indeed a contributing class would be $a=d(z_a z)\in d(Z)$, forcing $d(z_a)=a$ and hence $d(z)=1$. Thus `average_on_kernel` identifies the average of $f'$ against any character agreeing with $\omega$ on $Z\cap\ker d$ with the original average against $\omega$ at every $x\in\ker d$.
+* `constant_term` takes a closed subgroup $N\subseteq\ker d$ on which every integral of $u\mapsto f(xuy)$ against Haar measure vanishes. The same holds for $f'$. The class of $z_a xuy$ is independent of $u\in N$, so each term is zero or a scalar multiple of an integral covered by the hypothesis. The translated inclusion of $N$ is a closed embedding, ensuring integrability.

@@ -1,0 +1,7 @@
+# Linearity of ordinary periods at a compact cutoff
+
+`ordinaryJointKernel` integrates a continuous compactly supported joint test over the positive scalar coordinate in `kpTraceNormSplit`. The result is a continuous compactly supported test on the determinant-norm-one group. `ordinaryJointKernel_eq` identifies this test with `kpJointLinearTest` applied to the averaged archimedean source `kpJointSplitSource`. The identification uses the formula for adelic evaluation along the scalar section.
+
+`ordinaryJointPeriod_combo` holds with a fixed finite family, word, normalization and compact cutoff. Assume continuity and compact support of each of the two full adelic tests after insertion of this word. Replacing the first archimedean source by its sum with a scalar multiple of the second gives the corresponding linear combination of the two ordinary joint periods.
+
+For the split integral, the projection of the compact support in product coordinates bounds the support on every slice. This gives integrability and permits addition inside the integral. For the rational diagonal sum, discreteness gives finite support at each point, so the sum respects the same combination. The descended diagonal is continuous by continuity of the twisted kernel and the quotient topology. It is integrable on the compact cutoff for the finite ordinary period measure. Taking this last integral and multiplying by the common normalization gives the claimed formula.

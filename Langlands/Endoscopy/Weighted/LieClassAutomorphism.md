@@ -1,0 +1,9 @@
+# Haar transport after an automorphism and rational conjugation
+
+In the ramified cancellation argument an automorphism of the group can move a Lie vector to a different rational orbit. A further rational conjugation then takes it to the chosen representative of that orbit. `LieSumData.ClassAutomorphism` records a continuous group automorphism $\alpha$, an equivariant Lie algebra equivalence preserving the test lattice, a preserved measurable set of group measure one, and the rational correction $r$ with its Lie action. The vertex condition is a translation of the family evaluated at group elements.
+
+`conjugate` is $g\mapsto r\alpha(g)r^{-1}$. Equivariance and the identity of representatives show that it carries the source stabilizer onto the target stabilizer. It descends to a homeomorphism of the left quotients. Following by right translation by $r$ gives `move`, which sends $[g]$ to $[r\alpha(g)]$.
+
+For a second countable group the ambient Haar scalar of $\alpha$ is one by evaluation on the preserved set. With right invariance of the group measure, conjugation by $r$ also preserves it. Given transport of the stabilizer Haar measures, `preserves_measure` applies [transport of the quotient integral formula](../../Analysis/Local/QuotientMeasureEquiv.md) to the combined automorphism. [Uniqueness](../../Analysis/Local/QuotientCompatibleScaling.md) identifies the quotient measures. Right translation preserves the target quotient measure by compatibility.
+
+`transport` therefore constructs [transport of the full weighted term](LieTermTransport.md). In the Hausdorff case with the standard normalization on all stabilizers, `map_standard` obtains the required subgroup measure identity from [preservation of the largest compact subgroup](LocalOrbitIndependenceProof.md), giving `ofStandard`. For other normalizations the general construction retains the identity of subgroup measures as a hypothesis.

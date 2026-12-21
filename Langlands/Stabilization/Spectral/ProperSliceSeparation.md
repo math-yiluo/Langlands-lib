@@ -1,0 +1,13 @@
+# Zero-height comparison for the realized Levi family
+
+`ProperSliceSeparationStatement` gives the separation at a specified label $s=(\nu,c^V)$ of the normalized discrete distribution, in the coordinates of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. II, X.5.1, pp. 1205–1206. The statement is an implication for an induction datum, a normalized twisted datum `B`, a slice `S`, and a proper Levi family `R` with finite indexing sets. The test family consists of `IsRestrictedTensor` functions at a restricted level, with a smooth compactly supported archimedean factor, finite Schwartz–Bruhat factors in $V$ and omitted units off $V$.
+
+Write $P$ for `R.terms h s L V`. For any transfer family $T$ realizing the indicated pullbacks and any standard return family $W$ at zero, the separation has the following terms.
+
+* The distribution is `NormalizedDiscrete.coefficient` for $P$ at height zero.
+* The remainder is the frequency integral of `R.mwSum` for $T,W$. It is the independently weighted sum of the selected proper compressions. The statement also gives these realization and standard conditions for the operators in $P$ itself.
+* The main term is the trace of the compression of the integrated canonical action composed with `B.U`. The measure is `S.measure` on the zero fibre. The test on that fibre is the normalized split test at zero multiplied by the split character `B.ξ`. The central determinant already occurs in the split test. The selection is `levelSelectedParts` at `canonicalLabel B.ξ B.continuous_ξ s`, which equals $s$ for trivial character.
+
+The conclusion includes trace class of the main compression through `DiscreteTermSeparation` and integrability of the component traces through `IntegrableTraces`. Both frequency estimates are hypotheses. For every test one needs `TraceNormEstimate` over the specified labels on `mainOp` and, separately for each proper pair, on the proper component of `piDisc`.
+
+`SliceInputs` collects the implications used here. `InducedSliceStatement` handles the induced spaces. `SliceSeparationStatement`, `SliceTraceClassStatement` and `TraceNormBoundsStatement` give the normalized comparison, followed by `CanonicalSliceTransferStatement`. `RestrictedSliceStatement` uses `CharacterTranslateStatement` and `LevelSelectedTranslateEstimateStatement`. The last of these has proof `levelSelectedTranslateEstimate` in `SelectionTranslateEstimateProof`. `ProperRemainderIdentificationStatement` uses `ProperCoefficientStatement` and `StandardAtZeroStatement`. The separate `ProperInputs` are described in `ProperRemainder`. The statement is conditional on those named results and the frequency bounds.
