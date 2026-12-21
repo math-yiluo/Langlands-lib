@@ -1,0 +1,7 @@
+# Smooth signed tests and genuine discrete traces
+
+Fix the rank-two cover with twist parameter zero and a family of signed matching operators with radial models. `KPTraceCoverData.jointSignedTest` is the resulting signed transfer as a smooth compactly supported test on the pure archimedean subgroup. Smoothness is with respect to `jointArchChart`. The projection to mixed matrices is smooth in this chart. At every covering point `jointArch_smooth_of_mixed` composes this projection with the local formula and uses equality on a neighborhood. Compact support follows from the properness argument for joint transfer.
+
+For a nonempty finite set of places with tame complement, `genuineLevelTraceClass_signed` applies `genuineLevelTraceClass_of_smooth` to this test. It assumes `HasSmoothLevelBounds`, the Hilbert–Schmidt estimates on finite level averages of smooth compact factors. Under the same hypothesis `isGenuineTrace_signed` identifies the normalized genuine level traces as a realization of `IsGenuineTrace` for arbitrary finite tests and all mixed words. Distinct finite embeddings commute, including an inside embedding and an outside embedding. Integration over the pure infinite subgroup commutes with the inside embeddings by `genuineArchKernel_comm`. Together with fixed-level trace class these facts supply the hypotheses of `isGenuineTrace_genuineLevelTrace`.
+
+This specializes the fixed-level smoothing argument to the signed transfer. The Hilbert–Schmidt estimates are a separate analytic input.

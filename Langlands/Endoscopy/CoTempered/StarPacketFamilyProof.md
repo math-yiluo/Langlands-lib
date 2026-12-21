@@ -1,0 +1,11 @@
+# Applying the induction to the packet family
+
+`starPacketFamily` proves `StarPacketFamilyStatement`, the conditional reduction for the good-parity part of §7 of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3. The goal is equation (⋆) of Corollary 6.5.2, pp. 118–119, for a marked occurrence in the specified range.
+
+Use `A.blocks names` to record the Weil label and Arthur length of each occurrence in the inducing parameter. The dimension of a label is the rank of its Weil class. Applied to the trace catalog, the good blocks and the naming equivalence, `StarGoodBlocksStatement` supplies the character values, the distinguished label, the total degree identity and a realization of `StarCaseData` with the original scalar data `D`.
+
+To check length parity, lift two multiset entries $(z,n)$ and $(z,m)$ to indices $j$ and $k$ using `Multiset.mem_map`. Their labels agree at $z$. Since each label is the image of a Weil class under `names.symm`, injectivity identifies the two classes. The parity hypothesis at $j$ and $k$ gives $n\equiv m\pmod 2$ after rewriting the second coordinates. This constructs an index `c` of `StarPacketCase` for the given marked summand in range.
+
+Apply `StarInductionStatement` to the projection `StarPacketCase.X`, with the chain and scalar hypotheses. The second part of `GoodPartValuesStatement` covers the degree-zero endpoint with Arthur length one, equal ambient and residual members and matching component indices. `StarPacketSteps` supplies the parabolics, the almost supercuspidal case, the derivative data and the comparisons in cases (a) and (b) of Lemma 7.2.3.
+
+In case (c) of §7.6 the smaller parameter can lie outside the co-tempered family. Extract its presentation from `StarPacketMixed`. The hypothesis `R.Acts` already gives the action on that presentation. Using `StarAt`, `StarMixedActionStatement` transports the action to the marked inclusion via `OneBlockStatement` and `StarSummandStatement`. This gives `M.Acts`, which together with the supplied strict degree bound, specialization, commuting diagram and comparison of equations yields `MixedStep`. Evaluating the induction at `c` proves `D.Equation`.

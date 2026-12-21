@@ -1,0 +1,11 @@
+# Pinned transfer at the centralizer representatives
+
+`PinnedAlignment` specializes the [matched Lie comparison](MatchedLieTransport.md) to the [alignment of refined classes](CoverEvaluation.md) for a centralizer cover. It requires an isomorphism from the common covering Levi to the pinned group over $F$. The refined group actions are identified with its action on rational Lie vectors. The matched expansions for the twists come with geometric orbit transports, compatible maps of vectors, and the torus and projection data giving character transport.
+
+`vector` is the differential of the isomorphism. `factor` applies the pinned Lie factor to the resulting vector at each common representative. `aligned` retains the indices, embeddings and character of the alignment and assigns to each twist its matched multiplier times the ratio of the Lie base values.
+
+For fixed measures, `comparison` constructs the matched family on the rows. The differential intertwines the adjoint actions. On the image of the embedding into a face, the reading of a Lie vector is obtained by undoing that embedding and applying `vector`. Its extension by zero outside the image has no effect on the integrals. `read_point` proves that the point of every face integral reads as the very vector defining `factor`. The point identity of the alignment now gives `expansion` from the pointwise comparison.
+
+`scalar_one` uses root transport, the pinning change and the character projection to identify the Lie base values. Under the two coset conditions and comparison of the relative constant with a single reference passing the Frobenius test, the computed twist multiplier equals one. This calculation is independent of the heights and measures.
+
+`original` uses the hypotheses of [the integral expansion](CoverOriginal.md), including the exponential decomposition, class charts, levels and evaluation at orbit pairs. It chooses heights and quotient measures once. The integral expansion at the specified factors persists after changing the multipliers because its terms depend only on the class indices, character and weighted integrals. The [class descent theorem](ClassDescent.md) then gives the grouping with the computed scalars and, under the normalization hypotheses at all twists, the grouping by unscaled Lie rows for those same measures.

@@ -1,0 +1,9 @@
+# Product tests with corrected outside units
+
+`ProductScalings` specifies positive multipliers for the two tests at each selected finite place and for the covering factors at infinity. At the fixed places the multipliers work for one prescribed pair, and at each free place they work for every matching pair. The archimedean conditions include averaged matching, ordinary smoothness and the covering convolution condition for every positive power. `productScalings` obtains the finite choices from `realizedScales` by splitting on membership in the fixed set. It takes the infinite choices from `archMatchedFactors` using triviality of the ordinary character on the positive real splitting.
+
+`CorrectedProductAssembly` asks for factorizable tensors for every admissible test tuple and every odd power. It specifies the selected components and the infinite product on the ordinary side, the corresponding covering factors at infinity, the units outside the selected places, and the hypotheses of auxiliary isolation.
+
+`ProductScalings.assemble` uses two distinct fixed places with integral pairs. It extends the selected tests and the prescribed outside units by `HasArchPowerFactors.extend`, then rescales only the infinite covering factors. Off the finite enlargement in `CorrectedPlaces`, the correction is trivial and `tameOutside` gives the usual tail. Within the enlargement the changed units are local tests, with local constancy preserved by the change of coordinates. This gives the tensor factors and `AuxiliaryTail`. The two integral pairs supply the first auxiliary test and the distinct cuspidal place, while the regular test follows from the tuple condition.
+
+This construction combines the local scaling and outside correction lemmas. It leaves the comparison of the resulting trace constants open.

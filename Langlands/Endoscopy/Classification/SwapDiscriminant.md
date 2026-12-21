@@ -1,0 +1,13 @@
+# Discriminants of the two inner even orthogonal factors
+
+In §1.6(2), p. 22 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, the two subparameters at a representative are twisted separately before taking packets. The following calculation derives the discriminant condition used for the ordered Levi signs in `OrderedPacketSigns` from this decomposition and the determinant test on even orthogonal parameters.
+
+`PacketTable.Transfers.InnerKinds` says that when the ambient group is even orthogonal and the representative belongs to the plus subgroup, the two ordered groups are even orthogonal. `Transfers.innerDiscriminants` proves `InnerDiscriminants` from `InnerKinds`, presentations at all keys and an `OrdinaryCatalog` when the coefficient field is ordinary. The even orthogonal ambient index forces this last field condition. In the other cases `InnerDiscriminants` imposes no restriction. The theorem supplies the discriminant hypothesis for `OrderedPacketSignsStatement`. The choice of group kinds and the comparison of geometric rows with packet rows are separate inputs.
+
+## Determinants from traces
+
+`OrdinaryCatalog.weilDet` multiplies the determinants on the indicated multiset of blocks at a Weil element with both special linear coordinates trivial. For a presentation, `BlockModels.trace_at_key` applied to powers of the Weil element identifies all power sums for the fitted representative with the sums over the block matrices. All these matrices are invertible. The power sum theorem in `Cohomology.Weights.PowerSums` therefore identifies the multiset of characteristic roots of the representative with the multiset union of the block roots. Taking products gives `weilDet_evenO` by the prescribed determinant of the representative. The discriminant ignores both special linear coordinates.
+
+## Twists and multiplication
+
+A class identity for a twist gives conjugate matrices after identifying their degrees. Conjugation preserves determinants and scalar multiplication contributes the scalar raised to the block dimension. Multiset induction in `weilDet_twist` gives the character raised to the total dimension. By self-duality and the fixed image of the ordinary Weil group, each evaluated character squares to one. `Generic.factor_dimension` and the degree of the chosen even orthogonal index show that this total dimension is even, including dimension zero. Thus `weilDet_side` computes the discriminant from the untwisted blocks. Finally `Generic.split_blocks` partitions the ambient multiset, so `inner_product` obtains the equality of characters pointwise by multiplying the two products.
