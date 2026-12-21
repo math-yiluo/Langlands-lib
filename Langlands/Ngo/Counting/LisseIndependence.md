@@ -1,0 +1,5 @@
+# Frobenius trace independence for irreducible lisse sheaves
+
+This is the lisse case of the trace criterion used in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.8.8. Let $S$ be smooth, connected and of finite type over a finite field, with a geometric base point. For a finite family of pairwise nonisomorphic irreducible arithmetic lisse sheaves on $S$, `lisseTraceSum` evaluates an integral combination of their monodromy characters at a power of local geometric Frobenius.
+
+`lisseTraceSum_eventually` shows that if the resulting sum vanishes at all sufficiently high powers at every closed point, all coefficients vanish. Choose the threshold separately at each point. The transported powers satisfying the thresholds form a dense set by `dense_frobeniusPowerClasses`. Stalk transport preserves the trace. The arithmetic monodromy equivalence supplies continuous irreducible representations, and its fullness and detection of isomorphisms imply that equivalent representations would give isomorphic sheaves. The dense character independence lemma applies.

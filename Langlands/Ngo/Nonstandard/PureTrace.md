@@ -1,0 +1,7 @@
+# Separating the perverse grading by arithmetic weight
+
+In the final passage of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.8.8, one wants equality after semisimplification in each perverse degree. The trace of a complex records its alternating sum. This module supplies the degree separation in `common_perverse_of_trace_eq` by a weight argument.
+
+`pureClasses` collects isomorphism classes represented by arithmetic simple perverse objects pure of a specified weight. If such a class occurred at weights $v<w$, an isomorphism between its representatives would give a morphism from an object of weight at most $v$ to one of weight at least $w$. Both objects are in perverse degree zero. Arithmetic perverse orthogonality forces that morphism to vanish, contradicting simplicity of its source. Exchanging the representatives gives disjointness for any two distinct weights.
+
+`PurePerverseFactors` asks that all simple subquotients in perverse degree $i$ be pure of weight $w+i$ for a fixed embedding and a common initial weight $w$. The weights separate the degrees since $i\mapsto w+i$ is injective. Given this condition for two bounded complexes, equality of their arithmetic trace functions over all finite extensions, and integral linear independence of trace functions on the simple classes, `common_pure_of_trace_eq` produces a common semisimplification in each perverse degree. The independence hypothesis restricts to the union of the permitted classes.

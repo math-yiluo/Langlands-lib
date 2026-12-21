@@ -47,12 +47,20 @@ on the admissible embeddings, $a$-data or χ-data.
   - $s_T\in\hat T$;
   - the root datum of $(G_K,T_K)$ and the roots of $T_H$ transported to $T$, with bases
     (the Borel subgroups $B$ and $B_H$);
-  - the embedding $j$ of $\hat T$ and the simple root homomorphisms and sections of
-    the Γ-splittings of `L.group` and `D.group` used for $\Delta_{III_2}$.
+  - the embedding $j$ of $\hat T$ in $\hat G$ and the simple root homomorphisms of the
+    Γ-splittings of `L.group` and `D.group` used for $\Delta_{III_2}$.
 
   `QuasiSplitChoice.image` is $\gamma=f(\delta_H)\in T(F)$.
-- `IsQuasiSplitChoice D q a₀ dsc dG dH ℓ pair art γH γG c` says that `c` consists of
-  admissible choices for the pair $(\gamma_H,\gamma_G)$:
+- `IsQuasiSplitChoice D q a₀ dsc dG dH ℓ pair art jH s₀ sH γH γG c` says that `c`
+  consists of admissible choices for the pair $(\gamma_H,\gamma_G)$. Three inputs are
+  fixed for all pairs, as in LS:
+  - `jH` identifies a maximal torus of $\hat H=$ `D.dual` with the dual of the torus of
+    the pinning `dH`. This is the datum that makes $\hat H$ a dual group of $H$.
+  - `s₀` is the section $w\mapsto 1\rtimes w$ of ${}^LG=$ `L.group`.
+  - `sH` is the section of $\mathcal H=$ `D.group` that makes it the L-group ${}^LH$,
+    so that $\xi$ is the inclusion.
+
+  The conditions are:
   - `dG` and `dH` are $F$-splittings, and $f$ is an admissible embedding
     (`IsAdmissibleEmbedding`);
   - $i_H(\delta_H)=\gamma_H$;
@@ -64,7 +72,12 @@ on the admissible embeddings, $a$-data or χ-data.
     coroots of $T_H$ are among those of $T$ with the same pairing
     (`IsRootSubpairing`). They are exactly the roots coming from $H$ through $f$
     (`rootFinsetFrom`);
-  - $j(s_T)=s$, so $s_T$ is the element of $\hat T$ attached to $s$;
+  - $j$ is the embedding attached to $f$ (LS §3.1). It is the dual
+    $\hat T\cong\hat T_H$ of $f$, followed by `jH`, where $T_H$ is identified with
+    the pinned torus of $H$ by an isomorphism $e_H$ given by conjugation by some
+    $h_H\in H(K)$ (`IsConjugatingIso`, `cocharacterTransport`);
+  - $j(s_T)=s$. With the previous condition, this makes $s_T$ the image of $s$ under
+    $\hat T_H\cong\hat T$, as in LS §3.1;
   - $\Delta_I$, $\Delta_{III_1}$ and $\Delta_{III_2}$ have values for these choices
     (`IsDeltaIValue` with the $F$-splitting `dsc` of $G_{sc}$, `IsDeltaIIIOneValue`,
     `IsDeltaIIITwoValue`).
@@ -72,9 +85,9 @@ on the admissible embeddings, $a$-data or χ-data.
   The condition for $\Delta_{III_1}$ includes the existence of
   $\operatorname{inv}(\gamma_H,\gamma_G)$: $f(\delta_H)$ is conjugate to $\gamma_G$
   under $G_{sc}(K)$. This says that $\gamma_H$ is an image of $\gamma_G$. The condition
-  for $\Delta_{III_2}$ includes the Γ-splittings, with the same $j$ for `L.group` and
-  `D.group`, and the χ-data L-embeddings.
-- `deltaZero D q a₀ dsc pair v γG c` is
+  for $\Delta_{III_2}$ includes the Γ-splittings with the sections `s₀` and `sH`,
+  with the same $j$ for `L.group` and `D.group`, and the χ-data L-embeddings.
+- `deltaZero D q a₀ dsc pair s₀ sH v γG c` is
   $\Delta_I\,\Delta_{II}\,\Delta_{III_1}\,\Delta_{III_2}\,\Delta_{IV}$ for the choices
   `c`, with $\Delta_{IV}$ computed from the absolute value `v` of $F$.
 - `IsRelativeFactorValue ... γH γG γH' γG' r` says that
@@ -98,6 +111,10 @@ on the admissible embeddings, $a$-data or χ-data.
   used for admissible embeddings are separate inputs. LS use one $F$-splitting of
   $G^*$ and the splitting of $G_{sc}$ it determines. The definitions do not assume
   that $G$ is connected reductive.
+- The fixed sections matter. Two sections that preserve the same Γ-splitting differ
+  by a 1-cocycle of $W$ in the centre. Changing `s₀` or `sH` by such a cocycle
+  multiplies $\Delta_{III_2}$ by the character of $T(F)$ attached to the cocycle, so the
+  sections are inputs and are not part of the choices.
 - Only the case where `D.group` is an L-group of $H$ is covered, because
   `IsDeltaIIITwoValue` has witnesses only then. LS's passage to a z-extension of $H$
   is not formalized.

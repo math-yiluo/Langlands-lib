@@ -1,0 +1,7 @@
+# Retaining the chosen representative at a wall
+
+The common torus computation in the reduction of AGIKMS v3, §§2.1–2.3, can be transported to the target of an actual lift. `RationalWeyl.conjugator` turns a conjugacy of cocharacters into a conjugacy of all three subgroups of rational points. `WallData.mem_of_fixed` shows that a representative of a relative Weyl class fixing the boundary cocharacter lies in the wall Levi. It uses the action on the cocharacter itself, so choosing any representative of the class in the level suffices.
+
+Suppose the lift sends the target cocharacter of the common frame to the prescribed endpoint, which lies on the chosen torus, and its representative belongs to the wall Levi. `nested_target` transports the parabolic and centralizer inclusions by the inverse inner automorphism. The wall cocharacter is unchanged. For an element of the transported target radical, `opposite_iff` conjugates back to the original frame. Membership in the opposite of the moved source radical then agrees with membership in the wall Levi by the calculation of the wall radicals.
+
+This yields the continuous group isomorphism `innerTransport`, which keeps the underlying rational point fixed. `transported` supplies the full radical chart for the prescribed lift, using the transported equality of centralizers for the closed complement. In particular the representative in the inner Weyl quotient is still the prescribed one. The hypotheses do not assert that every relative Weyl class fixes this wall.
