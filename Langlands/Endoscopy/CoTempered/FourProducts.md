@@ -1,0 +1,11 @@
+# Four products on the imaginary locus
+
+This is a sufficient criterion for the upper rectangle of AGIKMS, Theorem 6.5.1, Steps 1 and 2 (pp. 114–115 of arXiv:2410.13504v3). It uses Proposition 1.7.2 through `NormalizedProductOnStatement`. The input `Rectangle.FourProducts` gives the six Weyl operators, the two partial products and a common direct lift. It requires compatibility for the four successive multiplications. The operators may be presented in different coordinates for different multiplications. Applying the product law twice on each side proves `FourProducts.paths`.
+
+The multiplication data need only exist at imaginary parameters away from the zeros of the common arrow denominators and one further entire function \(g_0\) which is nonzero somewhere. This allows auxiliary operators used to compare the two paths to have additional exceptional sets. In particular \(g_0\) may vanish on the entire exponent line.
+
+`Mixed.eq_zero_of_imaginary` shows that an entire coefficient vanishing on this generic imaginary locus (with exceptional factor \(g_0\)) vanishes everywhere. Multiply it by \(g_0\) and apply one-variable uniqueness along the complex line from \(0\) to each parameter, whose imaginary axis lies in the imaginary locus. Near a point where \(g_0\ne0\) cancel the factor, then use analytic uniqueness on the connected parameter space.
+
+For two families with entire numerator coefficients \(a,b\) and denominators \(d,d'\), `Cleared.eq_of_imaginary` applies this argument to \(dd'(d'a-db)\). The prefactor takes care of zeros of either denominator. Cancelling both denominators wherever they are nonzero proves equality of coefficients, and algebraic duals separate the compact-picture vectors.
+
+`Mixed.UpperSeries.Presentations.upper_of_four` composes the cleared arrows using admissibility of the intermediate models. The mixed-line theorem gives nonvanishing of the needed denominators on a punctured neighborhood of zero. Applying the coefficient argument and restricting the two long operators by their image factorizations gives `Fiber.Upper` there. This result assumes rational presentations, the image data and the indicated multiplication inputs. It makes no regularity assertion about the dotted operator at zero.

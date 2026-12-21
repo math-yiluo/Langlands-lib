@@ -1,0 +1,7 @@
+# Isolation on a common central Satake fibre
+
+`ProductCoverWeight` records the covering weight formula of `realizedCoverWeight` for a fixed scalar $s$. For each member of the tame trace index with the specified central action it requires genuine local models with the prescribed central characters and isotypic restrictions. For all compatible tensor operators on that summand the trace weight is $s$ times the product of the selected local covering distributions and the archimedean block value. Nonvanishing of the scalar is a separate condition.
+
+`ProductAssembly.compressions` combines `ProductAssembly` with this formula and `ProductLinearWeight`. Its hypotheses include the tensor realization and cutoffs, outside spherical vectors for the ordinary class, outside tameness, spherical orbital transfer, the rank bound, compatible measures and an orthogonal decomposition of the discrete part.
+
+The proof forms the Satake fibre over the ordinary class using the outside Hecke eigenvalues, then restricts it by the covering central action. Choosing the local models on this index before introducing the finite tests or odd powers keeps them fixed for all comparisons. For each tuple and index, `auxiliaryIsolation` supplies the compression identity for the assembled tensor. Auxiliary regularity gives the ordinary regularity required to evaluate the ordinary class weight. Applying the chosen covering formula to the same tensor gives the individual covering weights of `ProductCompressions`. The two scalars remain separate.
