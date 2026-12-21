@@ -1,0 +1,9 @@
+# Integral coordinates on inversion subgroups
+
+The product comparison for AGIKMS v3, §§2.1–2.3, involves the intertwining integrals of both partial products and maximal steps. This module constructs the triangular coordinates and compact tests on the actual inversion subgroups for a common integral lift.
+
+For cocharacters $\chi,\psi$ with $Z(\psi)\subseteq Z(\chi)$, a point of $U(\chi)$ in $P(\psi)$ contracts under $\psi$. Thus the intersection with the parabolic is already the intersection with its unipotent radical. `IntegralChart.intersection` implements the continuous group isomorphism, reversing the nesting of the subgroup types while preserving the underlying point. `nonempty_intersection` assumes integral lifts with $\chi$ factoring through the integral centralizer of $\psi$. The smooth integral parabolic of $\psi$ then contains $\chi$. The closed immersion construction applied to this parabolic gives integral coordinates on the intersection, including its ambient level.
+
+`CompactModel.IntegralLift.nonempty_inversion` uses the target cocharacter and the opposite of the transported source. Both are obtained over the integers from one commutative group. The lift identifies the rational Levi groups. With the cocharacters on the fixed torus, `centralizer_eq` upgrades this to equality of centralizer functors. Taking the opposite does not change the centralizer. Thus the intersection result applies, and compatibility on the target radical gives the desired compact test. A compatible common model can be selected by `CompactModel.withIntegral`.
+
+`IntegralLift.entries` groups the scalar positions by any finite set of root labels with the correct total number of positions. The reindexing uses the sum of the counts. Proving a prescribed dimension formula or an analytic integral identity is separate from this geometric construction.
