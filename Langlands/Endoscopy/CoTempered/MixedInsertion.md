@@ -1,0 +1,7 @@
+# Inserting the deleted segments on the mixed branch
+
+In the second embedding of AGIKMS §7.6, pp. 132–137, the distinguished general linear factor can have the same cuspidal label as the removed segments. What matters for exchanging the factors is the **lower endpoint** of each retained segment on that line.
+
+`MixedInsertionStatement` isolates the common insertion argument. Fix the tempered part $\tau$ and the smaller and larger standard quotients $\pi'$ and $\pi$, with positive multisegments $m$ and $m+\operatorname{removed}(\rho,d,k,s)$. The removed part has $k-1$ copies of the singleton at $(d-1)/2$ (with truncated subtraction) and one segment from there to $(d-1)/2+s$. Assume `Below`, so every segment of $m$ on the $\rho$ line starts strictly below $(d-1)/2$. Given `JacquetInsertion.Model`, the larger quotient embeds in the model's ordered negative induction `Y 0`. The model supplies the segment maps, a socle constituent at the other end, twisted duality, the induced quotient map, allowed exchanges, and the comparison with standard induction. The statement does not construct these data.
+
+`JacquetInsertion.below_hnt_of_short` shows why the bound persists after adjoining the doubled translates of a block $(\delta,b,n)$ when $\delta\ne\rho$ or $n<d$. A translate indexed by $i$ has lower endpoint $(n-2i-b)/2\le(n-1)/2$ since $b\ge1$. `JacquetInsertion.of_mixed` specializes the result to the distinct-line form by regrouping the multiset before applying the general statement.

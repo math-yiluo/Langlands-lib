@@ -1,0 +1,12 @@
+# Joint support on the ambient twisted linear group
+
+Arthur, *The Endoscopic Classification of Representations*, §3.4, pp. 145 and 150, uses the classification on the twisted linear side in passing from (3.4.1) to (3.4.10). Compare Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv:1206.0882v5, §4.3, p. 97, (4.3.22)–(4.3.23). The issue here is that a global Satake class and a real radius are prescribed simultaneously.
+
+`HeckeAmbientStatement` states the support implication for the fixed-radius expansion of the ambient group. The number field `K` is the field of the linear group, so one can also use the linear group over a quadratic extension in the unitary comparison. The hypotheses include the fixed-radius, joint-expansion and level statements, the finite and global expansions of the same linear form, and the following classification data.
+
+* `P.Classifies M` identifies the automorphic global classes with linear parameters and includes uniqueness of their unramified labels at each level.
+* On each admissible level there is a joint realization `J` satisfying `H.AtRadius J t I`. The extra hypothesis `H.GLLabels P M J` gives an identification of the canonical infinitesimal characters with characters of the enveloping centre for the linear group. For every nonzero joint term the finite family is automorphic. The parameter of its class gives a highest weight description of the identified character, and the imaginary norm of any such weight is the joint radius. The identification and these compatibilities are inputs. No identification of individual archimedean representations by a radius is required.
+
+The conclusion is automorphic support at each level and uniqueness of a parameter with the given **pair** of labels for every nonzero level or global coefficient. In particular the component at a class \(c\) is the zero linear form if `P.Occurs t c` fails. This does not assert that every parameter contributes.
+
+This formulation is derived by applying `HeckeJointStatement` to the main and proper terms together. A nonzero level coefficient has a nonzero summand in the fibre of that finite label and radius. The two classification inputs then identify the labels of this summand with \(c(\psi)\) and \(t(\psi)\). Grouping by the global class preserves the support inclusion even if some summands cancel. This file states the implication and does not prove the classification inputs.

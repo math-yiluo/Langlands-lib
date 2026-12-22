@@ -1,0 +1,12 @@
+# Trace comparison on the kernel of the archimedean determinant norm
+
+`KPUnitDetComparisonStatement` is an internal sufficient condition for `KPInvariantSpectralExpansionStatement`. It formulates the archimedean part of `KPMixedTransferredComparisonStatement` on the subgroup where the product of the normalized absolute values of the determinant is one. A test on this subgroup is a `KPUnitDetTest`, the restriction of a smooth compact kernel. Its lift has prescribed split average.
+
+Fix a number field with compact additive adelic quotient, degree $n$ with a primitive root of unity, rank $r+1>1$, cocycle parameter, Mezo's first assumption, trace cover data, compatible completion isomorphisms and a nonzero finite right invariant quotient measure. For all sufficiently large sets $V$ of finite places and the indicated choices of tame data and uniformizers outside $V$, compatible splittings and Haar measures inside $V$, and orthogonal irreducible decomposition of the discrete part, the comparison asks for
+
+* real labels $d$ on the linear indices and central labels $\delta$ satisfying `TraceCentralLabels` on the covering side,
+* one irreducible unitary representation $P_i$ of the subgroup for each spherical cuspidal family $i$.
+
+These must work simultaneously at every real level $t$ for all matched finite tests with their prescribed Haar scalings and every subgroup test $g$. There must then exist a subgroup test $g'$ whose lift has linear archimedean trace $\operatorname{tr} P_i(g)$ for every $i$ of label $t$. The character is normalized by the archimedean Haar measure as in `KPUnitDetRep.test_apply`. The covering word trace with the lift of $g$ and the restricted linear word trace with the lift of $g'$ must satisfy `KPMixedBlockIdentity` at the orbital scale. This allows proper block corrections and two integral terms diffuse at a common place outside $V$.
+
+The module proves sufficiency. Given a full archimedean kernel, take its split average restricted to the subgroup and apply the comparison. The lift of this restriction gives the same covering operator by `traceTest_eq_of_splitAverage_eq`. Use the lifted linear witness directly. Extending $P_i$ trivially over the positive scalar factor realizes the required full-group character by `KPUnitDetRep.isIntegrated_ofKernel`. This proves the mixed comparison, which implies the invariant expansion. The subgroup comparison itself remains a hypothesis.
