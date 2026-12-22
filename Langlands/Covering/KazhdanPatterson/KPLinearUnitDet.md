@@ -1,0 +1,7 @@
+# Cuspidal characters on the archimedean determinant-norm-one subgroup
+
+`KPUnitDetRep.restrict` restricts any irreducible unitary representation of the infinite general linear group with trivial action by `kpLogScalar` to the kernel of the determinant norm. Normalizing a group element by a positive scalar leaves its action unchanged. Thus every invariant closed subspace for the subgroup is invariant for the full group. Extending back by the normalization homomorphism recovers the original representation. The subgroup character at the split average of a full kernel equals the trace of any operator integrating that kernel for the original action, by the vectorwise integral formula.
+
+`kpLinearUnitDet` applies this construction to the infinite factor used in the ordinary cuspidal restricted traces. The trivial action needed here is `kpLinearInfiniteRepresentation_logScalar`. Two such factors are unitarily equivalent precisely when the restrictions are equivalent. `kpLinearUnitDet_character_lift` computes the subgroup character as the trace of the linear infinite operator of the lifted test, using the same archimedean Haar measure.
+
+`KPLinearFiniteTypes d t` means that only finitely many subgroup characters occur on ordinary cuspidal indices with label $t$. Under this condition `KPLinearFiniteTypes.interpolate` takes complex values on the indices that agree on equivalent infinite factors at this label. It obtains one subgroup test whose lift has all the prescribed ordinary traces by applying `KPUnitDetRep.interpolate` to the restrictions.

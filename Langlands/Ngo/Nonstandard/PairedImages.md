@@ -1,0 +1,9 @@
+# Paired monodromy images for a line twist
+
+This is a field calculation for Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§1.12.4–6, 4.5, 4.10.5, 4.18 and 8.8.1. It supplies corresponding pointed monodromy subgroups for the lattice test on the common generically regular base.
+
+`IsTwistedMonodromyImage` describes an image subgroup using a frame of the twisting line over the given field, a geometric frame of the outer torsor, a geometric cameral lift of the framed parameter and the [pointed Galois action](../PointedMonodromy.md) over a separable closure. `IsMonodromyAt` uses this definition at a scheme point over its residue field. At the generic point of an integral curve this retains the action of the absolute Galois group of the function field.
+
+`PairedCoefficients.pairedImages` starts with the first regular parameter. Restrict a local line frame to the field point. In this frame regularity is the ordinary toral regularity test, so the geometric orbit theorem supplies an outer frame and a lift. Take the pointed monodromy homomorphism of that lift. The [paired transport formula](PairedPointedMonodromyProof.md) gives the homomorphism for the transported lift by composing with the extended Weyl identification. The square of toral quotients and the chart formula for the line twist show that the new lift lies over the required second parameter. Its image is the image of the first subgroup under that identification.
+
+`pairedImagesAt` applies the construction at a regular scheme point, including a generic point. If the outer group is finite, the extended Weyl group is finite, and [paired coinvariant finiteness](PairedCoinvariants.md) identifies the two lattice tests for these actual images. The argument is independent of any computation of the components of a Picard stack.

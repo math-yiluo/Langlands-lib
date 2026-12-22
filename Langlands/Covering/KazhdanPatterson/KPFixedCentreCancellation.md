@@ -1,0 +1,11 @@
+# Cancellation in a prescribed free type
+
+This is a consequence of a product trace comparison with one common nonzero scalar. It applies to families indexed with repeated copies. The first auxiliary test selects a single irreducible type at $a$. Fix a second test at $b\ne a$. Assume `HasKPFiniteTestLists` for these two tests and trace realization for the comparison tests at every other place. All the representations in the statement are admissible and irreducible.
+
+`HasKPFiniteTestLists.cancellation` starts with a member $i$ with nonzero traces at both auxiliary tests. Suppose that at a free place its type differs from the target. There is another member $j$ with the same types as $i$ away from $b$ in the selected set and nonzero traces at both auxiliary tests. Their types at $b$ differ. In fact if $t_i,t_j$ are their respective traces at the second test, then $\operatorname{Re}(t_j/t_i)<0$.
+
+* `kpMismatchIndicator` is one if the selected member matches the target or the ordinary trace is zero, and zero otherwise. `HasKPTraceRealization.memberSelector` uses the compact open corner for the member itself, adjoining the target to the family. Include the target among the finitely many indices to be separated if its fixed space is nonzero. If that space vanishes, the corner already kills it. Realization transfers these trace conditions, so the indicator is nonzero.
+* Use `HasKPFiniteTestLists.isolate` with the member's types at the free places and with the indicator in place of the ordinary detection condition. The resulting product includes $i$, but the true ordinary product vanishes because at least one free type differs. Every nonzero term has the specified free types and the same first auxiliary type.
+* `kpNegativeRatio` divides a convergent zero sum by a nonzero term and takes real parts. If all are nonnegative then the sum is at least one. Thus some term has a ratio with strictly negative real part. In the product comparison, equivalence gives equal character distributions at all places except $b$. Cancel these nonzero factors and the common scalar. Equivalence at $b$ would give ratio one, proving the asserted inequivalence.
+
+The conclusion identifies a necessary cancellation. It does not preclude such cancellations in an automorphic spectrum.

@@ -1,0 +1,9 @@
+# The partial product of the adjoint action in a chamber
+
+This is a calculation for Arthur, *A stable trace formula I. General expansions*, §3, pp. 42–45, especially (3.7) and (3.8). The reference chamber indexes pairs of opposite weights. For the convention $\rho_{Q\mid\overline Q}$ the first entry of each pair is the action for the radical of $\overline Q$ when the reference root belongs to $Q$. The twist scale stored with that entry carries its sign. The second entry is used when the reference root lies outside $Q$.
+
+For a subset $S$ of the reference roots and a place $v$ outside $V$, `Satake.twistedAction` acts on the finite direct sum of the selected adjoint test spaces. Its action in each summand is conjugation by a Frobenius lift multiplied by $q_v^{-i k_\beta t_\beta}$, where $k_\beta$ is the signed scale. `denominator_eq_twisted` evaluates the quotient lift defining the local polynomial and applies the direct sum identity. It gives the same Euler polynomial for every representative of the class.
+
+`Products.chamber` identifies the partial product of these determinants with the meromorphic function obtained by multiplying the translated partial functions of the selected weights. The proof restricts the Euler products to the subtype of places outside $V$ and applies `Chamber.hasPartialL`. In `chamber_limit`, $S$ is the intersection of the reference chamber with the subsystem for a Levi. Expanding the chamber ratios by `Chamber.halfShift_eq` gives `Satake.limit` on the common regular set of the two directions.
+
+The adjoint tests and meromorphic continuations for the given Hecke label are inputs. The limit also assumes the opposite pairing of the local factors, opposite twist scales and finite order for the first direction. The calculation does not supply these hypotheses for automorphic representations.
