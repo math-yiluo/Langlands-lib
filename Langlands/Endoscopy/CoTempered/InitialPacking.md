@@ -1,0 +1,14 @@
+# From the negative Jacquet word to an opposite embedding
+
+`InitialPackingStatement` isolates the reconstruction of a single line in the argument for Lemma 7.2.2(2) of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, p. 123. Its model is the reconstruction after the derivatives at zero and the consecutive positive integers in Atobe–Mínguez, *The explicit Zelevinsky–Aubert duality*, proof of Proposition 5.4, p. 398. The statement is a conditional reduction on packet tables.
+
+Let $T$ be a Jacquet table, $A$ the permutation from tempered to dual labels, $N$ the negative Jacquet operators, $I$ the unitary induction operators and $(S,f)$ the standard modules and their supercuspidal labels. Assume `JacquetProjectionStatement`, `InitialLanglands.Comparison`, standard support of the duals of all good tempered occurrences, fixation of the discrete occurrences and equality of the transported Jacquet multiplicities at lengths at least two. In addition `InitialPacking.Inputs` requires the following data.
+
+* On reduced tempered members the positive Jacquet operators vanish at missing blocks of length at least two. If $(b,1)$ occurs on any row, induction $I_b$ satisfies `PairRestriction` on every good tempered occurrence.
+* Take reduced members $\sigma,\tau$ with $(b,1)$ present in $\sigma$, only odd lengths on that line in $\sigma$ and multiplicity at most one at length one in $\tau$. Write $q=A\sigma$, $p=A\tau$. Suppose $N_{b,1}^{k+1}[q]=0$ and the word of $k$ steps at zero followed by the exponents $-1,\ldots,-y$ gives a nonzero coefficient of $p$ on $[q]$. For $k+y>0$ assume `Models`.
+
+The models include a family of inductions indexed by completed segments and the remaining word, with the transpositions of `ECR.NegativePacking`. An occurrence of $q$ with leading singleton $-(i+1)$ must give a nonzero $N_{b,2i+3}[q]$. The word has a projected Jacquet quotient and identification of its induction as in `JacquetProjection.Data`.
+
+For the last comparison assume $k>0$ if $y>0$. Set $c=k-1$ if $y>0$ and $c=k$ otherwise. The packed induction has $c$ zero singletons and, if $y>0$, one segment from zero to $-y$. Given standard data $(M,t)$ for $p$ with a good tempered endpoint and the corresponding opposite embedding, `Ordered` gives finitely many intertwiners on the entire packed induction with zero common kernel. Their targets are ordered opposite inductions with residual labels in $I_b^c[t]$ and multisegment $M$ enlarged by $[0,y]_b$ just when $y>0$. The existence of these maps is an assumption about the induction models.
+
+The conclusion is `InitialDualModels`. In particular, if the word takes a positive multiple of $[q]$ to a positive multiple of $[p]$, the new standard data give an opposite embedding of $q$ with a good tempered endpoint in $I_b^c[t]$. This includes $k=y=0$, where no word models are required.
