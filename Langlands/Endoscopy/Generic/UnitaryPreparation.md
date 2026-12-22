@@ -1,0 +1,7 @@
+# The nilpotent fiber for the quasi-split unitary group
+
+`UnitaryPreparationStatement` supplies the geometry of the local character expansion used in AGIKMS, Appendix D.3, towards Theorem D.1.2. Work in size $n+1$ over a nonarchimedean local field of characteristic zero. The quadratic extension given by a nonsquare element of the base field carries the spectral topology. Fix any Borel structure and Haar measure on the quasi-split unitary group.
+
+The group is locally compact, second countable, nonarchimedean and totally disconnected. Its Haar measure is right invariant. The Lie algebra has the module topology with continuous adjoint action commuting with scalar multiplication. Every nilpotent has a quotient orbital distribution.
+
+Let $X$ be nilpotent with $X^n\ne 0$ and the transpose of `upper t` with every entry of $t$ nonzero. Fix any quotient orbital distribution $R_0$ there. For any representation index type there is a `CharacterGerm` with regular dimension $(n+1)n$. All regular representatives satisfy the same three matrix conditions, with the given point and distribution at the distinguished index. A continuous invariant map cuts out the nilpotent cone as its fiber through zero. The conclusion `GermPreparation` gives the invariant fiber and square homogeneity independently of the coefficients. For any coefficients yielding the local expansion it gives regular orbital measures and support exclusions. Existence of such coefficients is a separate analytic question.

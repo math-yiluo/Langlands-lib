@@ -1,0 +1,7 @@
+# The nilpotent fiber for the even special orthogonal group
+
+`EvenPreparationStatement` supplies the geometry of the local character expansion used in AGIKMS, Appendix D.3, towards Theorem D.1.2. Work over a `PadicField` with its topological data, with the group `evenPoints m d` of determinant-one isometries in size $2m+2$. Fix any Borel structure and Haar measure on the group.
+
+The group is locally compact, second countable, nonarchimedean and totally disconnected, and the Haar measure is right invariant. The Lie algebra has the module topology. Its adjoint action is continuous and commutes with scalar multiplication. Every nilpotent has a quotient orbital distribution.
+
+Fix a nilpotent $X$ with $X^{2m}\ne 0$ satisfying the negative simple coordinate condition `EvenNegative`, and any quotient orbital distribution $R_0$ there. For any representation index type there is a `CharacterGerm` with regular dimension $2m(m+1)$. All regular representatives satisfy the same three matrix conditions. The distinguished representative and distribution are exactly $X$ and $R_0$. A continuous invariant map cuts out the nilpotent cone as its fiber through zero. The conclusion `GermPreparation` gives the invariant fiber and square homogeneity independently of the coefficients. It gives regular orbital measures and support exclusions for any coefficients yielding the local expansion. The existence of such coefficients remains to be shown separately.

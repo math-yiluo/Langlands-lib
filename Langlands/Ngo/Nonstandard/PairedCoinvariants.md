@@ -1,0 +1,9 @@
+# Finiteness of paired cameral coinvariants
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§4.10.3–5, tests anisotropy by finiteness of the fixed points of monodromy on the dual torus. On its character lattice the corresponding test is finiteness of cocharacter coinvariants. This module compares the latter tests for the paired groups of §§1.12.4–5, 4.18 and 8.8.1.
+
+`pairedWeyl` is the unique Weyl identification intertwining the rational character actions. For two compatible actions of a common group, `pairedWeylEquiv` is its [extension to the semidirect products](WeylMonodromyProof.md). Its formula applies `pairedWeyl` to the Weyl coordinate and preserves the outer coordinate.
+
+First extend invariance of the integral pairing under cameral monodromy to rational vectors by clearing both denominators. Given the character square for each monodromy element, test the two possible images of a rational cocharacter against every integral character. Each such character, viewed rationally, is in the image of the character action. Invariance of the pairing, transposition and the character square then give equality. Thus `cameral_push` intertwines the two rational cocharacter representations.
+
+For corresponding finite monodromy subgroups the [coinvariant finiteness criterion](../Hitchin/CoinvariantFinitenessProof.md) over the rationals reduces both tests to vanishing of fixed vectors. The equivariant rational isomorphism takes fixed vectors bijectively to fixed vectors. `finite_paired_coinvariants_iff` applies this to a finite subgroup and its image under `pairedWeylEquiv`. `finite_paired_range_iff` uses the image of a homomorphism and the image of its composite, as in [transport of pointed monodromy](PairedPointedMonodromyProof.md). The comparison concerns finiteness. The two integral coinvariant groups can have different torsion.
