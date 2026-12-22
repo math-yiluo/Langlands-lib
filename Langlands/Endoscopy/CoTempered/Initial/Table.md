@@ -1,0 +1,5 @@
+# The initial case on a Jacquet table
+
+This application of the derivative criterion and AGIKMS Lemma 7.2.2(1), p. 123, uses the same table and swapped occurrence as the induction. `JacquetSpectrum.Top.initialOutput` takes the source and shortened target labels from the top power, including the zero case. `JacquetTable.initialBase` uses a witness for an occurring label in the packet. Together they give `initialCriterion` by `checkCriterion`.
+
+`initialTableReduced` applies `initialJacquet` to the occurrence supplied by `JacquetSwap`. The code for the opposite occurrence is obtained by an Aubert permutation. The proof uses the Aubert derivative formula in degrees at least two, the highest-power criterion and the expansion into Jacquet constituents at the negative exponent. If the highest power vanishes for a repeated block, `JacquetTable.Previous` supplies a nonzero previous power for odd multiplicity. The analogous even-multiplicity input is explicit. Under these hypotheses almost supercuspidality forces both the multiplicity bound and vanishing of the highest derivative.

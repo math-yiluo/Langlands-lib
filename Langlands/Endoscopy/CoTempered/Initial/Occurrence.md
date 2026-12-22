@@ -1,0 +1,9 @@
+# Reading full derivatives from Jacquet iterates
+
+This application supplies the derivative labels and two of the three neighbor conditions used for the initial case of (⋆). It combines the packet calculation of AGIKMS, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, Theorem C.4.3, with the chains in Lemma 7.1.3.
+
+`jacquetSystem` starts with representation labels, their parameter and generator maps, an embedding into the labels for all ranks, and ordinary Jacquet operators. It reads a label in the support of the full power if one exists. The choice only has mathematical content at the positive exponents and present blocks with packet data. There `FullBlock.Labels.output` uses the weighted identity and rank hypotheses in `FullBlock`, including the support and divisibility conditions, to show that a nonzero power is concentrated at one target label with coefficient $k!$. The target table supplies that label in the specified system. Thus `jacquetSystem_top` gives the full `Output` used by `checkCriterion` without assuming the formula for the power.
+
+`doubleJacquet_chain` computes the ordinary Jacquet iterate from two extra copies of a length $d$ when all old lengths on this line are at most $d-2l$. A nonzero chain of $l$ steps has one label with coefficient $2^l$. A failed step gives zero. The induction moves two copies by two places at every nonfinal step. The last step can delete length two, and the empty chain acts by the identity.
+
+`initialInputs_of_jacquet` uses this formula for the descent to the lower neighbor. It needs ordinary nonvanishing only for a positive number of steps. In the upper condition, a strictly greater upper neighbor has the same parity, so the first step from the initial member already vanishes by `initialBlocks`. Existence of two distinct highly non-tempered summands for the odd empty line remains an input.

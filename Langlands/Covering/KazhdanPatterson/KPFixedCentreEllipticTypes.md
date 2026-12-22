@@ -1,0 +1,7 @@
+# Comparing types with tests over regular elliptic powers
+
+`HasKPEllipticComparison` requires a test supported over regular elliptic powers with nonzero target trace. It requires the given predicate for every such detecting test. `KPTraceCoverData.ellipticTypeComparison` proves this for `HasKPTypeComparison` in a fixed sector, with one selecting inverse coefficient at the first place, a square-integrable source at the second, and determinant-power transfer at the free places. It assumes a common nonzero scalar in the product trace identity.
+
+This extends the argument of `periodicTypeComparison`. A periodic coset supplies the initial detecting test. For any detecting test on the indicated locus, use the regular pullback and the character lift to see that its ordinary trace is nonzero. Keep this particular pair in the trace identity. The inverse coefficient selects the required first type, and `HasKPDetPowerTransfer.freeTrace` supplies the free variables.
+
+For the finite-list assertion fix the first test and all the lists at the free places. They impose a single restriction on the indices. By `mem_kpEllipticPeriodSpan` and `kpEllipticPeriodSpan.finite`, it suffices to prove finiteness under this restriction for each periodic generator at the second place. Apply weighted finiteness for the generator and use `HasKPWeightedFiniteness.product` with the first-place gap, the other trace majorants and summability from the product identity. The generator can have zero target trace. Only the original detecting test needs nonzero target trace.

@@ -1,0 +1,7 @@
+# Descent of both product formulas through the determinant presentation
+
+`Langlands.Endoscopy.Tempered.criticalReadout` proves `CriticalReadoutStatement`. For any index $i$, the difference of its chosen lift and an arbitrary lift lies in the kernel of `A.project`. The scalar relation describing this kernel is also the kernel criterion in `ReadsDeterminants`. Thus the two images under $\rho$ coincide. Applying the component isomorphism gives the same index for both products, so changing sections preserves `D.PureTerms` with the same test map. Using the chosen section as index map gives `PureAt` for all representatives.
+
+In the Arthur case compose $\rho$ with the additive form of the component isomorphism. Surjectivity passes to the composite and injectivity of the isomorphism preserves the scalar kernel. In the regular regime apply the geometric assertion of `CriticalComponentsStatement`. Its homomorphism agrees with $\rho$ since every raw sign vector is a determinant and both readings give the projection of the same centralizer element. The specified agreement of elliptic sets transfers the resulting inversion criterion to the component terms.
+
+In the Mok case the label condition gives the original reading as the unitary quotient map followed by the unitary identification and the inverse component isomorphism. Applying the component isomorphism cancels its inverse. Rewriting `PureAt` by this equality and adjoining `MokLabels` gives `MokTerms`.

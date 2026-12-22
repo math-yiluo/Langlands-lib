@@ -1,0 +1,11 @@
+# Nonvanishing along the lower-neighbor chain
+
+This is a conditional application for AGIKMS, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, Lemma 7.1.3 and the initial case in §7.3. It uses the ordered opposite embeddings of singleton factors at positive integral and half-integral exponents. The method of removing those factors is the one in `InitialPeelProof`. Only nonvanishing is needed here.
+
+`HalfPull` assumes the adjacent interchange with an old segment whose doubled midpoint is at least $d-1$, and the Jacquet occurrence obtained by removing a leading singleton at exponent $(d-1)/2$ from the opposite embedding. The label for this Jacquet operator is $d$. No representation-theoretic proof of either rule is supplied. `HalfEmbedding.of_hnt` uses the given order in `HNTRealization`, the opposite embedding in that order, and identification of the original multisegment with `initialStandard`. For $a=1$ the translated segments in the new part have doubled midpoints $n-1-2j$ for $0\le j<\lfloor n/2\rfloor$, each occurring twice.
+
+Each step moves the first remaining singleton of maximal new midpoint to the front and removes it, leaving a sorted list. Every factor it passes is an old segment of the allowed shape. Repeating twice and using positivity gives an actual constituent after the full sequence. `HalfEmbedding.prefix` transports nonvanishing through the unsigned Aubert action and uses preservation of zero by every remaining operator. This proves nonvanishing of every prefix, including the empty one.
+
+At odd length the entire sequence is `pairJacquet`. The lemma `prefix_of_pair` uses an occurrence for this operator on the opposite side to give the same nonvanishing for each initial part of the sequence. This lets `Initial.Packet` use the same occurrence for the lower neighbor and the identification of the residual representation.
+
+`initialInputs_of_opposite` supplies the two chain conditions to `Setting.Inputs` via `initialInputs_of_jacquet`. It assumes packet and rank data, `Criterion`, the initial vanishing and simplicity conditions, the Aubert comparison, a `HalfEmbedding` for each highly non-tempered summand needing a nonempty lower chain, and the two-summand assertion on the odd empty line. It does not assume a nonzero derivative chain.

@@ -1,0 +1,5 @@
+# Block matrices and twists for the initial case
+
+These lemmas connect the parameters of AGIKMS §7.3, pp. 126–127, to the two families of factors. They use `ArthurBlocksStatement` for the associated Artin representation. In `shapeGL_of_factors` the GL entries split by the two defining identities of `StarFactors`. The Deligne length is one, and the proof treats both possibilities for the conjugating lift. In `shapeArthur_of_blocks`, enumerating the weights of the Arthur blocks produces `initialStrings`, with repetitions indexed separately.
+
+For a residual parameter and a multiset of inducing segments, `standardTwists` adjoins each segment and its reflection in the doubled exponent. `standardTwists_initial` computes this multiset for the initial segments. `standardTwists_recovery` applies the conditional reconstruction theorem to identify it from the residual and segment data of a standard module. A matrix realization of the standard parameter with these twists remains an input to the factor comparison.

@@ -1,0 +1,9 @@
+# Initial factor comparison on the induction table
+
+For the initial case of AGIKMS §7.3, pp. 126–127, `parameterCheck` supplies the two factor inputs of `checkPacket` using the Jacquet table and the occurrence of the swapped inducing member. The argument applies to either type of GL block. The packet sign input is needed only in the good-type branch.
+
+`InitialTableInputs` records the Aubert permutation and its derivative formulas, the previous power in the even case, the negative Jacquet expansion, the standard module rule, and unitary and rank-one inputs at length one. `tableTwists` uses the criterion and the full coefficient of multiplicity one from the table. With the previous power at odd multiplicity and almost supercuspidality, `initialTableReduced` gives the reduction hypotheses. The parameter of the swapped occurrence and the parity condition then identify the twists by `standardTwists_recovery`.
+
+`InitialBases` specifies the Weil representations, their singleton labels on the inducing support, and the GL restriction in the original coordinates. `InitialArthurMatrix` presents the Arthur summands using the residual packet indices. `tableFactors` expands those weights, computes the conjugate GL block in both lift cases and uses the standard parameter matrix at the recovered twists. The singleton calculation `initialWeilMatch` converts equality of labels to the invertible matrix criterion. The final application still assumes the two matrix realizations, the bases, the indicated parameter theorems and the same-type packet comparison data.
+
+`tableFactorsOfShape` works directly with a decomposition of the associated parameter. `tableFactors` applies it to the more specific matrix realization. This separation allows the packet application to use the associated parameter shape obtained from the packet traces.

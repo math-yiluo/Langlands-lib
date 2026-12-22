@@ -1,0 +1,19 @@
+# The same-type comparison on a Jacquet table
+
+`checkSameTable` supplies the same-type hypothesis of `parameterCheck` from `JacquetTable.Previous` and `InitialSameTable` on the same `JacquetTable`, inducing `JacquetSwap` and `InitialTableInputs`. `initialTableCheck` applies it to obtain `c.X.Almost P → c.X.D.Equation` under the parameter and analytic hypotheses of `parameterCheck`. This implements a conditional reduction for Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, §7.3, pp. 126–129.
+
+## Parameters and pairings
+
+`InitialAmbientRow` gives an assigned ambient Aubert row for the duality and infinitesimal data used on the inducing group. The block coordinates preserve generators through the swap. The old Weil labels are kept and both new copies have the marked Weil class. The assumptions on the weight strings identify the classes fixed by duality and the middle weights at odd length. Equal labels on the tempered row must give equal blocks.
+
+`InitialAmbientRow.family` enumerates the ambient blocks using the two sides of `Presentation.places`. On the same-type branch there is one good GL position, with two copies indexed by `Bool`. This yields the inducing parameter with two marked blocks added. The old length parity and the type condition give common parity on each Weil class. Applying `overlapCharacter_eq_correction` to the assigned row computes the pairing on every ambient generator, including the one selected by `starGenerator`. For a kept generator the identity in `Realizes` and `BlockProjection.pad_e` identify the ambient and inducing signs. The added pair preserves the correction on every old block. Comparing with `JacquetSwap.values` and cancelling that nonzero correction gives the restriction on tempered generators.
+
+`InitialAmbientRow.setting` uses `Unit` to index just the marked summand. Its highly non-tempered property is supplied by `c.mark.hnt.isHighlyNonTempered`. The assignment of each row identifies its output label with the Aubert dual of the source. Compatibility of the permutation with this duality is used only on the two selected occurrences. At odd length `StarKeyData.oddGood` supplies the residual index. The residual parameter must have good parity, its code must agree with the residual class, and its chosen index must have label `(c.X.block,1)`. Injectivity of the table codes identifies the residual occurrence. Equality of blocks for equal labels then identifies its generator with the residual character value.
+
+## Derivatives and standard modules
+
+The top derivative output yields the support reading by separating the zero case from the singleton with nonzero factorial coefficient. `JacquetTable.Previous` gives the odd preceding derivative after the top power vanishes. This supplies the multiplicity-three rule in `Initial.Packet` and the odd part of the preceding derivative on the inducing occurrence. The even part and the Jacquet expansion are supplied by `InitialTableInputs`.
+
+The common standard module data include the exponent-zero and rank-one rules for the inducing parameter. At odd length two blocks of length one are added to the marked class. On a class already containing length one the set of lengths is unchanged, and adding two preserves the parity of the multiplicity. Thus a new exponent-zero input is needed only if length one was absent on the marked class. A new rank-one input is needed only if the entire class was absent, since an old length greater than one makes the height positive.
+
+The remaining standard module hypotheses identify the multisegments on the actual inducing and ambient classes and supply the opposite embedding rules. The even branch uses the ordered half-integral embedding only for a positive chain with no upper neighbor. The odd branch uses `InitialOpposite`. Constructing the rows, coordinates, table rules and standard module identifications and proving the hypotheses on local factors remain separate from this application.

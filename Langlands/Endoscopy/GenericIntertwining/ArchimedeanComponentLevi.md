@@ -1,0 +1,9 @@
+# Restricting the two charts to the inducing Levi
+
+In the full orthogonal induction of AGIKMS §§1.2–1.3 the reflection can belong to the inducing parabolic. This module derives a model of its Levi from the special group's parabolic pair and a reflection, allowing an action on the split part. The construction also works for a subgroup normalized by the reflection in any group with two such charts.
+
+For a subgroup $L$ preserved by $\tau$, `Component.enlarge` is the union of $i(L)$ and $\epsilon i(L)$. Multiplication across these sets uses $i(x)\epsilon=\epsilon i(\tau x)$ and $\epsilon^2=1$. The disjointness of the original charts gives the exact inverse image $L$. Hence the restriction of the open embedding to $L$ is an open embedding into this union. `subgroupCharts` packages this inclusion with the restricted reflection, involution and two cosets.
+
+For a realization of the two charts, suppose $\epsilon$ belongs to the ambient parabolic of $P$. The stability of the split space gives stability of its centralizer in the special group. `Realized.fullLevi` enlarges this centralizer by the reflection. Both cosets lie in the ambient parabolic. `levi_compact` identifies the inverse image of the intersection with the ambient maximal compact.
+
+For a Hilbert representation of this enlarged Levi, `zeroCoefficient` restricts first to the special Levi and then to its zero Levi. At each fixed exponent `zero_flat` proves the flatness conditions with the actual action of $\epsilon$ on the coefficient space. This follows from the square and conjugation laws in the enlarged Levi. Finally `levi_tempered` applies restriction of the two component coefficient bounds, using the compact intersection and compactness of the reflection, to give temperedness on the special Levi. The measure on the zero group is a parameter throughout.

@@ -1,0 +1,9 @@
+# Matching positive derivative data with the initial block conditions
+
+`checkBlocks` applies the conditional Jacquet calculation to `X.D.π₀` on the inducing group of the scalar equation. It uses the field topology from `X.D.factors.E` and the nonarchimedean group structure supplied by van Dantzig's theorem. The formulas come from Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, pp. 120, 122–123, 168–169 and 174–176.
+
+For each block $(c,d)$ with $d\ge 2$, `FullBlock` identifies the good source labels, the marked source representation and all generator values with the corresponding entries of the derivative system. The packet and rank hypotheses give the vanishing test for the power at full multiplicity. `FullBlock.zero_iff` compares it with the test in `DerivativeSystem.Criterion`. At $d=2$ the distinguished generator must have value $-1$. For $d>2$ the lower block must occur and its value must differ. Existence of a source index for every block uses the good parity setting.
+
+`checkAppendix` takes the unsigned permutation action in `AubertDerivative` and the nonvanishing theorem of `PreviousDerivative` to supply the other derivative identities in `InitialJacquetInputs`. `JacquetExpansion` records the opposite derivative of the marked vector as a finite sum of actual Jordan–Hölder multiplicities. If no maximal proper parabolic has the specified rank, the expansion requires the zero vector. Otherwise `JacquetExpansion.occurs` extracts the needed twisted supercuspidal factor from a nonzero sum.
+
+The application requires almost supercuspidality for the supplied parabolic system, the derivative criterion, compatible packet and rank data, the Appendix C hypotheses and the actual multiplicity expansions. It checks the deduction of `M.initialBlocks` under these inputs. The identification of the abstract data with particular classical groups and packets remains an input.

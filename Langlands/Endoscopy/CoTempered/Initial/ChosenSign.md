@@ -1,0 +1,9 @@
+# Computing the sign for one summand
+
+This application of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, Lemmas 7.1.3 and 7.2.2 and §7.3, separates the scalar comparison for one chosen summand from the count of all highly non-tempered summands.
+
+`Setting.chosen` keeps the original summands, characters and parameter. It restricts the occurrence predicate to the chosen highly non-tempered summand. Except when $n$ is odd and there is no old block on the distinguished line, the premise of the two-summand clause of `Setting.Inputs` is false. Thus `Setting.chosen_inputs` needs the lower Jacquet occurrence only for that summand. The upper condition follows from the vanishing at any strictly greater upper neighbor.
+
+`EmptyLine.comparison` handles the excluded case directly. In each pair step from length $2k+3$ there is no predecessor on the line. The derivative criterion then gives a nonzero derivative of order two, with ordinary coefficient two by the full derivative formula. The moved generator keeps its value and the other generators are unchanged. At length one the resulting pair has multiplicity two, and all old lengths at least two still satisfy vanishing and multiplicity one. This includes $n=1$, where there are no steps. The ordinary coefficient is $2^{\lfloor n/2\rfloor}$.
+
+Aubert transport, preservation of the residual member and the intermediate character rule now give the negative of the original tempered generator. The ambient correction has the same sign because the line was empty. The generator has square one, so the quotient is one. The product is also one since there is no matching block. `Initial.Packet` supplies the transport, preservation and character calculations under the packet and standard module inputs described there.
