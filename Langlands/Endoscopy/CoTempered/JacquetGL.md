@@ -1,0 +1,7 @@
+# The GL factor of Deligne length one
+
+The gamma comparison in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), §§7.4–7.5, pp. 129–132, keeps the same GL block at the two ranks. `JacquetGL` records the two Weil factors for this calculation and the twisted block presentation `InitialGLShape` of the associated L-parameter. The construction is a matrix consequence of the tensor formulas in `StarFactors`.
+
+`JacquetGL.ofOne` assumes the Deligne length $a$ is one. The entry of $S_1$ is one at every argument. Thus the first tensor formula gives the L-representation $σ$ in dimension $h$ by transporting the given representation in dimension $ha$ along $ha=h$. Its Weil restriction is the prescribed $ρ$, and its Deligne action is trivial. The representation $τ$ is $σ$ in the untwisted case and its conjugate by the given quadratic Weil lift in the other case.
+
+For GL Arthur length $b$, the second tensor formula evaluates at the Artin diagonal. By `ArthurBlocks.arthurEntry_diagonal`, distinct Arthur indices give zero and index $j$ contributes the twist of $τ$ by the power $(b-1-2j)/2$ of the norm. Conjugation moves only the Weil argument of $ρ$. The diagonal uses the original Weil argument in both cases. Reindexing the coordinates from $(j,(i,0))$ to $((i,0),j)$ by the product bijections proves the block equality with the identity intertwiner, also for $b=1$.
