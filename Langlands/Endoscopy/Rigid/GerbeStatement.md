@@ -52,8 +52,51 @@ algebraic groups correspond to such modules):
 - surjectivity of `ξ* : Hom(u, Z)^Γ → H²(Γ, Z)`, `φ ↦ φ(ξ)`: every locally constant
   `2`-cocycle `c` differs by a coboundary from `φ ∘ ξ_s` for some algebraic Galois-equivariant
   `φ`;
-- injectivity when `Z` is split (trivial action on `A`): an algebraic equivariant `φ` with
-  `φ ∘ ξ_s` a coboundary is trivial.
+- injectivity when `Z` is split: if every character `χ : A →* Kˣ` satisfies
+  `χ(σ • a) = σ(χ(a))` (written `Units.map (σ : K →* K) (χ a)`), then an algebraic equivariant
+  `φ` with `φ ∘ ξ_s` a coboundary is trivial.
 
 The class `φ(ξ)` does not depend on `s`, since another section changes `ξ_s` by a coboundary
 in `u(K)`; the statement quantifies over all continuous sections.
+
+### The splitness hypothesis
+
+A finite multiplicative group `Z` over `F` is split when `Γ` acts trivially on its character
+group `X^*(Z) = Hom(Z_K, 𝔾_m) = Hom(A, Kˣ)`, where `Γ` acts by `(σχ)(a) = σ(χ(σ⁻¹ a))`;
+equivalently `Z ≅ ∏ μ_{n_j}` over `F`. Trivial action on `X^*(Z)` says exactly that every
+`χ : A →* Kˣ` is Galois equivariant, `χ(σ a) = σ(χ(a))`, which is the hypothesis of the
+injectivity clause. This is the hypothesis of the source: the proof of Proposition 3.2 ends
+with "when `X^*(Z)` carries a trivial `Γ`-action, this map is an isomorphism".
+
+Trivial Galois action on `A` itself is a different condition (it makes `Z` a constant group),
+and it does not suffice. Take `F = ℝ`, `K = ℂ`, `Γ = {1, σ}` and `A = ℤ/3` with trivial
+action; complex conjugation inverts `X^*(Z) = μ_3`, so `Z` is not split. Write `(N, n)` for the
+level with `subgroup = N` and `order = n`.
+
+- At the level `(⊥, 3)` (so `E = ℂ`), `u_{ℂ/ℝ,3}(ℂ) = Maps(Γ, μ_3)/μ_3 ≅ μ_3` by
+  `[f] ↦ f(1)/f(σ)`, and `Γ` acts trivially on it, since `(σf)(1) = f(σ)⁻¹` and
+  `(σf)(σ) = f(1)⁻¹`. So `φ = ψ ∘ levelProj (⊥, 3)` with `ψ : μ_3 ≅ ℤ/3` is algebraic and
+  Galois equivariant. It is nontrivial: the family with components `[(ζ_n, 1)]` at the levels
+  `(⊥, n)` (`ζ_n = e^{2πi/n}`) and `1` at the levels `(⊤, n)` lies in `u(ℂ)`, and `φ` sends it
+  to `ψ(ζ_3) ≠ 0`.
+- Every locally constant `2`-cocycle `c` of the group `Γ` of order `2` with values in the
+  trivial module `ℤ/3` is a coboundary: summing the cocycle identity over the last variable
+  gives `2c = δC` with `C(x) = Σ_ρ c(x, ρ)`, so `c = δ(2C)` because `4 ≡ 1 (mod 3)`. In
+  particular `φ ∘ ξ_s` is a coboundary.
+- A canonical extension for `ℝ` is explicit. The levels `(⊥, n)` are cofinal, so
+  `u(ℂ) ≅ lim_n μ_n` with trivial action; let `ε = (ζ_n)_n`,
+  `W = (u(ℂ) × ℤ)/⟨(ε⁻¹, 2)⟩`, `s(1) = 1` and `s(σ)` the image of `(1, 1)`. Then
+  `ξ_s(σ, σ) = ε` and `ξ_s = 1` elsewhere. At a level `(⊥, n)` with `n ∣ 2a` the character
+  `a N_{ℂ/ℝ}` of `u_{ℂ/ℝ,n}(ℂ) ≅ μ_n` is `z ↦ z^a`, so the cocycle `(a N_{ℂ/ℝ})(ξ_s)` takes the
+  value `ζ_n^a = ±1` at `(σ, σ)` and `1` elsewhere; it is a coboundary exactly when `ζ_n^a`
+  lies in `N(ℂˣ) = ℝ_{>0}`, that is, when `n ∣ a`, so its invariant is `-a/n` (`0` or `1/2`).
+  At the levels `(⊤, n)` everything is trivial. Hence `W.IsCanonical inv` for the archimedean
+  invariant `inv`.
+
+So `ξ^*(φ)` is trivial while `φ ≠ 1`: with the hypothesis "`σ • a = a` for all `σ` and `a`"
+in place of splitness, the injectivity clause would be false. The same failure occurs for
+`F = ℚ_5` and `A = ℤ/3` with trivial action: there `H²(Γ, ℤ/3) ≅ H⁰(Γ, μ_3)^* = 0` by local
+duality (`ℚ_5` contains no primitive cube root of unity), while for `E` the unramified
+quadratic extension of `ℚ_5` (which contains `μ_3`, inverted by the Frobenius) `Γ` acts
+trivially on `u_{E/F,3}(K) ≅ μ_3`, which gives a nontrivial algebraic equivariant
+`φ : u → ℤ/3` as above.

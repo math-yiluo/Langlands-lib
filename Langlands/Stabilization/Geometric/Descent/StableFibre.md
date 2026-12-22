@@ -1,0 +1,11 @@
+# Stable lifts of the local semisimple part
+
+Arthur, *A stable trace formula II. Global descent formulas*, §1, pp. 14–15, describes the outer index of (1.9) by lifting the local stable class. Fix a global component $i$ and a tuple $x$ of points in its localizations at $S$. In the application these are representatives of the semisimple part in the quasi-split group. `StableLiftAt` requires a semisimple rational point $s$ in $i$ whose localization is stably conjugate to $x_v$ at every $v\in S$. The stable relation tests the Galois discrepancies of a transporter against the neutral centralizer.
+
+`StableFibre` records the **sets** of rational points stably conjugate to such $s$. Thus distinct representatives giving the same set count only once. The definition needs no preferred lift and makes sense also for an empty fibre. The uniqueness result uses connected full centralizers.
+
+`geometric_conjugacy_of_local` works over a characteristic-zero field extension $K/F$. First undo the isomorphism specifying the localized component. The coefficient base change equivalence identifies its geometric points with points of the original group over $\overline K$. On rational inputs this comparison is scalar extension by the tower law. Choose an $F$-embedding $\overline F\to\overline K$. Since the two resulting maps on $F$ agree, `GroupScheme.conjClassesMap_injective_of_isAlgClosed` detects conjugacy over $\overline F$ from conjugacy over $\overline K$.
+
+For nonempty $S$, two matching representatives are therefore geometrically conjugate, by using any one completion. If the full centralizer of each matching representative is connected reductive, `stableConjugate_iff_isConj` identifies the two sets of rational points. This proves `stableFibre_subsingleton_of_connected`. The simply connected derived case `stableFibre_subsingleton` uses `SemisimpleCentralizerStatement` as an explicit hypothesis to obtain connected reductivity. There is no conclusion of uniqueness here for disconnected centralizers.
+
+`stableFibre_sum_of_no_lift` gives zero for the sum of any complex summand when no matching point exists. Under the simply connected derived hypotheses, `stableFibre_sum_of_lift` reduces the sum to the value at any specified lift. These calculations concern the index set and do not require a coefficient identity.

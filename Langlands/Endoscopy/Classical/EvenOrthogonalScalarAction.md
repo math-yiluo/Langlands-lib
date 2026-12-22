@@ -1,0 +1,7 @@
+# Scalar action for one even orthogonal flag space
+
+`commonFlag d i` selects the initial space of dimension $i+1$ among the common hyperbolic pairs. `terminalFlag m z` selects only the maximal isotropic space obtained by completing those pairs on the side specified by $z^2=d$. These definitions do not assert maximality of the associated parabolic. In particular they allow the dimension $m$ common space in the split case.
+
+`ScalarAction.HasWeights` expresses the diagonal formula from `flag_eval`. `ScalarAction.common` and `ScalarAction.terminal` compare this formula with the action in the Levi products of `EvenOrthogonalParabolic`. More precisely, after coordinate transport, applying the matrix to the output of the action of the identity gives the output for the scalar GL block and, for the common flag, the identity on the residual space.
+
+The proof reads the eigenvalues from the columns of the adapted basis. A single cut has label $-1$ on its initial segment and $1$ on the reversed segment. The two terms of `pairedAction` are therefore scaled by $t$ and $t^{-1}$ respectively. For a common space all shifted residual coordinates have weight zero. For a terminal space the columns in the binary plane are the two axes with coordinates $(1/2,\pm 1/(2z))$, so both belong to the paired action. This calculation relates the matrix and quadratic space conventions used for the even special orthogonal family in AGIKMS §§1.1–1.2 and Appendix A.3.

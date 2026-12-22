@@ -80,7 +80,9 @@ def ExtensionAutomorphismStatement : Prop :=
 
 /-- Proposition 3.2. For a finite algebraic group `Z` over `F`, with `K`-points the finite
 `Γ`-module `A`, the map `ξ* : Hom(u, Z)^Γ → H²(Γ, Z)`, `φ ↦ φ(ξ)`, is surjective, and it is
-injective when `Z` is split (trivial Galois action on `A`). The class `ξ` is represented by
+injective when `Z` is split, that is, when `Γ` acts trivially on `X^*(Z) = Hom(A, Kˣ)` (with
+`(σχ)(a) = σ(χ(σ⁻¹ a))`): every character `χ : A →* Kˣ` satisfies `χ(σ a) = σ(χ(a))`.
+Trivial Galois action on `A` itself does not suffice. The class `ξ` is represented by
 `ξ_s(σ, τ) = s(σ) s(τ) s(στ)⁻¹` for any continuous section `s` of a canonical extension. -/
 def ClassMapStatement : Prop :=
   ∀ (F K : Type u) [Field F] [Field K] [Algebra F K] [IsSepClosure F K]
@@ -95,7 +97,7 @@ def ClassMapStatement : Prop :=
         ∃ φ : U F K →* A, IsAlgebraicHom φ ∧
           (∀ (σ : K ≃ₐ[F] K) (x : U F K), φ (σ • x) = σ • φ x) ∧
           IsTwoCoboundary (fun σ τ => c σ τ * (φ (ξ σ τ))⁻¹)) ∧
-      ((∀ (σ : K ≃ₐ[F] K) (a : A), σ • a = a) →
+      ((∀ (χ : A →* Kˣ) (σ : K ≃ₐ[F] K) (a : A), χ (σ • a) = Units.map (σ : K →* K) (χ a)) →
         ∀ φ : U F K →* A, IsAlgebraicHom φ →
           (∀ (σ : K ≃ₐ[F] K) (x : U F K), φ (σ • x) = σ • φ x) →
           IsTwoCoboundary (fun σ τ => φ (ξ σ τ)) → φ = 1)

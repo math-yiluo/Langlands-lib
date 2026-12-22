@@ -1,0 +1,14 @@
+# Comparing the stable direct images
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§6.2.1 and 8.8.2–8, compares the trivial isotypic parts of the two arithmetic perverse gradings on the common anisotropic base. This module gives conditional comparisons for arithmetic complexes on a separated finite type scheme $X$ over a finite field. Use the unshifted normalization with constant coefficients of weight zero.
+
+`PerverseAction` specifies the total complex and an action of a finite abelian group on the geometric pullback of its arithmetic perverse cohomology in each degree. The two groups may differ. `Stable` selects an [arithmetic stable grading](StableGrading.md). `StableComparison D E` requires the existence of such gradings on both sides with a common arithmetic semisimplification in each degree. By uniqueness of the invariant summands, `StableComparison.graded` transports this conclusion to every pair of stable gradings. The [additivity of arithmetic traces](ArithmeticComparison.md) then gives `StableComparison.trace_eq` for any complexes realizing them.
+
+`stableComparison_iff_trace_eq` is a trace criterion. Assume purity of each total complex in weight zero and existence of pure weights for the simple constituents of its perverse cohomology. The [weight calculation](DirectImageWeights.md) fixes those weights to the perverse degree. In each degree the stable part is an arithmetic retract, so the corresponding weight condition holds for its factors. Assuming integer independence of the arithmetic simple trace families, [trace detection](PureTrace.md) now gives the converse to trace equality for any two chosen complexes realizing the stable gradings.
+
+For an application to proper maps, `HasSmoothModel` asks for degreewise embeddings of the total perverse cohomology into that of the proper direct image of constant coefficients from a smooth separated finite type scheme of pure dimension over the ground field. A derived retract suffices. [Smooth purity](../../Geometry/Perverse/SmoothPurityProof.md) and proper pushforward give the required weights for the ambient image, using `SimpleMixedPureStatement` for existence of weights of simple mixed constituents. Passing to graded subobjects twice gives the same weights for the stable factors.
+
+* `stableComparison_of_nonstandard` uses the [local theorem and pinned products](PinnedProduct.md) in every positive residue extension degree.
+* `stableComparison_of_globalizations` uses [auxiliary globalizations](GradedGlobalization.md) at the contributing places.
+
+Both applications require stable arithmetic realizations, the two smooth models, simple mixed purity and trace independence. In particular the actions must be identified with the Picard actions for the intended application. The module supplies no scheme models of the Hitchin stacks, descent of these actions from pointed covers, or stalk product formulas for them.
