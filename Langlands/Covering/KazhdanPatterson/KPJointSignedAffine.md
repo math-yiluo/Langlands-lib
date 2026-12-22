@@ -1,0 +1,9 @@
+# Affine term of a signed word away from Jordan classes
+
+For a `SignedWordPair`, `splitSlope` is the split degree factor divided by twice the covering degree, times twice the split excess of the ordinary orbital integrals. `semisimpleConstant` takes the limit of the discrepancy without the Jordan classes after subtraction of this slope times the cutoff parameter. Both quantities precede normalization by `jointMomentScale`.
+
+Under center and split scalar matching, with the compatible ordinary measure and translated split truncation at a maximal compact subgroup, `tendsto_semisimpleConstant` proves that this limit exists. It specializes `tendsto_periodDifferenceWithoutJordan` to the matched pair and its finite Schwartz functions. For a sufficiently large finite selection of places, `nonempty_splitPairOrbitData` supplies evaluation data for all regular split pairs. The limit in the existing formula is then the defining limit.
+
+`semisimpleConstant_eq` identifies the same constant for every such selection and evaluation. Its split part is the negative split degree factor divided by twice the covering degree, times the sum of the weighted split excess and the local differences. The other summand is the ordinary regular contribution of elliptic classes whose powers are singular.
+
+`jordan` denotes the ordinary Jordan period less the degree times the covering Jordan period. If this discrepancy has an affine asymptotic, `tendsto_of_jordan` adds the two limits and applies the exact period identity with its word factor. For a family of pairs, `spectralAsymptotic` deduces the geometric estimate with zero discrete term from such Jordan limits and a single `SpectralCorrection` for the combined normalized constants. These last two inputs are hypotheses. The linear terms need no uniformity in the word.

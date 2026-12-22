@@ -1,0 +1,7 @@
+# Compactness and normalization on the norm-one fibre
+
+Write $I^1$ for the norm-one idèles of a number field $F$. The map `jordanNormOneValue` sends $u\in I^1$ to its underlying adèle. The equivalence `jordanPrincipalEquiv` identifies $F^\times$ with the principal subgroup of $I^1$ by the product formula. The subgroup is discrete since its adèle values lie in the discrete principal additive subgroup and the map is continuous and injective.
+
+`isCompact_preimage_jordanNormOneValue` proves that the inverse image of each compact subset $K$ of the adèle ring is compact. Choose a compact set $C\subset I^1$ meeting every principal class as in `NormOneIdeleClassCompact`. If $u$ maps into $K$, take a principal $a$ with $c=au\in C$. Then $a^{-1}=uc^{-1}$ has adèle value in the compact image of $K\times C$ under $(x,c)\mapsto xc^{-1}$. Only finitely many principal adèles can occur, by discreteness and closedness. Thus the inverse image is closed in a finite union of translates of $C$. This ensures compact support on each norm fibre for restrictions of compactly supported adèle tests.
+
+`exists_jordanNormOneHaar` chooses a Haar measure on $I^1$ giving a fundamental domain of the principal subgroup volume one. A measurable domain inside $C$ exists by `LeftCosetHeightPeriodization`. Its volume is finite by compact containment and positive by countable covering. Rescaling Haar measure gives the stated normalization.

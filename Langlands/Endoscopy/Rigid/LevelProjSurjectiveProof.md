@@ -1,52 +1,50 @@
-# Surjectivity of the projections `u(K) → u_{E/F,n}(K)`
+# Surjectivity of the projections `u → u_{E/F,n}`
 
-Module: `Langlands.Endoscopy.Rigid.LevelProjSurjectiveProof`.
+This module proves `Langlands.Endoscopy.Rigid.LevelProjSurjectiveStatement`, stated in
+`Langlands.Endoscopy.Rigid.InnerTwistStatement`, as the theorem
+`Langlands.Endoscopy.Rigid.levelProjSurjective`.
 
-The theorem `Langlands.Endoscopy.Rigid.levelProjSurjective` proves
-`Langlands.Endoscopy.Rigid.LevelProjSurjectiveStatement` of
-`Langlands/Endoscopy/Rigid/InnerTwistStatement.lean`: for a field `F` of characteristic `0`, a
-separable closure `K` of `F` and every level `i = (E/F, n)` (`Level F K`), the projection
-`levelProj i : u(K) → u_{E/F,n}(K)` is surjective. This is the assertion of T. Kaletha, *Rigid
-inner forms of real and p-adic groups*, Ann. of Math. 184 (2016) (source id
-`kaletha-rigid-inner-forms-2016`), §3.1, printed p. 570, that for every `(E/F, n)` the canonical
-map `u → u_{E/F,n}` is an epimorphism, read on `K`-points. The definitions used (`Level`,
-`levelR`, `LevelU`, `transitionMaps`, `transitionR`, `transitionU`, `U`, `levelProj`) are those of
-`Langlands.Endoscopy.Rigid.Gerbe`.
+## Statement
 
-The unbundled form `Langlands.Endoscopy.Rigid.levelProj_surjective` assumes only
-`[IsGalois F K] [IsSepClosed K] [CharZero K]`; `levelProjSurjective` derives these from
-`[CharZero F] [IsSepClosure F K]` (`IsSepClosure.sep_closed`, and `CharZero K` from the
-injectivity of `algebraMap F K`; the Galois instance is found by instance search from the
-separable closure).
+For a field `F` of characteristic zero, a separable closure `K` of `F` and every level
+`i = (E/F, n)`, the projection `levelProj i : U F K →* LevelU i` from the `K`-points of the
+pro-algebraic group `u` to the `K`-points of `u_{E/F,n}` is surjective. This is the claim of
+Kaletha, *Rigid inner forms of real and p-adic groups*, Ann. of Math. 184 (2016), §3.1 (the
+sentence after the definition of `u` as the limit over the index category `I_0`), that "for
+every `(E/F,n)` the canonical map `u → u_{E/F,n}` is an epimorphism", read on `K`-points.
 
 ## Proof
 
-The transition maps of the inverse system `u_{E/F,n}(K)` are surjective and the system consists
-of finite nonempty sets over a directed index set, so every element of one level extends to a
-compatible family (König's lemma).
+The proof is the inverse-limit argument for finite sets: the levels form a directed set, every
+`u_{E/F,n}(K)` is finite and nonempty, and every transition map is surjective, so every element
+of one level lies in the image of the set of compatible families
+(`CategoryTheory.Functor.eval_section_surjective_of_surjective` in Mathlib's
+`Mathlib.CategoryTheory.CofilteredSystem`, a form of König's lemma).
 
-- **Directed index set.** `Level.instPreorder` makes the order of `Langlands.Endoscopy.Rigid.Gerbe`
-  (`(N, n) ≤ (N', m)` when `N' ≤ N` and `n ∣ m`) a preorder, and `Level.instIsDirectedOrder` shows
-  it is directed: `(N, n)` and `(N', n')` both lie below `(N ⊓ N', lcm(n, n'))`.
-- **Functoriality.** `quotMap_refl` and `quotMap_quotMap` say that the maps
-  `Γ ⧸ N' → Γ ⧸ N` are the identity for equal levels and compose. `transitionMaps_refl`: for equal
-  levels the fibre of `a` is `{a}` and the exponent is `n/n = 1`. `transitionMaps_transitionMaps`:
-  for `i ≤ j ≤ k` with orders `n ∣ m ∣ l`, the fibre over `a` of `Γ ⧸ N'' → Γ ⧸ N` is the disjoint
-  union, over `b` in the fibre of `Γ ⧸ N' → Γ ⧸ N`, of the fibres of `Γ ⧸ N'' → Γ ⧸ N'` over `b`
-  (`Finset.prod_fiberwise_of_maps_to`), and `(l/m)(m/n) = l/n`. `transitionU_refl` and
-  `transitionU_transitionU` pass these to the quotients `u_{E/F,n}(K)`.
-- **Surjective transition maps.** `exists_pow_div_eq`: if `g^n = 1` and `n ∣ m`, then since `K` is
-  separably closed of characteristic `0` (`IsSepClosed.exists_pow_nat_eq`) there is `y ∈ Kˣ`
-  with `y^{m/n} = g`, and then `y^m = g^n = 1`. `transitionR_surjective`: given
-  `g ∈ R_{E/F}[n](K)`, choose a section `s` of `Γ ⧸ N' → Γ ⧸ N` and such roots `y(a)` of `g(a)`,
-  and let `f(b) = y(a)` when `b = s(a)` and `f(b) = 1` otherwise; `f` takes values in `μ_m(K)`, and
-  `∏_{b ↦ a} f(b)^{m/n} = y(a)^{m/n} = g(a)`. `transitionU_surjective` follows on the quotients.
-- **Finiteness.** `R_{E/F}[n](K)` injects into maps from the finite group `Γ ⧸ N` to the finite
-  group `rootsOfUnity n K`, so it is finite, and `u_{E/F,n}(K)` is a quotient of it. Each level is
-  nonempty, being a group.
-- **König's lemma.** `levelUFunctor F K : (Level F K)ᵒᵖ ⥤ Type u` is the inverse system
-  `i ↦ u_i(K)` with the maps `transitionU`. Mathlib's
-  `CategoryTheory.Functor.eval_section_surjective_of_surjective` (for a functor from a cofiltered
-  category to finite nonempty types with surjective maps, evaluating a section at any object is
-  surjective) gives a section `s` through any `x ∈ u_i(K)`. `sectionToU` reads the section as an
-  element of `U F K = u(K)`, the compatible families, and `levelProj i (sectionToU s) = x`.
+- `Level.instPreorder`, `Level.instIsDirectedOrder`: the relation `(E/F, n) ≤ (E'/F, m)`
+  (`E ⊆ E'` and `n ∣ m`, the order `≤` of the Library on `Level F K`) is a preorder, and two
+  levels `(E/F, n)`, `(E'/F, n')` have the common upper bound `(EE'/F, lcm(n, n'))`, formed from
+  the intersection of the two open subgroups of the Galois group.
+- `quotMap_quotMap`, `quotMap_refl`, `quotMap_surjective`: the maps
+  `Γ_{E'/F} → Γ_{E/F}` between the finite quotients of the Galois group compose, are the
+  identity on a level, and are surjective.
+- `transitionMaps_refl`, `transitionMaps_trans`, and from them `transitionU_refl`,
+  `transitionU_trans`: the transition maps of (3.2), `f ↦ (a ↦ ∏_{b ↦ a} f(b)^{m/n})`, are the
+  identity on a level and compose. The composition law regroups the product over the fibre of
+  `Γ_{E''/F} → Γ_{E/F}` along the intermediate fibres (`Finset.prod_fiberwise_of_maps_to`) and
+  uses `(k/j)·(j/i) = k/i` for the exponents.
+- `transitionR_surjective`, `transitionU_surjective`: since `K` is algebraically closed, every
+  value `g(a) ∈ μ_n(K)` has an `(m/n)`-th root `r(a)`, which lies in `μ_m(K)`. Choosing one
+  point `s(a)` in each fibre of `Γ_{E'/F} → Γ_{E/F}`, the map that is `r(a)` at `s(a)` and `1`
+  elsewhere is sent to `g`. Hence `R_{E'/F}[m](K) → R_{E/F}[n](K)` is surjective, and so is the
+  induced map `u_{E'/F,m}(K) → u_{E/F,n}(K)` of quotients.
+- `levelR_finite`, `levelU_finite`: `R_{E/F}[n](K)` injects into the maps from the finite group
+  `Γ_{E/F}` to the finite group `μ_n(K)` (`rootsOfUnity n K`), so it and its quotient
+  `u_{E/F,n}(K)` are finite.
+- `levelSystem F K`: the inverse system `(E/F, n) ↦ u_{E/F,n}(K)` as a functor from the opposite
+  of the preorder category of levels to types, with the transition maps as its maps.
+- `levelProj_surjective`: for algebraically closed `K`, a section of `levelSystem F K` through a
+  given element of a level is exactly a compatible family, that is an element of `U F K`, whose
+  projection is that element.
+- `levelProjSurjective`: a separable closure of a field of characteristic zero is an algebraic
+  closure (`IsAlgClosure.isAlgClosed`), so the previous theorem applies.

@@ -1,0 +1,7 @@
+# A filtration from triangular cap operators
+
+In Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.6.3–7.6.5 (pp. 126–127), the perverse filtration on the cohomology of a fibre is compatible with the action, while the splitting supplied by purity need only be a splitting of the underlying complexes. `TriangularRowsStatement` isolates the linear algebra needed to recover the filtration and its layers from a matrix calculation in a splitting. The exceptional layer is the one used in the induction of §7.7.
+
+Let $A=\bigwedge_F V$ and let the $A$-module $H$ be finite dimensional over $F$. Fix an $F$-linear isomorphism $e:H\simeq\bigoplus_j D_j$ to a sum of $A$-modules. Index the rows so that $D_j$ corresponds to ordinary degree $-j$. `TriangularGenerators` tests one vector supported in one row $i$ and one generator $v\in V$ at a time. After applying $v$ via $H$, the coordinates at $j>i$ vanish and the coordinate at $i$ is the given action on $D_i$. The lower indexed coordinates are unrestricted.
+
+Suppose $D_j$ for $j\ne k$ is identified $A$-linearly with $\bigoplus_t R_t(-j)$, and $M$ is an $A$-linear retract of $D_k$. Then `SupportLayers A H M k J R` holds. There is a bounded increasing filtration by $A$-submodules whose successive quotients in the given interval have these identifications away from $k$ and contain $M$ as a retract at $k$. The statement assumes the generator calculation and row decompositions. It does not assert that a particular geometric splitting satisfies them.
