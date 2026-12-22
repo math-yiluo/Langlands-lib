@@ -49,7 +49,8 @@ instance : TopologicalSpace (OpenNormalSubgroup (K ≃ₐ[F] K) → Kˣ) :=
 
 variable (F K)
 
-/-- An extension `1 → 𝔻 → 𝓔 → Γ → 1` of topological groups ("vs isocrystals", (3.1)). -/
+/-- An extension `1 → 𝔻 → 𝓔 → Γ → 1` of topological groups ("vs isocrystals", (3.1)). The
+kernel `𝔻(K)` carries its own topology: `incl` is a topological embedding. -/
 structure DExtension where
   carrier : Type u
   [group : Group carrier]
@@ -58,6 +59,7 @@ structure DExtension where
   incl : DPoints F K →* carrier
   continuous_incl : Continuous incl
   injective_incl : Function.Injective incl
+  isEmbedding_incl : Topology.IsEmbedding incl
   proj : carrier →* (K ≃ₐ[F] K)
   continuous_proj : Continuous proj
   surjective_proj : Function.Surjective proj

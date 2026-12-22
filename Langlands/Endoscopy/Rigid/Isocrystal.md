@@ -25,6 +25,18 @@ definitions below need no such hypothesis, and the statements in
   `H²(Γ, Kˣ)` with invariant `1/[E : F]`, which is the condition imposed on the cocycle
   `ξ(σ, τ) = s(σ) s(τ) s(στ)⁻¹` of a continuous section. The pro-torus has the inverse-limit
   topology of the discrete groups `Kˣ`.
+- The kernel of `𝓔 → Γ` carries the topology of `𝔻(K)`: `incl` is a topological embedding
+  (`isEmbedding_incl`), so `𝔻(K)` has the subspace topology of `𝓔`. This is part of what an
+  extension of topological groups means in (3.1). Kaletha's definition of `B(G)` restricts
+  cocycles of `𝓔` to continuous homomorphisms `𝔻(K) → G(K)`, and continuity there refers to the
+  topology of `𝔻(K)`. Continuity and injectivity of `incl` alone do not give this. They also hold
+  when `𝓔` carries the topology pulled back from `Γ` along `proj`, and then the kernel is
+  indiscrete. In that topology every locally constant cocycle is constant on `𝔻(K)`, so `B(G)_bas`
+  would contain no basic class with a nontrivial Newton point, already for `G = 𝔾_m`. With the
+  embedding, a continuous section `s` of `proj` gives the continuous coordinate
+  `w ↦ incl⁻¹(w · s(proj w)⁻¹)` on `𝓔`, so `𝓔 ≅ 𝔻(K) × Γ` as topological spaces. The fields
+  `continuous_incl` and `injective_incl` are implied by `isEmbedding_incl` and are kept as they
+  are.
 
 ## The homomorphism `φ : u → 𝔻`
 

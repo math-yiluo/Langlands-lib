@@ -1,0 +1,13 @@
+# Stable traces at the elliptic boundary
+
+Halleck-Dubé, arXiv:2611.26750v1, Corollary 17.14, uses the arithmetic comparison on the common elliptic open to identify the left sides of (17.2.2). The argument needs support control on the two extended families. General intermediate extension need not be exact.
+
+For an open immersion $j:U\to Y$, `FactorsMeet j B` says that the closed support of every simple subquotient of the perverse sheaf $B$ intersects $j(U)$. The supports may be proper subsets of $Y$. By [open restriction](SupportRestriction.md), intersection is equivalent to nonvanishing on restriction. If any nonzero subquotient vanished on restriction, a simple quotient of it would also vanish since restriction preserves epimorphisms. Finite length supplies this simple quotient. Conversely, excluding nonzero subquotients on the boundary excludes simple ones. This proves `factorsMeet_iff`.
+
+`GeometricFactorsMeet` tests this condition after pullback to the algebraic closure, using the inverse image open. The [geometric perverse bounds](../../Geometry/Perverse/GeometricBoundsProof.md) show that pullback preserves the heart. It preserves monomorphisms and epimorphisms there, detects vanishing by surjectivity on points and carries a sheaf vanishing on the open to one vanishing on its inverse image. Thus [descent of the boundary condition](GoodOpen.md) gives `GeometricFactorsMeet.arithmetic`.
+
+Suppose the arithmetic semisimplification on the open is $S$. `FactorsMeet.extend` applies [lifting of semisimplifications](SplitExtension.md) to show that $j_{!*}S$ is a semisimplification of the given extension. `StableComparison.extend` applies this to two gradings whose restrictions realize the [stable parts](StableDirectImage.md), using a common $S$ in each degree. `StableComparison.fineExtension` takes the extensions to be the actual intermediate extensions of the given gradings and uses the geometric support conditions above.
+
+`StableComparison.fineTrace_eq` now applies [additivity of shifted arithmetic traces](PerverseTrace.md) to each degree. This compares sums over any finite range with the same shifts on both sides at all points over finite extensions of the ground field, including points outside the elliptic open. For the grading of an unshifted complex the shift of degree $i$ is $-i$.
+
+The application to (17.2.2) still requires the comparison of Ngô, Theorem 8.8.2, the identifications of both fine character-one gradings with the stable parts, the geometric support inputs cited there from Corollary 14.9, and the two trace formulas with the intended shifts and range. No adelic volume comparison is deduced here.

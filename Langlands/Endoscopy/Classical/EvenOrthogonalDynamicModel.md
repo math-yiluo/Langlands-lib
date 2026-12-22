@@ -1,0 +1,7 @@
+# Continuous Levi coordinates for a single even orthogonal flag space
+
+For the connected even special orthogonal group on $m$ hyperbolic pairs and the plane of discriminant $d$, `commonLevi` identifies the Levi for one common space of dimension $k=i+1$ with $\mathrm{GL}_k$ times `points` on $m-k$ pairs and the same plane. `terminalLevi` uses the space of dimension $m+1$ specified by a square root of $d$, giving $\mathrm{GL}_{m+1}$ with a trivial residual factor. The groups, radicals and semidirect decompositions are those of `standardParabolic`. The constructions apply whether or not the subgroup is maximal proper.
+
+The continuous product isomorphisms come from `Tempered.EvenLeviTopology` by evaluating the family of blocks at its unique index. To identify the scalar cocharacter, `scalar_columns` compares the columns of the product isomorphism at the identity and the scalar element. The entry formulas of these isomorphisms give the corresponding actions on single-coordinate vectors. The two identities in `EvenOrthogonalScalarAction` thus identify the matrix of `flag_eval` with the image of the scalar in the first factor and the identity in the second.
+
+`commonModel` and `terminalModel` combine these scalar formulas with `flag_membership` for the parabolic, centralizer and unipotent subgroup. They work in any of the rational charts arising from a `Frame` satisfying the split-rank bound. This permits either terminal flag with one fixed split chart. These are internal comparisons for the even special orthogonal case of AGIKMS §§1.1–1.2 and Appendix C.1.

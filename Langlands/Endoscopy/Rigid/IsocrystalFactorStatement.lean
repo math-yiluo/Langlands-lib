@@ -28,7 +28,8 @@ pp. 15–16): let `F` be a `p`-adic field, `W` the canonical extension and `iota
 along `f : W → 𝓔`, and `kappa` Kottwitz's family `X_*(S) → B(S)`. Let `G` be the group of
 `XG = [Z → G]`, with connected centre `cG : C → G`, and `(H, 𝓗, ṡ, η)` a refined endoscopic datum
 for `[Z → G]` (`IsRefinedEndoscopicDatum`), with `cH : C → H` the canonical embedding of the
-centre of `G`. Let `s ∈ Z(Ĥ)^Γ` be related to `ṡ` by (4.7) (`IsIsocrystalImage`). Let
+centre of `G` into the centre of `H` (`IsCanonicalCenterEmbedding` and `GroupScheme.IsCentral`).
+Let `s ∈ Z(Ĥ)^Γ` be related to `ṡ` by (4.7) (`IsIsocrystalImage`). Let
 `(ψ, x_iso) : G → G'` be an extended pure inner twist and `t = (ψ, x_rig)` a rigid inner twist
 realized by `Z` with `x_rig = x_iso ∘ f`. Then every value of the factor (5.10) of `t` and `ṡ` at
 `(γ, δ')` (`IsRigidFactorValue'`) is a value of the factor (4.1) of `(ψ, x_iso)` and `s` at
@@ -59,6 +60,7 @@ def IsocrystalFactorComparisonStatement : Prop :=
       ∀ (C : CommGroupScheme (Spec (CommRingCat.of F))) (cG : C.toGrp ⟶ XG.G)
         (cH : C.toGrp ⟶ XH.G),
         IsSchemeTheoreticCenter cG → IsTorus C.toGrp → IsCanonicalCenterEmbedding dG dH ℓ cG cH →
+        GroupScheme.IsCentral cH →
         ∀ s : ReductiveCenterDual hXH, IsGaloisFixedCenter s → IsIsocrystalImage hXH cH sdot s →
           ∀ (t : RigidInnerTwist W XG.G XG.z) (x : {z // IsBasicCocycle E cG z}),
             IsExtendedPureInnerTwist E cG t.iso x →

@@ -26,7 +26,9 @@ Let `G` be the group of `XG = [Z → G]` and `(H, 𝓗, ṡ, η)` a refined endo
 `[Z → G]` refining a standard endoscopic datum `D` (`IsRefinedEndoscopicDatum`, with `ṡ ∈ Z(Ĥ̄)⁺`).
 Let `cG : C → G` be the centre of `G` (`IsSchemeTheoreticCenter`). It is assumed to be a torus
 (`IsTorus`), i.e. `G` has connected centre. Let `cH : C → H` be the canonical embedding of the
-centre into `H` (`IsCanonicalCenterEmbedding`). Let `s ∈ Z(Ĥ)^Γ` (`IsGaloisFixedCenter`) be related
+centre of `G` into the centre of `H`: it is central (`GroupScheme.IsCentral`), and every admissible
+embedding of maximal tori carries the copy of `C` in the torus of `H` to the copy of `C` in the
+torus of `G` (`IsCanonicalCenterEmbedding`). Let `s ∈ Z(Ĥ)^Γ` (`IsGaloisFixedCenter`) be related
 to `ṡ` by (4.7) (`IsIsocrystalImage`).
 
 Let `(ψ, x_iso) : G → G'` be an extended pure inner twist (`IsExtendedPureInnerTwist`) and
@@ -56,6 +58,11 @@ of §4.2, in the form "the same choices give the same value". Kaletha proves it 
   `λ` of `C` and a level `E`, with values in the finite group `cG(λ(μ_{[E:F]}))`.
 * `s` and `ṡ` are related by (4.7) only as far as the level `H̄ = H/Z` sees it, and only on
   cocharacters with Newton point along the centre of `G` (see `IsIsocrystalImage`).
+* In Kaletha the map `cH` is the canonical embedding `Z(G) → Z(H)`, so it is central by
+  construction. `IsCanonicalCenterEmbedding` alone does not give this: it constrains `cH` only
+  through maximal tori that `cH` already factors through. `IsIsocrystalImage` likewise relates `s`
+  and `ṡ` only on such tori. The hypothesis `GroupScheme.IsCentral cH` makes `cH` factor through
+  every maximal torus of `H`, in particular through the torus of `H` attached to `γ`.
 
 ### Not stated here
 
@@ -96,7 +103,10 @@ Kaletha's argument (arXiv pp. 15–16), with the data of the definitions:
 5. Transport `S` to `H` by `iT = f_H⁻¹ ≫ iH`, with `ζ_T = ζ_S ≪≫ ζ` and `cT = cS`. The required
    compatibilities `XS.z ≫ iT = ζ_T.hom ≫ XH.z` and `cS ≫ iT = cH` are the canonical embeddings of
    `Z` and `C` into `H` (`IsRefinedEndoscopicDatum`, `IsCanonicalCenterEmbedding`), since the
-   central subgroups lie in the maximal tori. `IsIsocrystalImage` gives `s(p(y)) = ṡ(p̄(ȳ))`,
+   central subgroups lie in the maximal tori. For `C`: since `cH` is central
+   (`GroupScheme.IsCentral`), it factors as `cTH ≫ iH` through the maximal torus `iH : S_H → H`,
+   and `IsCanonicalCenterEmbedding` for `f_H` gives `cTH ≫ f_H = cS`, hence
+   `cS ≫ f_H⁻¹ ≫ iH = cH`. `IsIsocrystalImage` gives `s(p(y)) = ṡ(p̄(ȳ))`,
    where `p` is the projection for `jS = iT` and `p̄` the one for `j̄`. By
    `IsTransportedRefinement`, `ṡ(p̄(ȳ)) = ṡ_S(ȳ)`. The projections are unique, since the Weyl
    group acts trivially on `π₁`.

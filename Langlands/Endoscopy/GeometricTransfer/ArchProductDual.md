@@ -1,0 +1,7 @@
+# Geometric support on a finite union of components
+
+This is the finite component decomposition of the continuous functionals used for real K-spaces in Mœglin–Waldspurger, vol. 1, I.1.11 and I.5.1–2. Use `ArchOrbital.family` in the chosen Haar coordinate. The quotient topology is identified in `ArchProduct`.
+
+`Family.inject` extends a component quotient class by zero. `inject_proj` proves that this agrees with extending its test representative by zero. `Family.dual` restricts a continuous linear functional to each component. It is a linear equivalence, without a topology specified on the duals. The reconstruction formula `sum_restrict` evaluates the functional as a finite sum. In the other direction a finite sum of the pullbacks of the continuous component functionals is continuous.
+
+For any set $S$ of points in the disjoint union, `supported_iff` identifies support on $S$ with componentwise support on the preimages of $S$. Apply extension by zero in one direction, and the support criterion `Family.away` and the reconstruction formula in the other. `orbits` tags each orbit with the component of its representative. In `geometric_iff` a finite family of representatives restricts by preimage under an injection. Conversely the tagged union of the component families is finite since the component set is finite. The intersection with the support condition is `geomAt_iff`. In particular $S$ can be the set of elements whose semisimple parts belong to a specified stable class. No finiteness of the individual orbits is assumed.

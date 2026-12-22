@@ -1,0 +1,9 @@
+# Localized Bessel bounds for discrete eigenrows
+
+This is an intermediate counting argument for the summation in Müller–Wakatsuki, Theorem 11.1, pp. 14–16. It uses the canonical quotient and its convolution kernel from `AdelicCanonicalL2Smoothing`. The localization argument and constants are derived here.
+
+`localizedMass S u` is the integral of the squared norm of an $L^2$ vector over $S$. If it is at least $1/2$ and $\|v-u\|\le 1/4$, the inequality $|u|^2\le 2|v|^2+2|v-u|^2$ leaves at least $1/8$ for $v$ on $S$. Thus an almost everywhere bound on the pointwise sum of the squares of a finite family of approximants bounds its cardinality by eight times that bound times the measure of $S$.
+
+For a nonnegative probability kernel $f$ with $f\le B$, `overlapMass` measures the intersection of the quotient subgroup with $xVV^{-1}x^{-1}$ in subgroup Haar measure, where $V$ is the closed support. Suppose every point of the measurable region $S$ has a representative $x$ with overlap mass at most $D$. The convolution representatives agree almost everywhere with the integrated action and are invariant under the quotient subgroup. Hence the representative with the stated bound can be used separately at each point. Bessel's inequality applied to the kernel vector there gives the sum of squared smoothed values at most $BD$ for any finite orthonormal family.
+
+`AgreesOnNormOne.card_le` applies this to level-fixed discrete eigenrows of the projected frame with absolute eigenvalue at most $R$. If the support lies in the frame ball of radius $\delta$ with $\sqrt R\,\delta\le 1/4$, `AgreesOnNormOne.average_le` gives the required approximation. The resulting bound is $8\mu(S)BD$ under the half-mass hypothesis. This estimate does not assert that such a region or kernel exists with polynomial bounds.

@@ -1,0 +1,7 @@
+# The inner operator with its own Haar measure
+
+For the passage to a maximal step in AGIKMS v3, §§2.1–2.3, `WallData.ChosenLift.intrinsicStep` starts with an operator on the inner induced models and its integral at the identity on the actual target radical in the wall Levi. The measure there is a Haar measure. Its mass on the intersection with the compact subgroup is required to be the scalar mass of the ring of integers raised to the inversion dimension. The two outer Jacquet formulas and the coefficient identity on the inner operator are also inputs.
+
+The isomorphism `innerEquiv` preserves the point in the ambient group. The inverse therefore pulls the inner measure back to a Haar measure with exactly the required compact-level mass. The one-label chart `counted` uses the inversion dimension at the crossed label. `EntryChart.measure_eq` identifies its measure with this pullback. Mapping forward again gives `inner_measure_eq` on the literal inner radical.
+
+The proof substitutes this equality in the integral hypothesis and applies the reduction by stages of `ChosenLift.step`. Reindexing the scalar measure gives `IntegralLift.Integrates` and `MaximalInput` for the very same `ambientMap`. For a representative chosen from a class fixing the wall, `fromClass_source` supplies the source torus condition. The theorem leaves verification of the input integral, the normalization and the coefficient and Jacquet identities to the application.
