@@ -1,0 +1,5 @@
+# Attaching the ordinary row to the inducing blocks
+
+`ordinaryRowOfLabels` uses `tableTwists`, the description of the ordinary parameter by the initial replacement of segments in Lemma 7.2.2 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, §7.2. Every twist in this expression has positive length and comes from a class in the original parameter. The proof checks the residual multiset and the added pairs separately. The residual key and segment multiset comparisons then put both tempered labels and standard factors in this support.
+
+For a supported class the parameter presentation supplies a block. `initialWeilMatch` identifies the simple representations by their singleton constituent multisets. Cyclicity of trace and triviality of the inducing Deligne factor yield the trace identity on the Weil subgroup. This proves the required comparisons for the tempered blocks and the standard factors. `InitialSegmentLabels.weil` identifies the distinguished line by injectivity of the names.

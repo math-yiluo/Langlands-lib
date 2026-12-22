@@ -1,0 +1,7 @@
+# Outside factors for idele class characters
+
+The rank-one construction of the ratios in Arthur, *A stable trace formula I. General expansions*, §3, (3.7)–(3.8), uses scalar local factors when the relevant weight is a character. This module treats a Hecke character $\chi$ of a number field with the normalization of `Global.HeckeEulerProduct`.
+
+At a finite place the polynomial in `Hecke.block` is $1-\chi_v(\varpi_v)X$ in the unramified case and $1$ in the ramified case. The formula `Hecke.factor` identifies the twisted block at $(s,t)$ with Tate's local factor for the character $\chi |\cdot|^{ikt}$, where $k$ is the nonzero scale of the root coordinate. This follows by substituting the norm of the residue field and using `finiteTateFactor_mul_normPower`. For unitary $\chi$, inversion preserves the conductor and conjugates the unramified coefficient. Thus $\chi^{-1}$ with scale $-k$ gives an opposite block.
+
+`Hecke.value` uses the meromorphic continuation in `KazhdanPatterson.exists_meromorphic_partialHeckeEulerProduct`. Reindexing the nonzero product as a product over all places with omitted factors replaced by one yields `Hecke.hasEulerProduct` and hence `Hecke.partialL`. Uniqueness of the meromorphic germs and the finite depletion theorem give `Hecke.finiteOrder_iff`. It suffices to prove the growth condition once for the finite part with no finite places omitted. This result leaves that growth estimate open.

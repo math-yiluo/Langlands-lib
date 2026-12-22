@@ -1,0 +1,9 @@
+# The compact integral and the face character at a leading position
+
+`Langlands.Endoscopy.Weighted.Facet.LeadingFan.Charts.faceSum` is the double sum at one point of the leading centralizer. It specializes `descentFaceSum` to the rational charts and common arrangements of `LeadingChambers`. This is the weight calculation in Waldspurger, *Endoscopie et changement de caractéristique, intégrales orbitales pondérées*, §6.9, pp. 1807–1809, using §6.8 (12).
+
+`Charts.integral_eq_faceSum` identifies the integral of the ambient chart weight over the original test compact with this sum, assuming `SplittingAtZeroStatement`. The proof transports the weight through the chart isometry. It then applies `integral_weight_vertex_eq_sum_descentFaceWeight` with the given signs, transverse offsets and chamber heights. The equality of the finite unions in the chamber identities uses uniqueness of decidable equality.
+
+`Pair.character` reads the face character at a height on the common centralizer Levi flat. Its argument for the ambient height law is the translated point $i(l_0^{-1})y$. In `Pair.offsetCharacter_eq`, evaluation of the ambient Levi flat gives the height bijection, the identification of the parabolic gives the mass identity, and `Pair.hκ` gives the lift required by `offsetCharacter_eq_faceCharacter`.
+
+Under `HeightDifferenceInvariantStatement`, `Pair.offsetFactor_eq` evaluates the factor on a cell with a right compact error. It applies the offset formula, identifies the height of the centralizer parabolic with the evaluation of its height vector, and retains the full Haar mass of the test compact. Finally `Pair.character_eq_of_heightLaw` applies `faceCharacter_eq_of_heightLaw` at each common height. Under `HeightLawStatement` and its motion hypotheses, the resulting functions coincide over the two fields. The existence of the chart data and the hypotheses of these three conditional formulas are separate mathematical inputs.

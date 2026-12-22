@@ -1,0 +1,10 @@
+# Finite transversals in regular Lie classes
+
+`RepresentativesStatement` asks for the two orbit presentations entering the [pointwise comparisons](Comparison.md). The base is a nonarchimedean local field $F$ of characteristic zero with algebraic closure $K$. In both clauses `Orbits` means an explicit finite family meeting each rational orbit exactly once, indexed by `Fin n`.
+
+* `StableRepsStatement` concerns an affine group scheme locally of finite type and a regular rational Lie element $x$ with full centralizer a maximal torus. It asks for a transversal of the rational points in the geometric orbit of $x$. The statement allows arbitrary common universe for $F$ and $K$.
+* `ToralRepsStatement` uses `DiagramPinned` in universe zero. For a regular toral parameter $X$ every rational realization must satisfy `Regular`, including the nonzero discriminant condition. If there is a rational realization, the whole class `stableToralClass` must have a finite transversal.
+
+The first clause is the finite reindexing of the construction in [regular Lie representatives](../Weighted/RegularLieRepresentatives.md), with the field universe generalized. The finiteness mechanism is the injection of the rational orbit set into the first cohomology of the centralizer torus. For the second, [regular toral stabilizers](../Weighted/RegularToralStabilizer.md) give the full centralizer condition. The geometric root product gives the nonzero discriminant. The [stable toral class](../Weighted/StableToralClass.md) of any realization is its geometric orbit intersected with the rational Lie algebra.
+
+The ordinary use is the stable sum and the integer $w(Z')$ in J.-L. Waldspurger, *Le lemme fondamental implique le transfert* (1997), §1.1, pp. 154–155. The paired use comes from the corresponding stable classes in J.-L. Waldspurger, *L'endoscopie tordue n'est pas si tordue* (2006 manuscript), §1.7, pp. 13–15. The assertions concern individual classes. Finiteness of the set of stable classes in an endoscopic image fibre is a separate geometric question. No rational realization of an arbitrary toral parameter is asserted.

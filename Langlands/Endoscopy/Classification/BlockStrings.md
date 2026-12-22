@@ -1,0 +1,14 @@
+# General linear models from bounded Weil rows
+
+`BlockStringsStatement` gives the general linear factors used by [proper induction](LateSpeh.md). Fix a $p$-adic field $F$, a reciprocity isomorphism and a supercuspidal map $c$ compatible with determinants under this isomorphism. Here $F$ is the field of the general linear factors, so for unitary groups one uses the extension field. Only the scalar action of the supercuspidal map is needed. The statement neither constructs the correspondence nor characterizes it by this condition.
+
+For each block $b$ in a packet table supply a `WeilRow` consisting of a bounded continuous irreducible matrix representation $\rho$ of $W_F$ of dimension $d+1$, a Deligne dimension $m+1$, and an identification of $(m+1)(d+1)$ with `lDim b`. The Arthur dimension $k$ is read from the catalogue. The row describes the data for $\rho\boxtimes S_{m+1}\boxtimes S_k$. Linking these data to the Weil representation and the two actions in the catalogue is required separately. The theorem uses the whole family of rows and applies to both conjugate self-dual and other blocks.
+
+The assignment `FromRows` uses the following two normalized inductions, where $\nu$ denotes the absolute value of the determinant.
+
+1. Take the irreducible head of the increasing segment $c(\rho),\nu c(\rho),\ldots,\nu^m c(\rho)$ and twist it by $\nu^{-m/2}$ to obtain $\delta$. The relation `WeilRow.Matches` specifies this representation and the length $k$.
+2. Take an irreducible quotient of the decreasing string $\nu^{(k-1)/2}\delta,\ldots,\nu^{-(k-1)/2}\delta$. The assigned representation is identified with this quotient by a topological group isomorphism and a representation equivalence.
+
+There exists such a `PacketTable.GeneralLinear` assignment with the groups $\mathrm{GL}_n(F)$, their full identity subgroups and Haar measures. Every assignment satisfying `FromRows` gives `ProperSpeh` at every key of the table. In particular, neither square-integrability of $\delta$ nor positivity of the assigned representations is needed in `FromRows`. The existence assertion permits choosing the models before constructing the local operators. The implication for a prescribed assignment requires that the same models occur in the operator data.
+
+This is a derived construction. For the two factors of a block see Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.5, p. 20. For the increasing special quotient see Henniart, *Une caractérisation de la correspondance de Langlands locale pour GL(n)*, §§2.5–2.7, pp. 594–595. The centering twist changes the exponents $0,\ldots,m$ to $-m/2,\ldots,m/2$. For the second quotient see Tadić, *Classification of unitary representations in irreducible representations of general linear group (non-archimedean case)*, Appendix, Theorem A.8, p. 375.

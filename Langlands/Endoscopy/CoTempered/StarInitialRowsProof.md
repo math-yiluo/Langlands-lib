@@ -1,0 +1,7 @@
+# Construction of the almost supercuspidal rows
+
+`starInitialRows` proves `StarInitialRowsStatement`, a conditional reduction for Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, §§7.2–7.3, pp. 122–129. It identifies the decidable equality instance by uniqueness and uses the assumed almost supercuspidality to obtain `InitialRowData`. The operator comparisons give `InitialTableInputs` by `InitialRules.inputs`, using zero negative Jacquet vectors and the transport of multiplicities.
+
+The swap assignment identifies the dual of the inducing occurrence. The standard module comparison identifies its segments and tempered class, and tempered separation gives the key. `ordinaryRowOfLabels` attaches the blocks and segments to the inducing support by the twist formula and matching of Weil traces.
+
+In good type the ambient swap supplies the second row. The marked occurrence is the selected summand, so the two permutation comparisons apply to exactly the needed occurrences. At odd length the residual class comparison and tempered separation identify the residual key with the key of a good-parity table occurrence. The trace catalog and the product character comparison give faithfulness and the label of the residual generator. At even length the ordered head comparison supplies the half-integral embedding when required. The zero and isolated-line hypotheses yield the remaining transport and exchange rules. This constructs all three inputs for `StarPacketInitialStatement` under the hypotheses of `StarInitialRowsStatement`.

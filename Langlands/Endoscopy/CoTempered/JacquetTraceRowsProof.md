@@ -1,0 +1,3 @@
+# Matching packet indices and labels
+
+`jacquetTraceRows` proves the three comparisons in `JacquetTraceRowsStatement`. The first uses equality of the character sums of the two presentations after the swap. Linear independence determines the block multiset and `SwapTraceCatalog.indices` matches indices with multiplicity. The second applies `StarPacketCase.ambientOfTrace` to the very row and duality in the hypotheses. Block comparisons on kept and inserted indices give the labels, and the catalog identifies equal labels with equal blocks. Finally `JacquetTarget.labelsOfTrace` identifies the Weil bases for the specified index correspondence at the target. The proof uses neither a choice of occurrence by an intertwining scalar nor the value of equation (⋆).
