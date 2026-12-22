@@ -1,0 +1,7 @@
+# A common scalar from finite local models
+
+`finiteWeak` proves `FiniteWeakStatement`. Van Dantzig's theorem supplies compact open subgroups inside every open subgroup of each full Levi. It also makes the open identity groups at the auxiliary places nonarchimedean. Hence `coverResult` or `insideResult` supplies local detection there.
+
+At the distinguished place, `finiteSelection` gives the prescribed family with count equal to the ambient index and consequently unit scale. Apply `projectedSource` to express the packet-table operator on the zero extension of an averaged test by the corresponding sum over this family. For a covering parabolic `tableOperatorDetection` gives invariance under the average and a nonzero value on an averaged test. For a contained parabolic `twoCosetDetection` gives the same invariance and a detecting test fixed by the average. These give both the claimed formula for every extension by zero and a detecting test for the chosen family.
+
+Apply `projectedWeakWithCompanions` with the selected family and with the auxiliary detections just obtained, keeping the original source maps, product chart, global cases and real localizations. The scalar on projected matches is $1\cdot(e\cdot 1)$ by the transfer normalization and the source count. Thus both identities have the packet-table scalar $e$. Finally, if the detecting input has a match, the projected identities for any two such scalars agree at that pair, and the common nonzero source value cancels. Totality of matching supplies the required match in the last implication.
