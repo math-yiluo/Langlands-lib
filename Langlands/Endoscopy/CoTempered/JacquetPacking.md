@@ -1,0 +1,13 @@
+# From the negative Jacquet operators to standard data
+
+This module specializes the negative string argument of Proposition C.5.1 in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), pp. 177–178, to the two removals in §§7.4–7.5, pp. 129–132. It constructs `JacquetRecovery` on the original inducing member before any choice of a smaller marked summand.
+
+`orders m n` assigns order $m$ at offset zero, one at offsets $1,\ldots,n$, and zero thereafter. `Packing.recoveryA` uses the original multiplicity and $n=(t-d)/2$. `Packing.recoveryB` uses the multiplicity minus one and $n=0$. The block criterion, the Aubert actions and off-support vanishing enter both constructions. The second also uses the odd rule. The common construction uses `occurs` to obtain the ordered embedding from the Jacquet projection, and `maximal` to rule out a higher leading singleton. The positive front consists of $m-1$ copies of the bottom singleton and one segment through offset $n$. `frontEq` applies the singleton-order formula for `negativeSegments` to the multiset itself, with empty remainder. This counts all $m$ singletons when $n=0$.
+
+`Unpacking` specifies how an embedding with a nested prefix and an unspecified remainder can be shortened and rearranged. It includes finite-length models `JacquetPrefix` for the resulting singleton words and for a residual derivative at an integral offset. The construction `residual` supplies the three exclusions of `NegativePacking.Residual`.
+
+* After a prefix through $j$, an additional singleton at $j$ would give a nonzero product by `JacquetPrefix.detect`. Concatenation places its operator on the left of the prefix product. The latter equals the string through $j$ by `JacquetPrefix.packed` and `ordered`, contradicting `Limits.highest`.
+* A positive integral offset at the front contradicts `higher` by single-factor extraction. The initial exclusion away from the integral lattice is a hypothesis.
+* The residual derivative at offset $n+1$ would contradict `Limits.stop` by the same extraction on the assigned smaller member.
+
+`Packing` requires the induction models, transpositions, projection, prefix operations, comparison with positive induction, ordered standard models and uniqueness of standard data. The construction does not establish these representation-theoretic hypotheses. With them, `JacquetRecovery.recover` compares the two standard modules and recovers the common tempered factor, the multisegment decomposition and the strict bound on the retained starting points.

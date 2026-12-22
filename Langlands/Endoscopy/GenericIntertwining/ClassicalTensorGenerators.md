@@ -1,0 +1,7 @@
+# General linear generators in a block tensor model
+
+`ClassicalTensorGeneratorsStatement` is a representation-theoretic step in the p-adic application of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, v3, §1.7 and Appendix A.6, Lemma A.6.1. The central correction there involves evaluating a cocharacter at $-1$. On one general linear block the calculation uses the central character of the representation attached to the block parameter. The archimedean application is separate.
+
+Let $e:(\prod_i\mathrm{GL}_{s_i}(F))\times H\to M$ be a homomorphism and suppose the pullback of $\pi$ along $e$ is equivalent to the external tensor product of the $\sigma_i$ with a representation $\delta$ of $H$. Fix $k$. For a full correspondence map $c$, suppose the pullback of the given parameter $\varphi$ along $f$ is a parameter of $\sigma_k$ for `artinMap F c`. Take a reciprocity candidate and a Weil element $w$ mapping to $-1$. Suppose $\varphi(f(w),1)$ has `GLBlocks.Coordinates` for a given torus evaluation $\tau$ and either $y$ or $-y$.
+
+Then `GLBlocks.generators` for $\pi$, $\tau$, $y$ and the image under $e$ of $-I$ in slot $k$ and the identity elsewhere spans the entire space of $\pi$. These generators are vectors in images of equivariant maps from general linear representations with the required parameter and coordinate data. This derived assertion isolates the spanning argument from the central character identity and from the construction of the coordinates.

@@ -1,0 +1,5 @@
+# Transition squares for a conjugated face
+
+The record `FaceStage.Comparison C D` relates two families of parabolics in removed-root coordinates. Its fixed Levi chart $b$, conjugating element $n$, coarse parabolic $Q=M\ltimes N$ and embedding of root indices $e$ satisfy the two product identities of `FaceTerm` for each inner index $s$ and ambient index `face e s`. Thus the same choice of coordinates works on the whole face. The construction is internal to the comparison of normalized Aubert complexes from AGIKMS, Appendix B.1–B.2.
+
+`Comparison.component` uses the term isomorphism at each $s$. `edge_component` shows that for $s\subseteq t$, applying the inner transition between coarse restriction and induction, then comparing at $t$, equals comparing at $s$ and applying the ambient transition. Indeed, evaluate the two sections at $g$ and use `component_eval` twice. Both transitions act by passing to the larger radical's coinvariants. Represent the double class $f(ng)(1)$ by $a$. Either path yields the class of $A(n^{-1})a$ modulo the ambient radical at `face e t`. The assertion compares the unsigned edges, before the orientation factors of the signed face map.

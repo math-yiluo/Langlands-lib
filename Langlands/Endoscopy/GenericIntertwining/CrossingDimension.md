@@ -1,0 +1,7 @@
+# Additivity of scalar coordinate counts
+
+`Positions.dimension` proves that the inversion dimension of the composite equals the sum of the inversion dimensions of the two factors in a maximal move, under the position and block pairing hypotheses. This supplies the exponents in the comparison of product measures in AGIKMS v3, §§2.1–2.3.
+
+For cocharacters $s,t$ on the common split torus, `crossings` selects relative roots with negative pairing at $s$ and positive pairing at $t$. By the dynamic Lie formula each radical has tangent space given by the span of a region of weights. Independence of the weight spaces and modularity of the submodule lattice identify the intersection of these spans with the span for the intersection of the regions. A contributing weight must be nonzero, and zero weight spaces may be removed. This gives `betweenDimension_eq`, which retains every weight space with its whole dimension.
+
+For a maximal move the block pattern has common zero pairings and a root positive at both ends stays positive at the middle. The analogous negative assertion follows by negating the pattern. These imply that the two crossing sets form a disjoint partition of the full crossing set. Their spans have zero intersection, so the dimensions add. Finally the tangent dimension is invariant under simultaneous conjugation by the second representative. The right Levi correction fixes the source cocharacter. This transports the computation back to the three actual lifts in `Positions.dimension`.
