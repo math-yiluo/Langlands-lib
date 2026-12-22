@@ -1,0 +1,8 @@
+# A regular torus lifting a cocharacter
+
+These auxiliary results implement the reduction to an induced torus used in comparing natural maps from cocharacter coinvariants. Write $K$ for a separable closure of $F$, $\Gamma$ for its absolute Galois group, $N$ for an open normal subgroup and $Q=\Gamma/N$.
+
+* `exists_hom_of_latticeMap` realizes an equivariant integral map of cocharacter lattices by a morphism of tori. Over $K$ use the split torus homomorphism theorem. Transport of a composite is the composite of the transports. Equivariance and detection of morphisms by cocharacters thus give the descent identity for the homomorphism, to which we apply Galois descent.
+* `exists_regularTorus` takes $T=\operatorname{Res}_{K^N/F}\mathbb G_m$. Restriction identifies $Q$ with the embeddings of $K^N$ into $K$ over $F$ by the Galois correspondence and extension of embeddings. The cocharacter calculation for Weil restriction gives a basis $b_a$ indexed by these embeddings, on which $\sigma$ acts by left translation.
+* `SplitsAt.congr` shows that representatives of the same coset act identically on a lattice fixed by $N$. For such a torus $S$ and $y\in X_*(S)$, `regularTorusLift` realizes the map $b_a\mapsto a y$ by a morphism $p:T\to S$. In particular $p_*(b_1)=y$, and $N$ also fixes the cocharacters of $T$.
+* `cocharacterNorm_regular` reindexes the norm of $b_a$ by right translation by $a$, obtaining $\sum_i b_i$. Hence the identity coordinate of the norm of $z$ is the sum of the coefficients of $z$. If this vanishes, $z$ is the sum of its coefficients times $b_i-b_1$. Each difference belongs to the augmentation image for the identity of $T$ by lifting $i$ to $\Gamma$. This proves `mem_augmentationImage_of_regular`.

@@ -1,0 +1,9 @@
+# From conjugacy of Levi groups to smooth Weyl lifts
+
+The transporter in AGIKMS §1.7 consists of elements that conjugate one Levi subgroup onto another. `Transports L M g` expresses this condition by a membership equivalence. `Transports.iff_map` identifies it with equality of the conjugate subgroup and `M`. The condition is stable under inversion and composition.
+
+For parabolic pairs in a real reductive group, `WeylLift.transports_iff_split` proves that this condition on their full Levi groups is equivalent to carrying one split part onto the other by the adjoint action. Thus `WeylLift.ofLevi` gives a smooth lift with representative exactly `g`. This allows noncompact representatives. It imposes no compatibility on the positive systems.
+
+For the forward direction it suffices to transport Levi exponentials in both directions (`map_split_of_exp`). Given a source split element $X$, its conjugate $Y$ commutes with all exponentials of the target Levi Lie algebra. Differentiating gives commutation with the whole algebra. In particular $Y$ belongs to that Levi Lie algebra and commutes with its own adjoint. To see that $Y$ is self-adjoint, write $a$ for the matrix or algebra unit representing $g$. From $Ya=aX$ and normality, the difference $z=Y^\dagger a-aX$ satisfies $Yz=zX$. Expanding the involution trace form on $(z,z)$ using this identity, self-adjointness of $X$ and cyclicity gives zero. Positivity forces $z=0$, so $Y^\dagger=Y$. The split-part maximality criterion now applies. Inverting $g$ gives the reverse inclusion. The converse uses the description of the Levi as the centralizer of the split part.
+
+`WeylLift.ofOpenLevi` uses a transporter of the images of the two Levi subgroups of an open realization. Levi exponentials already lie in those images, which suffices to construct the lift on the ambient pairs. This allows conjugation of special orthogonal data by an element of the full orthogonal group.

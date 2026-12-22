@@ -1,0 +1,12 @@
+# Rational Lie factors and cancellation for a covering Levi
+
+The [root comparison for a covering Levi](../DiagramLeviRoots.md) requires every symmetric root to lift.
+The [full root cover](../DiagramLieCancellation.md) lifts every root.
+
+For a shifted torus match `m`, `coverPoint` is the barred parameter projected by the lattice map `C.h`, evaluated on the character lattice and then embedded into the geometric field. Injectivity of the field embedding carries `m.cover_regular_of_levi` to `coverPoint_regular_of_levi`.
+
+`leviPinnedOrbit` specializes `m.leviOrbit` at a Lie splitting over a rational base vector `X`. Its character is the descended Tate character of `J.kappa`, computed using the splitting coordinates. On any rational vector reached by a geometric transporter, `rationalFactor_eq_of_levi` gives the Lie root product times this character evaluated on the splitting and transporter class. This is `leviLieOrbit_value` applied to the same splitting. If `X` belongs to the pinned stable class of `coverPoint`, the nonzero locus on rational vectors is exactly that stable class. Indeed the orbit factor is nonzero precisely on fixed points in the geometric orbit, and every rational vector extends to a fixed point.
+
+The matching chart `leviPinnedChart` uses the same splitting. With an integral ambient torus chart and an embedding of the root lattice, `rationalFactor_conjugation_of_levi` gives the multiplier on forward conjugation and its inverse on inverse conjugation. Suppose the centralizer and first root tests hold, the pinned and ambient actions are unramified and the barred based action on inertia is nontrivial. Choose an inertia element witnessing this last condition. The diagram obstruction for that element and the integral torus detection theorem yield a nontrivial value of the multiplier in `ramified_character_of_levi`.
+
+`ramified_value_zero_of_levi` assumes representatives of the rational orbits in the pinned stable class and transport of the weighted terms with their measures under integral conjugation between these orbits. Rewriting this class as the rational part of the geometric orbit permits application of `LieIntegralChart.value_zero` to the detecting element. At index `r`, the factor uses the image under `f` of the very point `W.point r` of the weighted term. The theorem retains the transport hypothesis and requires a splitting and a rational base vector in the indicated class.

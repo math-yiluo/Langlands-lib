@@ -1,0 +1,7 @@
+# Based transport in matrix coordinates
+
+AGIKMS §1.7 specifies a lift to the torus quotient by requiring transport of the Borel pair inside the two connected Levis. In splitting coordinates `Based read L M g` asks for group conjugacy and tests upper triangularity and diagonality on all elements of the source Levi. `Pinned` records the prescribed matrix of `ClassicalTits`, existence of a reduced expression of the connected part, and the product formula for every such expression with the component matrix on the right. `pinned_of_eq` applies `ClassicalTits.pinnedMatrix` in characteristic zero.
+
+For a monomial matrix with permutation $p$ and column coefficients $c_i$, the identity $Yg=gX$ gives $Y_{p(i),p(j)} c_j=c_i X_{ij}$. Thus the two entries vanish together. A `BasedPermutation` identifies the two partitions and preserves order within each block. Consequently conjugation preserves the block condition in both directions and, on those blocks, upper triangularity. Diagonality follows from bijectivity alone.
+
+For flag pairs whose split directions act by scalars on each block, `based_of_monomial` applies these tests to the actual Levi subgroups. `basedLift` uses that conjugacy to construct the smooth Weyl lift without changing the representative. The order of distinct blocks can change, so the target parabolic need not be the conjugate of the source parabolic. These constructions take the action on the torus as input and do not classify all transporter cosets.
