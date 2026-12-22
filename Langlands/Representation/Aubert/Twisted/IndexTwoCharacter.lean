@@ -1,3 +1,4 @@
+import Langlands.Representation.Aubert.Twisted.DiagonalTrace
 import Langlands.Endoscopy.TwistedAubert.EulerTrace
 import Langlands.Representation.Aubert.Twisted.ComplexAction
 
@@ -86,7 +87,7 @@ end Orbits
 
 section Traces
 
-variable {ι : Type} [Fintype ι] [LinearOrder ι]
+variable {ι : Type uI} [Fintype ι] [LinearOrder ι]
 variable {G : Type uG} [Group G] [TopologicalSpace G] [LocallyCompactSpace G]
   [NonarchimedeanGroup G]
 variable {P M U : Finset ι → Subgroup G}
@@ -158,7 +159,7 @@ def traceDiagram (hadm : ∀ k, IsAdmissible (Complex.degreeRepresentation P M U
     (op : ∀ k, Module.End ℂ (Complex.Degree P M U h hclosed A k))
     (hop : ∀ k x, op (k + 1) (Complex.differential P M U h hclosed hδ hP hU A k x) =
       Complex.differential P M U h hclosed hδ hP hU A k (op k x)) :
-    Endoscopy.TwistedAubert.TraceDiagram.{uG, max uG uV} G where
+    Endoscopy.TwistedAubert.TraceDiagram.{uG, max uI uG uV} G where
   V k := Complex.Degree P M U h hclosed A k
   ρ k := Complex.degreeRepresentation P M U h hclosed A k
   adm := hadm

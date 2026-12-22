@@ -27,9 +27,13 @@ degree of `s` is its cardinality `|s|`.
 ## Traces of a homogeneous degree
 
 The section `Traces` fixes a family of semidirect decompositions `P s = M s ⋉ U s`
-indexed by a finite linearly ordered type `ι : Type`, with `U s` closed and unimodular
+indexed by a finite linearly ordered type `ι : Type uI`, with `U s` closed and unimodular
 modulus, `P` antitone and `U` monotone, and a smooth representation `A` of `G`. Degree
 `k` of the complex is the finite product of the terms `Term s` with `|s| = k`.
+The trace diagram uses the maximum of the index and carrier universes for
+its degrees. Its diagonal traces are computed on the original term spaces.
+This allows simple roots defined over a rational group to index the
+complex directly, without relabelling them by natural numbers.
 
 - `degreeRepresentation_apply`: the action on a degree is componentwise.
 - `termInclusion k t` and `termProjection k t` are the inclusion of the term `t` into its

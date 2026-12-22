@@ -8,13 +8,13 @@ open Langlands.Aubert.Twisted Langlands.Endoscopy.Classification
 open Langlands.Group.RelativeWeylIndexing Langlands.Aubert.General
 open BaseChange MeasureTheory HarmonicAnalysis Filter _root_.Topology
 open Classical
-universe g r v g' r' u w j h
+universe g r v g' r' u w j h i i'
 
 namespace ComponentEuler
 variable {L : LocalGroup.{g}}
   [LocallyCompactSpace L.identity.toSubgroup] [NonarchimedeanGroup L.identity.toSubgroup]
   {D : IndexTwo L.identity.toSubgroup}
-  {ι : Type} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
+  {ι : Type i} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
   (M : L.AubertModels.{g,max g r}) (π : L.Irr.{g,max g r}) (m : ℕ) (Z : CenterRanks)
   (μ : Measure L.identity.toSubgroup) [μ.IsHaarMeasure]
 
@@ -47,7 +47,7 @@ theorem outside_assigned (E : ExactTerminal C (L.model π) m)
 variable {L' : LocalGroup.{g'}}
   [LocallyCompactSpace L'.identity.toSubgroup] [NonarchimedeanGroup L'.identity.toSubgroup]
   {D' : IndexTwo L'.identity.toSubgroup}
-  {ι' : Type} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
+  {ι' : Type i'} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
   (M' : L'.AubertModels.{g',max g' r'}) (d : ℕ)
   (ν : Measure L'.identity.toSubgroup) [ν.IsHaarMeasure]
   {B : Type u} [Fintype B] (e : B ≃ {i // i ≤ C.action.a i})
@@ -127,20 +127,20 @@ end ComponentEuler
 namespace DualImages
 open ComponentEuler
 variable {G : Type g} [Group G] [TopologicalSpace G]
-  {V : Type (max g r)} [AddCommGroup V] [Module ℂ V] {σ : Representation ℂ G V}
-  {J : Type j} [Fintype J] {U : J → Type (max g r)}
+  {V : Type (max g (max i r))} [AddCommGroup V] [Module ℂ V] {σ : Representation ℂ G V}
+  {J : Type j} [Fintype J] {U : J → Type (max g (max i r))}
   [∀ b, AddCommGroup (U b)] [∀ b, Module ℂ (U b)]
   {τ : ∀ b, Representation ℂ G (U b)} (S : Summands σ τ)
   {L : LocalGroup.{g}}
   [LocallyCompactSpace L.identity.toSubgroup] [NonarchimedeanGroup L.identity.toSubgroup]
   {D : IndexTwo L.identity.toSubgroup}
-  {ι : Type} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
-  (M : L.AubertModels.{g,max g r}) (Z : CenterRanks)
+  {ι : Type i} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
+  (M : L.AubertModels.{g,max g (max i r)}) (Z : CenterRanks)
   (μ : Measure L.identity.toSubgroup) [μ.IsHaarMeasure]
   {L' : LocalGroup.{g'}}
   [LocallyCompactSpace L'.identity.toSubgroup] [NonarchimedeanGroup L'.identity.toSubgroup]
   {D' : IndexTwo L'.identity.toSubgroup}
-  {ι' : Type} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
+  {ι' : Type i'} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
   (M' : L'.AubertModels.{g',max g' r'}) (d : ℕ)
   (ν : Measure L'.identity.toSubgroup) [ν.IsHaarMeasure]
   {B : Type u} [Fintype B] (e : B ≃ {i // i ≤ C.action.a i})
@@ -148,16 +148,16 @@ variable {G : Type g} [Group G] [TopologicalSpace G]
   {W : Type w} [Group W] [Fintype W] {N : CoxeterMatrix B} (cs : CoxeterSystem N W)
   (hp : p.map C.action.a.toEmbedding = p)
   (b : L.X ≃ₜ* G) (hs : IsSmooth σ)
-  {Y : Type (max g r)} [AddCommGroup Y] [Module ℂ Y] (ρ : Representation ℂ L.X Y)
-  (a c : J → L.Irr.{g,max g r})
+  {Y : Type (max g (max i r))} [AddCommGroup Y] [Module ℂ Y] (ρ : Representation ℂ L.X Y)
+  (a c : J → L.Irr.{g,max g (max i r)})
   (src : ∀ i, Representation.Equiv ((τ i).comp b.toMonoidHom) (L.model (a i)).representation)
   (label : ∀ i, M.dual (a i) = c i)
-  (parts : ∀ i, LabelTerms C M (a i) (p.card + d) Z μ)
+  (parts : ∀ i, LabelTerms.{g,max i r,i} C M (a i) (p.card + d) Z μ)
   {A : ρ.IntertwiningMap ρ}
   {R : Representation.IntertwiningMap (σ.comp b.toMonoidHom) (σ.comp b.toMonoidHom)}
-  {O : AubertModel.{g,max g r,h} ρ A (σ.comp b.toMonoidHom) R}
+  {O : AubertModel.{g,max g (max i r),h} ρ A (σ.comp b.toMonoidHom) R}
   (P : O.TerminalComparison (isSmooth_comp b.toMonoidHom b.continuous hs)
-    (C.fullFunctor.{0,g,r} (p.card + d)))
+    (C.fullFunctor.{i,g,max i r} (p.card + d)))
   (T : P.Specialization D) (range : L.identity.toSubgroup ≤ O.restrict.range)
   (gen : GenericFibres C Z μ C' M' d ν e p e' cs T.source T.target)
 
@@ -165,9 +165,9 @@ set_option maxHeartbeats 2400000 in
 /-- Apply the full terminal functor at the shifted degree, with its common
 center correction, to the given splitting of the old induction. -/
 def ofGeometricTerms : DualImages S ρ (fun i => (L.model (c i)).representation) :=
-  ofGenericTrace S D M b (C.fullFunctor.{0,g,r} (p.card + d)) hs ρ a c
+  ofGenericTrace S D M b (C.fullFunctor.{i,g,max i r} (p.card + d)) hs ρ a c
     (fun i => L.model (a i)) src label (Z.correction D) (Z.trivial_on D)
-    (fun i => assigned_label C M (a i) (p.card + d) Z μ (parts i)) P T range
+    (fun i => assigned_label.{g,max i r,i} C M (a i) (p.card + d) Z μ (parts i)) P T range
     (generic_trace C Z μ C' M' d ν e p e' cs hp gen)
 
 set_option maxHeartbeats 2400000 in

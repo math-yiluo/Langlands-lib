@@ -64,3 +64,12 @@ character cancels.
 The geometric identities, rank interpretation, connected comparison and
 regular family must still be established in an application. No regularity
 of the restriction at the special fibre is needed.
+
+## Root and carrier universes
+
+The ambient and Levi root indices may be in independent universes.
+For `DualImages.ofGeometricTerms`, with group universe `g` and ambient
+root universe `i`, the representation carriers use `max g (max i r)`.
+The full terminal functor then has the same source and target category.
+In particular, a rational chart can use its own roots in universe `g`
+and carriers in `max (g+1) v` by setting `r` to `max (g+1) v`.

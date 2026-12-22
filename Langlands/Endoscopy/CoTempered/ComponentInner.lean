@@ -7,7 +7,7 @@ noncomputable section
 namespace Langlands.Endoscopy.CoTempered
 open Langlands.Aubert.Twisted Langlands.Aubert.General Langlands.Endoscopy.Classification
 open MeasureTheory HarmonicAnalysis
-universe g r v z
+universe g r v z i
 
 namespace ComponentAssignment
 variable {L : LocalGroup.{g}} (D : IndexTwo L.identity.toSubgroup)
@@ -93,7 +93,7 @@ namespace ComponentEuler
 variable {L : LocalGroup.{g}}
   [LocallyCompactSpace L.identity.toSubgroup] [NonarchimedeanGroup L.identity.toSubgroup]
   {D : IndexTwo L.identity.toSubgroup}
-  {ι : Type} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
+  {ι : Type i} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
   (M : L.AubertModels.{g,max g r}) (π : L.Irr.{g,max g r}) (m : ℕ) (Z : CenterRanks)
   (ν : Measure L.identity.toSubgroup) [ν.IsHaarMeasure]
 

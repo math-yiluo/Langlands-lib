@@ -53,7 +53,7 @@ Let `σ` be a representation of `X` that is admissible, with admissible restrict
 ## The terminal cokernel
 
 The section `Terminal` has the data of [Extension](Extension.md): a family of
-semidirect decompositions of `H` indexed by a finite linearly ordered type `ι : Type`, a
+semidirect decompositions of `H` indexed by a finite linearly ordered type `ι : Type uI`, a
 twist `F` of the family whose automorphism is conjugation by `ε` and whose permutation
 `F.a` is an involution, and a smooth representation `A` of `H` with an involution `E`
 semilinear along `F.θ`. `terminalExtension … m` is the representation of `X` on the

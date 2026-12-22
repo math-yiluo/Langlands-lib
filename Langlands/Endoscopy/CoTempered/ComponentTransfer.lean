@@ -11,7 +11,7 @@ open Langlands.Aubert.Twisted Langlands.Aubert.General
 open Langlands.Endoscopy.Classification Langlands.Group.RelativeWeylIndexing
 open BaseChange MeasureTheory HarmonicAnalysis Induction
 open Classical
-universe g g' r r' x y u w h
+universe g g' r r' x y u w h i i'
 
 section Transfer
 variable {G : Type g} [Group G] [TopologicalSpace G] {K : Subgroup G}
@@ -166,12 +166,12 @@ end Transfer
 variable {L : LocalGroup.{g}}
   [LocallyCompactSpace L.identity.toSubgroup] [NonarchimedeanGroup L.identity.toSubgroup]
   {D : IndexTwo L.identity.toSubgroup}
-  {ι : Type} [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
+  {ι : Type i} [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
   (μ : Measure L.identity.toSubgroup) [μ.IsHaarMeasure]
   {L' : LocalGroup.{g'}}
   [LocallyCompactSpace L'.identity.toSubgroup] [NonarchimedeanGroup L'.identity.toSubgroup]
   {D' : IndexTwo L'.identity.toSubgroup}
-  {ι' : Type} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
+  {ι' : Type i'} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
   (M' : L'.AubertModels.{g',max g' r'}) (d : ℕ)
   (ν : Measure L'.identity.toSubgroup) [ν.IsHaarMeasure] [ν.IsMulRightInvariant]
   {B : Type u} [Fintype B] (e : B ≃ {i // i ≤ C.action.a i})

@@ -9,7 +9,7 @@ open Langlands.Aubert.Twisted Langlands.Endoscopy.Classification
 open Langlands.Group.RelativeWeylIndexing Langlands.Aubert.General
 open BaseChange MeasureTheory HarmonicAnalysis
 open Classical
-universe g r v g' r' u w j h
+universe g r v g' r' u w j h i i'
 
 section Filtration
 variable {G : Type g} [Group G] [TopologicalSpace G]
@@ -84,12 +84,12 @@ end Filtration
 variable {L : LocalGroup.{g}}
   [LocallyCompactSpace L.identity.toSubgroup] [NonarchimedeanGroup L.identity.toSubgroup]
   {D : IndexTwo L.identity.toSubgroup}
-  {ι : Type} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
+  {ι : Type i} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
   (μ : Measure L.identity.toSubgroup) [μ.IsHaarMeasure]
   {L' : LocalGroup.{g'}}
   [LocallyCompactSpace L'.identity.toSubgroup] [NonarchimedeanGroup L'.identity.toSubgroup]
   {D' : IndexTwo L'.identity.toSubgroup}
-  {ι' : Type} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
+  {ι' : Type i'} [Fintype ι'] [LinearOrder ι'] (C' : IndexTwo.TerminalData D' ι')
   (M' : L'.AubertModels.{g',max g' r'}) (d : ℕ)
   (ν : Measure L'.identity.toSubgroup) [ν.IsHaarMeasure]
   {B : Type u} [Fintype B] (e : B ≃ {i // i ≤ C.action.a i})

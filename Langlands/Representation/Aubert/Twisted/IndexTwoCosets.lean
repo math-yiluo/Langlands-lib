@@ -13,7 +13,7 @@ namespace Langlands.Aubert.Twisted
 
 open CategoryTheory Langlands.Aubert.General BaseChange MeasureTheory HarmonicAnalysis
 
-universe uX uV uK
+universe uX uV uK uI
 
 section Congr
 
@@ -182,7 +182,7 @@ end Cosets
 
 section Terminal
 
-variable {ι : Type} [Fintype ι] [LinearOrder ι]
+variable {ι : Type uI} [Fintype ι] [LinearOrder ι]
 variable {X : Type uX} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [T2Space X]
   [LocallyCompactSpace X] [TotallyDisconnectedSpace X] [MeasurableSpace X] [BorelSpace X]
   {H : Subgroup X} (D : IndexTwo H) (hH : IsOpen (H : Set X))

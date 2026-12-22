@@ -13,10 +13,10 @@ namespace Langlands.Endoscopy.CoTempered.ComponentEuler
 open Langlands.Aubert.Twisted Langlands.Group.RelativeWeylIndexing
 open Langlands.Aubert.General BaseChange MeasureTheory HarmonicAnalysis
 open Classical
-universe u w g r v g' r' v'
+universe u w g r v g' r' v' i i'
 
 section Orbits
-variable {ι : Type} [LinearOrder ι] {a : Equiv.Perm ι}
+variable {ι : Type i} [LinearOrder ι] {a : Equiv.Perm ι}
     {B : Type u} [Fintype B] (e : B ≃ {i // i ≤ a i})
 
 /-- Indices of the retained orbits, in the simple-root indexing of the
@@ -121,7 +121,7 @@ theorem sign_shift (ha : Function.Involutive a) (p : Finset ι)
       ((-1 : ℂ) ^ (retained e p).card), ← pow_two, ← pow_mul, Nat.mul_comm, pow_mul]
   norm_num
 
-variable {ι' : Type} [LinearOrder ι'] [Fintype ι'] {a' : Equiv.Perm ι'}
+variable {ι' : Type i'} [LinearOrder ι'] [Fintype ι'] {a' : Equiv.Perm ι'}
 
 omit [Fintype B] in
 /-- Express the surviving sum using removed roots of the Levi. -/
@@ -147,7 +147,7 @@ section Terminal
 variable {G : Type g} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [T2Space G] [TotallyDisconnectedSpace G] {K : Subgroup G} [LocallyCompactSpace K]
     [NonarchimedeanGroup K] [MeasurableSpace K] [BorelSpace K]
-    {D : IndexTwo K} {ι : Type} [Fintype ι] [LinearOrder ι]
+    {D : IndexTwo K} {ι : Type i} [Fintype ι] [LinearOrder ι]
     (C : IndexTwo.TerminalData D ι) (A : SmoothRep.{0,g,max g r} ℂ G) (m : ℕ)
     (μ : Measure K) [μ.IsHaarMeasure]
 
@@ -195,7 +195,7 @@ theorem terminal_trace (E : ExactTerminal C A m) (q : σ.Equiv (C.fullObj m A).r
 variable {G' : Type g'} [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] {K' : Subgroup G'}
     [LocallyCompactSpace K'] [NonarchimedeanGroup K'] [T2Space G']
     [TotallyDisconnectedSpace G'] [MeasurableSpace K'] [BorelSpace K']
-    {D' : IndexTwo K'} {ι' : Type} [Fintype ι'] [LinearOrder ι']
+    {D' : IndexTwo K'} {ι' : Type i'} [Fintype ι'] [LinearOrder ι']
     (L : IndexTwo.TerminalData D' ι') (A' : SmoothRep.{0,g',max g' r'} ℂ G') (d : ℕ)
     (ν : Measure K') [ν.IsHaarMeasure]
     {B : Type u} [Fintype B] (e : B ≃ {i // i ≤ C.action.a i})

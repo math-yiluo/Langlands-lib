@@ -8,7 +8,7 @@ noncomputable section
 namespace Langlands.Endoscopy.CoTempered
 open Langlands.Aubert.Twisted Langlands.Endoscopy.Classification
 open MeasureTheory HarmonicAnalysis
-universe g r v g'
+universe g r v g' i
 
 /-- The split rank of a connected center together with the rank of its
 subtorus fixed by the outside element. -/
@@ -36,7 +36,7 @@ theorem degree (m : ℕ) :
     (-1 : ℂ) ^ (m + Z.total) = (Z.correction D D.ε : ℂ) * ((-1 : ℂ) ^ Z.fixed * (-1 : ℂ) ^ m) := by
   rw [outside, ← mul_assoc, ← pow_add, Nat.sub_add_cancel Z.le, ← pow_add, Nat.add_comm]
 
-variable {ι : Type} [LinearOrder ι] (a : Equiv.Perm ι) (p : Finset ι)
+variable {ι : Type i} [LinearOrder ι] (a : Equiv.Perm ι) (p : Finset ι)
 
 /-- Removing roots adds a split direction per root, and a fixed direction
 per orbit for a stable cut. -/
@@ -110,7 +110,7 @@ namespace ComponentEuler
 variable {L : LocalGroup.{g}}
 variable [LocallyCompactSpace L.identity.toSubgroup] [NonarchimedeanGroup L.identity.toSubgroup]
   {D : IndexTwo L.identity.toSubgroup}
-  {ι : Type} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
+  {ι : Type i} [Fintype ι] [LinearOrder ι] (C : IndexTwo.TerminalData D ι)
   (M : L.AubertModels.{g,max g r}) (π : L.Irr.{g,max g r}) (m : ℕ) (Z : CenterRanks)
   (ν : Measure L.identity.toSubgroup) [ν.IsHaarMeasure]
 local notation "K" => L.identity.toSubgroup
