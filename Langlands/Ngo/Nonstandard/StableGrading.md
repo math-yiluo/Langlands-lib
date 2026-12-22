@@ -1,0 +1,9 @@
+# Arithmetic stable summands
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §6.2.1 describes finite quotient actions on the perverse cohomology over the pointed base. The stable summand in Theorem 8.8.2 is the trivial isotypic part. Here we work on a separated finite type scheme over a finite field, given a single finite abelian quotient acting geometrically in each degree. Applying this construction on an unpointed base requires such an action or further descent from a cover.
+
+`stablePull` views the geometric pullback of an arithmetic perverse sheaf as a complex. For a perverse sheaf $A$ with action $\rho$ on its pullback and an arithmetic endomorphism $p$, `IsStableProjector` requires two identities for the pulled-back endomorphism $e$. Its image is invariant, and every invariant map into the geometric complex is fixed by postcomposition with $e$. Thus $e$ is idempotent. `IsStableDegree` asks for a splitting of such a projector in the arithmetic heart. `IsStableGrading` imposes this in each degree.
+
+The [perverse orthogonality result](../../Geometry/Perverse/PerverseOrthogonalityProof.md) detects vanishing of maps in the heart by geometric pullback. Apply it to differences. For two such projectors $p,q$, the geometric image of $p$ is invariant, so that first applying $p$ and then $q$ agrees with $p$ after geometric pullback, hence arithmetically. Taking $q=p$ gives arithmetic idempotence. Split this idempotent by an equalizer in the abelian heart. This gives `IsStableProjector.split` and, degree by degree, `exists_stableGrading`.
+
+For any two splittings, include the first summand and project to the second. The reverse composite gives its inverse by the two absorption identities. `IsStableGrading.iso` gives an arithmetic isomorphism in each degree even when the two projectors differ. This uses descent of the invariant projectors alone. The module neither constructs the Picard actions nor asserts that their projectors descend.

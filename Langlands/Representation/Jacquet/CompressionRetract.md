@@ -1,0 +1,9 @@
+# Restriction of the compression splitting
+
+The multiplicity argument in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, §6.4, proof of Lemma 6.4.3(1), pp. 111–113, motivates an opposite Jacquet calculation. This module provides an auxiliary step toward second adjointness for that calculation. It transfers the splitting of compressed actions used in stable lifts.
+
+Let $e:H\to G$ be a continuous homomorphism, $L\le H$ and $K\le G$ compact open subgroups with $e(L)\subseteq K$, and $a\in H$. Suppose every $k\in K$ has the form $m e(l)$ for $m\in K$ commuting with $e(a)$ and $l\in L$. Then a splitting into the supremum of the power kernels and the intersection of the power images of compression by $a$ on $L$-fixed vectors of a pulled-back smooth complex representation implies the corresponding splitting on $K$-fixed vectors for $e(a)$.
+
+The section `compressionSection` is inclusion, and `compressionProjection` averages over $K$. Their composite on $K$-fixed vectors is the identity. Applying the factorization to inverses shows that the two orbits of $e(a)x$ coincide for $K$-fixed $x$, so inclusion intertwines the compressions. In the forward factorization, the $L$-factor fixes the vector and the commuting factor is absorbed by the final average. This proves the corresponding identity for the projection. `splitting_of_retract` uses preservation of the power kernels and images by both maps, proving disjointness by inclusion and obtaining the sum decomposition by projection.
+
+For `compactCompressionSplits_of_iwahori_comap` take $L=e^{-1}(K)$, assumed compact. In the Iwahori factorization $k=omn$ assume both radicals lie in the image, the Levi normalizes the first radical, and $e(a)$ centralizes the Levi. Then $m^{-1}k=(m^{-1}om)n$ belongs to the image and to $K$, giving the required factorization. The smaller-level splitting remains a hypothesis.

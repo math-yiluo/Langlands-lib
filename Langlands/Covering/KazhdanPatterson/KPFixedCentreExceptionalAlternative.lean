@@ -1,0 +1,140 @@
+import Langlands.Covering.KazhdanPatterson.KPFixedCentreExceptionalLift
+import Langlands.Covering.KazhdanPatterson.KPFixedCentreThreeMembers
+
+/-! # The exceptional alternative from matched powers and local existence -/
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 13000000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 600000
+set_option quotPrecheck false
+namespace Langlands.KazhdanPatterson
+open _root_.MeasureTheory HarmonicAnalysis Hecke
+open Classification (HasScalarCharacter)
+open scoped Classical
+attribute [local instance] trivialCoefficientAction
+namespace KPTraceCoverData
+open KTheory Global NumberField IsDedekindDomain GlobalClassFieldTheory.Reciprocity Automorphic
+open NormalizedTwoCocycle.Extension (projection)
+attribute [local instance] finitePlaceLocalArtinCompletionValuativeRel
+  finitePlaceLocalArtinCompletionIsNonarchimedeanLocalField
+  LocalFieldTopology.generalLinear_t2Space LocalFieldTopology.generalLinear_locallyCompactSpace
+  LocalFieldTopology.generalLinear_totallyDisconnectedSpace
+variable {K : Type} [Field K] [NumberField K] [CompactSpace (AdeleQuotient K)] {n r : ℕ} [NeZero n]
+  {hζ : (primitiveRoots n K).Nonempty} {c : ℤ} (C : KPTraceCoverData hζ (r+1) c)
+open JacquetLanglands GeneralLinear BaseChange Langlands.Analysis CharacterSeparation Filter
+open scoped _root_.InnerProductSpace
+local notation "P" => Global.FinitePlace K
+local notation "F" => fun v : P => (HeightOneSpectrum.adicAbv K v).Completion
+local notation "T" => fun v : P => kpFinitePlaceTwistedCocycle hζ v c C.hc C.ρ
+local notation "κ" => fun v : P => WeilHilbertSymbol.kpFinitePlaceLocalCocycle hζ v 0 C.hc C.ρ
+local notation "H" => fun v : P => WeilHilbertSymbol.kpFinitePlaceHilbertPairing hζ v
+local notation "ε" => fun v : P => kpFinitePlaceCoefficientCharacter hζ v C.ε.val C.ε.property
+local notation "D" => C.datum
+local notation "Z" => Subgroup.center (D).cocycle.Extension
+local notation "σ" => C.rationalLift
+private local instance (v : P) : Fintype (rootsOfUnity n ((F) v)) := Fintype.ofFinite _
+private local instance (v : P) : CharZero ((F) v) :=
+  charZero_of_injective_algebraMap (algebraMap K _).injective
+private local instance (v : P) : MeasurableSpace (GeneralLinear (r+1) ((F) v)) := borel _
+private local instance (v : P) : BorelSpace (GeneralLinear (r+1) ((F) v)) := ⟨rfl⟩
+private local instance (v : P) : MeasurableSpace ((F) v)ˣ := borel _
+private local instance (v : P) : BorelSpace ((F) v)ˣ := ⟨rfl⟩
+
+/-- For switching between the pairs `(a,b)` and `(a,w)` we use transfer
+at `b,w` and at the remaining failures of the outside conditions, except `a`. -/
+def HasSwitchingTransfer (S : KPLinearIndex K r) (a b w : P) : Prop :=
+  ∀ v : P, v ≠ a → v = b ∨ v = w ∨ ¬ IsKPOrdinaryGood n S v →
+    ∃ R : LocalSplitData (projection ((T) v)),
+      HasKPDetPowerTransfer (kpFinitePlace_natCast_ne_zero v) ((κ) v) ((H) v) c R ((ε) v)
+
+theorem HasSwitchingTransfer.of_coprime (S : KPLinearIndex K r) (a b w : P)
+    (h : ∀ i, 1 < i → i ≤ r+1 → Nat.Coprime n i) : C.HasSwitchingTransfer S a b w := by
+  intro v _ _
+  obtain ⟨R⟩ := C.exists_twistedSplitting v
+  exact ⟨R, HasKPDetPowerTransfer.of_coprime h (Nat.succ_pos _)
+    (primitiveRoots_finitePlaceCompletion_nonempty hζ v) (kpFinitePlace_natCast_ne_zero v)
+    ((κ) v) ((H) v) R ((ε) v)⟩
+
+/-- If the given decomposition has no lift everywhere, both orderings of
+the two discrete series places give periodic cancellation. -/
+theorem alternative_of_switchingTransfer (hr : 0 < r)
+    (S : KPLinearIndex K r)
+    (hpw : C.HasMatchedSourcePowers S)
+    {χ : IdeleClassGroup (𝓞 K) K →ₜ* ℂˣ} {Ω : Z →* ℂˣ}
+    (hχ : S.val.HasCentralCharacter χ)
+    (hΩ : letI := C.topology; IsKPCompatibleCentralCharacter hζ c C.hc C.ρ C.hJ C.s C.hs C.rationalLift C.ε.val χ Ω)
+    (a b w : P) (hab : b ≠ a) (haw : w ≠ a) (hbw : b ≠ w)
+    (e : ∀ v : P, FiniteCompletion K v ≃+* (F) v)
+    (he : ∀ v, Continuous (e v) ∧ Continuous (e v).symm)
+    (heK : ∀ v (u : K), e v (algebraMap K (FiniteCompletion K v) u) = algebraMap K ((F) v) u)
+    (hmet : ∀ v, IsKPIrreducibleMeticLocalComponent n S.val v (e v))
+    (hl : KPIrreducibleMeticLocalComponentLiftStatement)
+    (hsc : HasKPSupercuspidalSource a (e a) S.val) (hsq : HasKPAuxiliaryDiscreteSeries b (e b) S.val)
+    (hsw : HasKPAuxiliaryDiscreteSeries w (e w) S.val) (hm : C.HasSwitchingTransfer S a b w) :
+    letI := C.topology
+    letI := C.group
+    letI := (D).adelicTopology
+    letI := (D).adelic_isTopologicalGroup C.levels
+    ∀ {δ : Measure (KPAutomorphicQuotient D σ)} (hδ : IsKPQuotientRightInvariant D σ δ),
+    δ ≠ 0 → IsFiniteMeasure δ →
+    ∀ (𝓑 : Set (Submodule ℂ (Lp ℂ 2 δ))),
+    (∀ X ∈ 𝓑, IsIrreducibleSubrepresentation (kpL2RightAction δ hδ) X) →
+    𝓑.Pairwise (fun X Y => X ⟂ Y) → (sSup 𝓑).topologicalClosure = discretePart (kpL2RightAction δ hδ) →
+    (∃ X ∈ 𝓑, C.HasExactExceptions hδ Ω e S.val ∅ X) ∨
+      (C.HasThreeExceptionalMembers hδ Ω e S.val b w 𝓑 ∧ C.HasThreeExceptionalMembers hδ Ω e S.val w b 𝓑) := by
+  let := C.topology
+  have hf := eventually_cofinite.mp (IsKPOrdinaryGood.cofinite (n := n) S)
+  let Y := insert a (insert b (insert w hf.toFinset))
+  let i : Y := ⟨a,Finset.mem_insert_self ..⟩
+  let j : Y := ⟨b,Finset.mem_insert_of_mem (Finset.mem_insert_self ..)⟩
+  let k : Y := ⟨w,Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_self ..))⟩
+  have hji : j ≠ i := fun h => hab (congrArg Subtype.val h)
+  have hki : k ≠ i := fun h => haw (congrArg Subtype.val h)
+  have hjk : j ≠ k := fun h => hbw (congrArg Subtype.val h)
+  have hout (v : P) (hv : v ∉ Y) : IsKPOrdinaryGood n S v := by
+    by_contra hn
+    exact hv (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
+      (Finset.mem_insert_of_mem (hf.mem_toFinset.mpr hn))))
+  have hdata (v : Y) : ∃ R : LocalSplitData (projection ((T) v.val)),
+      v ≠ i → HasKPDetPowerTransfer (kpFinitePlace_natCast_ne_zero v.val)
+        ((κ) v.val) ((H) v.val) c R ((ε) v.val) := by
+    by_cases ha : v = i
+    · exact ⟨(C.exists_twistedSplitting v.val).some, fun h => (h ha).elim⟩
+    have hva : v.val ≠ a := fun h => ha (Subtype.ext h)
+    have hbad : v.val = b ∨ v.val = w ∨ ¬ IsKPOrdinaryGood n S v.val := by
+      have hv : v.val = b ∨ v.val = w ∨ v.val ∈ hf.toFinset := by
+        simpa only [Y, Finset.mem_insert, hva, false_or] using v.property
+      exact hv.imp_right fun h => h.imp_right (fun h' => hf.mem_toFinset.mp h')
+    obtain ⟨R,hR⟩ := hm v.val hva hbad
+    exact ⟨R,fun _ => hR⟩
+  choose R hR using hdata
+  choose A gA mA τ hτ using fun v : Y => hmet v.val
+  have ht (v : Y) := IsKPCompatibleCentralCharacter.localTargets
+    hζ c C.hc C.ρ C.hJ C.s C.hs v.val C.ε.property hΩ hl kpGoodRegularSupport kpCharacterLocalIntegrability
+    hr C.hcoeff hχ (hmet v.val) (he v.val) (heK v.val) (A v) (τ v) (hτ v).1 (hτ v).2.2 (R v)
+  choose V gV mV ρ hρ using ht
+  have ha : GeneralLinear.IsSupercuspidal (τ i) := by
+    obtain ⟨U,_,_,π,hπ,hi,hc⟩ := hsc
+    obtain ⟨f⟩ := hπ.nonempty_equiv (e a) (hτ i).1 hi (hτ i).2.2
+    exact GeneralLinear.isSupercuspidal_of_equiv f hc
+  have hb : IsEssentiallySquareIntegrable (τ j) := by
+    obtain ⟨U,_,_,π,hπ,hi,hc⟩ := hsq
+    obtain ⟨f⟩ := hπ.nonempty_equiv (e b) (hτ j).1 hi (hτ j).2.2
+    exact (isEssentiallySquareIntegrable_iff_of_equiv f).mp hc
+  have hw : IsEssentiallySquareIntegrable (τ k) := by
+    obtain ⟨U,_,_,π,hπ,hi,hc⟩ := hsw
+    obtain ⟨f⟩ := hπ.nonempty_equiv (e w) (hτ k).1 hi (hτ k).2.2
+    exact (isEssentiallySquareIntegrable_iff_of_equiv f).mp hc
+  intro δ hδ hn hfin 𝓑 hB ho hd
+  have hfam := C.commonTypeComparisons hr S hpw hχ hΩ (fun v hv => (hout v hv).2)
+    (fun v hv => (hout v hv).1) i e he heK τ R ρ (fun v => ⟨(hτ v).1,hρ v⟩) ha hδ hn hfin 𝓑 hB ho hd
+  have transfer (v : Y) : C.HasFreePlaceTransfer R i v := fun t ht _ => hR t ht
+  have h₁ := hfam.alternative C hδ Ω e S.val i j k hji hki hjk τ R ρ (fun v => ⟨(hτ v).1,hρ v⟩)
+    hb hw (transfer j) (transfer k) 𝓑
+  have h₂ := hfam.alternative C hδ Ω e S.val i k j hki hji hjk.symm τ R ρ (fun v => ⟨(hτ v).1,hρ v⟩)
+    hw hb (transfer k) (transfer j) 𝓑
+  exact or_iff_not_imp_left.mpr fun h => ⟨h₁.resolve_left h,h₂.resolve_left h⟩
+
+end KPTraceCoverData
+end Langlands.KazhdanPatterson

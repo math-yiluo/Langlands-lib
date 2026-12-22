@@ -1,0 +1,12 @@
+# The original Weil basis for the Jacquet comparison
+
+This module constructs `JacquetBasisA` for the calculation in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), Lemma 7.2.3 and §7.4, pp. 124–125 and 129–131. It derives properties of the Weil representatives needed by the gamma comparison from the tensor coordinates and the original packet realization.
+
+`JacquetBasisA.ofFamily` takes a Weil family of the original realization, for example `c.blocks.weilFamily`. It uses a presentation of the original residual parameter, infinitesimal agreement for the original factors and identification of the source cuspidal label. The family supplies the original Arthur shape through `WeilFamily.shape`. `JacquetGL.ofOne` supplies the first factor, its conjugate and the GL shape. Its restriction to the Weil group gives the required irreducibility and label directly.
+
+* `glTempered` projects the compact closure of the Arthur parameter's Weil image onto a single copy of the Weil representation by selecting one coordinate in each tensor factor. The inverse matrices satisfy the same compact bound by inversion in the Weil group. The closed embedding of the unit group into the product of the matrix algebra and its opposite gives compactness of the closure in the unit group.
+* `glDual` restricts the GL intertwining identity to Weil elements and takes traces. The two tensor formulas give positive multiplicities $a$ and $b$, which cancel. With trivial Deligne action, the resulting character agrees with that of the reflected L-representation. Complete reducibility and `StandardParameter.class_eq_of_character_eq` give an intertwiner.
+* `tempered` uses the same compactness argument for a residual block. Equality of traces and dimensions gives conjugacy between its first factor and the family representative, preserving temperedness.
+* `onLine` uses the bottom membership in the chain to find a block with the specified label. With trivial Deligne action, restriction along the norm graph agrees with ordinary Weil restriction. This identifies the irreducible class of the representative. The block self-duality transfers to the representative by equality of traces and the reflected character argument.
+
+The choice of a block uses only its occurrence. Repeated blocks and coincidence with the GL label are allowed.

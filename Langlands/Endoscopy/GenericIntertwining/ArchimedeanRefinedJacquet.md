@@ -1,0 +1,9 @@
+# Restricting a Jacquet functional after refinement
+
+This is a derived step for the archimedean multiplicativity argument of AGIKMS, arXiv:2410.13504v3, §2.6, pp. 52–53. Fix an inner exponent $\alpha$ for a parabolic $A$ of the zero Levi of $P$ and vary the outer exponent $x$. A refined section $H$ gives a section on the Levi at each $g$ by $H_g(m)=H(gm)$.
+
+`level_transport` computes the effect on $H_g$ of changing $x$ to $y$ by flat transport. The result is multiplication by $\exp((x-y)(H_P(g)))$, where $H_P$ denotes the Iwasawa height. To see this, at compact $g$ restrict the inner section to the compact subgroup of the zero Levi. Both arguments are then compact, so flat transport fixes these values. Passing to `stagesSection` gives flat transport on the outer induction by uniqueness from the compact restriction. The formula at arbitrary $g$ now follows by injectivity of the inner embedding into Hilbert induction.
+
+`RefinedJacquet` asks for the outer Jacquet integral, using the fixed inner form $\Lambda$, on a translated positive chamber of $P$, and analyticity on flat families on every affine outer line. `of_heredity` derives these properties from an entire refined family and `HeredityData` in the outer chamber. The inner integral can already have been continued at $\alpha$.
+
+Suppose an original section $F$ and a refined section $H$ satisfy $\Lambda(H_g)=\omega(F(g))$ at every translate. For the original family assume `EntireJacquet` with the same outer cell and character. `RefinedJacquet.compare` proves equality of the two Jacquet values at the given exponent. Flat transport multiplies the two tested values by the same scalar at each $g$. On an affine line to a point deep in both chambers the integrands therefore agree near that point. The analytic identity theorem gives equality back at the original exponent. This comparison does not require convergence there or provide the inducing embedding.

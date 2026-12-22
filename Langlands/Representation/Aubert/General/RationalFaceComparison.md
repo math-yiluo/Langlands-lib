@@ -1,0 +1,7 @@
+# The conjugated face for rational points
+
+`rationalFaceFamily` packages the rational standard parabolics, Levi factors and unipotent radicals in the removed-root indexing used in `rationalAubertRankFunctor`. It uses the semidirect decompositions and unimodularity furnished by standard cocharacters. Complementation reverses the inclusions, giving decreasing parabolics and increasing radicals. Each left quotient is compact by dynamic parabolic quotient compactness, and the radicals are limits of compact subgroups by contraction.
+
+`rationalFaceComparison` constructs `FaceStage.Comparison` between this family on points of the standard Levi scheme for $K$ and the ambient family. The ambient face is indexed by `associatedFaceEmbedding`. Any lift $n$ of the longest representative for $K$ gives a comparison, with the coarse parabolic equal to the opposite for a specified standard cocharacter. The inner group is identified with the literal Levi subgroup by `leviRationalPointHomeomorph`.
+
+For the opposite parabolic, the dynamic model for the inverse cocharacter gives closedness, unimodularity of the radical and continuity of projection. Inversion preserves the centralizer, so the projection applies with the desired Levi. The formulas `associatedFace_empty` and `associatedFace_mem` give all the membership tests required by `comparisonOfRestriction`. Thus the conjugated parabolics and radicals throughout the face have the product descriptions used in comparing normalized induction and Jacquet terms for AGIKMS, Appendix B.1–B.2, Theorem B.2.3(5).

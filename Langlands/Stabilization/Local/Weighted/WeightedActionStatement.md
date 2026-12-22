@@ -1,0 +1,7 @@
+# Action of automorphisms on weighted transfer
+
+`WeightedActionLaws` is the change of variables and the linear vanishing argument of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, II.1.13, pp. 232–233. It uses the sum `endoscopicWeighted` at source index $m$, in measure coordinates. The action $\rho$ is on the subspace $U$ of allowed source distributions, so it need only be defined there.
+
+For each group element assume a permutation of the effective parameters. The new dual datum must be equivalent to the old one in the same ambient matrix group with the same cocycle. The dependent triple in `datum` expresses precisely this common ambient realization. Also assume a linear isomorphism of the target test quotients carrying the transfers to one another and intertwining the corresponding stable integrals, with the given action on the input distribution. The hypotheses incorporate the identifications of auxiliary data and systems of functions implicit in the stable integrals.
+
+The conclusions are invariance of the endoscopic integral $I$ on $U$, invariance under every normalized finite linear combination of translates, and vanishing on the span of the differences $\rho(x)\delta-\delta$. In particular an averaging projection of this form with value zero on $\delta$ gives $I(\delta)=0$. The support criterion in part (ii) of the corollary in II.1.13 requires the additional geometric implication from MW I.2.6 that the projection vanishes.

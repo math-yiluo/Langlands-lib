@@ -1,0 +1,9 @@
+# Recognizing local Jordan orbits by their distributions
+
+Arthur, *A stable trace formula II. Global descent formulas*, §1, pp. 11–12 and 14, describes the ambiguity in the unipotent factor by a local component group. Pages 16–17 explain why the unipotent spaces must include more than orbital integrals. The following way to record the orbits is a linear algebra construction on the full distribution bases.
+
+`LocalDescendant.invariantOrbitForm` sums the distinct invariant distributions in a local rational orbit on the specified component. `StableCompatible.localOrbitForm` sums the distinct stable distributions in a local stable orbit, assuming surjectivity of the projection that defines the action. Both are linear forms on the descendant's test space. Each sum is unweighted and has coefficient one on each label. These forms encode the local orbit only. The stable global coefficient sum in (2.9) uses a potentially smaller orbit.
+
+All the unipotent indices lie in a single part whenever there is such an index. `independent_of_one_part` factors the indexing injection through the basis of this part and uses the injective inclusion of its span into the test dual. Applied to the invariant basis on one component and to the stable subset of the endoscopic basis, this gives linear independence in the ambient dual.
+
+`orbit_support_eq` expresses each scaled finite sum as a linear combination with constant nonzero coefficient on its finite set. Injectivity of the linear combination map identifies the coefficient functions and hence their supports. Comparison with the empty sum proves nonvanishing on any nonempty orbit. Using the orbit equality criterion gives `invariantOrbitForm_eq_iff` and `localOrbitForm_eq_iff`. Equality of the forms is equivalent to membership of one label in the other's orbit. This construction alone does not identify an ambient distribution with an orbit on the descendant.
