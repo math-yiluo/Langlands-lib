@@ -1,0 +1,7 @@
+# Additive multisegments for GL rows in Artin normalization
+
+`artinLabel` first transports an L-parameter from the Weil subgroup to the standalone Weil group of the field. In positive rank it selects the `BlockLabel` for the dual of the geometric Weil–Deligne class, as required by Artin normalization. This choice is unique by `BlockLabel.unique`. In rank zero the multisegment is empty. `rowLabel` applies this construction to the L-parameter associated to an A-parameter.
+
+`artinLabel_degree` identifies the degree with the original rank. `artinLabel_sum` starts from a trace identity with positive-rank summands. Evaluation at the identity gives the rank equality. In positive total rank, `TraceSum.of_trace` compares the geometric pairs, `BlockLabel.artinSum` gives a block decomposition with the sum of the labels, and uniqueness identifies that sum with the selected label. In rank zero the index type must be empty. A singleton sum gives `artinLabel_congr` for two parameters of equal character with positive rank on the second side.
+
+`HasParameter.rowLabelHead` applies the same argument directly to the standalone parameter witnessing the row's `HasParameter`. Given that the full correspondence is the assembly of the chosen supercuspidal map, it proves that the actual representation is a Langlands head of the sum of the `rowLabel`s. Such a supercuspidal correspondence exists by `assemblyOfFull` for every full correspondence. This proves the additive head identification used in the mixed GL comparison of AGIKMS, Corollary 4.5.3 and §7.6.

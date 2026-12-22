@@ -2,7 +2,7 @@
 
 Arthur, *A stable trace formula I*, §1, pp. 15–19, gives the conventions
 for admissibility and the orbital basis. The unipotent space in *A stable
-trace formula II*, p. 16, allows arbitrary linear combinations in that
+trace formula II*, §1, p. 16, allows arbitrary linear combinations in that
 space. Here we construct a single element with the normalization fixed by
 the supplied distribution basis.
 

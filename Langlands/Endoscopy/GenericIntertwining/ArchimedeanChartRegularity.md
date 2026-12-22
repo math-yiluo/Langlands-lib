@@ -1,0 +1,9 @@
+# Restricting normalized operators through a possible pole
+
+This is an analytic step in the restriction argument for AGIKMS v3 §1.7, pp. 24–26 and §2.1, pp. 34–38. It combines the comparison in the convergence region with the limiting scalar used for Theorem 1.8.1. The full operator may be given independently of any lift of the connected operator.
+
+`chartPicture` uses `Component.picture` with both fibers fixed at parameter zero. `ChartRegularity` requires meromorphic Hilbert tests on both charts for the unnormalized family $J'$, continuity at zero of the corresponding normalized tests for $N'$, and $J'=r N'$ on a punctured neighborhood of zero. The inputs are sections compact-finite in both restrictions. No value of $r$ at zero is used.
+
+`ChartRegularity.restrict_finite` takes a full section $F$ of this kind, a connected compact-finite section $f$ and a choice of output chart. Assume the restriction of $J'$ on flat transport of $F$ agrees with $J$ on flat transport of $f$ on a punctured neighborhood of the starting parameter. This formulation allows either a restriction or a translated restriction as $f$. The connected data include `Chamber` and `HilbertTests` for the same scalar normalization.
+
+Apply a continuous Hilbert-space linear functional after transport of both outputs back to the fiber at zero. Write $A,B$ for the resulting unnormalized functions and $X,Y$ for the normalized ones. `specialize_difference` continues the equation $C(A-B)=0$ by the identity principle for meromorphic germs on the preconnected domain. Near zero, $A-B=r(X-Y)$. Since $C r$ tends to one and $X,Y$ are continuous at zero, the normalized values agree there. The separating dual and injectivity of the smooth-to-Hilbert embedding give equality of sections. This step only uses the scalar meromorphy, normalization and limit fields of `Chamber` together with its starting point.

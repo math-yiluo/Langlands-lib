@@ -1,0 +1,7 @@
+# Comparing the normalized coefficients on a conjugated face
+
+This construction combines `FaceRadical` and `FaceInduction` for the actual normalized induction–Jacquet terms used in AGIKMS, Appendix B.1–B.2. Use $Q=M\ltimes N$, $b:B\simeq M$, $R=L\ltimes V$ in $B$ and $T=D\ltimes W$ in $G$, with $nTn^{-1}=b(R)N$ and $nWn^{-1}=b(V)N$. The three radicals are closed with trivial internal modulus and $V$ is a limit of compact subgroups in the sense of `Jacquet.Localization`.
+
+For a smooth $G$-representation $A$, form the normalized Jacquet module for $Q$ in the coordinates $b$. Apply the normalized Jacquet functor for $R$ and reinflate with the induction normalization. Twisting this coefficient by the outer half modulus and pulling it back to $T$ along `fineProject` gives `stagedCoeff`. The equivalence `coefficientEquiv` identifies this $T$-representation with the inducing coefficient of the normalized induction–Jacquet term for $T$ on $A$.
+
+On representatives, the proof uses `FrobeniusAdjunction.jacquetMk_parabolic` to identify the reinflated action on a class with the class of the original action. At the outer step, the half modulus used for the twist factors through the Levi projection. Thus $t$ acts on the double class of $a$ by taking the double class of $A(ntn^{-1})a$. The map of `collapseEquiv` takes the double class to the class of $A(n^{-1})a$ modulo $W$, so the two actions agree by the representation law. Every double class has a representative, giving the intertwining identity everywhere.

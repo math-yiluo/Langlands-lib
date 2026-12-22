@@ -1,0 +1,166 @@
+import Langlands.Covering.KazhdanPatterson.KPFixedCentreLevelLift
+import Langlands.Covering.KazhdanPatterson.KPFixedCentreAuxiliaryTests
+
+/-! # From matched powers to a lift with one possible exception -/
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 13000000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 600000
+set_option quotPrecheck false
+namespace Langlands.KazhdanPatterson
+open _root_.MeasureTheory HarmonicAnalysis Hecke
+open Classification (HasScalarCharacter)
+open scoped Classical
+attribute [local instance] trivialCoefficientAction
+namespace KPTraceCoverData
+open KTheory Global NumberField IsDedekindDomain GlobalClassFieldTheory.Reciprocity Automorphic
+open NormalizedTwoCocycle.Extension (projection)
+attribute [local instance] finitePlaceLocalArtinCompletionValuativeRel
+  finitePlaceLocalArtinCompletionIsNonarchimedeanLocalField
+  LocalFieldTopology.generalLinear_t2Space LocalFieldTopology.generalLinear_locallyCompactSpace
+  LocalFieldTopology.generalLinear_totallyDisconnectedSpace
+variable {K : Type} [Field K] [NumberField K] [CompactSpace (AdeleQuotient K)] {n r : ℕ} [NeZero n]
+  {hζ : (primitiveRoots n K).Nonempty} {c : ℤ} (C : KPTraceCoverData hζ (r+1) c)
+  {S₀ : Finset (Global.FinitePlace K)}
+local notation "F" => fun v : S₀ => (HeightOneSpectrum.adicAbv K v.val).Completion
+local notation "G" => fun v : S₀ => GeneralLinear (r+1) ((F) v)
+local notation "T" => fun v : S₀ => kpFinitePlaceTwistedCocycle hζ v.val c C.hc C.ρ
+local notation "E" => fun v : S₀ => ((T) v).Extension
+local notation "κ" => fun v : S₀ => WeilHilbertSymbol.kpFinitePlaceLocalCocycle hζ v.val 0 C.hc C.ρ
+local notation "H" => fun v : S₀ => WeilHilbertSymbol.kpFinitePlaceHilbertPairing hζ v.val
+local notation "ε" => fun v : S₀ => kpFinitePlaceCoefficientCharacter hζ v.val C.ε.val C.ε.property
+local notation "D" => C.datum
+local notation "Z" => Subgroup.center (D).cocycle.Extension
+private local instance (v : Global.FinitePlace K) : Fintype (rootsOfUnity n (HeightOneSpectrum.adicAbv K v).Completion) :=
+  Fintype.ofFinite _
+open GeneralLinear.Iwasawa (diagonalUnits)
+private local instance (v : S₀) : CharZero ((F) v) :=
+  charZero_of_injective_algebraMap (algebraMap K _).injective
+private local instance (v : S₀) : MeasurableSpace ((G) v) := borel _
+private local instance (v : S₀) : BorelSpace ((G) v) := ⟨rfl⟩
+private local instance (v : S₀) : MeasurableSpace ((F) v)ˣ := borel _
+private local instance (v : S₀) : BorelSpace ((F) v)ˣ := ⟨rfl⟩
+open JacquetLanglands GeneralLinear BaseChange Langlands.Analysis CharacterSeparation
+open scoped _root_.InnerProductSpace
+local notation "σ" => C.rationalLift
+
+/-- Only selected places other than the two auxiliary places need the
+orbital transfer of general anti-genuine tests on determinant powers. -/
+def HasFreePlaceTransfer (R : ∀ v : S₀, LocalSplitData (projection ((T) v))) (a b : S₀) : Prop :=
+  ∀ v : S₀, v ≠ a → v ≠ b → HasKPDetPowerTransfer (kpFinitePlace_natCast_ne_zero v.val)
+    ((κ) v) ((H) v) c (R v) ((ε) v)
+
+omit [CompactSpace (AdeleQuotient K)] in
+theorem HasFreePlaceTransfer.of_coprime (R : ∀ v : S₀, LocalSplitData (projection ((T) v))) (a b : S₀)
+    (h : ∀ i, 1 < i → i ≤ r+1 → Nat.Coprime n i) : C.HasFreePlaceTransfer R a b := by
+  intro v _ _
+  exact HasKPDetPowerTransfer.of_coprime h (Nat.succ_pos _) (primitiveRoots_finitePlaceCompletion_nonempty hζ v.val)
+    (kpFinitePlace_natCast_ne_zero v.val) ((κ) v) ((H) v) (R v) ((ε) v)
+
+/-- Apply matched powers in the prescribed central sector and select a
+member of the given orthogonal decomposition lifting away from `b`. -/
+theorem liftOffPlace_of_matchedPowers (hr : 0 < r)
+    (S : KPLinearIndex K r) (hpw : C.HasMatchedSourcePowers S)
+    {χ : IdeleClassGroup (𝓞 K) K →ₜ* ℂˣ} {Ω : Z →* ℂˣ}
+    (hχ : S.val.HasCentralCharacter χ)
+    (hΩ : letI := C.topology; IsKPCompatibleCentralCharacter hζ c C.hc C.ρ C.hJ C.s C.hs C.rationalLift C.ε.val χ Ω)
+    (hs : ∀ v ∉ S₀, ∃ φ : S.val.realization.Space, φ ≠ 0 ∧
+      ∀ k ∈ FiniteAdelicGL.localIntegral K (r+1) v, S.val.realization.localRepresentation v k φ = φ)
+    (hn : ∀ v ∉ S₀, HeightOneSpectrum.adicAbv K v (n : K) = 1)
+    (a b : S₀) (hab : b ≠ a)
+    (e : ∀ v : Global.FinitePlace K, FiniteCompletion K v ≃+* (HeightOneSpectrum.adicAbv K v).Completion)
+    (he : ∀ v, Continuous (e v) ∧ Continuous (e v).symm)
+    (heK : ∀ v (u : K), e v (algebraMap K (FiniteCompletion K v) u) =
+      algebraMap K (HeightOneSpectrum.adicAbv K v).Completion u)
+    {U₀ : S₀ → Type} [∀ v, AddCommGroup (U₀ v)] [∀ v, Module ℂ (U₀ v)]
+    (τ : ∀ v, Representation ℂ ((G) v) (U₀ v))
+    (R : ∀ v : S₀, LocalSplitData (projection ((T) v)))
+    {V : S₀ → Type} [∀ v, AddCommGroup (V v)] [∀ v, Module ℂ (V v)]
+    (ρ : ∀ v, Representation ℂ ((E) v) (V v))
+    (ht : ∀ v : S₀, C.IsFixedCentreTarget v.val e S.val (R v) Ω (ρ v) (τ v))
+    (hm : C.HasFreePlaceTransfer R a b)
+    (hsc : GeneralLinear.IsSupercuspidal (τ a)) (hsq : IsEssentiallySquareIntegrable (τ b)) :
+    letI := C.topology
+    letI := C.group
+    letI := (D).adelicTopology
+    letI := (D).adelic_isTopologicalGroup C.levels
+    ∀ {δ : Measure (KPAutomorphicQuotient D σ)} (hδ : IsKPQuotientRightInvariant D σ δ),
+    δ ≠ 0 → IsFiniteMeasure δ →
+    ∀ (𝓑 : Set (Submodule ℂ (Lp ℂ 2 δ))),
+    (∀ X ∈ 𝓑, IsIrreducibleSubrepresentation (kpL2RightAction δ hδ) X) →
+    𝓑.Pairwise (fun X Y => X ⟂ Y) → (sSup 𝓑).topologicalClosure = discretePart (kpL2RightAction δ hδ) →
+    C.HasLiftOffPlace Ω e S.val b.val hδ 𝓑 := by
+  let := C.topology
+  let := C.group
+  let := (D).adelicTopology
+  let := (D).adelic_isTopologicalGroup C.levels
+  intro δ hδ hδn hfin 𝓑 hi horth hspan
+  let : ∀ v : S₀, TopologicalSpace ((E) v) := fun v => (R v).topology
+  let : ∀ v : S₀, MeasurableSpace ((E) v) := fun _ => borel _
+  have : ∀ v : S₀, IsTopologicalGroup ((E) v) := fun v => (R v).isTopologicalGroup
+  have : ∀ v : S₀, T2Space ((E) v) := fun v => (R v).t2Space
+  have : ∀ v : S₀, LocallyCompactSpace ((E) v) := fun v => (R v).locallyCompactSpace
+  have : ∀ v : S₀, TotallyDisconnectedSpace ((E) v) := fun v => (R v).totallyDisconnectedSpace
+  have : ∀ v : S₀, BorelSpace ((E) v) := fun _ => ⟨rfl⟩
+  have : ∀ v : S₀, SecondCountableTopology ((E) v) := fun v => by
+    have := LocalFieldTopology.generalLinear_secondCountableTopology ((F) v) (r+1)
+    exact localSplit_secondCountableTopology ((T) v) (R v)
+  have hτ (v) : IsAdmissible (τ v) := (ht v).2.2.2.2.2.choose_spec.choose
+  have hir (v) : (τ v).IsIrreducible := (ht v).2.2.2.2.1
+  choose ω hω using fun v => exists_hasScalarCharacter_generalLinear (τ v) (hτ v) (hir v)
+  have ho (v) : IsOpen ((ω v).ker : Set ((F) v)ˣ) := by
+    have := nontrivial_of_isIrreducible (hir v)
+    exact (hω v).isOpen_ker GeneralLinear.scalarContinuous.continuous (hτ v).1
+  have hcomp : TraceComponents S e τ ω := fun v => ⟨hir v,(ht v).1,hω v⟩
+  let η := fun v : S₀ => kpFixedCentreRestriction hζ c C.hc C.ρ C.hJ C.s C.hs v.val Ω
+  have hu (v) (z) : ‖(η v z : ℂ)‖ = 1 := hΩ.2.2.1 ⟨_, kpFinitePlaceTwistedAdelicEmbedding_mem_center
+    hζ c C.hc C.ρ C.hJ C.s C.hs v.val z⟩
+  have hp (x : ((F) a)ˣ) (hx) : η a ⟨scalarPowerLift ((T) a) n x,hx⟩ = ω a x :=
+    (hΩ.finite_power hζ c C.hc C.ρ C.hJ C.s C.hs a.val x hx).trans
+      ((ht a).1.scalar_eq_place a.val hχ (hω a) (he a.val).2 (heK a.val) x).symm
+  have hd (v : S₀) (x y : Fin (r+1) → ((F) v)ˣ) :
+      ((T) v) (diagonalUnits x, diagonalUnits y) = torusPairing ((H) v) c x y := by
+    rw [kpFinitePlaceTwistedCocycle_apply]
+    exact WeilHilbertSymbol.kpFinitePlaceLocalCocycle_diagonal hζ c C.hc C.ρ C.hcoeff v.val x y
+  have : ∀ v : S₀, LocallyCompactSpace ((F) v)ˣ := fun v => LocalFieldTopology.units_locallyCompactSpace _
+  let μL : ∀ v : S₀, Measure ((G) v) := fun _ => Measure.haar
+  let μ : ∀ v : S₀, Measure ((E) v) := fun _ => Measure.haar
+  let m : ∀ v : S₀, Measure ((F) v)ˣ := fun _ => Measure.haar
+  have hμL : ∀ v, (μL v).IsHaarMeasure := fun v => by unfold μL; infer_instance
+  have hμ : ∀ v, (μ v).IsHaarMeasure := fun v => by unfold μ; infer_instance
+  have hmZ : ∀ v, (m v).IsHaarMeasure := fun v => by unfold m; infer_instance
+  have : (μ a).IsMulRightInvariant := ModularCharacter.isMulRightInvariant_of_modularCharacter_eq_one
+    (kpCover_modularCharacter ((T) a) (R a) (kpFinitePlace_natCast_ne_zero a.val)) (μ a)
+  have pairs (v : S₀) : ∃ p : Measure (Subgroup.center ((E) v)), p.IsHaarMeasure ∧
+      HasKPPowerComparisonTests (kpFinitePlace_natCast_ne_zero v.val) ((κ) v) ((H) v) c ((ε) v)
+        (m v) p (ω v) := by
+    obtain ⟨p,hp',htest⟩ := exists_kpPowerComparisonTests (kpFinitePlace_natCast_ne_zero v.val)
+      ((κ) v) ((H) v) c (Nat.succ_pos r) (primitiveRoots_finitePlaceCompletion_nonempty hζ v.val)
+      (Or.inr rfl) (hd v) (R v) (m v)
+    exact ⟨p,hp',htest ((ε) v) (ω v) (ho v)⟩
+  choose p hpZ hpair using pairs
+  have htop (v : S₀) : IsHomeomorph (C.traceLocalEquiv v.val).symm := C.isHomeomorph_twisted v.val (R v)
+  have h := C.integralSectorComparison hr S hpw hχ hΩ hs hn a.property b.property
+    (fun h => hab (Subtype.ext h.symm)) e he heK τ hτ ω hcomp μL μ m p hδ hδn hfin htop 𝓑 hi horth hspan
+  have hne : b.val ≠ a.val := fun h => hab (Subtype.ext h)
+  obtain ⟨u,hua,hinv⟩ := @IsKPCharacterLiftWithCentre.selectingComparison ((F) a) _ n (r+1) _ _ _ _ _
+    (primitiveRoots_finitePlaceCompletion_nonempty hζ a.val) (kpFinitePlace_natCast_ne_zero a.val)
+    (kpFinitePlace_rootsOfUnity_pow a.val) ((H) a) (Or.inr rfl) (Nat.succ_pos r) c
+    (C.hc (.inl a.val)) (kpFinitePlaceKernelCharacter hζ a.val C.ρ)
+    (WeilHilbertSymbol.kpFinitePlaceKernelCharacter_defect hζ a.val C.ρ C.hcoeff)
+    (R a) ((ε) a) (V a) (U₀ a) _ _ _ _ (ρ a) (τ a) (η a) (ht a).2 (hu a) (hd a) (ω a) (hω a) (ho a)
+    (hΩ.finite_coefficient hζ c C.hc C.ρ C.hJ C.s C.hs a.val C.ε.property) hp hsc
+    _ _ (m a) (hmZ a) (p a) (hpZ a) (μL a) (hμL a) (a.val = a.val) (a.val = b.val) (Ne.symm hne)
+  obtain ⟨y,hyb,L,hL,g,w,l,hper,heq⟩ := @IsKPCharacterLiftWithCentre.periodicComparison ((F) b) _ n (r+1) _ _ _ _ _
+    (primitiveRoots_finitePlaceCompletion_nonempty hζ b.val) (kpFinitePlace_natCast_ne_zero b.val)
+    (kpFinitePlace_rootsOfUnity_pow b.val) ((H) b) (Or.inr rfl) (Nat.succ_pos r) c
+    (C.hc (.inl b.val)) (kpFinitePlaceKernelCharacter hζ b.val C.ρ)
+    (WeilHilbertSymbol.kpFinitePlaceKernelCharacter_defect hζ b.val C.ρ C.hcoeff)
+    (R b) ((ε) b) (V b) (U₀ b) _ _ _ _ (ρ b) (τ b) (η b) (ht b).2 (hu b) _ hsq
+    _ _ (m b) (hmZ b) (p b) (μ b) (hμ b) (μL b) (hμL b) (ω b) (b.val = a.val) (b.val = b.val) hne (hpair b)
+  exact h.levelLift C Ω e S.val a b hab τ hτ R ρ ht hm ω ho μL μ m p (fun v _ => hpair v)
+    u y hua hyb hinv hL hper heq hδ 𝓑
+
+end KPTraceCoverData
+end Langlands.KazhdanPatterson

@@ -1,0 +1,9 @@
+# Principal levels for a reflected general linear cut
+
+`PacketTable.GLComparison.CutRayStatement` specializes the geometry of `LocalPrincipalBlockRay` to a `CutLevi` of the general linear comparison. Its use is in the Jacquet comparison along central rays for Xu, Appendix A, (A.1).
+
+Take a reflection invariant cut and an involutive twist. Assume the twist in matrix coordinates preserves the opposite radical and every positive principal level. Choose a block scalar fixed by this twist with strictly increasing multiplicative valuations from block to block. The upper radical is controlled by compatibility of the cut with reflection in the comparison data.
+
+For any Schwartz–Bruhat test on the Levi, every sufficiently deep principal level then supports a `CutLevi.Level` whose translating element corresponds to the chosen scalar. This includes the Iwahori contraction, triviality of the weight on the Levi level and bi-invariance of the test required by `DeepLevel`. The preimage in Levi coordinates is compact. For any compact set containing all points where the test is nonzero, its translates by sufficiently high powers of this central element satisfy `OnRay` at that same level. On the translated set the radical measure is right invariant and the chart Jacobian is the inverse square of the half modulus. The threshold on powers may depend on the chosen compact set and the level.
+
+This is a derived criterion. The positive principal level factorization and contraction at ordered diagonal elements give the level geometry. Bi-invariance ensures that every required Levi coset already belongs to the chosen compact cover. The block chamber criterion then gives the assertions on the translates. The statement leaves the fixed scalar and the two stability properties of the matrix twist explicit.
