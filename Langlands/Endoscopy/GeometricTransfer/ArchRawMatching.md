@@ -1,0 +1,11 @@
+# Normalizing archimedean raw matching equations
+
+This is a comparison of the normalization in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.2.3–8 with `Transfer.Archimedean.Matches`. It works over an `RCLike` field in fixed measure coordinates.
+
+`source_pos` and `target_pos` follow from nonvanishing of the moving determinant at a twisted semisimple point. On the source, finite geometric outer order is part of the source data. On the auxiliary group it follows from geometric innerness. The denominator in the source discriminant is positive by the nonzero twist determinant in the norm data.
+
+For a fixed regular row and fixed rational representatives, `row_transferSum` multiplies the raw transfer sum by the target discriminant root and the absolute twist determinant. The first factor cancels the denominator of each raw transfer factor. The second converts the remaining source root by `row_raw`, which also accounts for the index between the two centralizers. Under equality of the projected discriminant roots with the auxiliary root on the stable representatives, `row_iff` uses `stable_apply` and cancels the common nonzero factors on the two sides. The resulting normalized equation uses the auxiliary test multiplied by the absolute twist determinant.
+
+The raw predicate requires matching for every choice of representatives. `of_raw_match` specializes this requirement to the selected representatives. `exists_of_raw` transports an existential match by identifying the two auxiliary test spaces and rescaling the test. Convergence, representative choices, equality of the indicated roots and raw existence remain hypotheses of this last result.
+
+`transferOfRaw` is the resulting linear map from the invariant quotient to the stable quotient, assuming also density of the regular rows and continuity of the stable orbital functions. These hypotheses give determination, so `unique_transfer` yields a unique solution of the transfer equations. `transferOfRaw_isTransfer` records those equations. For any raw matching pair, `transferOfRaw_apply` identifies the image with the class of the scaled auxiliary test by comparing the regular evaluations using `of_raw_match`.

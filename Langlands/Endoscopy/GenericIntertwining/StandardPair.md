@@ -1,0 +1,9 @@
+# The standard pair on rational Weyl models
+
+The unnormalized integral in AGIKMS v3 §1.7 (pp. 23–24) and its factorization in §§2.1–2.3 use a Weyl representative and a choice of Haar measures. This module derives the corresponding scalar-coordinate formula from the common-Levi integral `DynamicCommonLeviComposition.pairFamily`. The two parabolics for that integral are the conjugate of the source by the lift and the original target. Their cocharacters must lie on the maximal split torus of a compact model. The lift identifies their rational Levis, and `centralizer_eq` gives equality of the centralizer subgroup functors.
+
+`pairQuotient_mass` applies the open-subgroup Weil formula to the part of the target radical in the compact level. The radical and the intersection each give their respective subgroups mass one, so the compact quotient patch also has mass one. `pair_modulus` deduces the squared-modulus compatibility of the two decompositions from connected reductivity and the central split torus character theorem.
+
+`CompactModel.weylStandard` translates a common-Levi operator and multiplies it by \(\mu_0(\mathcal O)^d\), where \(d\) is `inversionDimension` and \(\mu_0\) is the given additive Haar measure. The proof of `integrates_weylStandard` uses `Lift.exists_realizes_fromStandard`, the patch mass calculation, and `integrates_iff_realizes` to pass from the standard integral to the counted coordinates of any integral lift of the compact model.
+
+`CompactModel.weylPair` specializes this construction to an unramified twist and a parameter in `pairFullDomainRegion`. The input equivalence identifies the transported source action with that twist. `integrates_weylPair` follows from `pairFamily_spec` for all sections and evaluation points. The result does not assert that a given parameter lies in the full domain or that an operator outside it is regular.

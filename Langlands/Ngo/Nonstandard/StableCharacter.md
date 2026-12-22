@@ -1,0 +1,9 @@
+# The trivial character after geometric pullback
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§6.2.1, 7.8.3 and 8.8.2, uses the trivial character of the component group to study the support of the stable part. This module relates [arithmetic stable gradings](StableDirectImage.md) to the [geometric character pieces](../Support/SameCharacterSupport.md) used in the support theorem.
+
+For a `PerverseAction` on a separated finite type scheme over a finite field, `geometricTotal` pulls the total complex to the geometric fibre. The [geometric truncation comparison](../../Geometry/Perverse/GeometricTruncationProof.md) gives `gradeIso` from the geometric pullback of an arithmetic perverse cohomology object to the underlying complex of the corresponding geometric perverse cohomology. Conjugating the given action and using full faithfulness of the inclusion of the geometric heart gives `geometricAction`.
+
+`PerverseAction.Stable.characterPiece` proves that `geometricGrade` of each arithmetic stable object realizes the largest trivial-character summand for this action. First, the support scalar for the unit coefficient is the identity by monoidality and preservation of one. Pull back the arithmetic retract and transport it by `gradeIso`. Its inclusion is fixed because the projector is invariant and fixes the inclusion. For any invariant map into geometric perverse cohomology, compose with the inverse comparison to get an invariant map into the geometric pullback. The defining projector identity fixes this map, so composition with the pulled-back retraction gives the required factorization in the geometric heart.
+
+The conclusion gives the perverse character condition in [stable support meeting the good open](../Support/StableSupportMeeting.md). The geometric character realization on a single complex, the description in top ordinary degree and the support geometry remain separate inputs.
