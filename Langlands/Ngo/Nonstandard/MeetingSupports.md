@@ -1,0 +1,9 @@
+# Finitely many supports meeting an open
+
+The descending argument of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.6–7.7, compares a support to the strictly larger ones. For the good-open version in Theorem 7.8.3 it suffices to index by supports meeting the open. Every larger support of such a support still meets it.
+
+`meetingSupports h C j` consists of ambient closed supports of simple subquotients occurring in some perverse degree of $C$ and meeting the image of $j$. `finite_meetingSupports` proves that this set is finite for a bounded constructible complex over a finite or geometric field. Its finiteness does not require a semisimplicity hypothesis.
+
+First, an isomorphism invariant of simple subquotients takes only finitely many values on a fixed object in an abelian category with length induction. For the zero object there are no such values. For a simple object there is at most its own value. For a short exact sequence, take a subobject of the middle term surjecting onto the simple object. Intersect it with the first term by taking the kernel of its map to the last term. If the restriction of the surjection to this kernel is nonzero, the restriction is epic by simplicity. Otherwise the surjection descends to the coimage, which embeds in the last term. Hence the set of values is contained in the union for the two end terms.
+
+Apply this argument to closed support, invariant under isomorphisms by geometric stalks. [Finite length](../../Geometry/Perverse/FiniteLengthProof.md) supplies the induction in each degree. By [bounded middle amplitude](../../Geometry/Perverse/MiddleAmplitudeProof.md) only a finite interval of degrees is needed. For an open immersion, `meetingSupports_generic` applies [irreducibility of simple support](../../Geometry/Perverse/SimpleSupportProof.md) to place the generic point of each support in the open. This is the point where the [pointed defect](PointedSupport.md) takes its minimum.

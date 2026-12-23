@@ -121,7 +121,8 @@ theorem basePointsEquiv_naturality {T T' : Over (Spec (CommRingCat.of E))} (a : 
     (fun e => ((algΓ (CommRingCat.of E)).map a).unop.hom.commutes e)
   exact key _
 
-/-- The splitting isomorphism `G_E ≅ GL_d` over `Spec E`. -/
+/-- The splitting isomorphism `G_E ≅ GL_d` over `Spec E`, induced on every
+test scheme by projecting to the first matrix of the tensor splitting. -/
 def splittingIso :
     baseChangeGroupScheme b c ≅ GeneralLinear.groupScheme (Fin d) (CommRingCat.of E) :=
   isoOfPointModels (fun T => GL (Fin d) Γ(T.left, ⊤))
@@ -145,6 +146,14 @@ theorem splittingIso_inv_points (T : Over (Spec (CommRingCat.of E)))
       GeneralLinear.pointsEquiv (Fin d) (CommRingCat.of E) T y :=
   isoOfPointModels_inv _ _ _ _ (basePointsEquiv_naturality b c hc)
     (fun {_ _} a y => GeneralLinear.pointsEquiv_naturality a y) T y
+
+/-- The inverse splitting applied to a matrix of global sections. -/
+theorem splittingIso_inv_matrix (T : Over (Spec (CommRingCat.of E)))
+    (M : GL (Fin d) Γ(T.left, ⊤)) :
+    (GeneralLinear.pointsEquiv (Fin d) (CommRingCat.of E) T).symm M ≫
+      (splittingIso b c hc).inv.hom.hom = (basePointsEquiv b c hc T).symm M := by
+  apply (basePointsEquiv b c hc T).injective
+  rw [splittingIso_inv_points, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
 
 end Scheme
 

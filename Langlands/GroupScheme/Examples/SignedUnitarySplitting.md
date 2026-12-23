@@ -14,6 +14,11 @@ signed transpose of the inverse matrix as the second component. On global
 sections this projection is natural in the test scheme, so the equivalence
 represents an isomorphism of group schemes.
 
+For an $E$-scheme $T$ and an invertible matrix over its global sections,
+`splittingIso_inv_matrix` identifies the inverse image under this isomorphism
+with the inverse of `basePointsEquiv` on that matrix. Applying the point
+equivalence to both sides reduces the identity to the inverse point formula.
+
 `isConnectedReductive` adapts the descent argument of
 `QuasiSplitUnitaryReductiveProof`. Smoothness descends along the faithfully
 flat quasi-compact field extension. Affineness follows from the unitary

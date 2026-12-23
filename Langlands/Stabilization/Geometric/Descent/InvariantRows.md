@@ -1,0 +1,9 @@
+# Regrouping at a rational semisimple lift
+
+Fix a rational lift $s$ of a semisimple element of the quotient, bounded outside $S$. For the unipotent coefficient of its descendant in Arthur, *A stable trace formula II*, (1.4), fix a local orbit of basis labels. `RowRepresentatives` selects from the normalized rational rows in this orbit one row per class under simultaneous equivalence with a central unit. Both conjugacy conditions are evaluated on actual points.
+
+`rowRepresentatives_exists` identifies the equivalence with equality of orbits under the rational components downstairs. On the finite set of eligible rows one can choose a subset mapping bijectively onto the image in this orbit set. This works also for the empty set of eligible rows.
+
+`projectedMass` multiplies the projected coefficient in the descendant by the two inverse stabilizer orders of *A stable trace formula I*, (2.4) and (2.6), before insertion of the semisimple weight. `projectedMass_sum` proves that its sum over these representatives equals the sum of the descendant coefficients over all distinct labels in the local orbit, divided by the order of the rational component group downstairs.
+
+The proof identifies the stabilizers on points with those on labels. The projection formula implies that every nonzero coefficient in the local orbit comes from a row. Transport of the raw rows and quotient measures implies equality of projected coefficients along rational orbits. These facts verify the hypotheses of `unitOrbit_sum`, which performs the orbit counting. The calculation uses a compatible basis, transportable orbital measures, `RowProjection`, `RowTransport`, the rational component comparison, and a hyperspecial level outside $S$ with all infinite places in $S$. It concerns a fixed semisimple lift and leaves the sum over the rational fibre separate.

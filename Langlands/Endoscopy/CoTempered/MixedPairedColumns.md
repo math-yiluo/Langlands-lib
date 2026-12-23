@@ -1,0 +1,10 @@
+# Paired columns of the normalized target module
+
+The general proof of AGIKMS Lemma 4.1.4 in §4.3 places pairs of cuspidals on opposite sides of the inducing list and leaves distinct self-dual cuspidals in the middle. `PairedColumns` encodes the input for this step. A map from labels to cuspidal classes identifies an invariant multiset with the cuspidal content of a multisegment. The map must be injective on the support and must send the involution there to pullback by the pinned twist, in the sense of `RowContext.Matched`.
+
+`PairedColumns.terminal` is a conditional reduction of the tempered sign comparison. It uses `ColumnWeylStatement`, a source row with a centered multisegment, a target row with the corresponding singleton column label, and the equality between `MixedCross.sign` and $(-1)$ to the pair count of the labels.
+
+1. The logarithm of the scalar character norm at a uniformizer changes sign under the involution by `Matched.log_norm`. `PairedOrder.exists_order` gives a nondecreasing list in opposite pairs with a distinct fixed middle. A positive integral twist strictly decreases the norm, so an earlier singleton cannot precede a later one.
+2. Comparing the resulting multiset with any order from the target head gives the total rank. Matched representatives have equal rank. Summing the ranks via the orbit index gives twice the sum of the left ranks plus the middle contribution. This supplies the size bound in `PairSizes`.
+3. The index and mate permutation give `ColumnOrbits` on the actual normalized target model. Injectivity on the support gives distinct middle columns. The normalized operator fixes the given nonzero Whittaker functional. The Weyl statement then supplies the geometric data with exponent equal to the length of the left list.
+4. `PairedOrder.count` identifies this length with the original pair count, retaining multiplicities even for repeated fixed labels. `ColumnOrder.terminal` gives the comparison with the irreducible target and its induced operator.
