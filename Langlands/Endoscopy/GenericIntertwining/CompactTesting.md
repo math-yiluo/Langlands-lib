@@ -1,0 +1,9 @@
+# Testing analytic families in the compact model
+
+In the nonarchimedean setting of AGIKMS v3, §1.8 and §§2.1–2.3, the Jacquet functional varies analytically on flat sections. To evaluate it after normalized intertwining one needs a version for sections that can vary on the compact subgroup. The following argument derives this extension under a local finite span hypothesis.
+
+`Parabolic.restrictTo` sends a section to its function on the subgroup \(K\). The factorization \(G=PK\) gives injectivity by the transformation law of induced functions. In `Parabolic.analyticAt_of_flat_span`, let \(r(z)\) be a family with analytic scalar tests at every \(k\in K\), using all linear forms on the inducing space. Suppose that near zero, away from zero itself, \(r(z)\) is a linear combination of a fixed finite list of flat families. The coefficients can depend arbitrarily on \(z\). Assume every section at zero has a flat lift and a family of linear forms \(\Omega(z)\) on the sections is analytic at zero on flat families. Then \(z\mapsto\Omega(z)(r(z))\) is analytic at zero.
+
+The proof extends each form along restriction using a linear left inverse. The restrictions of the flat families, together with the restriction of \(r(0)\), span a finite-dimensional space \(W\) containing the entire restricted germ. A flat lift at zero gives analyticity on the extra generator. Linearity gives it on every fixed element of \(W\).
+
+`CompactTesting.analytic_dual` uses the fact that point evaluations followed by linear forms separate elements of \(W\). The subspace of forms giving analytic scalar functions has zero preannihilator and hence is the full dual of \(W\). In `CompactTesting.analytic_pairing` the section germ is projected to \(W\) without changing it near zero. The pairing is then a finite sum of products of analytic coordinates and analytic evaluations on basis vectors.

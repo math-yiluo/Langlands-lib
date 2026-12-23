@@ -1,0 +1,9 @@
+# The prescribed cap action on a product summand
+
+At the beginning of §7.8 of *Le lemme fondamental pour les algèbres de Lie* (p. 132), Ngô points out that the product formula of §4.15.1 can supply the freeness of §7.5.1. The stable comparison needs freeness for the specific action that comes with the local cap maps of §7.6.
+
+`IsCapProduct` relates this given exterior action to a comparison of the total stalk $H$ with a summand of $P\otimes_F E$, where $F$ is the coefficient field. Both factors are finite dimensional and $P$ is free over the exterior algebra $R=\Lambda_F V$. The inclusion $s$ and projection $p$ obey $ps=1$. The projector $sp$ must commute with the generators of $R$ acting on the first factor. For each cap generator, applying $s$ after the cap on $H$ must give the corresponding operator on the product applied after $s$.
+
+`commutesWithGenerators_sum_tensor` gives a sufficient test for the projector condition. For a finite sum of tensor products of linear operators, it suffices that each first factor commute with the generators. This follows by distributing over the sum and checking on pure tensors. The second factors can include scalar weights.
+
+`IsCapProduct.free` uses `StalkProductActionStatement` to obtain a finite free action for which $s$ is linear over $R$. Induction in the exterior algebra extends the generator comparison for the prescribed action to all elements, using compatibility with coefficient scalars. Injectivity of $s$ then identifies the two module structures. For the trivial character `IsCapProduct.stable` applies `HasEquivariantCaps.stable` with the recovered freeness. It requires the product comparison, the product action theorem, equivariant local cap representatives and the free character criterion for the retract. No geometric product formula is proved here.

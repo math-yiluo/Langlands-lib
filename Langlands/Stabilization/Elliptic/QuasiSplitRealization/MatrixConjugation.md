@@ -1,0 +1,7 @@
+# Lifting equality and conjugacy of rational matrix images
+
+Let $k$ be algebraically closed. For two representations of the same degree, suppose the first group is reduced and locally of finite type over $k$ and the second representation is a closed immersion. Then `range_le_of_matrix_le` lifts containment of the rational matrix images to containment of the subgroup functors. Indeed the rational point equivalence for the general linear group turns the matrix containment into containment on base points. The result `SubgroupFunctor.range_le_of_algClosed_points` then gives containment on every test scheme.
+
+For two such reduced groups and closed representations with equal rational matrix images, apply this argument in both directions. The two groups thus represent the same subgroup functor. The induced isomorphism `matrixImageIso` intertwines the representations by its defining property `matrixImageIso_hom_comp`.
+
+For `exists_lift_conj`, take a closed representation of a connected reductive group and a matrix normalizing its rational image. The group is reduced by smoothness. Conjugate the representation by the corresponding rational point of the general linear group. This preserves closedness because conjugation is an isomorphism. The normalizer condition identifies the two rational images, using inverse conjugation for the reverse containment. The preceding isomorphism from the conjugated representation to the original one acts on points by the specified matrix conjugation.

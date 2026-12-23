@@ -1,0 +1,9 @@
+# Twisted character expansion for the signed involution
+
+`SignedIrreducibleStatement` concerns $\mathrm{GL}_{n+1}(E)$ over a finite extension of a nonarchimedean local field of characteristic zero. The automorphism is the signed inverse transpose with a field involution. The group and Lie embeddings identify $H$ and $T$ with its fixed group and the skew space, compatibly with conjugation. The distinguished $z$ maps to the opposite unit shift. The theorem assumes existence of a quotient orbital distribution for every nilpotent in $T$ with the given Haar measure on $H$.
+
+The chart, product trace pairing and twisted push can be chosen before the representation. The Haar measure on $H$ is scaled by a positive constant. For each irreducible admissible representation with a twisted extension, one finite germ gives the expansion on all lifts whose first tensor factor has integral one. Each lift can have its own neighborhood of validity. The terms are quotient orbital distributions for nilpotent representatives with the specified commutator ranks and square homogeneities. The Fourier transforms of the regular terms are linearly independent.
+
+For the selected lift the regular term at $z$ is normalized for compact tests approximating the standard Whittaker character. The tests are stable and eventually twist invariant. Their isolation factor is $\sqrt{\tau}/\sqrt{\delta}$, with $\tau$ and $\delta$ computed from the absolute Haar modulus of $2$ and the moving upper and lower dimensions as in `SignedTestsStatement`.
+
+This is an internal consequence of `SignedShellStatement` with the lattice from `SignedNilContractionStatement`, orbit finiteness from `SignedFiniteStatement` and the cone and test constructions in `SignedConeStatement` and `SignedTestsStatement`. The shell argument supplies the expansion without a separate boundedness or Howe finiteness hypothesis.
