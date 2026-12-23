@@ -61,7 +61,7 @@ theorem isPullback_cover :
     ⟨by rw [coverMap, Category.assoc, pullback.condition, ← coverIso_hom_snd_assoc]⟩
     (coverIso p b₀) rfl (coverIso_hom_snd p b₀)
 
-variable {G : Type u} [Group G] (σ : G →* Aut (Over.mk p))
+variable {G : Type*} [Group G] (σ : G →* Aut (Over.mk p))
 
 /-- The automorphism of the pulled back cover induced by the deck transformation of `g`. -/
 def coverDeck (g : G) : pullback p b₀ ⟶ pullback p b₀ :=
@@ -167,7 +167,7 @@ theorem coverRestrict_apply (x : coverAlgebra p b₀) :
       (Scheme.ΓSpecIso (CommRingCat.of B')).hom ((coverLift p b₀ f hf).appTop x) :=
   rfl
 
-variable {H : Type u} [Group H] (ι : H →* G) (ρ' : H →* (B' →ₐ[R] B'))
+variable {H : Type*} [Group H] (ι : H →* G) (ρ' : H →* (B' →ₐ[R] B'))
 
 omit [IsAffineHom p] in
 /-- If `f` intertwines the deck transformation of `ι h⁻¹` with the spectrum of `ρ' h`, then

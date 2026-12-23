@@ -1,0 +1,7 @@
+# A common torus weight for the exceptional intermediate packet
+
+This reduction concerns the split binary exception in the proof of Lemma 7.6.1 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, §7.6, p. 134. It uses the rank-one situation of Example 4.4.1 and the component version of the tempered character input of Hypothesis 5.1.1.
+
+`BinaryInput` asks for the determinant action, the split transfer test and an index-two description with inversion on the identity torus at parameters whose good family consists of two isomorphic lines. The reduction also takes `BinaryParameterStatement` and `BinaryTableStatement` as hypotheses.
+
+`InnerKeys.weight` identifies the inner key as the split binary key by the restoration formula, the split degree-zero base and the one-dimensional GL block. The tempered input at a bound of at least two provides the principal character relation there. The good-type hypothesis and the two copies of the line give `DoubleBlock`. A binary weight exists by the parameter statement, and `selfInverse` applied to the presentation makes it invariant under inversion. The binary table then supplies the bijective pairing and the simultaneous restrictions of the labels. Evaluating the inverse of a line isomorphism on $1$ produces a nonzero eigenvector for each label. The kernel of the common character contains the intersection with the torus of an open stabilizer of any one such vector, hence is open. This argument requires no continuity assumption on the chosen abstract torus chart.

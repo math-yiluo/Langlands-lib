@@ -122,7 +122,7 @@ theorem tensorSections_comp {A C : CommAlgCat.{u} (CommRingCat.of R)}
   rw [this, ΓSpecIso_appTop]
   rfl
 
-variable {G : Type u} [Group G] (σ : G →* Aut (Over.mk p)) (ρB : G →* (B →ₐ[R] B))
+variable {G : Type*} [Group G] (σ : G →* Aut (Over.mk p)) (ρB : G →* (B →ₐ[R] B))
   (hρ : ∀ g, Spec.map (CommRingCat.ofHom (ρB g).toRingHom) ≫ q = q ≫ (σ g⁻¹).asIso.hom.left)
 
 local instance deck_isIso'' (g : G) : IsIso (σ g).asIso.hom.left :=

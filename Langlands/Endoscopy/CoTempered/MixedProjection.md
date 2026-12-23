@@ -1,0 +1,7 @@
+# Restricting induction to a family of the Jacquet table
+
+This is a support calculation for the application of AGIKMS §7.6 to a packet table containing multiple families. One needs positive induction on the chosen family, with zero columns elsewhere. The full induction operators of a segment can act on every family.
+
+Fix a classical index $G$. The predicate `keep G` retains exactly the group fibers in the same family and with the same standard degree parity as $G$. Write $P$ for the coordinate projection retaining these fibers. For an induction operator $I$, `cut` is the composite $IP$. The Jacquet operators on the table are unchanged.
+
+`MixedProjectionStatement` assumes the table Jacquet coefficients count actual multiplicities and every available Levi preserves the family and parity. On the label of a tempered occurrence, `keep` agrees with the test on its key. For each Jacquet operator $F$, the conclusions `Laws` say that the cut inductions agree with the full ones on retained input columns, vanish on the others and retain commutation with $F$ when it held originally. The four pair derivative identities are preserved under simultaneous restriction of the inductions. In the setting of `MixedEndpoint.Row`, if the base label and the support of its full pair induction are retained, the same endpoint comparison exists for the cut inductions, with unchanged base, residual quotient and selected constituent.

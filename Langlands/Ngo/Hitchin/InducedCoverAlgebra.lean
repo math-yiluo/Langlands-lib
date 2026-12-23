@@ -43,7 +43,7 @@ theorem sections_bijective_of_isIso_desc {X : Scheme.{u}} [IsAffine X] {I : Type
 
 section Cover
 variable {Y Z : Scheme.{u}} (p : Z ⟶ Y) [IsAffineHom p] {R : Type u} [CommRing R]
-  (b₀ : Spec (CommRingCat.of R) ⟶ Y) {G : Type u} [Group G] (σ : G →* Aut (Over.mk p))
+  (b₀ : Spec (CommRingCat.of R) ⟶ Y) {G : Type*} [Group G] (σ : G →* Aut (Over.mk p))
   {B' : Type u} [CommRing B'] [Algebra R B'] (f : Spec (CommRingCat.of B') ⟶ Z)
   (hf : f ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R B')) ≫ b₀)
 
@@ -84,7 +84,7 @@ theorem isInducedCover_of_isIso_desc {I : Type u} [Finite I] (s : I → G)
   simp only [heq]
   exact h
 
-variable {H : Type u} [Group H] (ι : H →* G) (ρ' : H →* (B' →ₐ[R] B'))
+variable {H : Type*} [Group H] (ι : H →* G) (ρ' : H →* (B' →ₐ[R] B'))
   {X : Type u} [AddCommGroup X] (τ : G →* (X ≃ₗ[ℤ] X))
 
 /-- Induction for cover algebras: if the translates of an `H`-equivariant map `f` by coset

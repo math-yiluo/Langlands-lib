@@ -106,7 +106,7 @@ cycle. The proof writes $x=\sigma^m a$ with $m<\operatorname{ord}(\sigma)$.
 
 ## First part
 
-`part_one` takes $r=\|T_1\|+\|p\|+1$. Let $a_I\ne0$ and
+`part_one` applies `levi_root_lower` with $r=\|T_1\|+\|p\|+1$. Let $a_I\ne0$ and
 $\alpha\in\Delta_I$. If $\alpha\in Q$ then
 $\alpha(H)>\alpha(T_1)\ge-\|T_1\|$. Otherwise $\alpha(X_Q)>0$ by
 `active_facts`, and `eval_sub_levelProjection_nonneg` gives
@@ -115,13 +115,16 @@ constant $r$ depends only on $T_1$, $p$ and the fixed data.
 
 ## Second part
 
-`part_two` fixes $d$ and $t_0$. Write $S_T=\|T_1\|$, $S_p=\|p\|$ and
+`large_orbit` fixes $d$, $t_0$ and $C\ge0$. It assumes there is some $I$
+with positive roots at $X_Q$ on $\Delta_I\setminus Q$ and with orbit
+averages at $X$ at least $-C$ outside $I$.
+Write $S_T=\|T_1\|$, $S_p=\|p\|$ and
 $\operatorname{ord}=\operatorname{ord}(\sigma)$. The constants are
 
 $$
 \begin{aligned}
 C_1&=n^2\Lambda KW(S_T+S_p), & e_0&=|d|+2S_p, & e_1&=e_0+2C_1,\\
-E_3&=\operatorname{ord}\,Kne_0+KC_1, & L&=n^3\Lambda, &
+E_3&=\operatorname{ord}\,Kne_0+KC_1+C, & L&=n^3\Lambda, &
 L_k&=L(1+W)K,\\
 Z&=\operatorname{ord}\,e_1+C_1+S_p+E_3+\max(1,t_0)+1, &
 B&=2L_kZ+C_1+S_p+4L_k+1. &&
@@ -129,7 +132,7 @@ B&=2L_kZ+C_1+S_p+4L_k+1. &&
 $$
 
 None of them depends on $Q$ or $H$. Let $X=H-p$, $y=X_Q$ and $z=X-y$, and
-suppose some $|\alpha(H)|>B$ with some $a_I\ne0$.
+suppose some $|\alpha(H)|>B$.
 
 1. On $Q$ the roots satisfy $\beta(X)\ge-(S_T+S_p)$, so `qpart_bound` gives
    $\|z\|\le C_1$. Then $\|H\|\le s+C_1+S_p$ with $s=\|y\|$, and so
@@ -139,11 +142,13 @@ suppose some $|\alpha(H)|>B$ with some $a_I\ne0$.
    largest term is positive. Also $k\notin Q$, since $\alpha_k(y)=0$ on $Q$.
 3. The hypotheses give one-step bounds $e_0$ for the simple roots at $X$.
    `weight_step` and `orbitWeight_close` show that the orbit average of the
-   orbit $o$ of $k$ at $X$ is at least $\varpi_k(y)-E_3$, using
+   orbit $o$ of $k$ at $X$ is at least $\varpi_k(y)-E_3+C$, using
    $|\varpi_k(z)|\le KC_1$.
 4. Both factors $\varpi_k(y)$ and $\alpha_k(y)$ are positive. If
-   $k\in\Delta_I$, then $\alpha_k(y)>0$ by `active_facts`. Otherwise
-   $o\notin I$, so the orbit average is positive and $\varpi_k(y)>-E_3$. A
+   $k\in\Delta_I$, then $\alpha_k(y)>0$ by hypothesis. Otherwise
+   $o\notin I$, so the orbit average is at least $-C$. The absolute
+   comparison in step 3 also bounds the average above by
+   $\varpi_k(y)+E_3-C$, giving $\varpi_k(y)\ge-E_3$. A
    nonpositive $\varpi_k(y)$ would then give $s\le L(1+W)E_3\le L_kZ$, a
    contradiction.
 5. With $|\varpi_k(y)|\le Ks$ and $|\alpha_k(y)|\le s$, the bound in step 2
@@ -154,10 +159,14 @@ suppose some $|\alpha(H)|>B$ with some $a_I\ne0$.
    `abs_eval_sub_le_of_mem_roots`, every root $\beta$ of $o$ has
    $\beta(y)\ge2t-\operatorname{ord}\,e_1>0$. So $o$ avoids $Q$, its roots
    are positive at $y=X_Q$, and its orbit average at $X$ is at least
-   $2t-E_3>0$. `coefficient_insert` gives $a_I=a_{I\cup\{o\}}$ for every $I$.
+   $2t-E_3+C>C$.
 7. For the bounds, $\beta(H)=\beta(y)+\beta(z)+\beta(p)\ge t$ on $o$, and
    $t\ge\max(1,t_0)$. For every simple root,
    $|\alpha(H)|\le\|H\|\le2L_kt+C_1+S_p\le Bt$.
+
+`part_two` takes $C=0$ and supplies the two hypotheses from `active_facts`.
+The resulting strict positivity allows `coefficient_insert` to give
+$a_I=a_{I\cup\{o\}}$ for every $I$ omitting $o$.
 
 ## Main theorem
 

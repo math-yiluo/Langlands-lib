@@ -1,0 +1,7 @@
+# Outside-level test for the full Jordan product
+
+The projection in Arthur, *A stable trace formula I*, §2, (2.6), restricts rational terms by the level on the entire element. `RationalPair.Meets` expresses this restriction. The descendant in *A stable trace formula II*, §1, (1.4) and (1.5), uses the conjugated level cut out by a conjugator $g$ for the semisimple part $s$.
+
+Let $\iota$ denote the inclusion attached to a global model of the descendant. Under `RationalComponentRatioStatement`, its range lies in the point centralizer of $s$. Indeed the range factors through the preimage of the neutral centralizer downstairs, which has the same range as the neutral centralizer upstairs. Evaluating this containment on completion points proves `local_commutes`. Here the localization of the rational section is its precomposition with the unique map to the base.
+
+For a descendant point $u$ and a descendant adelic conjugator $a$, the conjugate of $s\iota(u)$ by $g\iota(a)$ is the product of the conjugate of $s$ by $g$ and the conjugate of $\iota(u)$ by $g\iota(a)$. The first factor belongs to the level away from $S$ by hypothesis. Cancelling it in each subgroup and using `GlobalDescendant.conjugatesOutside_iff` gives `product_iff` for the indicated conjugators. Consequently `pair_meets` produces an ambient conjugator from a descendant witness. The argument makes no claim that an arbitrary ambient witness has this factorization.

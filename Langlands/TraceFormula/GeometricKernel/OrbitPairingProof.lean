@@ -603,16 +603,14 @@ theorem coefficient_insert {Q : Finset (characterLattice T)} {I : Index b.perm} 
   · rw [ite_eq_right hQI, ite_eq_right (fun h => hQI (hQ.mp h))]
 
 include hν in
-/-- **Part one.** Every root in the Levi of a twisted index with nonzero coefficient is bounded
-below on `H` by `-(size T₁ + size p + 1)`, where `size` is the sum of the absolute values of the
-simple roots. -/
-theorem part_one {T₁ p : V T} {Q : Finset (characterLattice T)} {H : V T}
+/-- Positivity of the projected roots off `Q` suffices for the lower bound on Levi roots. -/
+theorem levi_root_lower {T₁ p : V T} {Q : Finset (characterLattice T)} {H : V T}
     (hT : ∀ α ∈ Q, 0 < eval T α (H - T₁))
     (hw : ∀ α ∈ Q, ArthurRelative.weight hG hi ν D Q α (H - p) ≤ 0) {I : Index b.perm}
-    (hI : relativeCoefficient hG hi D b Q I (H - p) ≠ 0) {α : characterLattice T}
+    (hτ : ∀ β ∈ roots b.perm I \ (Q : Set (characterLattice T)),
+      0 < eval T β (ArthurRelative.levelProjection hG hi ν D Q (H - p))) {α : characterLattice T}
     (hα : α ∈ roots b.perm I) :
     -(size hG hi ν T₁ + size hG hi ν p + 1) ≤ eval T α H := by
-  obtain ⟨-, hτ, -⟩ := active_facts hG hi D b hI
   have hαΔ := roots_subset b.perm I hα
   obtain ⟨h1, -⟩ := abs_le.mp (abs_eval_le_size hG hi hαΔ T₁)
   obtain ⟨h2, -⟩ := abs_le.mp (abs_eval_le_size hG hi hαΔ p)
@@ -629,23 +627,36 @@ theorem part_one {T₁ p : V T} {Q : Finset (characterLattice T)} {H : V T}
     linarith
 
 include hν in
-/-- **Part two.** For a step bound `d` and a threshold `t₀` there is `B` such that, whenever each
-simple root value at `H` is within `d` of the value of its successor under `b` and some
-coefficient is nonzero, either all simple root values are bounded by `B`, or a whole orbit of
-large roots can be added to every index without changing its coefficient. -/
-theorem part_two (T₁ p : V T) (d t₀ : ℝ) : ∃ B : ℝ, 0 < B ∧
+/-- **Part one.** Every root in the Levi of a twisted index with nonzero coefficient is bounded
+below on `H` by `-(size T₁ + size p + 1)`, where `size` is the sum of the absolute values of the
+simple roots. -/
+theorem part_one {T₁ p : V T} {Q : Finset (characterLattice T)} {H : V T}
+    (hT : ∀ α ∈ Q, 0 < eval T α (H - T₁))
+    (hw : ∀ α ∈ Q, ArthurRelative.weight hG hi ν D Q α (H - p) ≤ 0) {I : Index b.perm}
+    (hI : relativeCoefficient hG hi D b Q I (H - p) ≠ 0) {α : characterLattice T}
+    (hα : α ∈ roots b.perm I) :
+    -(size hG hi ν T₁ + size hG hi ν p + 1) ≤ eval T α H := by
+  exact levi_root_lower hG hi hν D b hT hw (active_facts hG hi D b hI).2.1 hα
+
+include hν in
+/-- Orbit selection with slack `C` in the weight inequalities. The selected orbit
+has weight strictly greater than `C` and positive projected roots. -/
+theorem large_orbit (T₁ p : V T) (d t₀ C : ℝ) (hC : 0 ≤ C) : ∃ B : ℝ, 0 < B ∧
     ∀ Q : Finset (characterLattice T), (Q : Set (characterLattice T)) ⊆ simpleRelativeRoots i ν →
     ∀ H : V T, (∀ α ∈ Q, 0 < eval T α (H - T₁)) →
     (∀ α ∈ Q, ArthurRelative.weight hG hi ν D Q α (H - p) ≤ 0) →
     (∀ α : simpleRelativeRoots i ν, |eval T α.val H - eval T (b.perm α).val H| ≤ d) →
-    (∃ I, relativeCoefficient hG hi D b Q I (H - p) ≠ 0) →
+    (∃ I : Index b.perm,
+      (∀ β ∈ roots b.perm I \ (Q : Set (characterLattice T)),
+        0 < eval T β (ArthurRelative.levelProjection hG hi ν D Q (H - p))) ∧
+      ∀ o, o ∉ I → -C ≤ orbitWeight hG hi D b.perm o (H - p)) →
     (∀ α ∈ simpleRelativeRoots i ν, |eval T α H| ≤ B) ∨
     ∃ (o : Orbit b.perm) (t : ℝ), max 1 t₀ ≤ t ∧
       Disjoint (Q : Set (characterLattice T)) (roots b.perm {o}) ∧
       (∀ α ∈ roots b.perm {o}, t ≤ eval T α H) ∧
       (∀ α ∈ simpleRelativeRoots i ν, |eval T α H| ≤ B * t) ∧
-      ∀ I : Index b.perm, o ∉ I → relativeCoefficient hG hi D b Q I (H - p) =
-        relativeCoefficient hG hi D b Q (insert o I) (H - p) := by
+      (∀ β ∈ roots b.perm {o}, 0 < eval T β (ArthurRelative.levelProjection hG hi ν D Q (H - p))) ∧
+      C < orbitWeight hG hi D b.perm o (H - p) := by
   obtain ⟨w, Λ, hw0, hΛ, hpos⟩ := qform_dominates hG hi D hν
   obtain ⟨K, hK, hKb⟩ := weight_bound hG hi D (ν := ν)
   have hK0 : (0 : ℝ) ≤ K := le_trans zero_le_one hK
@@ -678,7 +689,7 @@ theorem part_two (T₁ p : V T) (d t₀ : ℝ) : ∃ B : ℝ, 0 < B ∧
   obtain ⟨ew, hew⟩ : ∃ x : ℝ, x = ord * (K * (n * e₀)) := ⟨_, rfl⟩
   have hew0 : 0 ≤ ew := by
     rw [hew]; exact mul_nonneg hord0 (mul_nonneg hK0 (mul_nonneg hn0 he₀0))
-  obtain ⟨E₃, hE₃⟩ : ∃ x : ℝ, x = ew + K * C₁ := ⟨_, rfl⟩
+  obtain ⟨E₃, hE₃⟩ : ∃ x : ℝ, x = ew + K * C₁ + C := ⟨_, rfl⟩
   have hE₃0 : 0 ≤ E₃ := by rw [hE₃]; have := mul_nonneg hK0 hC₁0; linarith
   obtain ⟨Ds, hDs⟩ : ∃ x : ℝ, x = 1 + W := ⟨_, rfl⟩
   have hDs1 : 1 ≤ Ds := by rw [hDs]; linarith
@@ -693,8 +704,7 @@ theorem part_two (T₁ p : V T) (d t₀ : ℝ) : ∃ B : ℝ, 0 < B ∧
   have hLkZ : 0 ≤ Lk * Z := mul_nonneg hLk0 (by linarith)
   obtain ⟨B, hB⟩ : ∃ x : ℝ, x = 2 * Lk * Z + C₁ + Sp + 4 * Lk + 1 := ⟨_, rfl⟩
   refine ⟨B, by rw [hB]; linarith, ?_⟩
-  rintro Q hQ H hT hwQ hd ⟨I, hI⟩
-  obtain ⟨-, hτ, hτh⟩ := active_facts hG hi D b hI
+  rintro Q hQ H hT hwQ hd ⟨I, hτ, hτh⟩
   by_cases hBall : ∀ α ∈ simpleRelativeRoots i ν, |eval T α H| ≤ B
   · exact Or.inl hBall
   right
@@ -815,7 +825,7 @@ theorem part_two (T₁ p : V T) (d t₀ : ℝ) : ∃ B : ℝ, 0 < B ∧
   have hωv : ArthurRelative.weight hG hi ν D (simpleRelativeRoots i ν) k.1 (H - p) =
       ωk + ArthurRelative.weight hG hi ν D (simpleRelativeRoots i ν) k.1 z := by
     rw [hvyz, map_add, hωk]
-  have hlow : ωk - E₃ ≤ orbitWeight hG hi D b.perm (orbit b.perm ⟨k.1, hk⟩) (H - p) := by
+  have hlow : ωk - E₃ + C ≤ orbitWeight hG hi D b.perm (orbit b.perm ⟨k.1, hk⟩) (H - p) := by
     rw [hE₃]
     linarith
   -- signs of the largest term
@@ -947,9 +957,9 @@ theorem part_two (T₁ p : V T) (d t₀ : ℝ) : ∃ B : ℝ, 0 < B ∧
     intro β hβ
     rw [← hy]
     exact hxpos β hβ
-  have hwo : 0 < orbitWeight hG hi D b.perm (orbit b.perm ⟨k.1, hk⟩) (H - p) := by linarith
+  have hwo : C < orbitWeight hG hi D b.perm (orbit b.perm ⟨k.1, hk⟩) (H - p) := by linarith
   refine ⟨orbit b.perm ⟨k.1, hk⟩, t, by linarith, hdisj, ?_, ?_,
-    fun I' _ => coefficient_insert hG hi D b hdisj hins hwo⟩
+    hins, hwo⟩
   · intro x hx
     have h1 := horb x hx
     have hxΔ := roots_subset b.perm _ hx
@@ -967,6 +977,32 @@ theorem part_two (T₁ p : V T) (d t₀ : ℝ) : ∃ B : ℝ, 0 < B ∧
     have h5 : B * t = 2 * Lk * Z * t + (C₁ + Sp) * t + 4 * Lk * t + t := by rw [hB]; ring
     linarith
 
+include hν in
+/-- **Part two.** For a step bound `d` and a threshold `t₀` there is `B` such that, whenever each
+simple root value at `H` is within `d` of the value of its successor under `b` and some
+coefficient is nonzero, either all simple root values are bounded by `B`, or a whole orbit of
+large roots can be added to every index without changing its coefficient. -/
+theorem part_two (T₁ p : V T) (d t₀ : ℝ) : ∃ B : ℝ, 0 < B ∧
+    ∀ Q : Finset (characterLattice T), (Q : Set (characterLattice T)) ⊆ simpleRelativeRoots i ν →
+    ∀ H : V T, (∀ α ∈ Q, 0 < eval T α (H - T₁)) →
+    (∀ α ∈ Q, ArthurRelative.weight hG hi ν D Q α (H - p) ≤ 0) →
+    (∀ α : simpleRelativeRoots i ν, |eval T α.val H - eval T (b.perm α).val H| ≤ d) →
+    (∃ I, relativeCoefficient hG hi D b Q I (H - p) ≠ 0) →
+    (∀ α ∈ simpleRelativeRoots i ν, |eval T α H| ≤ B) ∨
+    ∃ (o : Orbit b.perm) (t : ℝ), max 1 t₀ ≤ t ∧
+      Disjoint (Q : Set (characterLattice T)) (roots b.perm {o}) ∧
+      (∀ α ∈ roots b.perm {o}, t ≤ eval T α H) ∧
+      (∀ α ∈ simpleRelativeRoots i ν, |eval T α H| ≤ B * t) ∧
+      ∀ I : Index b.perm, o ∉ I → relativeCoefficient hG hi D b Q I (H - p) =
+        relativeCoefficient hG hi D b Q (insert o I) (H - p) := by
+  obtain ⟨B, hB, h⟩ := large_orbit hG hi hν D b T₁ p d t₀ 0 le_rfl
+  refine ⟨B, hB, ?_⟩
+  rintro Q hQ H hT hwQ hd ⟨I, hI⟩
+  obtain ⟨-, hτ, hτh⟩ := active_facts hG hi D b hI
+  rcases h Q hQ H hT hwQ hd ⟨I, hτ, fun o ho => by rw [neg_zero]; exact (hτh o ho).le⟩ with
+    hsmall | ⟨o,t,ht,hdisj,horb,hbound,hins,hwo⟩
+  · exact Or.inl hsmall
+  · exact Or.inr ⟨o,t,ht,hdisj,horb,hbound,fun _ _ => coefficient_insert hG hi D b hdisj hins hwo⟩
 end Coefficients
 
 end OrbitPairingProof
