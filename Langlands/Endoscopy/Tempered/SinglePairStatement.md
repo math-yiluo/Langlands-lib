@@ -1,0 +1,9 @@
+# Full tempered comparisons from one proper presentation
+
+`SinglePairStatement` is a conditional reduction for the ordered endoscopic data of AGIKMS §§1.5–1.6, pp. 20–23, and the local intertwining relation of §1.10, pp. 29–31. It describes how to use the matched comparisons obtained by scalar removal in Appendix D.2, pp. 179–181.
+
+Let $x$ be a tempered key presented by the table. Fix the induction data `Presentations R q` with $q$ proper and at most one of its GL blocks of good type. Assume multiplicity freeness of the residual packet and disjointness of the inductions for distinct residual classes. The assignment hypothesis `Assigned` says that equipping the occurrences with the eigencharacters of the distinguished induction gives the table packet up to a bijection preserving labels and characters.
+
+Assume `Supported R q u` for the words with identity permutation. This compares the value on a pair of matching endoscopic tests with the normalized operator trace on a supported source test. The second coordinate of each inserted good pair is zero for such a word. The additional hypothesis `CentralMatches` deals with each representative $s$ missing this property. For every supported match at $s$ it requires a match for the same source test at $s+z$, where $z$ is the all-ones vector, with the same **endoscopic** value. In the even orthogonal case also assume $\det(z)=0$. The independence of the source characters under a central shift alone gives no comparison between the two choices of ordered endoscopic data.
+
+The conclusions are the sign condition `B.Paired x`, multiplicity freeness of the target packet, `R.Realizes q (A.counts q)` for the specified counts, ECR2 for every full representative, and `R.ALIR x` for **all** presentations and words. The result does not construct the comparison of the two endoscopic data or cover a parameter without a proper presentation.

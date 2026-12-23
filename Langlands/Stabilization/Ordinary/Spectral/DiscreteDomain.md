@@ -1,0 +1,7 @@
+# Projected tests on the geometric height domain
+
+`DiscreteDomain.geometric L` sends a tuple of projected tests at level $L$ to a complex function on the central height domain `D.Z.Domain L.V`. This compares the two conventions for functions entering the discrete comparison in Arthur, *A stable trace formula I*, §§1, 4 and (7.11). It is a derived change of coordinates. Membership in a given geometric test space and compatibility with orbital integrals are separate conditions.
+
+For a finite set $V$, extend a point by the identity outside $V$. Its multiplicative height is the product of the single-place heights (`placesHeight_eq_prod`). Indeed, retaining only the entries in a subset of $V$ turns insertion of a fresh place into multiplication by the corresponding one-place point. Induction gives the formula on the whole set. After converting each component by `toPlacePoints`, this product is precisely `G.height`.
+
+For $V$ containing the infinite places, `domain_indices` identifies the geometric condition with membership in the range of the dual map on real characters. The central image formula for the discrete system and `CentralFibre.mem_domain_map` give the same criterion for the projected tests. Thus `mem_localDomain` holds in both directions. `localPoint` uses the equality of the component level with $V$. Reindexing the disjoint union by `G.indices` gives the linear map `geometric`, and `geometric_apply` evaluates it on each component.

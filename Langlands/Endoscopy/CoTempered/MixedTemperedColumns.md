@@ -1,0 +1,11 @@
+# Ordered columns on the standard module of a swapped tempered row
+
+The proof of Proposition 4.1.3 in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups* (arXiv:2410.13504v3, §4.1), compares two actions through the standard module of the swapped parameter. This file realizes the standard module and its normalization for the column comparison in `TwistedAubert.ColumnTerminal`.
+
+Fix a multisegment $M$ of degree $n$. A `ColumnOrder M n` lists its cuspidal content with multiplicities, records the sum of ranks, and requires the associated singleton segments to be precedence ordered. Given a Langlands head for `columnLabel M`, `ColumnOrder.of_head` obtains one order from a product realizing this head. Every segment in that product is a singleton, so taking the base recovers the desired list. The later constructions work for any such order.
+
+Each column uses a representative of its supercuspidal class. The singleton head theorem makes their product an ordered model of `columnLabel M`. Given a target Arthur row with this label, `ArthurNormalized.orderedEquiv` identifies its normalizing module with the product of these heads. This gives finite length and, by the induction isomorphism for singleton segments, an equivalence with the cuspidal induction. `ColumnOrder.complex` uses the normalizing module itself with its pinned operator. The equivalence supplies the `Columns` data on this complex.
+
+Suppose the source row has label $M$ and every segment in $M$ has center zero. The support theorem for a Langlands head and `columnLabel_content` give equality of the two cuspidal supports. The centered model makes the source tempered, so analytic tempered genericity gives a nonzero Whittaker functional. Arthur's operator fixes it by `ArthurNormalized.fixes`. The target normalization already supplies the fixed functional on the standard module. These facts give `ColumnOrder.normalized`.
+
+Finally `ColumnOrder.terminal` applies `RowContext.terminal_of_columns` to this normalized source and the projection in the target normalization. Its equivariance is the defining descent equation. The result assumes Weyl data for the chosen order and equality of the desired scalar with $(-1)^m$ for the Weyl exponent $m$. The two ordinary head hypotheses for a tempered family are supplied by `RowContext.tempered_heads`.

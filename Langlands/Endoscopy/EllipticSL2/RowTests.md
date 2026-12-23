@@ -1,0 +1,9 @@
+# A compact open test with constant elliptic orbital difference
+
+The calculation in `exists_uniform_difference` uses the difference in Kaletha, *Lectures on the Stable Trace Formula with Emphasis on SL₂*, (2.5.1), expressed in the fixed-entry coordinates of `TransferGerm`. Assume a proper totally disconnected nontrivially normed field of characteristic zero, a nonsquare $d$, the local class description `LocalClasses d`, a non-norm $u$, a group Haar measure, and an absolute value $v$ equal to the scaling of additive Haar measure on units of the field. The construction gives a single Schwartz–Bruhat test $f$ and $c\ne 0$ such that
+$$\operatorname{fixedEntryOrbit}(f,1,w)-\operatorname{fixedEntryOrbit}(f,u,w)=c$$
+for every regular $w=a+b\eta$ of norm one. Each term includes the multiplier $v(b)$.
+
+The set `rowBox W V U` cuts out conditions on the trace, upper-left entry, and upper-right entry respectively. For compact open $W,V,U$ with $0\notin U$, the set is clopen by continuity and compact as the image of the product in the chart `upperChart`. The test `boxTest` is its indicator. Use `exists_trace_test` on the constant one to obtain a compact open level set $W$ containing every torus trace. Fix the regular point $z$ given by the Cayley parameter one, take $V$ around its real coordinate, and take $U$ around one so small that the quadratic norm weight is identically one there.
+
+At $z$, the representative of upper-right entry one lies in the box. Its orbit integral is nonzero because the inverse image under conjugation is open, contains the identity, and is compact by properness. The representative with upper-right entry $u$ has an orbit disjoint from the box at every regular point, by invariance of the class sign. Finally, replacing a torus trace by the trace at $z$ in the chart does not change the indicator. The unipotent averaging identity `scaledOrbit_eq` therefore makes the first weighted orbit constant on the entire regular locus.

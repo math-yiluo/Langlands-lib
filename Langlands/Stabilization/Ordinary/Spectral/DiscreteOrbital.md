@@ -1,0 +1,9 @@
+# Comparing projected transfer with geometric stable orbital sums
+
+The stable orbital integrals of Arthur, *A stable trace formula I*, (1.4) and (1.6), enter the discrete recursion (7.11) on the auxiliary groups. This module gives a sufficient comparison of kernels for this use of transfer.
+
+A `DiscreteDomain.Model L` includes a space of geometric tests at the places of $L$, membership of every `geometric L f` in this space, and a geometric distribution basis. The map `realize` is the restriction of the coordinate construction in `DiscreteDomain`. The submodule `unstable` is the inverse image of the basis's stably null subspace.
+
+At a transfer level, `rowSpan` is the linear span of the selected target functionals in the tensor dual. `null_iff_rowSpan` follows by taking the kernel of evaluation at the given tensor. `orbitalRow` first restricts the tensor to the projected level, applies `realize`, and then takes the basis-normalized sum over a strongly regular stable class. `Compares` asks that every such pullback belong to `rowSpan`. When the geometric stably null space is the regular kernel, `unstable_of_null` now puts the projected restriction of every null tensor in `unstable`.
+
+`compares_of_integrals` uses the measure convention `DistributionBasis.RegularNormalization`, which also supplies the regular kernel equality via `RegularNormalization.kernel`. Suppose that on elementary tensors the sum of lift integrals in each stable class agrees with a linear combination of the selected transfer rows, fixed for that class. The common measure ratio turns this sum into a nonzero multiple of `orbitalRow`. Tensor extensionality extends the equality to the full tensor product. Dividing by the ratio proves the asserted span membership. The integral identities and the realization of the test spaces are hypotheses of this reduction.

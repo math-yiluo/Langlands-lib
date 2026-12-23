@@ -1,0 +1,7 @@
+# Changing the intermediate parabolic in a product of lifts
+
+Consider the product of representatives in the length-additive decomposition of AGIKMS v3, §§2.1–2.3. With $a:D\to E$ and $b:E\to F$ transporting Levi subgroups, write $w=baz$ with $z$ central in the source Levi. To compute the integral for $w$ in the intermediate Levi, take the parabolic $P$ obtained by translating $D$ by $a$, and the parabolic $Q$ obtained by translating $F$ by $b^{-1}$. Assume the two semidirect decompositions use the same Levi as $E$ and that the translations identify the parabolics and radicals as indicated.
+
+`LiftProduct.commonLift` uses the same $a$ with target $Q$. The same $b$ now gives a conjugator from $Q$ to $F$ by `returnConjugator`. Since the representatives have stayed fixed, `returnProduct` keeps precisely the element $z$, its centrality and the representative equation.
+
+`LiftProduct.returnStandard` uses this decomposition to translate and scale a standard operator from $P$ to $Q$. Its source and target are the inductions for $D$ and $F$ with the original lift $w$. When $b$ belongs to the level subgroup, `exists_realizes_returnStandard` applies `Conjugator.exists_realizes_fromStandard` to the new decomposition. It carries a smooth integral with a right invariant unit-patch measure to a smooth integral with a right invariant quotient measure of the specified patch mass. The middle inducing representation is identified with the one transported by $a$ throughout.

@@ -1,0 +1,11 @@
+# Conjugacy classes of the two terminal stabilizers in split special orthogonal groups
+
+Consider the even orthogonal form of AGIKMS Appendix C.1 over a finite extension $K$ of $\mathbb Q_p$, written with $m>0$ hyperbolic pairs and binary summand $\langle 1,-d\rangle$. For distinct square roots $z,w$ of $d$, the two completions of the common isotropic $m$-space give **different conjugacy classes** of maximal proper parabolics in the special orthogonal group. In `EvenOrthogonal.MatrixModel.Split.terminal_not_conjugate` the conjugating elements $g,h$ can be chosen independently in `points m d`. The result makes no assertion about conjugacy in the full orthogonal group.
+
+The proof derives a general uniqueness result for `CoTempered.RationalRealization` over a nonarchimedean local field. For a realization $D$, a standard face $I$ and a rational point $x$, `D.standardFunctorAt I x` pulls back the standard parabolic along $\operatorname{Int}(x^{-1})$. Its rational points correspond under `D.equiv` to `D.standardAt I x`. The standard cocharacter theorem and functoriality under inner isomorphisms express this pullback as a dynamic parabolic.
+
+Equal subgroups on points yield equal dynamic parabolic functors. Indeed, the dynamic parabolics are represented by smooth connected closed subgroups. Density of local field points in each source upgrades each inclusion on points to an inclusion of functors. The uniqueness clause of `standardParabolicClassification` now identifies the two standard sets of roots. This proves `face_eq_of_standardAt_eq`.
+
+For a system `B` of `StandardFlags`, equality of conjugates of `B.P i` and `B.P j` therefore implies equality of their standard faces and hence of the standard subgroups themselves. If $i\ne j$, the separating point for $i$ belongs to `B.P j` and lies outside `B.P i`. This proves `index_eq_of_conjugate_eq`. Given a maximal proper rational parabolic $P$ with proof `hP`, `B.maximalType P hP` selects the unique such index. By `maximalType_eq_iff`, it equals $i$ exactly when $P$ is conjugate to `B.P i`.
+
+In the split even orthogonal system based at $z$, the two terminal indices are labeled by Booleans. The equivalence `side z` sends `false` to $z$ and takes some Boolean $b$ to $w$. Equality of the conjugate stabilizers would identify the indices, forcing $b$ to be `false` and thus $w=z$.

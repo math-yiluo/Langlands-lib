@@ -1,0 +1,9 @@
+# Factoring multiplication through the quotient torus
+
+For a valid object $X=[Z\to S]$ over a field of characteristic zero, write $q:S\to\bar S$ for its quotient map. The lemmas here derive a common target for two applications of naturality from the geometric point hypotheses in `TorusObject.IsValid`.
+
+* `latticeMap_comp_apply` and [`torusAction_latticeMap`](LiftLevel.md) express functoriality and Galois equivariance. Over the separable closure, the lattice is finite free, so multiplication by a nonzero integer is injective (`ylat_smul_injective`).
+* `TorusObject.IsValid.latticeMap_injective` observes that a cocharacter killed by $q_*$ takes its values in the finite subgroup. A positive exponent therefore kills its evaluations. Faithfulness of evaluation and torsion freeness imply the cocharacter vanishes.
+* `TorusObject.IsValid.cancel_latticeMap` uses surjectivity of $q$ on geometric points. The map $1\otimes q_*$ is surjective by the tensor description of points and naturality on pure tensors. Two lattice maps to the cocharacters of $S$ that agree after precomposing with $q_*$ agree on tensoring with the units, hence on evaluations, hence on cocharacters.
+* `TorusObject.IsValid.exists_multiple` takes an integral left inverse of the lattice inclusion up to a nonzero integer $m$. The cancellation property shows this map commutes with Galois action. Multiply by $m$ to get a positive factor $m^2$, realize the map over the ground field and check the equality of homomorphisms on geometric cocharacters.
+* `TorusObject.IsValid.common_multiple` starts with $r:\bar S\to S$ such that $rq=[m]$ for $m>0$ and a positive exponent $d$ for $Z$. Set $a=dm$. For any morphism $p:T\to S$, the objects $X$ and $[T[n]\to T]$ both map to $[S[an]\to S]$, via the identity and $p$ on the underlying tori. The two quotient maps are $[dn]r$ and $[a]p$. The subgroup maps come from the universal property of the kernel of $[an]$.

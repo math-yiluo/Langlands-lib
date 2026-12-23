@@ -1,0 +1,9 @@
+# Descent of the archimedean gluing map to stable quotients
+
+This is the descent argument for the comparison in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.2.5, pp. 38–39. `ArchIntegrals.Glue.quotient` is the linear equivalence of stable quotients induced by the weighted change of tests in `ArchAuxiliary`.
+
+The geometric and measure inputs are recorded separately. For `OrbitLink`, the projected moving determinants agree, and an equivalence of the two full centralizer quotients preserves the quotient measures. Corresponding conjugates lie over one another with a fixed value of the fibre product multiplier. `Paired` asks for two indices over one another with some systems of representatives in their stable classes admitting a bijection of such orbits. The multiplier at the original indices must work throughout that bijection. `Covers` requires coherent measures and a partner for each regular index in each direction. Neither a global bijection of indices nor a prescribed match between the chosen transversals is needed.
+
+`individual_eq` pulls back the integral by the measured equivalence and applies the change-of-tests formula on conjugates. The multiplier comes out of the integral. By independence of rational representatives one may use the transversals from `Paired` just for this computation. Reindexing the finite sum gives `stable_eq`. Since the multiplier is nonzero, coverage in both directions identifies the joint kernels. Thus the weighted map descends bijectively, with the stated projection and evaluation formulas.
+
+For transfers from a common source, `transfer` gives the commutative diagram if each new matching row is the corresponding old row multiplied by the same weight and the new regular rows determine stable classes. The measure comparisons, coverage and matching-row law are hypotheses. This module concerns linear descent and makes no continuity assertion for the gluing map.
