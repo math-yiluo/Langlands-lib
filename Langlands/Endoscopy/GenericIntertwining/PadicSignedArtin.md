@@ -1,0 +1,5 @@
+# Transport of labelled diagonals to Artin factors at minus one
+
+`PadicSignedArtinStatement` concerns a p-adic field, a reciprocity family, a finite extension in the common closure and a Weil element $w$ over $-1$ for that extension. Let $P$ be a Weil–Deligne pair equivalent to the Artin pair of an L-representation $\varphi$. If $\varphi(w^{-1},1)$ is conjugate to an upper triangular matrix with diagonal indexed by a finite set $s$ and entries $d(j)$ for $j\in s$, the action of $w$ on $P$ admits an upper triangular basis with the same labelled entries. The enumeration of $s$ can change.
+
+This is a linear algebra refinement of `PadicArtinWeightsStatement` for the determinant computation of AGIKMS v3, Appendix A.6, Lemma A.6.1, used in Proposition 1.7.2. The geometric norm contributes the identity at the inverse lift, and the Artin convention transposes the matrix. The labels need no additive structure, so $d$ can include a diagram sign on one member of an exchanged pair. This formulation is p-adic. The archimedean case requires separate treatment.

@@ -1,0 +1,13 @@
+# Central matching for the coefficient-normalized Haar measure
+
+Let $p$ be a finite trace place. Suppose the covering central Haar measure $\nu$ restricts on the coefficient and scalar-power subgroup to the pushforward of counting measure on the coefficients times the chosen multiplicative measure $\mu_Z$ on field units. `NormalizedMatchStatement` asserts that every pair satisfying `Matches` or `IntegralPair` satisfies `MatchesWith` for $\nu$. The normalization therefore applies to the original tests on the full covering group.
+
+## Proof
+
+`normalizedMatch` starts with a measure $\nu_0$ for which central matching holds. For `Matches` this is the Haar measure chosen by the regular star pullback theorem. For `IntegralPair` one uses the witness at $\mu_Z$ and also has raw orbital matching.
+
+Fix a linear character with open kernel, a compatible genuine central character, an element $t$ with regular $n$-th power, and a regular invariant measure on its orbital quotient. `coverValue_scale` shows that the covering side of the Hecke identity scales by the Haar scalar factor when changing $\nu_0$ to $\nu$. If the value vanishes, matching therefore persists.
+
+For a nonzero value, twist the covering character by every character of $F^\times/(F^\times)^n$ applied to the projected determinant. All twists retain genuineness and scalar compatibility, hence give the same nonzero orbital value. `sum_twist` uses character orthogonality on the finite quotient. At a conjugate of the star image the sum of twisted central averages equals the number of characters times the original central average with the test restricted to determinant powers. The central integrands are continuous with compact support. The nonzero orbital values also ensure integrability on the orbital quotient by the convention for undefined integrals. Thus `integral_average` and `powerPart_of_matches` give the unchanged orbital value at $\nu_0$ after restriction.
+
+`transfer_matching` now compares this restricted value for the two measures. In the raw orbital matching case, `powerPartMatch` gives the desired linear side for $\nu$. In the other case `exists_star_at` cuts the restricted test further to a clopen set defined by the projected Weyl discriminant, containing the discriminant of $t^n$ and excluding zero. This leaves the entire central orbit unchanged by scalar and conjugation invariance. The cut test admits a regular star pullback. For this pair `matches_star` at $\nu_0$ and `powerPartMatch` at $\nu$ have identical linear sides. In both cases the scaling formula transfers the equality back to the unrestricted test.
