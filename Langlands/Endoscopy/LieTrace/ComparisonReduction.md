@@ -1,0 +1,15 @@
+# Transfer from pointwise comparisons under image and support hypotheses
+
+`ComparisonReductionStatement` gives two conditional reductions. They use the same three inputs at the relevant universes. `ColumnTransferStatement` gives simultaneous matching for weighted families from inclusion of Fourier column spans and bounded cutoffs. `WeilStatement` in particular gives nonvanishing of the two Weil constants. `BoundedImageStatement` identifies the image of the normalized orbital integrals on each family bounded up to rational conjugacy with the algebraic span of the regular Fourier kernel columns for every `IsKernel`.
+
+## Ordinary transfer
+
+An `OrdinaryRow` records a prescribed element $y$ and arbitrary rational orbit transversals for its image fibre and stable class. `ordinarySource` weights the image fibre by $\Delta(y,x)$ and `ordinaryTarget` has weight one. `OrdinaryBoundsStatement` requires the finite presentations in `OrdinaryFinite` and the following cutoff property, using only the geometry and reductivity. For each compact source support bound, rows whose source orbits meet that compact set are contained in a set of rows bounded on both sides up to conjugacy. Along each orbit in a target row, membership in one clopen target set must be equivalent to membership of the row in this set of rows.
+
+Under these hypotheses the conclusion is `OrdinaryImplicationStatement`. For the given geometry and compatible kernels, the ordinary Fourier comparison implies convergence on both sides and a single matching test for every source test, simultaneously for every row and every choice of representatives. For fixed regular $z$ the reverse fibre at $z$ gives a finite list of target frequencies. The coefficient at $w$ uses $\Delta(w,z)$ divided by the number of rational orbits in its stable class, independently of the row. An empty reverse fibre gives the zero combination.
+
+## Nonstandard transfer
+
+A `ToralRow` records a regular toral parameter with both rational loci nonempty and arbitrary transversals in them. `firstRows` and `secondRows` have weight one. `ToralCoverageStatement` asserts that every rational regular semisimple element of a connected reductive pinned group as specified lies in a stable class defined by a regular toral parameter. `NonstandardBoundsStatement` gives the same cutoff property in both directions for a Levi triple. These geometric inputs and the common three inputs imply `NonstandardImplicationStatement` at universe zero. The comparison for compatible kernels gives convergence and matching of the discriminant-normalized stable sums in both directions for the same measures.
+
+The reductions derive from the column argument in Waldspurger (1995), VIII.7, remark (8), pp. 91–92, applied on bounded families as motivated by IV.1 and IV.7. They use the ordinary normalization and reverse coefficients of Waldspurger (1997), §§1.1–1.3 and 2.2–2.5, and the nonstandard correspondence of Waldspurger (2006), §§1.5–1.7 and 3.10. Passage to unnormalized stable sums requires a further discriminant comparison. The statement leaves the common inputs and geometric hypotheses as separate mathematical assertions.

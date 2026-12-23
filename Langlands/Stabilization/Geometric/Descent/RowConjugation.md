@@ -1,0 +1,9 @@
+# Conjugation of the unipotent projection
+
+For a fixed semisimple lift in Arthur, *A stable trace formula II*, §1, (1.4), conjugation by a rational element above the quotient centralizer can change the unipotent representative. The calculation here concerns the descendant's coefficient of *A stable trace formula I*, §2, (2.6), with the chosen normalization of the orbital basis.
+
+`RationalOrbit.admissibleΓ_of_unip` treats any rational representative over a unipotent label. Its semisimple part belongs to the rational central torus by `rationalTorusFibre`. Multiplication by a central element leaves the Weyl polynomial unchanged, so the discriminant is that of the identity. This suffices for admissibility.
+
+`RowProjection` requires the projection formula only for admissible elliptic labels over the specified tuple. It includes the support conditions `EllipticInputs` and ellipticity of the semisimple part of every nonzero raw term. `RowProjection.all` extends the formula to all unipotent labels there. Off the indicated support the projected coefficient vanishes, and any nonzero summand would give ellipticity and the admissibility just proved.
+
+`RowTransport` is a hypothesis on the raw rows. For a rational conjugator whose localization lies above the local centralizer, it requires a permutation preserving the raw values, with a change of variables preserving the quotient measures. For each rational component we choose such a conjugator and apply `OrbitalTransport.orbitalRatio` to every row. This proves that its label transforms by the rational action and its normalization scalar is unchanged. Reindexing the filtered sum in `NormalizedRows.projectsAt_iff` gives `aEll_rationalAction` on the full unipotent basis. Existence of the measure changes and invariance of the raw values are inputs to this calculation.
