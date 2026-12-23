@@ -1,0 +1,9 @@
+# Twisted character expansion from contraction and commutators
+
+`TwistedShellStatement` is a sufficient criterion for a local twisted trace expansion. The ambient chart has moving and fixed coordinates. Its restriction to the fixed axis agrees locally with the chart of the subgroup under the inclusion. On the moving axis the twist acts locally by inversion. Conjugacy is required on chart overlaps in both groups. A continuous ambient invariant restricts to a map on the fixed Lie space whose fiber at the value at zero is the cone $N$.
+
+For a compact open additive subgroup $L$ and a scalar $p$ with powers tending to zero, take any $x$ in $N$ on the shell $L \setminus pL$. Some subgroup element $g$ must move $x$ into $pL$. For that same $g$, each $g^{-1}s$ with $s$ in $L$ must be congruent modulo $L$ to a vector $u$ whose image under the Lie embedding is a commutator $[i(y),i(x)]$. The embedding realizes the action by conjugation in a complete normed algebra, with the subgroup chart given there by the exponential.
+
+Given these hypotheses, the specified invariant pairings, Haar data, twisted push and fiber identities, an irreducible admissible representation with twisted extension, and a finite cone of square-homogeneous orbital distributions, the statement gives common coefficients for the Fourier expansion for every mass-one first factor. It assumes one such test is supplied. It neither prescribes the coefficients nor constructs the orbital distributions.
+
+This is an internal combination of the coordinate and mixed translation estimates in `TwistedCoordinates` and `TwistedMixed`, the off-cone vanishing in `TwistedConic`, and the local expansion criterion in `TwistedLocalHowe`. The shell hypothesis is the commutator form of `Tempered.TangentAverageStatement` via `Tempered.ExponentialDirectionStatement`. Together with conic vanishing it supplies the needed bounds by `Tempered.ShellDescentStatement`.

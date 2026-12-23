@@ -1,0 +1,7 @@
+# Good parity and a doubled line on the split plane
+
+This is an internal argument for the exceptional split even orthogonal case in the proof of Lemma 7.6.1 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, §7.6, p. 134. It uses the parameter and parity conventions of §1.2 and the binary setting of Example 4.4.1.
+
+`LineParity` asks that self-dual one-dimensional blocks have good type at the split degree-zero key. `LineParity.of_tensor` uses the duality and good-type comparisons of a tensor catalog. In ordinary dimension one a nondegenerate invariant pairing is symmetric, as is seen by writing both vectors as multiples of the same basis vector. `InnerKeys.originalGood` uses the dimension-one equality to identify the shifted block with the original one. The sign comparisons in `StandardRange` carry good type from the base key through the residual and shifted keys to the original group.
+
+`selfInverse` starts with a binary weight and a presentation of the same parameter by two copies of a line. Conjugacy preserves the trace, so at a Weil element with weight value $a$ and line trace $z$ one has $a+a^{-1}=2z$. At its square one obtains $a^2+a^{-2}=2z^2$, since the line has dimension one. Twice the second equality minus the square of the first gives $(a-a^{-1})^2=0$. Surjectivity of reciprocity gives equality of the character and its inverse on the whole multiplicative group. The existence of a binary weight is a hypothesis here.
