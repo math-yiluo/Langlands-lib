@@ -1,0 +1,11 @@
+# The rational maximal torus lift and its pushouts
+
+`Langlands.Endoscopy.Cover.RationalLiftStatement` specializes the presentation model of Kaletha, *On certain covers of reductive groups*, arXiv:2209.14357v2, Construction 2.7.1 and Remark 2.7.2, pp. 37–38. It also identifies the homomorphism on kernels using the functor of Definition 2.1.1 and Fact 2.1.2.
+
+Let $G$ be quasi-split and $K$ a separable closure of $F$. The field $F$ carries a locally compact Hausdorff ring topology. Use two choices of maximal torus and simply connected cover. The first choice supplies the torus $T$ of the Borel presentation and $U=T_{\mathrm{sc}}$. The second supplies the maximal torus $S$ to be lifted. `maximalInclusion` uses the actual map $S(F)\to G(F)$ on affine points. The map from the dual of the group of two-cocycles for $S$ to $\tilde\pi_1(G)$ induced by the lattice projection equals the composite of `torusKernelMap` with the functorial map `pseudoFundamentalMap` for this inclusion.
+
+For `RationalLiftAt` assume the admissible presentation of `QuasiSplit` and an auxiliary $F$-torus $R$ with the ordinary point and cocharacter diagram of `PreimageTorus`. Assume `TorusInput` for $T,U,R,S$ and ordinary naturality for the maps in the diagram and $U\to T$. These inputs include the ordinary torus correspondence and bounded cochain lifting for the chosen $W\to\operatorname{Gal}(K/F)$ (Appendix B, Lemma 2.2.1 and Proposition 2.2.3). The statement quantifies over these diagrams and does not assert their existence.
+
+There is a splitting as in Construction 2.3.1 giving both group covers, with the lift of the simply connected group, and the unique cartesian maximal torus lift characterized by the auxiliary formula of `MaximalTorusLiftAt`.
+
+`DirectPushouts` gives the induced maps using the original torus cover. Write $p$ for the map on compact kernels and take any continuous homomorphism $x:\tilde\pi_1(G)\to C$ to a compact Hausdorff abelian topological group. Every lift over the inclusion inducing the identity on $\tilde\pi_1(G)$ gives a unique cartesian lift from the torus pushout by $x p$ to the group pushout by $x$ commuting with the maps from $S(F)_\infty$. This gives the circle case and, with $C=\mu_n(\mathbb C)$, the map from the finite torus cover of §2.2.

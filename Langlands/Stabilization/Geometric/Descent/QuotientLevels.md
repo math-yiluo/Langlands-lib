@@ -1,0 +1,9 @@
+# The level test on a bounded lift
+
+The indicator in Arthur, *A stable trace formula I*, (2.4), tests a rational semisimple element upstairs. The indicator in *A stable trace formula II*, (1.4), uses its class modulo the central torus and the image of the level. `CentralQuotient.conjugatesOutside_iff` compares these tests on a bounded rational lift, for each adelic conjugator upstairs and its image. The level is hyperspecial outside $S$, which contains the infinite places.
+
+The local argument is `mem_maximalCompact_of_map`. If a bounded element $x$ and a member $y$ of a maximal compact subgroup $K$ have equal image under a homomorphism with central kernel, $xy^{-1}$ is central. Thus $x$ and $y^{-1}$ commute and their product lies in a compact subgroup. Bounded central elements belong to $K$, giving $x\in K$. The defining kernel identity of the central quotient gives the centrality needed on completion points. A conjugate of a bounded element is bounded by the image of its compact subgroup under conjugation.
+
+`CentralQuotient.levelLifts` collects the choices of conjugator upstairs which are trivial almost everywhere and work downstairs. These choices give the intersections in (1.5). `levelLifts_eq` describes the same set using the test upstairs. `levelLifts_nonempty` obtains a choice when the quotient weight is nonzero and the quotient representative belongs to the level almost everywhere.
+
+`exists_conjugatesOutside_iff` assumes also that the quotient representative is in the quotient level almost everywhere. A conjugator can then be chosen upstairs with finite support by `CentralQuotient.exists_conjugator`. Under the additional equivalence of ellipticity upstairs and downstairs, `invariantWeight_eq` identifies the indicators. No assertion of boundedness for arbitrary lifts is used.

@@ -1,0 +1,7 @@
+# From a Weil class to a cuspidal column
+
+To read the infinitesimal constituents in the pair count of AGIKMS Proposition 4.1.3 as inducing cuspidals, one must reconcile the Artin convention on the common closure with the geometric local correspondence. `GeometricColumn b` is a continuous irreducible local Weil representation whose character on the inverse of the transported element equals the character of the representative of `b`. Its `datum` is the cuspidal image under the given supercuspidal map.
+
+The comparison is derived here. In either direction take the dual, restrict along the continuous group equivalence and transport to finite coordinates in the desired carrier universe. The operations preserve continuity and irreducibility. The dual character evaluates at the inverse and the coordinate equivalence preserves the trace. This yields `ofBasis` from an infinitesimal class and `ofLocal` from a geometric representation, with `key` its corresponding infinitesimal class.
+
+For `datum_eq`, two local models of one label have equal characters. The value at the identity recovers their rank and the irreducible character comparison gives an intertwining equivalence. Their cuspidal data therefore agree. Conversely, for `faithful` view equal cuspidal data as equal singleton segments. Injectivity of the supercuspidal correspondence in every rank recovers the local Weil class. The character identities then give equivalent representatives on the common closure, hence equal labels.

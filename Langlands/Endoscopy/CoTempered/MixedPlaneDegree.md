@@ -1,0 +1,9 @@
+# The diagonal packets above the split orthogonal plane
+
+The comparison of heads in the proof of Lemma 7.6.1 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets* (arXiv:2410.13504v3, §7.6), uses temperedness of the representations in two diagonal packets. This module checks the degrees needed to use the component version of Hypothesis 5.1.1 from [ComponentSystem](../Classification/ComponentSystem.md) at those packets when the inner induction starts from the empty split group.
+
+`BinaryTempered` says that every parameter of the split orthogonal plane is tempered. For a local Weil group, `binaryTempered` deduces this from `BinaryParameterStatement` with a reciprocity candidate. `BinaryBound` is a separate geometric assumption on the table. It bounds the standard degree by two whenever the group has the property `AbelianIndexTwo` used by the component criterion.
+
+For a chain starting at length $d\ge 2$, the residual mixed parameter contains a block with label $\rho$ and lengths $(d-1,2)$. Its dimension alone is at least $2(d-1)$. If the degree were at most two, equality would force $d=2$. The empty split base and preservation of family would then identify the residual group with the split plane. The mixed block in this case is the original block of Arthur length two, by the compatibility of the block names. The presentation of the parameter by its blocks would contradict `BinaryTempered`. This proves `residualDegree`.
+
+`diagonalMembers` uses the degree balance of the larger presentation to put both diagonal groups strictly above two and within the range of the component hypothesis. Under `BinaryBound` the component criterion agrees there with ordinary temperedness. The result assumes temperedness of the two diagonal parameters and concludes temperedness of all their packet members.

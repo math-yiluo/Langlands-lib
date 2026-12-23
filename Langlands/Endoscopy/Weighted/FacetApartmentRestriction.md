@@ -1,0 +1,7 @@
+# Maximal split apartments and chart restriction
+
+The change of apartment in Waldspurger, *Endoscopie et changement de caractéristique. Intégrales orbitales pondérées*, §6.9, uses a Levi chart with a maximal split torus. `Chart.Restricts.maxApartment` proves that this condition passes from the ambient chart to any restriction in the sense of `Chart.Restricts`. This applies in particular to the initial Levi of an inherited chart with a special base point.
+
+`geometricSection` extends a rational section to the separable closure, compatibly with maps of group schemes. For a closed embedding of affine groups, `mem_range_of_geometricSection` descends membership in the image on points under the stated local finiteness assumption. A geometric preimage of a rational point is fixed by all coefficient automorphisms, by cancellation against the embedding. Galois descent produces a rational preimage.
+
+Take a maximal split torus contained geometrically in the ambient chart torus. Its rational points lift geometrically to the subgroup by the torus clause of the chart restriction. The preceding descent gives rational lifts. The local field is infinite, so rational points of a split torus detect factorization through a closed immersion. The resulting morphism is a group homomorphism by cancellation. Its composite is the original maximal split torus, so the lift remains maximal split in the subgroup. Cancelling the closed embedding again places all its geometric points in the subgroup chart torus.

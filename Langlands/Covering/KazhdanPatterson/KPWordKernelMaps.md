@@ -1,0 +1,8 @@
+# Word traces as functions of the infinite kernel
+
+Fix the selected finite places, finite tests and labels. Both trace functions on Hecke words depend complex linearly on the smooth compact kernel at infinity.
+
+* `kpLinearWordMap` has value `kpLinearRestrictedWordTrace` on the ordinary side. For each word, `kpLinearTypeWord_hasSum_of_kernel` expresses it as a convergent sum of fixed coefficients times archimedean traces. The integrated operators depend linearly on the kernel and are trace class by `kpLinearInfiniteOperator_traceClass`. Apply additivity and homogeneity to each summand and uniqueness of the sum.
+* `KPTraceCoverData.traceTestWordMap` gives the trace of the tame word operator composed with `traceTest` on the genuine discrete spectrum. It uses a nonzero invariant finite quotient measure and central labels. In the definition of `traceTest` the infinite integrated operator occurs once, composed with fixed projections, inclusions and finite operators. Its linearity thus passes to the whole operator. The central label smoothing theorem gives trace class, which is preserved under postcomposition by the word operator. The trace laws then apply.
+
+For any pair of linear maps from the kernel space to these word functions and a fixed complex scale, `KPGenuineBlockIdentity.of_correlations` extends existence of a matching ordinary test from single genuine correlations to all genuine tests. By `kpInfiniteCorrelationSpan`, it suffices to check zero, addition and scalar multiplication. Use the same operations on the chosen ordinary tests. The signed discrepancies stay in `KPBlockWordExpansion` by its zero, addition and multiplication lemmas. This argument requires no linear choice of a matching kernel.

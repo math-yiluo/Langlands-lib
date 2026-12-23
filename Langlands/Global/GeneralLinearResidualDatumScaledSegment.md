@@ -22,3 +22,10 @@ the cleared numerator by that quotient and divide by the factors for $I$.
 This is holomorphic where the latter factors are nonzero, with uniform bound
 $M A T^{|I|}(1+\|z\|)^N$ on the segments. All factors are nonzero on the
 fixed plane, giving the claimed agreement there.
+
+`HasDominantBounds.scaled_segments_factored` retains the formula on the
+whole parameter space, including the convention for division by zero.
+It gives the full clearing on an open neighbourhood of $s$, the entire
+quotient, and the lower bound $T^{-|I|}$ on the denominator on the moving
+planes. Keeping this common denominator explicit allows cancellation in
+sums of the numerators.

@@ -1,0 +1,9 @@
+# Toral computations for the two stabilizers
+
+These are coordinate changes for the descent to the leading centralizer in Waldspurger, *Endoscopie et changement de caractéristique. Intégrales orbitales pondérées*, §6.9, up to formula (13). They relate the stabilizer and discriminant calculations in split coordinates to the rational vectors of `Inherited.LeadingSquare`.
+
+`Chart.ToralAt` records that after extension to the separable closure the given vector has toral coordinate $Z_0$ and all root coordinates zero. Injectivity of the split expansion recovers the coefficients in the tame field. Such presentations add and pass through chart restrictions, since inserting zero coefficients on the omitted roots preserves the zero family. The chart's toral tangent formula gives `InToralCoordinates`, with its pinning, conjugator, and toral tangent.
+
+`LeadingInput.orbitChart` changes the ambient chart by the original Levi conjugator. In this chart `toral_ambient` places the leading and residual vectors at $Z_0$ and $X_0$. For the corresponding residual vector in the leading centralizer, `toral_residual` first uses injectivity of the closed Levi centralizer inclusion and the torus identification in the square to recover $X_0$ in its Levi chart. The new Levi inclusion gives the ambient centralizer coordinates.
+
+`discriminant` applies `LeadingDiscriminantStatement` to the total and residual presentations, yielding the factor $q^{-d\,|R\setminus R_Z|/2}$ for $R_Z$ the remaining roots. `stabilizer_match` assumes that statement and `LeadingSubsystemStatement`, a realization of the orbit chart, and invertibility of the ambient Weyl order. It obtains tame coordinates from the realization, uses regularity of the total toral vector, and identifies the image of the residual vector by commutativity of the square. The stabilizer part of the subsystem statement then gives `LeadingSquare.Matches`.

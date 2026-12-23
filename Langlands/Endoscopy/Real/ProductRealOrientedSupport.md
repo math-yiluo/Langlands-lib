@@ -1,0 +1,9 @@
+# Differentiation embeds the support in the oriented spectrum
+
+Let a section match a discrete real sum. Use a compact Cartan with a positive system and a frame with linearly independent coordinate forms under `IsConnectedRealPoints`. For Haar measure and a representation in `Frame.OrientedFamily`, every genuine character occurring in its numerator has a unique exponent in `OrientedSpectrum` whose weight form is the character's differential. `OrientedFamily.supportEmbedding` sends each such occurrence to this exponent.
+
+First, `oriented_translate` writes the chosen exponent as a signed placement and represents a real Weyl element by a normalizer element. The cover translation formula transports the differential by this representative. By `normalizerTransport_exponent` in `ProductRealSliceOrbit`, the new weight form has a placement of the same parity. `OrientedSpectrum.iff_move` puts its exponent in the original oriented spectrum.
+
+Next, `occurrence_iff_weight_translate` in `ProductRealSupportOrbit` realizes every occurrence as such a translate. The vanishing split Lie algebra gives surjectivity from the norm-one Cartan algebra, hence uniqueness of the differential on the whole Cartan algebra. Independence of the frame forms gives injectivity on exponents. These prove `OrientedFamily.differential` and allow `OrientedFamily.oriented` to recognize a given exponent from any occurring character with that differential.
+
+Finally, two occurrences with the same weight form are related by a real Weyl element fixing a regular differential. `translate_eq_of_differential` uses `fixesCartanParameter_iff_of_regular` to put its representative in the Cartan subgroup. This proves injectivity of the assignment to exponents. The argument compares characters in the support of a single representation and requires no connectedness of the Cartan subgroup. It does not assert that every oriented exponent occurs in that representation.
