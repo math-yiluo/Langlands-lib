@@ -1,0 +1,9 @@
+# A residual multiset after deleting dual pairs
+
+For a parameter $P$, `ECR.Parameter.GoodAndPaired` means that a multiset has the form $L+J+J^{c\vee}$, where every member of $L$ has the type of $P$. The paired part can include good blocks. This is a derived condition for applying the [standard multiset range](../CoTempered/GoodPartKeys.md) to the decomposition of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.5, p. 20.
+
+`delete_pair` assumes that good blocks are fixed by conjugate duality. Suppose the multiset of $P$ equals $R+\{b\}+\{b^{c\vee}\}$. If $b$ belongs to the chosen bad half, take out one occurrence in that half and the corresponding occurrence in its dual. If $b$ is good, neither bad half contains it. Both occurrences therefore lie among the good slots, even if several slots have the same block. Counting them and cancelling the two singletons yields `GoodAndPaired R` in both cases.
+
+`PacketTable.realize_remainder` assumes `StandardRange`. One may delete any multiset $D$ together with its conjugate dual if the remainder is good and paired. Its degree drops by twice the dimension of $D$. In an ordinary family the determinant stays fixed. If an even orthogonal residual degree is zero, positivity of the block dimensions forces the residual multiset to be empty. Its determinant is then trivial, so the original discriminant was split. This gives a legal index even at this endpoint. Applying the range assertion to the residual decomposition supplies a key in the same family. The index and degree calculation follows the one in [GoodPartKeysProof](../CoTempered/GoodPartKeysProof.md), allowing the removed part to contain good blocks.
+
+For a single pair, invariance of type in the smaller rank gives all fields of [PairRemoval](PairRemoval.md) via `pairRemoval_of_range`. The standard range hypothesis and the fixedness of good blocks are separate inputs.

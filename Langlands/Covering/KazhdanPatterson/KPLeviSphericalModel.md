@@ -1,0 +1,5 @@
+# Spherical models inside unitary summands
+
+This internal application of `sphericalSpan` treats an irreducible closed summand of an isometric representation. A local group maps into the ambient group so that its image and its centralizer generate the group. Assume scalar fixed pairs and a nonzero fixed space for a compact open subgroup in the restricted summand. Also suppose a prescribed character acts through the local coefficient embedding on the summand, and that irreducible smooth representations of the local group are admissible.
+
+`exists_sphericalModel` constructs a genuine irreducible admissible model with a fixed line. It chooses a nonzero fixed vector and forms `sphericalSpan.genuine` by restricting the coefficient action to the cyclic span. The span has a nonzero inclusion in the summand. By `HasModelMap.dense`, the ranges of the intertwining maps into the summand span a dense subspace there. `HasModelMap.denseLocalImages` composes these maps with the continuous inclusion of the summand, giving the density required in `HasUnitaryLocalModel`. The remaining inner product identity follows from norm preservation on the ambient representation.
