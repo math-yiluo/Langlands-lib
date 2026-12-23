@@ -85,6 +85,16 @@ $$
 The finite triangle inequality over the powerset of the simple roots
 now gives the bound $\sum_Q MB$ on the full adelic group.
 
+## Absolute sums
+
+`cosetBound_enorm` extends the same estimate to an arbitrary family on
+the cosets, with no finite support hypothesis. For each finite set of
+cosets, apply `cosetBound` to the complex numbers given by the norms of
+the terms on this set and zero elsewhere. The norm of their sum is the
+sum of their norms. The constants and required height exponent do not
+depend on the set. Taking the supremum of these finite sums in
+$\mathbb R_{\ge0}\cup\{\infty\}$ bounds the full sum of extended norms.
+
 ## Relation to geometric convergence
 
 Labesse–Waldspurger, *La formule des traces tordue*,

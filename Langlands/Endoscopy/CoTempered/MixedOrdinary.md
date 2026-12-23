@@ -1,0 +1,9 @@
+# Component temperedness in the ordinary inner presentation
+
+This is a reduction for the proof of Lemma 7.6.1 in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin (arXiv:2410.13504v3, §7.6, p. 134), using the presentations, packets and local intertwining relations of §§1.10, 5.1 and 6.2. It treats the `InnerPresentation` alternative of [MixedInnerAlternative](MixedInnerAlternative.md).
+
+`mixedDegree` separates the contribution $2(d-1)\dim\rho$ of the mixed block from the dimension of the remaining multiset. The former is at least two. When the total residual degree is at most two, positivity of every block dimension forces the remainder to be empty.
+
+`notBinary` assumes `StandardRange`, presentability of the residual parameter, `BinaryTempered` and `BinaryBound`. It excludes `AbelianIndexTwo` at any key of the residual kind with at least the residual degree. Indeed, the component count in positive degree would force even orthogonal kind, and the bound would force an empty remainder. The resulting inner key has degree zero and even orthogonal kind, hence is split of rank zero. Now `residualDegree` forces residual degree strictly greater than two, a contradiction.
+
+`OrdinaryRows` asks for existence inputs and a `MixedScalar.FamilyRow` for each realized triple of occurrence correspondences, together with the family orders and realizations for the models it constructs. `OrdinaryRows.mixed` obtains all three correspondences from the smaller packet hypothesis. It applies `notBinary` at both diagonal keys to pass from the component tempered hypothesis to temperedness of their packet members. Normalization supplies the finite action. Using these data with the assumed mixed lift theorem and its lemmas, the catalogue and the case (c) lemmas, `starPacketC` gives `StarPacketMixed` and hence the required equation. The row data and normalization remain hypotheses.

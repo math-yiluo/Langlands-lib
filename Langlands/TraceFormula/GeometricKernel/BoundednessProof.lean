@@ -93,6 +93,38 @@ private theorem cosetBound (F : Type) [Field F] [NumberField F]
       (fun j => by rw [hshift]; exact hb j)
     simpa only [pow_zero, mul_one] using hbound.2
 
+open scoped ENNReal in
+/-- Uniform bound on the absolute sum over an arbitrary set of rational cosets.
+The pointwise hypothesis need only hold at one representative of each active coset. -/
+theorem cosetBound_enorm (F : Type) [Field F] [NumberField F]
+    (G : GroupScheme (Spec (CommRingCat.of F))) {N : ℕ}
+    (ρ : MatrixRepresentation G (Fin N)) (hN : 0 < N) (hρ : IsClosedSubgroup ρ) :
+    ∃ (m : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ (P : Subgroup (rationalSubgroup F G))
+      (x : AdelicGroupPoints F G) (R : LeftCosetSpace P → ℂ) (B : ℝ), 0 ≤ B →
+      (∀ δ, R δ ≠ 0 → ∃ rep : rationalSubgroup F G, LeftCosetSpace.mk P rep = δ ∧
+        ‖R δ‖ * adelicHeight F G ρ (rep.val * x) ^ m ≤ B) →
+      ∑' δ, ‖R δ‖ₑ ≤ ENNReal.ofReal (C * B) := by
+  obtain ⟨m,C,hC,h⟩ := cosetBound F G ρ hN hρ
+  refine ⟨m,C,hC,fun P x R B hB hrep => ?_⟩
+  rw [ENNReal.tsum_eq_iSup_sum]
+  refine iSup_le fun S => ?_
+  let g (δ : LeftCosetSpace P) : ℂ := if δ ∈ S then (‖R δ‖ : ℂ) else 0
+  have hz (δ : LeftCosetSpace P) (hδ : δ ∉ S) : g δ = 0 := ite_eq_right hδ
+  have hf : (Function.support g).Finite := S.finite_toSet.subset fun δ hδ =>
+    by_contra fun hn => hδ (hz δ hn)
+  have hb := h P x g B hB hf (fun δ hδ => by
+    have hδ' : δ ∈ S := by_contra fun hn => hδ (hz δ hn)
+    obtain ⟨rep,he,hle⟩ := hrep δ (fun he => hδ (by simp [g,he]))
+    refine ⟨rep,he,?_⟩
+    simpa only [g, hδ', ↓reduceIte, Complex.norm_real, Real.norm_eq_abs, abs_norm] using hle)
+  have he : ∑' δ, g δ = ((∑ δ ∈ S, ‖R δ‖ : ℝ) : ℂ) := by
+    rw [tsum_eq_sum hz, Complex.ofReal_sum]
+    exact Finset.sum_congr rfl fun δ hδ => ite_eq_left hδ
+  have h0 : 0 ≤ ∑ δ ∈ S, ‖R δ‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
+  rw [he, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg h0] at hb
+  simpa only [ENNReal.ofReal_sum_of_nonneg (fun _ _ => norm_nonneg _), ofReal_norm]
+    using ENNReal.ofReal_le_ofReal hb
+
 set_option maxHeartbeats 1800000 in
 /-- The expansion threshold suffices for a uniform bound on the full adelic group. -/
 theorem boundedness : BoundednessStatement := by

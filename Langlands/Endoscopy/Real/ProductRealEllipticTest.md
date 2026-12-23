@@ -1,0 +1,9 @@
+# Separating finite sums on a regular compact Cartan
+
+`Cartan.DiscreteTerm` records that a Hilbert representation is irreducible and discrete series for the chosen measure, with a specified ordinary regular character. The split character is trivial. `transfer` transports the trace identity along a continuous linear equivalence intertwining the actions.
+
+Assume the group is topologically connected, the Cartan is compact and the measure is Haar. For a fixed term $\pi$, `exists_test` chooses a nonzero $K$-finite vector $x$ and uses the coefficient $f(g)=\langle x,\pi(g^{-1})x\rangle$. The compact Cartan makes the zero group the whole group. Discrete coefficient cuspidality and the tempered character weight estimate give integrability against every character under consideration. Vanishing of the noncompact orbital integrals localizes the pairing to the conjugates of the regular points of the chosen Cartan. The self-pairing theorem and `transfer` give the same nonzero value on every representation equivalent to $\pi$. Discrete series character orthogonality gives zero elsewhere.
+
+`sum_test` integrates term by term. If two finite weighted sums agree on regular points of the Cartan, conjugacy invariance gives equality on the entire domain of the localized pairing. Cancelling the nonzero self-pairing gives `coefficient_eq`, equality of the sums of coefficients over each equivalence class. In `exists_equivalent` the left coefficients are all one. The total at a given left summand is a positive integer because the term itself occurs, so some equivalent representation occurs on the right. Neither enumeration needs to be free of repetitions.
+
+These are consequences of the discrete series coefficient and character pairing results in `Langlands.Representation.RealReductive`. The connectedness assumption allows application on an identity component without asserting orthogonality on a single Cartan of a disconnected group.

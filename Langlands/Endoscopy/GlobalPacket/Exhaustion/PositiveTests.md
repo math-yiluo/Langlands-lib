@@ -1,0 +1,7 @@
+# Positive allowed tests at cofinal finite levels
+
+`PositiveTestsStatement` supplies the family of tests used in `HeckeDetectionStatement`. This is an internal analytic step toward the discrete spectrum comparisons in Arthur, Theorem 1.5.2 and (1.5.3)–(1.5.5), pp. 45–46, and Mok, Theorem 2.5.2 and (2.5.1)–(2.5.8), pp. 34–35.
+
+The hypotheses are the local and restricted product statements (`PlaceTestsStatement`, `FiniteSlicesStatement`, `StandardModel.FinitePlaceProductStatement`, `HeckeLevelsStatement`, `RestrictedHeckeStatement`, `AllowedLevelsStatement`), kernel approximation (`HeckeKernelsStatement`, `SymmetricKernelsStatement`), `AdelicHeckeTestStatement` and the small-universe instance of `SymmetricAlgebraStatement`. Fix ordinary `HeckeDiscrete` data with trivial central subgroup. Assume the outside subgroups cover compact sets and the symmetries satisfy `LocalInvolutions`.
+
+There exists a single family of finite levels containing the initial set and tests at those levels. Each test is allowed for the smooth structure of the level and acts on the full canonical automorphic Hilbert space as $T^* T$ for some bounded operator $T$. For each prescribed finite set, open identity neighbourhood and positive tolerance, some member at a level containing that set differs in Haar $L^1$ by less than the tolerance from a nonnegative real probability kernel supported inside the neighbourhood. The support requirement concerns the kernel. Positivity of the Hecke test concerns its operator.

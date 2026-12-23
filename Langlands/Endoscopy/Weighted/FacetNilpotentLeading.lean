@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.Weighted.FacetGeometricGrading
+import Langlands.Endoscopy.Weighted.FacetTameDescentModel
 
 /-! # Nilpotent leading terms through a geometric cyclic grading -/
 
@@ -19,14 +19,6 @@ local instance affineAlgebraicClosureBaseChange {k : Type r} [Field k]
     IsAffineHom ((GroupScheme.baseChange (algebraBaseMap k (AlgebraicClosure k))).obj G).X.hom := by
   change IsAffineHom (Limits.pullback.snd G.X.hom (algebraBaseMap k (AlgebraicClosure k)))
   infer_instance
-
-/-- The geometric compatibility: for some words normalizing the chart, the
-reductive realization descends from a geometric cyclic grading built on a
-split chart over the residue field normalized by the same words. It refers to
-the chart only through the words, so it can hold for two charts at once. -/
-def TameCompatibility.geometric : TameCompatibility.{i,x,y,r,u} where
-  holds := @fun D _ _ _ _ _ _ _ _ _ _ _ _ C t v _ _ _ L =>
-    ∃ (W : Set D.I) (w : Words W) (Γ : GeometricGrading t v w), C.NormalizedBy w ∧ L.Descends Γ
 
 /-- Over a finite field, a Lie vector of a connected reductive group whose
 image under an isomorphism of the base change to an algebraic closure with a
@@ -92,7 +84,7 @@ of strictly greater depth, given residual instability of leading terms and
 finite-field descent of contraction. -/
 theorem tameNilpotent_geometric (hI : ResidualLeadingInstabilityStatement.{i,x,y,r,u})
     (hN : FiniteFieldNilpotentDescentStatement.{r}) :
-    TameNilpotentStatement TameCompatibility.geometric.{i,x,y,r,u} := by
+    TameNilpotentStatement geometricCompatibility.{i,x,y,r,u} := by
   intro D W R k _ _ F _ _ _ _ A B P C w t v N hp hr _ htC hv ht f M _ L hK
   obtain ⟨_, _, Γ, hC, hL⟩ := hK
   exact f.nilpotentLeading_of_descends hI hN hp hr hC htC hv ht Γ hL
@@ -101,8 +93,8 @@ theorem tameNilpotent_geometric (hI : ResidualLeadingInstabilityStatement.{i,x,y
 compatibility on both charts, residual instability of leading terms in both
 field universes and finite-field descent of contraction. -/
 theorem tameReduction_of_geometric
-    (hD : TameDescentStatement TameCompatibility.geometric.{i,x,y,r,u}
-      TameCompatibility.geometric.{i,x,y,r,u'})
+    (hD : TameDescentStatement geometricCompatibility.{i,x,y,r,u}
+      geometricCompatibility.{i,x,y,r,u'})
     (hI : ResidualLeadingInstabilityStatement.{i,x,y,r,u})
     (hI' : ResidualLeadingInstabilityStatement.{i,x,y,r,u'})
     (hN : FiniteFieldNilpotentDescentStatement.{r}) :

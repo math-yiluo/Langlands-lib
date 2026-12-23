@@ -7,9 +7,10 @@ cyclic reductive realization `L : M.Grading` forces `f.NilpotentLeading L`
 of strictly greater depth. A `Residual.Grading` carries no Lie bracket and
 no comparison with any chart, so the condition cannot follow from `L` alone.
 
-This module defines one compatibility, `TameCompatibility.geometric`. It
-compares `L` with a geometric cyclic grading (`GeometricGrading`,
-`FacetGeometricGrading`). The module states two propositions, one over an
+This module works with the compatibility `geometricCompatibility` of
+`FacetTameDescentModel`. It compares `L` with a geometric cyclic grading
+(`GeometricGrading`, `FacetGeometricGrading`). The module states two
+propositions, one over an
 algebraic closure of the residue field and one over the finite residue
 field. It proves that together they give `TameNilpotentStatement` for this
 compatibility. It also derives `TameReductionStatement` from a tame descent
@@ -17,8 +18,8 @@ that uses this compatibility for both charts.
 
 ## The geometric compatibility
 
-`TameCompatibility.geometric` holds for `f : C.Coordinates`, `U` and `L`
-when there are words `w : Words W` and a geometric cyclic grading
+`geometricCompatibility` (`FacetTameDescentModel`) holds for
+`f : C.Coordinates`, `U` and `L` when there are words `w : Words W` and a geometric cyclic grading
 `Γ : GeometricGrading t v w` such that
 
 - the chart `C` is normalized by `w` (`Chart.NormalizedBy`,
@@ -113,11 +114,12 @@ with the image, under the Lie map of `ψ`, of the base change of
 then gives the rational cocharacter that `L.Nilpotent` asks for.
 
 `tameNilpotent_geometric` proves
-`TameNilpotentStatement TameCompatibility.geometric` from the two
+`TameNilpotentStatement geometricCompatibility` from the two
 propositions. The words, the grading and the normalization of the chart
 come from the compatibility.
 
 `tameReduction_of_geometric` derives `TameReductionStatement` from
-`TameDescentStatement` with the geometric compatibility on both charts. It
-also uses the instability statement in the field universes `u` and `u'` and
+`TameDescentStatement geometricCompatibility geometricCompatibility`, the
+geometric compatibility on both charts, as `tameDescent_of_geometric`
+(`FacetTameDescentModel`) produces it. It also uses the instability statement in the field universes `u` and `u'` and
 the descent statement, through `tameReduction_of_pieces`.

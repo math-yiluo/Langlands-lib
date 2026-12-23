@@ -1,0 +1,7 @@
+# Restricting the cap lifts to a geometric summand
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.6.1–2, pp. 125–126, passes from local cap morphisms on a complex to operators respecting the decomposition by support. Proposition 7.2.3 and the discussion on p. 115 also require the argument in a given character. `RetractCapLiftStatement` isolates the step from a full complex to one geometric retract.
+
+Let $C$ be a retract of $A$ with inclusion $i$ and projection $r$. Fix an exterior action on the total ordinary stalk of $A$ at $x$. `AmbientCapLift` asks, for each generator, for a pointed pullback $g$ with a comparison of the fibre functors and a map $f:g^*A\to g^*A[-1]$ inducing that operator, including the ordinary degree shift. The base change is either an open immersion or preserves the perverse heart and the boundary condition on simples. The local data may vary with the generator.
+
+Suppose `FreeInducedAction` holds for the stalk maps of $i,r$. There is then a finite-dimensional free exterior module on the total stalk of $C$ for which both maps are exterior linear and `SupportCapLift` holds for any perverse family and any family of sums with distinct exact support labels. The local morphism on $C$ is $g^*i$ followed by $f$ and by $(g^*r)[-1]$. The perverse pullback hypotheses give middle degree zero and orthogonality. No equivariant choice of a decomposition in the derived category is required. Existence of the ambient cap action, its lifts and the compatible free action on the retract are inputs.

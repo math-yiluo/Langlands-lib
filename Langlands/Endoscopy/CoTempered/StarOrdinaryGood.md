@@ -1,0 +1,5 @@
+# The ordinary residual parameter of the inducing member
+
+`StarOrdinaryGoodStatement` is a derived step for AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, §§7.1–7.5. The standard module here is the one for $\pi_0$ before adding the distinguished central segment. The original tempered parameter is the one whose assigned Aubert row contains the inducing member.
+
+Assume `InitialSupportStatement` and `InitialParityStatement`. Fix a marked `StarPowerRow` with a tensor catalog for the common field models, packet coordinates, swaps of Arthur length-one entries and a cuspidal trace for the assigned duality and segment parameters. The tempered key in the marked ordinary standard module then has empty bad multiset. Its infinitesimal weights on the norm diagonal form a submultiset of those of the original tempered key. These are claims about the given ordinary key, even when a different choice of residual standard data has not been ruled out.
