@@ -1,0 +1,7 @@
+# A root string at a change of polarization
+
+`WallString` packages a chamber $S$, a wall at $\alpha$, the common positive root $-\theta\alpha$, a compact direction on which $\alpha$ is nonzero, and vectors $E,F,H$ of weights $\alpha,-\alpha,0$ with $[E,F]=H$ and $\alpha(H)=2$. It requires that the real part of the original weight at $H$ be strictly negative.
+
+`exists_wallString` supplies such data for a crossing from the split-first to the compact-first positive system. It assumes the split exponent and its nonpositivity on the positive trace duals. The disputed signs supply a nonzero compact evaluation, the two endpoint chambers give the shared root, and `disputed_coroot_negative` gives the strict inequality. Existence of the coroot gives the bracket normalization.
+
+Both chamber pairs embed as hyperplanes in the wall pair. The old chamber omits $F$, and the new chamber omits $E$. Neither vector vanishes, since otherwise $H$ would vanish. The compact evaluation gives the weight denominators `lowering` and `raising` for these two hyperplanes. For a new chamber with the required differential, `string` equips the second hyperplane and its coefficient line with `Hyperplane.RootString` data. The opposite operator comes from $F$, which acts trivially on the new line. The Cartan acts by its shifted weight, whose real part on $H$ is strictly negative since the new half-sum contributes $-1$. The bracket and root equations give the remaining relations. This is an internal specialization of the hyperplane construction to adjacent polarizations.

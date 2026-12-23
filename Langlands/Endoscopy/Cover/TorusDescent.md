@@ -1,0 +1,9 @@
+# Descent of the lift from an auxiliary torus
+
+`Langlands.Endoscopy.Cover.TorusDescentStatement` isolates the descent argument in Kaletha, *On certain covers of reductive groups*, arXiv:2209.14357v2, Construction 2.7.1 and Remark 2.7.2, pp. 37–38. The argument uses a quotient of tori on points and compatibility on the subgroup divided out. The formulation allows arbitrary central extensions with the relevant topology.
+
+Let $D$ be an extension of $R$ by $K$, and $T,E$ extensions of $S,G$ by the same $B$. All three are topologically exact and central with compact commutative kernels. Write $A,Y,X$ for their middle groups. Assume $A,Y,X,B$ are Hausdorff topological groups, $A$ locally compact and $R,S$ Hausdorff. Let $q:R\to S$ be an open quotient homomorphism and $d:S\to G$ a homomorphism. Suppose $a:A\to Y$ and $b:A\to X$ are continuous homomorphisms over $q,dq$ inducing the same continuous $p:K\to B$.
+
+`AgreeOverKernel` asks for each $z\in\ker q$ to have a lift in $A$ whose two images in $Y,X$ are the images of a common element of $B$. Under this condition `TorusDescentAt` asserts that there is a unique continuous homomorphism $g:Y\to X$ over $d$ inducing the identity on $B$ with $ga=b$ and realizing $Y$ as the topological pullback $X\times_G S$. This is the descent criterion. A geometric application must provide the two auxiliary maps and verify their agreement.
+
+`PushLiftAt` starts with such a lift over $d$ inducing the identity on $B$. Here $X,Y$ are locally compact Hausdorff topological groups, $S$ is Hausdorff and $B$ is compact. Given any continuous homomorphism from $B$ to a compact Hausdorff commutative topological group, there is a unique cartesian lift between the central pushouts commuting with the maps from the original covers. This includes the circle and finite character pushouts.

@@ -1,0 +1,7 @@
+# Normalized coefficients of height extensions
+
+Fix an outside label $s$ and a compactly supported continuous function $k$ on the norm-one group. For a Schwartz height profile $b$ with $b(0)=1$, `AtZero.heightCoefficient` is `NormalizedDiscrete.coefficient` at zero for `b.extend` applied to $k$. It uses the untwisted datum and the full proper terms with adelic Haar measure.
+
+Assume the translate estimates for the norm-one family on `labelClasses` for $s$, with the fibre Haar measure determined by the height coordinates. Then `AtZero.heightCoefficient_spec` proves trace class of the components of `piDisc` at every frequency, integrability of their traces, and equality of the coefficient with the ordinary family trace on those classes. `AtZero.heightCoefficient_eq_trace` extracts the equality. In particular the right side is independent of the choice of normalized profile.
+
+The proof uses `HeightExtension` to restrict the test to $k$ at height zero. The main and proper compression identities of `LabelSliceTrace` give trace class at zero and identify each trace there. The auxiliary finite sum argument applies `HeightProfile.coefficient_zero` to the separated extension, supplying frequency traceability and integrability by Fourier analysis of $b$. It substitutes the individual traces in the weighted sum over regular Weyl classes. Finally `AtZero.trace` identifies this sum together with the main term as the ordinary family trace.

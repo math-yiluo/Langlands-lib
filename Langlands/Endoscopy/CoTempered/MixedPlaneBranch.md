@@ -1,0 +1,9 @@
+# The two product models for the marked inner plane
+
+This is a conditional construction for the same-type comparison in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, §7.6, Lemma 7.6.2, pp. 135–136. It covers the inner plane in case C with added length one and empty replacement base. `MixedPlane.BranchLemmas` collects the Jacquet, product, parameter and GL results used here. The occurrence selected from the derivative family, its two product models, the marked data, the expansion, the compatible table maps, and the local factor data are inputs.
+
+`MixedPlane.FamilyMarked.enlargement` uses the ambient Jacquet laws to transport the original signs. It applies the character and enlargement hypotheses for the derivative family together with the Jacquet criterion to the enlarged word.
+
+`MixedPlane.FamilyMarked.branch` first identifies the two block labels whenever the two cuspidal lines agree. This follows by computing the Weil constituents from the two bases and using injectivity. The inverse identity for the ambient pairing identifies the endpoint of the product computation with the image of the chosen occurrence. Length one is strictly below the initial length of the mixed chain, so the second product gives the required negative embedding.
+
+On the parameter side, triviality on the second factor identifies the Weil–Deligne restriction with the ordinary Weil restriction. This supplies the constituent computation for the hatted family. The proof transports existence of the mixed block shape and the singleton sign identity across the dimension and representation equalities of this family. Its diagonal description and the GL normalizations obtained by `MixedSplitInput.normalizations` give the remaining inputs to `MixedPlane.FamilyMarked.same`. That theorem uses the enlarged Jacquet word to construct the same-type comparison at the specified occurrence.

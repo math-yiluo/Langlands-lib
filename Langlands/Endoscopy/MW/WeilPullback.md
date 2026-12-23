@@ -1,0 +1,9 @@
+# Pulling back central Weil parameters
+
+Mœglin and Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.1.5 and I.1.13, use a class in $H^1(W_F,Z(\widehat G))$ to specify a character on $G(F)$. This module states functoriality on the parameter side in coordinates given by the algebraic fundamental group. In root datum terms the character lattice of the dual torus modulo the dual roots is $X_*(T)$ modulo coroots, hence the complex points of the dual center have the model $\operatorname{Hom}(\pi_1 G,\mathbb C^\times)$. The model includes characters on torsion.
+
+`CentralParameters` consists of continuous cocycles valued in this model with the topology of pointwise evaluation. The Galois action is transported along any continuous homomorphism $\rho$ from a topologized group $W$ to the absolute Galois group. `SameParameter` identifies representatives related by a coboundary from a single element of the coefficient group. `analyticPull` is precomposition with an equivariant additive map and `cocyclePull` applies it pointwise. `pullParameter` uses the induced map on algebraic fundamental groups.
+
+`WeilPullbackStatement` concerns connected reductive groups over a characteristic-zero field. Pullback preserves identities, reverses composition, sends every cocycle to the trivial cocycle along the trivial homomorphism, and respects `SameParameter`. For a group with simply connected derived subgroup and an fppf quotient by that subgroup onto a torus, pullback from the torus is bijective on cocycles and reflects `SameParameter`.
+
+These are derived facts. The functor laws for the algebraic fundamental group give the first comparisons by precomposition. In the quotient case the map of fundamental groups is an integral isomorphism, so its equivariant inverse applies even to the elements witnessing coboundaries. The statement concerns parameters only and does not assert a character correspondence.

@@ -1,0 +1,9 @@
+# Image of nonarchimedean transfer to one elliptic torus in SL₂
+
+For a nonsquare $d$ over a characteristic-zero nonarchimedean local field, `range_nonarchimedeanTransfer` identifies the image of the elliptic transfer with `evenTests d`, the inversion-fixed Schwartz–Bruhat functions on the norm-one torus. Both measures are Haar measures and the pinning parameter is a unit of the field. The scalar $L$ in the normalization is assumed nonzero. For a p-adic field, `range_padicTransfer` gives this result at the actual Tate normalization for each nontrivial additive character. The relation `padicLambda_sq` and the fact that the norm weight squares to one imply the required nonvanishing.
+
+This single-datum image calculation is derived from the orbital difference of Kaletha, *Lectures on the Stable Trace Formula with Emphasis on SL₂*, (2.5.1), using the fixed-entry comparison and the trace chart. In `range_smoothTransfer` the hypotheses specify the local class description and the nonarchimedean absolute value with its additive Haar scaling. The local-field result supplies these using the residue-normalized absolute value and `localStatement`.
+
+Inversion invariance gives one inclusion. For the other, take the group test with uniform nonzero fixed-entry difference $c$ from `RowTests`. Its regular transfer is the constant
+$$\kappa(t)L\sqrt{v(4d)}\,c/\operatorname{vol}(T).$$
+All factors are nonzero. Density and continuity extend the equality across both singular points. Rescaling therefore yields a group test transferring to one. Multiplication by a test of the trace (`traceMul`) pulls out of either orbital integral and hence of the transfer, again using density at the singular points. By `exists_trace_test` every inversion-fixed torus test is the restriction of some such trace multiplier. Applying it to the test transferring to one realizes the given target.

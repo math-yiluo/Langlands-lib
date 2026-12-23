@@ -1,0 +1,7 @@
+# Compact-finite tests on a common line
+
+In the smooth model for AGIKMS v3, Appendix A.6, `WeylLift.LineTests A B D H p` asks that $p$ be a common admissible curve with $p(z)(H)=z$ and that the two unnormalized compositions satisfy `Wall.ProductTests` there. Each order can use its own picture. The reverse continuation is evaluated at the transported parameter and its target is identified with the original induction by `returning`.
+
+For a compact representative, `LineTests.plancherel` deduces the smooth product formula on punctured neighborhoods from these scalar tests and admissibility and unitarity of the original inducing representation. To transport admissibility, `admissible_act` pulls a test representation back by the inverse Levi isomorphism on compact subgroups. Every intertwiner for the transported representation belongs to the resulting finite-dimensional space of intertwiners. `continuous_returning` transports smooth continuity through the two target equalities. Curve regularity of the continuations now supplies the remaining analytic inputs to `ProductTests.plancherel`.
+
+`LineTests.normalize` specializes to the identity representative, a nonzero trace dual to a functional spanning the inversions, an opposite chart with its measure coordinates, and the two measure laws. Under these hypotheses the product formula gives the regularizations and inverse identities of `Wall.NormalizedPair` via `normalize_of_inversions`. The compact-finite scalar comparisons and the geometric and measure hypotheses are inputs to this implication.
