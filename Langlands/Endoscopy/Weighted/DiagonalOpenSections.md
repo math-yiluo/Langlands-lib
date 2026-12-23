@@ -1,0 +1,9 @@
+# Prescribed jets with open conditions on the marked fibres
+
+Let $n>1$, let the splitting degree be at least three, and suppose that the deck action on the homogeneous generators is linear. Fix a positive jet length $N+1$. For every sufficiently large twist $m$, `eventually_openSections` gives simultaneous interpolation for any nonzero base polynomial $f$ of total degree satisfying $n\deg(f)<|k|$.
+
+The prescriptions are a jet of length $N+1$ satisfying the twisted Frobenius equation at the marked branch on $y=1$, a Frobenius-fixed value at the split marked branch on $x=1$, and a value over the splitting field at the auxiliary branch on $x=1$. Each of the two prescribed values on $x=1$ must be in `InOpen`, meaning that every deck translate of $f$ is nonzero there. No nonvanishing condition is imposed on the prescribed jet.
+
+`OpenSections` records a compatible tuple of sections of degrees $m d_i$ satisfying these prescriptions. The polynomial is nonzero on the resulting values at every branch of the marked fibre on $x=1$, and at every branch outside the orbit of the prescribed jet on the other marked fibre. The statement concerns these two fibres only.
+
+The proof starts on each fibre with compatible data avoiding $f$ in order zero as given by `DiagonalOrbitAvoidance`. On $y=1$, replace the orbit of the marked point by the prescribed jet using `fits_markedPoint_iff`. On $x=1$, replace the marked and auxiliary orbits in succession. They are disjoint by `DiagonalAuxiliaryPoint`, and the latter has trivial stabilizer. The formula `aeval_carry` propagates the two open conditions to every translate of the prescribed values, so these replacements preserve nonvanishing on the entire fibre. Finally `eventually_jetSections` gives the sections for the two sets of data with a bound independent of the polynomial and prescriptions. Order zero of the expansion is evaluation at the branch.

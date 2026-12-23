@@ -1,0 +1,25 @@
+# Steps of the rationality of strongly regular Galois-stable classes
+
+This module states two propositions and a reduction. It proves nothing. They split `StronglyRegularStableClassRationalStatement` (module `Langlands.Stabilization.Elliptic.RationalTransferSteps`) along the proof of Kottwitz, *Rational conjugacy classes in reductive groups*, Duke Math. J. 49 (1982), Theorem 4.1, printed pp. 791–793. That statement says: in a quasi-split group $G$ over a number field $F$ whose derived group is simply connected, a point $y \in G(\bar F)$ whose centralizer is a maximal torus and whose geometric conjugacy class is Galois stable is conjugate over $\bar F$ to a point of $G(F)$.
+
+Throughout, $F$ is a number field and $\bar F$ is `AlgebraicClosure F`. A subscript $\bar F$ denotes base change along `algebraBaseMap F (AlgebraicClosure F)`. For a `Choice` $a$ of $G$, $T_a$ is its torus with inclusion $i_a$, and $D = $ `a.derived` is its derived group with inclusion $d$ = `a.derivedInclusion`. Points of $G_{\bar F}$ are elements of `rationalPoints` of the base change; `IsGaloisStableClass` (from `RationalTransferSteps`) is applied to them through `baseChangeBasePointsEquiv`. A rational point $p$ of $G$ gives the point `baseChangeSectionHom (algebraBaseMap F (AlgebraicClosure F)) G p` of $G_{\bar F}$, written $p$ again below. A field-defined Borel pair is an inclusion $i : B \to G$ with `IsGeometricBorelSubgroup i` and an inclusion $j : T \to G$ of a torus with `IsBorelPair i j`, that is, $j$ is a maximal torus contained in $B$.
+
+The module imports only `Langlands.Stabilization.Elliptic.RationalTransferSteps`.
+
+All three statements assume `IsQuasiSplit G` and that `a.derived` is simply connected for every `Choice` $a$ of $G$, as `StronglyRegularStableClassRationalStatement` does.
+
+## The two steps
+
+1. **`BorelTorusCosetLiftStatement`.** Let $y \in G(\bar F)$ have a Galois-stable class. Then there are a field-defined Borel pair $(B, T)$, a rational point $t \in T(F)$ and a point $x \in D(\bar F)$ with $y = j(t) \cdot d(x)$ in $G(\bar F)$.
+
+   This is the first half of Case 2 of the proof of Theorem 4.1 (printed p. 793). Put $S = G/D$ and let $s$ be the image of $y$. Since $S$ is commutative and the class of $y$ is Galois stable, $s \in S(F)$. Let $T_0 = T \cap D$. The sequence $1 \to T_0 \to T \to S \to 1$ gives the exact sequence $T(F) \to S(F) \to H^1(F, T_0)$. Since $D$ is simply connected, the fundamental weights form a basis of $X^*(T_0)$, and the Galois group permutes them because $T$ and $B$ are defined over $F$. So $T_0$ is a product of tori $\mathrm{Res}_{E/F}\mathbb{G}_m$, and $H^1(F, T_0) = 1$ by Shapiro's lemma and Hilbert's Theorem 90. Hence some $t \in T(F)$ maps to $s$, and $t^{-1} y$ lies in $D(\bar F)$.
+
+   The statement asserts that such a Borel pair exists. A quasi-split group has a Borel subgroup $B$ defined over $F$, and $B$ contains a maximal torus defined over $F$.
+
+2. **`BorelTorusCosetRationalStatement`.** Let $(B, T)$ be a field-defined Borel pair, $t \in T(F)$, $x \in D(\bar F)$ and $y = j(t) \cdot d(x) \in G(\bar F)$. Suppose that the centralizer of $y$ in $G_{\bar F}$ is represented by the base change of $i_a$, as in `StronglyRegularStableClassRationalStatement`, and that the class of $y$ is Galois stable. Then there are $n \in D(F)$ and $g \in G(\bar F)$ with $g\, y\, g^{-1} = j(t) \cdot d(n)$.
+
+   This is the second half of Case 2 (printed p. 793). There $N$ is Steinberg's cross-section $X_{\alpha_1}\sigma_1 \cdots X_{\alpha_l}\sigma_l$ of the regular classes of $D$, built from the simple roots of $T$ with respect to $B$ and chosen as a closed subvariety defined over $F$ (Steinberg, *Regular elements of semisimple algebraic groups*, Publ. Math. IHÉS 25 (1965), Theorems 1.4, 9.2 and 9.4). Write $t = z t_0$ with $z$ central and $t_0 \in T_0$. By Steinberg's Lemma 7.5, $t_0 N = t' N t'^{-1}$ for some $t' \in T_0$, so $t N$ is a cross-section of the regular classes of $G$ that map to the image of $t$ in $S$. This cross-section is defined over $F$. The class of the regular semisimple point $y$ meets it in exactly one point, and that point is fixed by the Galois group, so it lies in $j(t) \cdot d(D(F))$. Kottwitz's Case 2 assumes that $D$ is $F$-simple and not of the kind treated in his Case 1 (printed pp. 791–792). The statement here makes no such restriction; it holds in general, because together with the first step it is equivalent to `StronglyRegularStableClassRationalStatement`: a rational point $\gamma_0$ conjugate to $y$ has the same image as $t$ in $S$, so $t^{-1}\gamma_0$ is a rational point of $D$.
+
+## The reduction
+
+**`StronglyRegularStableClassRationalReductionStatement`** says that `BorelTorusCosetLiftStatement` and `BorelTorusCosetRationalStatement` together imply `StronglyRegularStableClassRationalStatement`. The first step gives $(B, T)$, $t$ and $x$ with $y = j(t) \cdot d(x)$. The second step then gives $n \in D(F)$ and $g$ with $g\, y\, g^{-1} = j(t) \cdot d(n)$, and $\gamma_0 = j(t) \cdot d(n)$ is the required rational point.

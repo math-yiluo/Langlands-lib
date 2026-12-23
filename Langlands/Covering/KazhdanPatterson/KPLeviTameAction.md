@@ -1,0 +1,9 @@
+# Tame Hecke operators on sections valued in discrete Levi summands
+
+For a local cover, `IsLeviModelParameter` expresses a spherical parameter as the standard parameter of the normalized induction of a genuine unitary local model, for some Haar measure. The induced fixed space must have dimension one.
+
+`kpCoverStandardParameter_measure` proves independence of Haar measure. Choose a nonzero spherical vector and a linear functional taking value one there. By `kpCompactMean_doubleCoset`, the value of the spherical character on each normalized double coset is the sum of this coefficient over right coset representatives. The sum is independent of the measure. The scalar multiple defining `kpCoverStandardTest` is independent of it too. Equality of all standard scalars gives equality of parameters. Thus `IsLeviModelParameter.letters` can use `IsKPLeviFixedSection.letters` for any Haar measure.
+
+At a tame finite place of a number field, `HasTameSectionAction` asks that each standard test and its adjoint act by the standard scalar and its conjugate on evaluations of a section against every linear functional, for all Haar measures in the local splitting topology. `HasLocalizedInduction.sectionAction` specializes the preceding local argument to the twisted embedding. `LeviSummand.IsSectionAt` uses the action restricted to the actual discrete summand.
+
+For ambient rank greater than one, a nonempty block list, Mezo's first assumption, the common level condition `HasUniformLevels`, and a uniformizer, `LeviSummand.integralAt` gives this action with `LeviSummand.parameters`. When the Levi fixed space is nonzero, `localizedInductionAt` provides the model. Otherwise `IsFixedSection.fixed` forces the value at the identity to vanish. Covariance and the lifted Iwasawa decomposition then give the zero section, on which the identity holds for every parameter.
