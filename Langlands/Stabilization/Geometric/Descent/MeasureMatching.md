@@ -1,0 +1,9 @@
+# Comparing singular orbital measures by regular germs
+
+Arthur, *A stable trace formula I*, §1, (1.4), writes the ordinary orbital integral at a lift as a scalar times the distribution of its label. The scalar compares the invariant measure with the signed measure of the basis element. To compare two such factors in *A stable trace formula II*, §1, (1.4), fix an ambient rational orbit and a descendant rational orbit, with quotient measures $m,n$ and lift-to-basis ratios $c,r$ respectively. Assume the second orbit has unipotent label $a$.
+
+`MatchesMeasure` asks that the ordinary integrals at these lifts satisfy $I_m(f)=zI_n(t)$ whenever the two tests have matching normalized regular orbital integrals near the identity along the Jordan slice. Matching on the regular locus uses cross multiplication by the regular lift-to-basis ratios. The scalar $z$ is an arbitrary nonzero complex number.
+
+`matchesMeasure_iff_smul` uses `germ_eq_iff_integral` to pass to germs. For each ambient test, `GermTransport` supplies a matching descendant test. Evaluation on it shows that the ambient basis form multiplied by $c$ equals the transported form of $a$ multiplied by $zr$. Conversely this equality gives the integral comparison for every matching pair of tests.
+
+Under conjugation compatibility and `BasisOn` for the ambient block, `ordinaryLabelsEquiv_apply` identifies that transported form with a basis vector in the same block. Linear independence, applied to two single-coordinate vectors, forces both the labels and the nonzero coefficients to coincide. Thus `matchesMeasure_iff` recovers the equality of forms and $c=zr$. If the ambient form is the transport of $y$, `matchesMeasure_iff_orbit` expresses equality of forms as membership of $a$ in the local component orbit of $y$. The results are conditional on germ transport and the indicated local inputs. They do not construct matching quotient measures.

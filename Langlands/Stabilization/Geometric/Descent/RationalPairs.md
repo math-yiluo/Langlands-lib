@@ -1,0 +1,7 @@
+# Simultaneous conjugacy of rational Jordan pairs
+
+The two divisors in Arthur, *A stable trace formula I*, §2, (2.4) and (2.6), use different stabilizers. This file describes them at a fixed rational semisimple lift $s$ in a component $G_i$. The purpose is to compare them with the orbit occurring in *A stable trace formula II*, §1, (1.4).
+
+A `RationalPair` records a rational element $x$ with semisimple part $s$. Its second coordinate is the localization of $s^{-1}x$ at $S$. `ConjugateBy` asks that conjugation of this coordinate by a specified rational $g$, followed by an element of the product of local **connected** centralizers of $s$, give the other coordinate. The rational component stabilizer uses those $g$ that centralize $s$. The relation `Equivalent` additionally allows translation by $z$ in the central torus, imposing $g^{-1}sg=zs$. Thus $g$ takes $zs$ back to $s$. `unitStabilizer` imposes the outside-level unit condition on such $z$ for a pair compared with itself.
+
+Given `RationalComponentRatioStatement`, `LocalDescendant.inNeutral_iff` applies its subgroup equality at each place and assembles the preimages into a product. If the two localized second coordinates are the images of specified unipotent lifts in that descendant, `conjugateBy_iff` and `equivalent_iff` then identify the relations directly by substitution. Specializing to equal pairs identifies both stabilizer sets with the point stabilizers in `PointStabilizers`. These comparisons retain the hypotheses on the descendant and its lifts.

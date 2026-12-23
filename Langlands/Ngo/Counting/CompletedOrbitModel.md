@@ -1,0 +1,9 @@
+# Integral subgroups and stabilizer coordinates in the completed action
+
+`CompletedOrbitModelStatement` supplies the group and stabilizer conditions for the completed local comparison in Ngô §§8.2.4–5. It is an internal step toward the specialization of `Nonstandard.ReductiveLieOrbit.PicardData` to the adjoint action.
+
+Use a nonarchimedean local field $F$, the completed maximal unramified extension $L$ and an automorphism $\tau$ induced by a lift of geometric Frobenius. It preserves the valuation ring in both directions. Take any Galois coefficient field $K/F$ with a topology inducing the given topology on $F$. Let $G$ be affine over $F$, let $\sigma$ act by $\tau$ on $G(L)$, and let $E$ identify the Galois fixed subgroup of $G(K)$ with the $\sigma$-fixed subgroup of $G(L)$ by extensions of common rational points.
+
+For an integral model $N$ of $G$ which is smooth with connected special fibre, let $U$ be the image of its completed integral subgroup under `baseChangeCoeffEquiv`. Then $\sigma$ preserves $U$, every $g\in U$ admits $d\in U$ with $g\sigma(d)=d$, and $E(a)$ belongs to the fixed integral subgroup exactly when $a$ belongs to `lieIntegralSubgroup` for $N$. The latter subgroup is the one used for the ambient group normalization.
+
+Let $G$ act on a separated scheme with a rational section $x$. Identify its stabilizer with an affine commutative group $T$ and give $T$ a smooth integral model with connected special fibre. The analogous Lang equation holds on its completed integral subgroup. At any section $y=x_L$ the resulting isomorphism $c$ from the points of the base change of $T$ onto the stabilizer of $y$ is given by `coefficientStabilizerEquiv` after the change to coefficient coordinates. It intertwines conjugation of coefficients with $\sigma$ and sends each extended rational element to the image under $E$ of its rational stabilizer coordinate over $K$. The Lie algebra lattice test itself is separate.

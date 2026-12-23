@@ -1,0 +1,11 @@
+# Spectral counting from Hilbert–Schmidt convolutions
+
+`HasHilbertSchmidtTests ρ` asks for a Hilbert–Schmidt operator on the entire representation space for each smooth compactly supported adelic test. Its value on a vector is given by the Haar integral of the test times the orbit of that vector.
+
+For a strongly continuous isometric action of the adelic points of a connected reductive group, `HasHilbertSchmidtTests.traceClass` proves the analogous trace-class assertion. Adelic Dixmier–Malliavin factorization writes the test as a finite sum of convolutions. The integrated convolution identity turns each term into a product of two Hilbert–Schmidt operators, which is trace class. This step needs no central hypothesis.
+
+Suppose in addition that the canonical split centre acts trivially. Given a spanning frame at infinity and a compact open finite level, `HasHilbertSchmidtTests.eigenrowBound` gives a polynomial bound on the sizes of orthonormal families from the corresponding low eigenrows for the projected frame. The proof lifts smooth archimedean tests using normalized averaging at the finite level. The preceding trace-class assertion gives trace-class representatives of their diagonal matrix coefficients on the level-fixed vectors.
+
+For the lower bound on the real part of these coefficients, projection of a flow to norm one changes the group element by a central factor acting trivially. The displacement of a unit eigenvector of eigenvalue of modulus at most $R$ is therefore bounded by $\sqrt R$ times the sum of the absolute flow parameters. On the boxes of side scale $\varepsilon/R$ used for $R\ge1$, this gives displacement at most $1/2$. Cauchy–Schwarz gives real part at least $1/2$. Applying `HasSmoothFrameTests.polynomialBound` completes the estimate.
+
+`HasHilbertSchmidtTests.countedSpectrum` applies this result at each compact open level and uses `AdaptedFrame.countedSpectrum` for a frame adapted to a compact subgroup. These are internal sufficient conditions for the elliptic counting estimates used in spectral convergence arguments such as Müller–Wakatsuki, Theorem 11.1. The Hilbert–Schmidt property for a given induced representation is a separate hypothesis.

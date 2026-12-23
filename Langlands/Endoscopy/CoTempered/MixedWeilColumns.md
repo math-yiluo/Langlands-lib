@@ -1,0 +1,9 @@
+# The infinitesimal multiset gives the cuspidal columns
+
+The paired inducing classes of AGIKMS Lemma 4.1.4 must carry the multiplicities used in the pair count of Proposition 4.1.3. `GeometricColumn.cusps` maps a multiset of irreducible Weil classes to cuspidal data, using the geometric representatives and the supercuspidal map. `GeometricColumn.content` proves that, for a supercuspidal correspondence and an A-representation of positive rank, this map takes the infinitesimal multiset to the full cuspidal content of its Artin label.
+
+The proof decomposes the associated L-representation into special blocks. For each block `ArtinBlock.exists_columns` gives an L-representation with the same diagonal trace, constant in the Deligne variable, whose label consists of the singleton columns of that block. Decompose this new representation again. Each summand has symmetric power degree zero since its own segment occurs in a multiset of singleton segments. Its trace at the identity of the Deligne factor is therefore the character of the Weil class obtained by `GeometricColumn.key`. Its cuspidal label is the image of that key by independence of the local representative.
+
+Summing over the two decompositions gives a multiset with the required cuspidal content and the same trace as the infinitesimal parameter at every Weil element. `weilConstituents_of_trace` identifies the constituent multisets, since each chosen irreducible representative contributes its own class once. This keeps repeated classes throughout the calculation.
+
+`GeometricColumn.weilColumns` combines this result with injectivity of the labels. It takes compatibility of the geometric representatives with the pinned twist as an additional hypothesis, yielding the input `RowContext.WeilColumns` to the tempered operator comparison.
