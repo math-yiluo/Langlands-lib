@@ -19,7 +19,10 @@ projection from $\operatorname{Spec} E$.
 For rational points, `extended_mem` reflects membership in any represented
 subgroup by the effective epimorphism of tests. `splitPoint_val` identifies
 the matrix of the extended point after splitting with its original signed
-matrix over $E$, by computing the map on tensor entries. The dynamic
+matrix over $E$, by computing the map on tensor entries. `splitPoint_matrix`
+gives the equality in the general linear group. Since `rationalUnitaryEquiv`
+identifies rational points with a subgroup of this group, the first matrix
+determines the entire rational point (`splitPoint_injective`). The dynamic
 subgroups commute with base change and transport under the splitting
 isomorphism. `SelfDualBlocks.diagonal_membership` then supplies all three
 block tests, including the orientation of the parabolic.

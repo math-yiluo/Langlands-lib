@@ -1,0 +1,9 @@
+# Pointwise approximation by one square test
+
+For `IsKPSquareSystem q`, write $q_i(t)=\|u_i t\|^2$ with $u_i$ a nonzero linear map to a Hilbert sum of copies of $H_i$. The tests admit simultaneous left translations, and a nonzero bounded intertwiner from $H_i$ to $H_j$ forces $q_i=q_j$.
+
+`kpSquareValues q` is the set of simultaneous evaluation vectors. `IsKPSquareSystem.mem_closure` puts every nonnegative real family $x$ constant on equal functions $q_i$ in the pointwise closure of the vectors $(q_i(t))_i$ for single tests $t$. The values are viewed in $\mathbb C$. In particular `one_mem_closure` gives simultaneous approximation of the unit on any finite collection of indices. The full family may be infinite. `nonneg` records nonnegativity of real parts on every test.
+
+The proof uses the domination argument behind `IsKPSquareSystem.hasSum`. Fix a target $j$ and a finite set of indices with $q_i\ne q_j$. Form the Hilbert sum of their columns and write $v(t)$ for the joint vector. For each $\epsilon>0$ there is a test with $\|v(t)\|<\epsilon\|u_j t\|$. Otherwise every column of $u_j$ is dominated by $\epsilon^{-1}\|v(t)\|$, so `hilbertSumIntertwinerDomination` forces all these columns to vanish. Normalize the resulting test to give norm one at $j$.
+
+In a finite set of prescribed coordinates choose one such test per distinct function. Scale it by $\sqrt{x_j}$ and choose its original tolerance small enough that the other norms after scaling are at most $\delta$. At each coordinate the sum of the tests then has norm within $N\delta$ of the desired square root, by the reverse triangle inequality, where $N$ counts distinct functions. Taking $\delta=\epsilon/(N+1)$ gives pointwise approximation of the square roots. Continuity of coordinatewise squaring gives the result. The argument is designed for infinite trace multipliers in `KPFibreTraceApproximation`.

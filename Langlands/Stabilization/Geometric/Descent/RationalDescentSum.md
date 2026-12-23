@@ -1,0 +1,7 @@
+# The outer sum in rational descent
+
+In Arthur, *A stable trace formula II*, (1.4) and (2.8), the rational sum runs over semisimple conjugacy classes in the quotient whose images at $S$ are prescribed. `RationalOrbit.fibre` assigns such a class to a rational representative of a fixed orbital label. The semisimple part maps to a semisimple point in the quotient. Localization commutes with this quotient map by `quotientAt_eq`, and the semisimple support of the orbital label determines its local class.
+
+`rationalDescentSum` takes a function on this fibre, intended to be the inner orbit sum with its rational component denominator. Each value is multiplied by `fibreWeight`, the ellipticity and outside-level indicator of the supplied point. The caller chooses a point in each class and the quotient levels. The definition itself allows any family of points on those components. Equality of inner terms wherever the indicator is nonzero suffices for `rationalDescentSum_congr`.
+
+`rationalDescentSum_of_expansion` expresses the finite regrouping needed when starting with *A stable trace formula I*, (2.6). Given a finite family mapping to the fibre and an identification of each subsum with the weighted term, its weighted support lies in the finite image. Partitioning the original sum by that image gives `rationalDescentSum`. This proof of finite support avoids the infinite-support convention of `finsum` in that application. No finiteness of the whole rational fibre is assumed.

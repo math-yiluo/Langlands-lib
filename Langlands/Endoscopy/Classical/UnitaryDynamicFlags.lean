@@ -101,6 +101,8 @@ theorem extended_mem {H : GroupScheme (Spec A)} {i : H ⟶ 𝔾} {P : SubgroupFu
   rw [← hi.2]
   exact SubgroupFunctor.mem_range_of_comp_mem_range i (testMap F E)
 
+/-- Extend a rational unitary point to the quadratic field and take the first
+matrix under the splitting isomorphism. -/
 def splitPoint (g : T₀ ⟶ (𝔾).X) : T₁ ⟶ (GeneralLinear.groupScheme J B).X :=
   extended v c g ≫ (φ).hom.hom.hom
 
@@ -131,6 +133,18 @@ theorem splitPoint_val (g : T₀ ⟶ (𝔾).X) :
     MulEquiv.apply_symm_apply, pointsEquiv_naturality, Matrix.map_apply, rationalMatrixCoordinates_apply]
   exact split_entry c hc _
 
+theorem splitPoint_matrix (g : T₀ ⟶ (𝔾).X) :
+    GeneralLinear.rationalPointsEquiv (size b n) B (splitPoint v c hc g) =
+      (rationalUnitaryEquiv v c g).val :=
+  Units.ext (splitPoint_val v c hc g)
+
+/-- The first matrix alone detects equality of rational unitary points. -/
+theorem splitPoint_injective : Function.Injective (splitPoint v c hc) := by
+  intro g h e
+  apply (rationalUnitaryEquiv v c).injective
+  apply Subtype.ext
+  rw [← splitPoint_matrix v c hc, ← splitPoint_matrix v c hc, e]
+
 open Endoscopy.SelfDualBlocks
 
 include hc in
@@ -146,7 +160,7 @@ theorem flag_membership {lab : J → ℤ} (hd : IsSelfDual lab) (h : Monotone la
   let χ := diagonalCocharacter v c (-lab)
   have hm : IsSelfDual (-lab) := fun i => congrArg Neg.neg (hd i)
   have he : GeneralLinear.rationalPointsEquiv (size b n) B (splitPoint v c hc g) =
-      (rationalUnitaryEquiv v c g).val := Units.ext (splitPoint_val v c hc g)
+      (rationalUnitaryEquiv v c g).val := splitPoint_matrix v c hc g
   dsimp only
   rw [extended_mem v c (Dynamic.Affine.isRepresentedBy_parabolicHom χ),
     extended_mem v c (Dynamic.Affine.isRepresentedBy_centralizerHom χ),
