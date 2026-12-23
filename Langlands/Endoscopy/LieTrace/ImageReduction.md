@@ -1,0 +1,7 @@
+# The bounded orbital image from Fourier analysis and Howe finiteness
+
+`ImageReductionStatement` gives a sufficient set of analytic results for `BoundedImageStatement`. For an analytic Lie kernel and a set of Lie elements whose rational orbits all meet one compact set, the desired conclusion is equality of the simultaneous image of normalized orbital integrals on tests with the complex linear span of the kernel columns at regular semisimple frequencies. Singular elements in the family give zero rows. There is no finiteness condition on the number of rows.
+
+The four premises are the abstract column span theorem, Howe finiteness for the regular orbital integrals, `LieKernel.TestFourierStatement` on the Fourier transform of tests, and `LieKernel.RegularStatement` on the regular set and measure normalizations. The analytic kernel hypothesis in the conclusion includes absolute convergence and the ambient integral representation. The reduction uses no correspondence of orbits between different groups.
+
+This is a derived form of the image argument in Waldspurger (1995), VIII.7, remark (8), pp. 91–92. The use of IV.1 and IV.7, pp. 54 and 59, on families bounded up to conjugacy is motivated by the common periods of Fourier transforms of tests supported in a fixed compact set. In the density representation of the type used in V.10 and VI.4, the normalization converting the Fourier kernel to an ambient density depends only on the integration variable and is nonzero at regular frequencies. This allows the formulation with kernel columns themselves.

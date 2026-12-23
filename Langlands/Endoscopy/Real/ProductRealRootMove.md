@@ -1,0 +1,7 @@
+# Type D root reflections on signed placements
+
+For a signed placement $v$, `exchange i j b v` postcomposes its permutation with the transposition of $i,j$. If $b$ is true, it toggles the signs of the two source coordinates landing at those positions. `flips_exchange` follows by applying `flips_toggle` twice in that case. For $i\ne j$, `Chamber.exponent_exchange` computes the resulting exponent at the image of each coordinate under the transposition.
+
+The compact Cartan frame has a positive root list. Assume the coroot evaluations of `Frame.StandardCoroots`. This table is derived from independent forms in `ProductRealReflect`. For $i<j$ the reflection in $f_j-f_i$ exchanges the forms $f_i,f_j$. The reflection in $f_j+f_i$ takes each to the negative of the other. Both fix the remaining forms. `Frame.reflect_form` checks these three cases by evaluating the reflection formula on a single form. `Frame.reflect_weightForm` applies the result termwise and reindexes the sum by the transposition.
+
+In even dimension the long-root part of the list is empty. For a compact Cartan and a positive system, `Frame.exists_move_reflect` therefore realizes every root reflection on a chamber weight form by another move of the same parity. For a negative root, the proof reduces to the positive one by negating the coroot evaluation and root together. It requires no division by a weight and applies when a coordinate vanishes.
