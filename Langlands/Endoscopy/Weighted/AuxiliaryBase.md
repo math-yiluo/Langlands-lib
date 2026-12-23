@@ -1,0 +1,7 @@
+# Transport of base masses between induced rows
+
+For the trivial induction of a Levi, `InducedBlockFamily.baseValues` records the two ordinary integrals obtained by evaluating the retained and auxiliary blocks of the base row at its top. The following argument relates them to the full row used in the comparison of paired integrals.
+
+In an admitted induced root system, the bottom cut consists of the induced base roots. Pushing these roots back into the original system recovers precisely the original base by `InducedDatum.push_base`. The pushed node is admitted at the lifted cut. It is also the full node of the original base cut, so uniqueness of the admitting Levi identifies these cuts. Compatibility for the induced bottom cut now equates both ordinary values with the bottom evaluations in the given row. This proves `InducedBlockFamily.baseValues_eq`.
+
+At the ambient Levi the auxiliary part of the constructed family is the supplied block itself. Thus `StableLieFamily.AuxBlocks.base_auxiliary` applies to every row there, in particular to the full root system. `PairedCut.localBlocks_bottom` identifies the scalar used for division in peeling with this full row's auxiliary value at the bottom. By `LeviBlock.value_bot_ne_zero`, positive mass support suffices for the required nonvanishing. `PairedCut.peels_positive_of_support` combines this with the hypotheses of compatibility and stable comparison for the whole and auxiliary sets of places.

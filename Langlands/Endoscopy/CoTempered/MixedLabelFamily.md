@@ -1,0 +1,11 @@
+# Identifying the tempered labels of the marked quotients in a fixed family
+
+`MixedLabelFamilyStatement` connects the Jacquet calculation of AGIKMS §7.6 (pp. 132–136, especially Lemmas 7.6.1 and 7.6.2) with the character comparison `MixedShift`. Here $d=2x+1$, $t=2y+1$ and $n=2\alpha+1$. The original inducing member has tempered dual $\sigma$. The mark selects the original highly non-tempered summand and supplies the neighbor tests of Lemma 7.1.3. Write $\xi$ for its tempered dual.
+
+The two marked non-tempered quotients $T,\eta$ have tempered labels $\sigma',\tau$ for the standard modules induced by the same positive segment $\Delta([-(x-1),x]_\rho)$. The hypotheses include uniqueness of the tempered label of such a quotient and temperance of the other constituents on the two specified packets. They also include the parameter extension by two GL blocks and the character restriction from $\tau$ to $\sigma'$.
+
+The positive word on $\sigma$ contains $T$. If the GL class differs from $\rho$ or $n<d$, the same word on $\xi$ contains $\eta$. `MixedTail.FamilyData` supplies the predecessor and standard module calculations for each word where required. On the line of $\rho$ with $n\ge t$, `AtTop` supplies the negative GL data related by the doubled string, Aubert exchange and the positive induction and Jacquet hypotheses of `MixedDescent`, including the standard module row for $t=d$.
+
+With these inputs, case (4c), the tempered derivative criterion and the stated intermediate results, the conclusion constructs `MixedShift.Data` for the given duality and derivative system. The three labels agree with $\sigma,\sigma',\tau$ across the equality of systems. In particular the parameter and shifted character of $\sigma'$, the neighbor tests and choice for $\tau$, and the full derivative vanishing at coincident endpoints are conclusions. The statement is conditional on the indicated realizations and makes no assertion that every packet supplies them.
+
+The predecessor at each parameter is indexed by its family of possible tempered tails. The hypotheses on other constituents apply when the relevant induction coefficient is nonzero, so they still allow zero action on labels outside that family.

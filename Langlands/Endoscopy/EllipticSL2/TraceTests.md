@@ -1,0 +1,7 @@
+# Inversion invariance and trace tests on the norm-one torus
+
+The trace coordinate `torusTrace` is the trace of the two-dimensional matrix used for elliptic matching in Kaletha, *Lectures on the Stable Trace Formula with Emphasis on SL₂*, (2.2.1). The following consequences are derived from the norm equation and the topology of the trace image.
+
+For a nonsquare $d$ in a characteristic-zero field, `torusTrace_eq_iff` identifies the fibres on the entire norm-one torus with inversion orbits. Indeed, equal trace gives equal real coordinate, and the two imaginary coordinates have the same square by the norm equation. They agree or are negatives, which gives equality or inversion. This includes the singleton fibres at the two central elements.
+
+For a proper, nontrivially normed, totally disconnected field of characteristic zero, `traceTest` pulls Schwartz–Bruhat tests on the field back to the compact torus. Its range is `evenTests`, the subspace fixed by inversion. To see the reverse inclusion, the continuous trace map onto its image is a closed surjection from a compact space to a Hausdorff space. It is a quotient map, so a locally constant function constant on its fibres descends to a locally constant function on that compact image. The theorem `SchwartzBruhat.closedRestrictionSurjective` extends this descended test to the field. Thus `exists_trace_test` provides a compactly supported locally constant extension for every inversion-invariant locally constant function on the torus.
