@@ -14,6 +14,23 @@ $K_J=$ `kernel i ν hG (roots σ J) θ ω f s x x`. By definition `relativeKerne
 $L=\sum_J(-1)^{e(J)}a_JK_J$, where $e(J)$ (`exponent σ J`) is the number of
 orbits outside $J$.
 
+## Signed coefficients
+
+`pairedDecay` proves the analytic estimate for complex coefficients $c_J$
+of norm at most one. They may depend on $Q$, an additional upper index $U$,
+and $H-p$. A predicate on $U$ and $H-p$ specifies the region of the estimate.
+On that region the hypotheses supply a lower root bound for every active
+Levi and the bounded-height or large-orbit dichotomy below, with
+$c_J=-c_{J\cup\{o\}}$ when $o\notin J$. The constants in these hypotheses
+are uniform in $U$, as is the resulting estimate. In the large-orbit case
+the sum of the two terms is $c_J(K_J-K_{J\cup\{o\}})$.
+
+`relativeDecay` takes $c_J=(-1)^{e(J)}a_J$, independent of $U$, and allows
+every height. The coefficient bound follows from `norm_relativeCoefficient_le`.
+The two hypotheses come from `OrbitPairingStatement`, with the change of sign
+given by `exponent_insert_add_one`. The rest of the proof below describes
+`pairedDecay` in this specialization.
+
 ## Auxiliary lemmas
 
 *Combinatorics.* `exponent_insert_add_one`: for an orbit $o\notin J$,

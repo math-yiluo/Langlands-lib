@@ -332,16 +332,48 @@ theorem norm_relativeCoefficient_le (hG : IsConnectedReductive G) (hi : IsMaxima
   unfold relativeCoefficient ArthurRelative.tau ArthurCombinatorics.tau tauHat strict
   split_ifs <;> simp
 
-/-- **Rapid decay of the signed relative kernel** on truncated Siegel sets, from
-the orbit pairing, the Siegel support, the kernel growth and the radical decay. -/
-theorem relativeDecay : RelativeDecayStatement := by
-  intro hOP hSS hKG hRD F _ _ G _ _ _ hG T i _ hi ν hν D θ hθ b hb K hK hρ C hC N ρ hN hρcl
-    A f hf T₁ p m
+local notation "A₀" => AdelicGroupPoints F G
+
+/-- Decay for signed complex coefficients that pair along large orbits on a prescribed set
+of heights. The bound is uniform in the upper index `U`. -/
+theorem pairedDecay [IsAffine G.X.left]
+    (hSS : SiegelSupportStatement) (hKG : KernelGrowthStatement) (hRD : RadicalDecayStatement)
+    (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i) (hν : IsGenericCocharacter i ν)
+    (D : RelativeRootReflectionData i) (θ : G ≅ G) (hθ : FixesPair i ν θ)
+    (b : BasedAction i ν θ) (hb : b.Transports) (K : Subgroup A₀)
+    (hK : IsIwasawaCompact (Standard.parabolicHom i ν ∅) K)
+    (hρ : Function.Bijective (restrictToTorus F i ν ∅))
+    (C : CompactFactors F G (Standard.unipotentScheme i ν ∅) (Standard.leviScheme i ν ∅))
+    (hC : C.compactSubgroup = K) (N : ℕ) (ρ : MatrixRepresentation G (Fin N))
+    (hN : 0 < N) (hρcl : IsClosedSubgroup ρ) (f : A₀ → ℂ) (hf : IsAdelicTestFunction F G f)
+    (T₁ p : V T) (m : ℕ)
+    (a : Finset (characterLattice T) → Index b.perm → Index b.perm → V T → ℂ)
+    (P : Index b.perm → V T → Prop) (ha : ∀ Q I U v, ‖a Q I U v‖ ≤ 1)
+    (hOP : ∃ r : ℝ, 0 < r ∧ ∀ d t₀ : ℝ, ∃ B : ℝ, 0 < B ∧
+      ∀ Q : Finset (characterLattice T), (Q : Set (characterLattice T)) ⊆ simpleRelativeRoots i ν →
+      ∀ (U : Index b.perm) (H : V T), (∀ α ∈ Q, 0 < eval T α (H - T₁)) →
+      (∀ α ∈ Q, ArthurRelative.weight hG hi ν D Q α (H - p) ≤ 0) → P U (H - p) →
+      let c := fun I => a Q I U (H - p)
+      (∀ I, c I ≠ 0 → ∀ α ∈ roots b.perm I, -r ≤ eval T α H) ∧
+      ((∀ α : simpleRelativeRoots i ν, |eval T α.val H - eval T (b.perm α).val H| ≤ d) →
+        (∃ I, c I ≠ 0) →
+        (∀ α ∈ simpleRelativeRoots i ν, |eval T α H| ≤ B) ∨
+        ∃ (o : Orbit b.perm) (t : ℝ), max 1 t₀ ≤ t ∧
+          (∀ α ∈ roots b.perm {o}, t ≤ eval T α H) ∧
+          (∀ α ∈ simpleRelativeRoots i ν, |eval T α H| ≤ B * t) ∧
+          ∀ I : Index b.perm, o ∉ I → c I = -c (insert o I))) :
+    let := indices hG hi b.perm
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ (ω : A₀ →* Circle) (s : Set A₀),
+    (∀ I : Index b.perm, let J := roots b.perm I
+      ∀ d ∈ parabolic i ν J, ∀ u : lattice i ν J,
+        d * adelicPointsIso F θ u.val.val ∈ s ↔ d ∈ s) →
+    ∀ Q : Finset (characterLattice T), (Q : Set (characterLattice T)) ⊆ simpleRelativeRoots i ν →
+    ∀ U : Index b.perm, ∀ x ∈ truncatedSiegelSet hG hi D hK hρ C Q T₁ p,
+    x ∈ normOneSubgroup F G → P U (height hi hK hρ x - p) →
+    ‖∑ I, a Q I U (height hi hK hρ x - p) * kernel i ν hG (roots b.perm I) θ ω f s x x‖ *
+      RepresentationGrowth.adelicHeight F G ρ x ^ m ≤ B := by
   let := indices hG hi b.perm
-  have : Finite (Orbit b.perm) :=
-    Finite.of_injective (fun o : Orbit b.perm => ({o} : Set (Orbit b.perm)))
-      Set.singleton_injective
-  obtain ⟨r, hr, hOP'⟩ := hOP F G hG T i hi ν hν D θ hθ b hb T₁ p
+  obtain ⟨r, hr, hOP'⟩ := hOP
   obtain ⟨c, hc, hsupp⟩ := hSS F G hG T i hi ν hν θ hθ b hb K hK hρ C hC (tsupport f) hf.2.1 r
   obtain ⟨c₀, e, hc₀, hrad⟩ :=
     hRD hSS hKG F G hG T i hi ν hν θ hθ b hb K hK hρ C hC N ρ hN hρcl f hf r
@@ -359,7 +391,7 @@ theorem relativeDecay : RelativeDecayStatement := by
   have hlg0 : 0 ≤ Br * Ah ^ (e + m) := mul_nonneg hBr (pow_nonneg hAh0 _)
   refine ⟨card * (BK * Hb ^ (eK + m) + Br * Ah ^ (e + m)),
     mul_nonneg hcard0 (add_nonneg hbd0 hlg0), ?_⟩
-  intro ω s hs Q hQ x hx hxn
+  intro ω s hs Q hQ U x hx hxn hP
   have h0 : ∀ g, 0 ≤ RepresentationGrowth.adelicHeight F G ρ g := fun g =>
     zero_le_one.trans (RepresentationGrowth.one_le_adelicHeight F G ρ hN g)
   set hx' := RepresentationGrowth.adelicHeight F G ρ x with hhx'
@@ -371,19 +403,18 @@ theorem relativeDecay : RelativeDecayStatement := by
   have hpos : ∀ α ∈ Q, 0 < eval T α (H - T₁) := fun α hα => by
     rw [hH, hheq]
     exact ha₀ α hα
-  obtain ⟨hlow, hcase⟩ := hpair Q hQ H hpos hx.2
-  let g : Index b.perm → ℂ := fun J => (-1 : ℂ) ^ exponent b.perm J *
-    (relativeCoefficient hG hi D b Q J (H - p) : ℂ) * kernel i ν hG (roots b.perm J) θ ω f s x x
-  have hLdef : relativeKernel hG hi D b hK hρ Q p ω f s x = ∑ J, g J := rfl
-  by_cases hL : relativeKernel hG hi D b hK hρ Q p ω f s x = 0
+  obtain ⟨hlow, hcase⟩ := hpair Q hQ U H hpos hx.2 hP
+  let g : Index b.perm → ℂ := fun J =>
+    a Q J U (H - p) * kernel i ν hG (roots b.perm J) θ ω f s x x
+  change ‖∑ J, g J‖ * hx' ^ m ≤ _
+  by_cases hL : ∑ J, g J = 0
   · rw [hL, norm_zero, zero_mul]
     exact mul_nonneg hcard0 (add_nonneg hbd0 hlg0)
-  rw [hLdef] at hL
   obtain ⟨I, -, hI⟩ := Finset.exists_ne_zero_of_sum_ne_zero hL
-  have haI : relativeCoefficient hG hi D b Q I (H - p) ≠ 0 := by
+  have haI : a Q I U (H - p) ≠ 0 := by
     intro h0
     apply hI
-    simp only [g, h0, Int.cast_zero, mul_zero, zero_mul]
+    simp only [g, h0, zero_mul]
   have hKI : kernel i ν hG (roots b.perm I) θ ω f s x x ≠ 0 := by
     intro h0
     apply hI
@@ -394,11 +425,10 @@ theorem relativeDecay : RelativeDecayStatement := by
   have hterm : ∀ J, ‖g J‖ ≤ BK * hx' ^ eK := by
     intro J
     simp only [g]
-    rw [norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_relativeCoefficient_le hG hi D b Q J _)).trans
+    rw [norm_mul]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (ha Q J U _)).trans
       (hgrowth _ ω s x)
-  rw [hLdef]
-  rcases hcase hdiff ⟨I, haI⟩ with hbd | ⟨o, t, ht, -, hto, htB, hinv⟩
+  rcases hcase hdiff ⟨I, haI⟩ with hbd | ⟨o, t, ht, hto, htB, hinv⟩
   · -- every simple root coordinate is bounded
     have hxh : hx' ≤ Hb := by
       have := hheight x hx0 hxn B₀ hB₀.le hbd
@@ -432,31 +462,24 @@ theorem relativeDecay : RelativeDecayStatement := by
     have hpairterm : ∀ J : Index b.perm, o ∉ J →
         ‖g J + g (insert o J)‖ * hx' ^ m ≤ Br * Ah ^ (e + m) := by
       intro J hoJ
-      have hJ' := hinv J hoJ
-      simp only at hJ'
-      have hsign : (-1 : ℂ) ^ exponent b.perm (insert o J) = -(-1 : ℂ) ^ exponent b.perm J := by
-        rw [← exponent_insert_add_one b.perm hoJ, pow_succ]
-        ring
-      have hgJ : g J + g (insert o J) = (-1 : ℂ) ^ exponent b.perm J *
-          (relativeCoefficient hG hi D b Q J (H - p) : ℂ) *
+      have hJ' : a Q J U (H - p) = -a Q (insert o J) U (H - p) := hinv J hoJ
+      have hgJ : g J + g (insert o J) = a Q J U (H - p) *
             (kernel i ν hG (roots b.perm J) θ ω f s x x -
               kernel i ν hG (roots b.perm (insert o J)) θ ω f s x x) := by
-        simp only [g]
-        rw [hsign, ← hJ']
+        simp only [g, hJ']
         ring
-      by_cases haJ : relativeCoefficient hG hi D b Q J (H - p) = 0
-      · rw [hgJ, haJ]
-        simp only [Int.cast_zero, mul_zero, zero_mul, norm_zero]
+      by_cases haJ : a Q J U (H - p) = 0
+      · rw [hgJ, haJ, zero_mul, norm_zero, zero_mul]
         exact hlg0
-      have haJ' : relativeCoefficient hG hi D b Q (insert o J) (H - p) ≠ 0 := hJ' ▸ haJ
+      have haJ' : a Q (insert o J) U (H - p) ≠ 0 := fun h => haJ (hJ'.trans (by rw [h, neg_zero]))
       have hdecay := hrad' J (insert o J) (Set.subset_insert o J) ω s (hs J) x hx0 hxn
         (hlow (insert o J) haJ') t htc
         (fun α hα => hto α (roots_insert_diff_subset b.perm o J hα))
       have hnorm : ‖g J + g (insert o J)‖ ≤
           ‖kernel i ν hG (roots b.perm (insert o J)) θ ω f s x x -
             kernel i ν hG (roots b.perm J) θ ω f s x x‖ := by
-        rw [hgJ, norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, norm_sub_rev]
-        exact mul_le_of_le_one_left (norm_nonneg _) (norm_relativeCoefficient_le hG hi D b Q J _)
+        rw [hgJ, norm_mul, norm_sub_rev]
+        exact mul_le_of_le_one_left (norm_nonneg _) (ha Q J U _)
       have hxe : hx' ^ (e + m) ≤ (Ah * Real.exp (κ * (B₀ * t))) ^ (e + m) :=
         pow_le_pow_left₀ hx'0 hxt _
       calc ‖g J + g (insert o J)‖ * hx' ^ m
@@ -488,5 +511,41 @@ theorem relativeDecay : RelativeDecayStatement := by
       _ ≤ card * (BK * Hb ^ (eK + m) + Br * Ah ^ (e + m)) := by
           gcongr
           exact le_add_of_nonneg_left hbd0
+
+/-- **Rapid decay of the signed relative kernel** on truncated Siegel sets, from
+the orbit pairing, the Siegel support, the kernel growth and the radical decay. -/
+theorem relativeDecay : RelativeDecayStatement := by
+  intro hOP hSS hKG hRD F _ _ G _ _ _ hG T i _ hi ν hν D θ hθ b hb K hK hρ C hC N ρ hN hρcl
+    A f hf T₁ p m
+  let := indices hG hi b.perm
+  have : Finite (Orbit b.perm) :=
+    Finite.of_injective (fun o : Orbit b.perm => ({o} : Set (Orbit b.perm)))
+      Set.singleton_injective
+  let a := fun Q I (_ : Index b.perm) v =>
+    (-1 : ℂ) ^ exponent b.perm I * (relativeCoefficient hG hi D b Q I v : ℂ)
+  have ha : ∀ Q I U v, ‖a Q I U v‖ ≤ 1 := by
+    intro Q I U v
+    simp only [a, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
+    exact norm_relativeCoefficient_le hG hi D b Q I v
+  obtain ⟨B,hB,hdec⟩ := pairedDecay hSS hKG hRD hG hi hν D θ hθ b hb K hK hρ C hC N ρ hN hρcl
+    f hf T₁ p m a (fun _ _ => True) ha (by
+      obtain ⟨r, hr, hOP'⟩ := hOP F G hG T i hi ν hν D θ hθ b hb T₁ p
+      refine ⟨r,hr,fun d t₀ => ?_⟩
+      obtain ⟨B,hB,hpair⟩ := hOP' d t₀
+      refine ⟨B,hB,fun Q hQ U H hT hw _ => ?_⟩
+      obtain ⟨hlow,hcase⟩ := hpair Q hQ H hT hw
+      have hact : ∀ I, a Q I U (H - p) ≠ 0 → relativeCoefficient hG hi D b Q I (H - p) ≠ 0 :=
+        fun I h he => h (by simp [a, he])
+      refine ⟨fun I h => hlow I (hact I h), ?_⟩
+      rintro hd ⟨I,hI⟩
+      rcases hcase hd ⟨I,hact I hI⟩ with h | ⟨o,t,ht,-,hto,htB,hinv⟩
+      · exact Or.inl h
+      refine Or.inr ⟨o,t,ht,hto,htB,fun J hoJ => ?_⟩
+      have hJ : relativeCoefficient hG hi D b Q J (H - p) =
+          relativeCoefficient hG hi D b Q (insert o J) (H - p) := hinv J hoJ
+      dsimp only [a]
+      rw [← exponent_insert_add_one b.perm hoJ, pow_succ, hJ]
+      ring)
+  exact ⟨B,hB,fun ω s hs Q hQ x hx hxn => hdec ω s hs Q hQ Set.univ x hx hxn trivial⟩
 
 end Langlands.TraceFormula.GeometricKernel.Adelic

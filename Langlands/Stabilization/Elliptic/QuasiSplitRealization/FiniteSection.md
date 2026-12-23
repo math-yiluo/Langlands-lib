@@ -1,0 +1,7 @@
+# The finite Galois quotient of a matrix section
+
+`QuasiSplitRealization.mem_normalizer_dual` says that the matrix coordinate of each lift in a matrix L-group normalizes its dual subgroup. Conjugate an element of the kernel by the lift in the product, then use the inverse lift for the converse inclusion.
+
+For a field $F$ of characteristic zero, `exists_finiteStage` factors a homomorphism out of $\operatorname{Gal}(\overline F/F)$ whose kernel contains a neighborhood of the identity. The Krull topology gives a finite Galois intermediate field whose fixing subgroup lies in this kernel. Restriction is surjective with precisely that fixing subgroup as kernel, so `MonoidHom.liftOfSurjective` gives a homomorphism on the finite group recovering the original action by restriction.
+
+`exists_finiteSection` applies this to the matrix coordinate of a continuous homomorphic section, with codomain restricted to the normalizer of the dual subgroup by `normalizingSection`. The argument uses the operator norm as in `Langlands.Endoscopy.Global.Setting.isLocallyConstant_matrix`. By continuity the preimage of the open ball of radius $1/2$ around the identity contains a fixing subgroup. Its image under the matrix homomorphism is a submonoid entirely in the ball. `Langlands.Weil.eq_one_of_small_submonoid` shows that every matrix in the image is the identity. This proves the neighborhood condition needed for the factorization.

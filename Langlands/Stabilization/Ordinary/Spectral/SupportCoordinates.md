@@ -1,0 +1,11 @@
+# Isolating ordinary characters on the central projection
+
+Arthur, *A stable trace formula I*, §3, p. 40, (3.6), fixes the central character in the discrete trace. The comparison in *A stable trace formula III*, §9, pp. 131–132, uses character independence as the set of places varies. This module constructs coordinates for the ordinary part of that comparison on the actual support of `aDisc`.
+
+For a site `X` and radius `t`, `onFibre` embeds `X.data.Support t` in the full unitary fibre by forgetting the nonvanishing condition. The component, central character and radius are unchanged. `supportForm` evaluates the irreducible trace with the component measure and the same section of the central projection as `AdelicDiscrete.character`. To prove linearity, lift the two arguments to a common refinement and use `value_add` and `value_smul` there. The estimates in the site give trace class on this support.
+
+`Site.independent` applies to **every** subfamily indexed by an embedding into the support. It assumes `NormOneDetectionStatement` and `NormOneSquareStatement`. Extend coefficients by zero to the full fibre. On the nonzero terms, the component estimates give `TraceableOn`. Restricting a pointwise summable vanishing expansion to the outside-unit extension of a level test and reindexing gives the hypothesis of `DiscreteCoverage.eq_zero_of_hasSum`. Hence the extended coefficients vanish and so do the original ones.
+
+`Site.coordinates` uses the additional condition `LocallyFinite` that each test has only finitely many nonzero character values in the selected subfamily. This is automatic for a finite selection. In that case `eventually_isolate` realizes the Kronecker delta on the selection at every sufficiently large finite set of places. It does not prescribe values on the remaining characters. The test is obtained first on the adelic projection by `CharacterCoordinates.test`, then at finite levels by `AdelicDiscrete.eventually_range`.
+
+`Diagram.Parameters.ordinaryCoordinates` applies this construction to the ordinary support at one label under `LocallyFinite`. This gives the minimal instance of `Extension`. The enlarged set of *A stable trace formula I*, §7, pp. 97–101, can involve further characters. Neither their unitarity nor exhaustion of the enlarged set by ordinary support is asserted here.

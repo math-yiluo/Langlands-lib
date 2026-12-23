@@ -1,0 +1,11 @@
+# Separation by bounded discrete eigenrows
+
+`boundedRows` is the algebraic sum of the discrete eigenblocks for a specified list of directions and compact open level, over eigenvalues $s$ with $|s|\le L$. The sum uses `discreteEigenblock` from `DiscreteEigenrows`. No discreteness of the eigenvalue set is assumed.
+
+For an adelic representation equal to the inflation of a norm-one trace term, `TraceTerm.profileSpace_separated` fixes a radius, an adapted frame compatible with that radius by `HasRadiusCasimir`, and a test bound. It obtains $L\ge1$ such that every nonzero vector $x$ in the selected profile space pairs nontrivially with some vector of `boundedRows` for the norm-one projected frame and the given finite level. The bound is independent of $x$.
+
+The proof strengthens the detection argument of `ProfileDetection`. If $x$ were orthogonal to every irreducible copy at this radius, `TraceTerm.infinitesimal_le` and `selectedSubspace_eq` would make it orthogonal to the selected span containing it. Thus some copy $V$ has a nonzero projection $w$ of $x$. The projection preserves both level and compact profile by `starProjection_mem_profileAtLevel`.
+
+On the closed subspace in $V$ fixed by the finite level, the signed sum acts on smooth vectors by the given infinitesimal character. `AdaptedFrame.exists_detectingEigenvector` gives a smooth unit eigenvector $y$ there pairing nontrivially with $w$. The projected elliptic operator has the same action by `ellipticVector_normOne`, and `ellipticValue_row` gives a smooth eigenrow. The identity $\langle\pi(k^{-1})y,w\rangle=\langle y,\pi(k)w\rangle$ supplies the coefficient bound. `HasRadiusCasimir.lower_bound` and `AdaptedFrame.exists_ellipticBound` give the common $L$. Since $y\in V$, its pairing with $x$ equals its pairing with $w$.
+
+`TraceTerm.finiteProfiles_of_boundedRows` assumes finite dimension of `boundedRows` at each compact open level and each $L\ge1$. Orthogonal projection onto this finite-dimensional space is injective on the corresponding profile by separation, proving profile finiteness. This argument requires neither a polynomial growth estimate nor a separate finiteness theorem for individual characters. It does not claim that the projection fixes profiled vectors.
