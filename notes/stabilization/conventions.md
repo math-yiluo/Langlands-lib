@@ -70,6 +70,97 @@ the twisted space. Arthur writes `G⁰` for the connected group and `G` for the 
 | Automorphism groups | `Out_G(G′) = Aut_G(G′)/Int_G(G′)`, p. 131 | `A = Aut(G′)`, `Out(G′)`, I.1.5, p. 9. Component and barred orders in VI.5.1, p. 693 and VI.6.2, pp. 706–707. | `Langlands.Stabilization.Coefficient.AutomorphismIndicesStatement` and `OuterFiniteStatement` in the global elliptic matrix model with reductive ambient group and diagonal Cartan for `Ĝ′`. Put `U = Z(Ĝ)^Γ`, `B = Ĝ′ U`, `R = Ĝ′ U⁰`, `A₀ = ker(A → Out(G′))`. The component order of `A/Ĝ′` is `[B : R] [A : B]`. The barred order `[A : B]` is `[A₀ : B] ∣Out(G′)∣`, with `centralDefect = [A₀ : B]`. |
 | Global coefficient | `ι(G, G′)`, (3.2.4), pp. 135–136 | `i(G̃, G′)`, VI.5.1, p. 693, and VI.6.2, p. 706 | In the reductive matrix model with a diagonal Cartan for the endoscopic dual, `Langlands.Stabilization.Coefficient.MWArthurCoefficientStatement` gives `ι = [target : im r] · centralDefect · i`, where `r = kappaRestriction A.θ`. Equality holds exactly when `r` is surjective and the defect is one. |
 
+### Labesse's elliptic coefficient and the moving determinant
+
+For corresponding elliptic data the comparison to establish is
+\[
+ J(L)=j(\widetilde G)>0,\qquad
+ a(E)=\iota_{\rm KS}=j(\widetilde G)i_{\rm MW},\qquad
+ a(E)/J(L)=i_{\rm MW}.
+\]
+Here \(i_{\rm MW}=i(\widetilde G,G')\). The subscript on \(\iota_{\rm KS}\)
+distinguishes it from Arthur's coefficient in the table. In the matrix
+model of that row, `Coefficient.mwArthurCoefficient` proves the middle
+equality between KS and MW. The passage from Labesse's data requires
+additional comparisons, detailed below. Lean names in this subsection
+are relative to `Langlands.Stabilization`.
+
+Labesse, *Stable twisted trace formula: elliptic terms* (2004), V.2,
+p. 524 and V.4, pp. 528–529, uses
+\[
+ T_e(f,\omega)=\sum_E a(E)ST_e^E(f^E),\qquad
+ a(E)=\frac{J(L)\tau(G)}{\lambda(E)c(L,H)d(L)\tau(H)}.
+\]
+In `TwistedElliptic.EllipticEndoscopy.Measures`, `coefficient` uses
+`EllipticMeasures.twistedTau` and `ratio_spec` fixes the direction of the
+Haar comparison \(d\zeta=c(L,H)(n_\theta)_*dz\) from \(A_L\) to \(A_H\).
+The factor \(c(L,H)\) therefore multiplies the orbital integral after
+central averaging. The proof of the averaged identity needs matching on
+all corresponding translates. This change of variables already occurs
+inside V.4.2 and is distinct from dividing the entire expansion by
+\(J(L)\). With the same stable distributions, each term of the divided
+expansion is \(i_{\rm MW}ST_e^E(f^E)\) once the comparison holds.
+
+To compare the determinants, identify the real dual of the rational
+characters of \(G\) with the real scalar extension of the split lattice
+in `Coefficient.GlobalData`, intertwining the two differences up to
+sign. This identifies their kernels and conjugates the induced maps
+on the quotients up to sign. Taking absolute determinants and using
+`Coefficient.quotientDeterminant` for change of scalars gives \(J=j\).
+`TwistedElliptic.jacobian_pos` uses invertibility on this quotient.
+
+For the remaining factors put \(Z=Z(\widehat G)\),
+\(Z_1=Z\cap\widehat H\), \(U=Z^\Gamma\),
+\(C=|\pi_0((Z/Z_1)^\Gamma)|\) and \(P=|\pi_0(U^0\cap Z_1)|\).
+These last orders correspond to `centralQuotient` and `overlap` in
+`Coefficient`. Kottwitz–Shelstad, *Foundations of twisted endoscopy*
+(1999), Lemma 6.4.B and §7.4, p. 115, give the expression
+\[
+ \iota_{\rm KS}=\frac{\tau_1(G)P}{C\,|\mathrm{Out}_G(H)|\,\tau_1(H)}.
+\]
+One must identify the induced outer group with Labesse's outer
+automorphisms and compare the two connected covolumes with
+\(\tau_1(G),\tau_1(H)\). In `TwistedElliptic.HasConnectedOrder` this
+involves both the degree-one adelic-class group and the kernel of
+localization. The remaining identity is \(J C=d(L)c(L,H)P\).
+
+Here is a finite-index reduction, following KS (6.4.13)–(6.4.14),
+pp. 99–101. Take \(X=X_F^*(G)\), \(Y=X_F^*(I)\) for an adapted elliptic
+centralizer, including torsion in \(Y\), and write
+\(X^\theta\xrightarrow{b}X_\theta\xrightarrow{r}Y\) for projection
+and restriction. The comparisons needed for this reduction are as follows.
+
+* The map \(rb\) is injective, the cokernels are finite and
+  \(|\mathrm{coker}\,b|=J\). The last index is the index of the image
+  of \(1-\theta\) on \(X/X^\theta\).
+* Identify the endoscopic character coordinates on \(A_L\) via the
+  conorm with those given by \(rb\). Then the unit boxes in
+  `TwistedElliptic.IsSplitHaar` give \(c(L,H)=|\mathrm{coker}(rb)|\).
+  The index on the free part counts the change of volume, and the
+  centralizer box has mass \(1/|Y_{\rm tors}|\).
+* Identify \(|\ker r|=P\) by the dual torus component calculation.
+  For \(d(L)\), identify the dual of the degree-one cokernel of
+  `TwistedElliptic.TorusResolution` with the quotient of the component
+  group of order \(C\) by the image of an injection of
+  \(\mathrm{coker}\,r\), as in the exact sequence from (6.4.13).
+  This gives \(d(L)|\mathrm{coker}\,r|=C\).
+
+Indeed, injectivity of \(rb\) gives the exact sequence
+\[
+ 0\longrightarrow\ker r\longrightarrow\mathrm{coker}\,b
+ \longrightarrow\mathrm{coker}(rb)\longrightarrow
+ \mathrm{coker}\,r\longrightarrow 0 .
+\]
+Taking orders gives \(J|\mathrm{coker}\,r|=P c(L,H)\). Multiplying
+by \(d(L)\) yields the claimed identity. This argument is conditional
+on the geometric, measure and cohomological identifications above.
+
+For the pinned principal \(GL_2\) datum over \(\mathbb Q\) with trivial
+character, `Coefficient.evenGLCoefficient` specializes to \(j=2\),
+\(\iota_{\rm KS}=1\) and \(i_{\rm MW}=1/2\). Thus the matching Labesse
+values under the comparison are \(a(E)=1\) and \(a(E)/J(L)=1/2\).
+For the identity twist `TwistedElliptic.jacobian_refl` gives \(J=1\).
+
 ## Exceptional places
 
 The two sources choose different sets of exceptional places, so no row in this section is an
