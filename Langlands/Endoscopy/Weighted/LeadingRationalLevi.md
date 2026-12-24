@@ -1,0 +1,7 @@
+# Rational Levi structure in the leading centralizer
+
+In the centralizer step of Waldspurger, *Changement de caractéristique et intégrales orbitales pondérées*, §6.9, pp. 1805–1807, the new weight uses the intersection of the old Levi with the leading centralizer. For `Inherited.OrbitCharts`, `intersection` verifies this intersection as an equality of subgroup functors. One inclusion follows from the commuting square. For the reverse inclusion, the old Levi embedding reflects centralization of a Lie element because it is monic. The represented Levi centralizer then supplies the lift, and cancellation of the ambient centralizer embedding identifies its image.
+
+`exists_direction` takes one parabolic in the original list and chooses a rational cocharacter with the prescribed Levi as centralizer. Its factor through the Levi is central, so on every affine refinement its constant lift commutes with the extended leading tangent vector. This factors the cocharacter through the Levi centralizer. Composing with the new Levi inclusion produces a cocharacter of the ambient centralizer. Its centralizer is the inverse image of the original Levi, by functoriality along a closed immersion. The intersection equality identifies that inverse image with the specified subgroup.
+
+`parabolicModel` applies `fixedLeviParabolicModel` to this direction, keeping the given Levi source and inclusion. `rationalLevi` extracts the rational parabolic and Levi morphisms with that composite.
