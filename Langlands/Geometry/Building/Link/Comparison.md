@@ -1,0 +1,15 @@
+# Short geodesics and spherical comparison
+
+`Langlands.Geometry.Building.Link.CATOne` expresses the CAT(1) conditions of Kleiner–Leeb §2.1.1, pp. 121–122, for a space of diameter at most $\pi$ (`kleiner-leeb-1997-rigidity`, SHA-256 `3ed86c08a22c019adea4fe51df494d6e3c99406a9cd6522063b8468c2c2e1a64`). It requires completeness, the diameter bound, a distance-preserving parametrization on the closed interval for every side shorter than $\pi$, and distance comparison in cosines. For two sides of lengths $a,b$ from a vertex $p$ to vertices $q,z$, with third side $c$ and perimeter less than $2\pi$, it tests *all* points $m,n$ splitting those sides by exact distance addition. The distances along the sides from $p$ are $s,t$. Only two positive side lengths $a,b$ need testing. A zero side forces its test point to equal the shared endpoint, where comparison is equality. On a single parametrized side the comparison is also equality.
+
+The spherical model value `modelCos a b c s t` is explicit. At distance $s$ along a unit sphere arc of length $a\in(0,\pi)$, interpolate the endpoint vectors with coefficients $L(a,s)=\sin(a-s)/\sin a$ and $R(a,s)=\sin s/\sin a$. The cosine of the comparison distance is
+
+$$L(a,s)\cos t+R(a,s)(L(b,t)\cos a+R(b,t)\cos c).$$
+
+`modelCos_inner` verifies the inner product formula given unit comparison vectors. The inequality bounds this value above by the cosine of the actual distance. Cosine decreases on $[0,\pi]$, giving the usual direction of comparison. The definition uses the scalar formula directly and requires no choice of a comparison triangle.
+
+`Atlas.catOne` proves these conditions for `E.angularMetric x` in a complete ambient space and a finite-dimensional apartment model. Here is the proof.
+
+* `Based.arc` uses the two coefficients above inside an apartment. `weights_cos` gives the inner product identity, hence unit norm and the angle distance law. The endpoints reduce to the original vectors. `short_geodesic` also handles length zero.
+* For a unit combination $w=A u+B v$ with $A,B\ge0$, choose a small radius $r$ and set $k=r/(1+2A+2B)$. Then $kw$ is the midpoint of $2kAu$ and $2kBv$. The apartment midpoint agrees with the ambient NPC midpoint by testing its inequality against the apartment midpoint. Test that inequality against the point at radius $r$ in an arbitrary third direction. Use the small-radius cosine laws and the parallelogram identity to cancel the squared radial terms. `Based.cos_combination` gives the resulting lower bound on the cosine with $w$ by the same linear combination of the endpoint cosines.
+* For a point splitting a short side, apply this bound between the interpolated point and the given point. Their cosine is at least one, proving equality in `Based.arc_eq`. This proves `compare_side` for every splitting point. Two applications, with nonnegative weights, give `compare_triangle`. The perimeter bound and triangle inequalities ensure that both sides have length less than $\pi$. Completeness comes from `Atlas.complete` in `Link.Angle`.

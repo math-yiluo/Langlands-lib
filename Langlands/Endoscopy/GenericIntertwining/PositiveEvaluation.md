@@ -1,0 +1,9 @@
+# Whittaker specialization on the positive line
+
+This module combines the nonarchimedean maximal reduction of AGIKMS v3, §§2.1–2.3, with the line argument for the normalized equation of §1.8. `PositiveStep.Specialization` instantiates `NormalizingData` for the actual family of the last maximal step. The data include Jacquet continuation for both Whittaker functionals, an analytic correction scalar, scalar regularity of the same-Levi normalized maps on flat sections, and the scaling relation on regular points near zero with zero excluded.
+
+`unnormalized` takes the continued total operator on its regular region. For use as a function on the complex plane it takes zero elsewhere. No analytic value at a pole is asserted. `scaling_eventually` uses the regularity of the continued family throughout a punctured neighborhood to get the scaling relation for this extension. `evaluations` applies `ContinuedStep.normalizedEvaluations` using a regular point supplied by eventual convergence, the constant identification of inducing spaces, and agreement of the extension with the total operator on the regular locus.
+
+`Specialization.whittaker` takes the self-dual additive measure of the pair assembly and the reciprocal of the Arthur scalar. It assumes a chain as obtained by `PositiveStep.single` and `PositiveStep.snoc` with the Shahidi coefficients and the specified Jacquet functionals. `ChainAt.regularValues` then gives the regular values accumulating at the comparison point. The hypotheses on the ordered list of inversions, transport of the pair assembly, decomposition of the Arthur line and matching of grades allow `RegularValues.whittaker` to specialize the resulting coefficient equation at zero.
+
+The conclusion is the Whittaker equation for the normalized operator on the twist at zero. The maximal comparisons needed for the chain, the analytic and scaling hypotheses and the scalar comparison data remain hypotheses of this reduction.

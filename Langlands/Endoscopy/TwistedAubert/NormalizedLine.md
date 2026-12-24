@@ -1,0 +1,7 @@
+# Normalized comparison along a separating line
+
+This module derives a specialization criterion for comparing reordered inductions in the fixed-cell calculation of AGIKMS §4.3, pp. 84–86. Let $\sigma$ permute the inducing blocks. `Separates` requires $\operatorname{Re}(d_i-d_j)\geq 1$ for each inversion $i<j$ of $\sigma$. In particular coordinates can coincide if their order is preserved.
+
+For irreducible admissible blocks, `regular_some_multiple` chooses a normalized presentation by scaling an unnormalized one. Sufficiently large real multiples of $d$ lie in the convergence chamber. The constant coefficient of each pair L-polynomial is one, so its value in the normalizing numerator is nonzero there for all sufficiently large multiples. The denominator of this presentation therefore does not vanish identically on the complex line. The opposite permutation has separating direction $-\sigma d$, so the same reasoning works on the other ray for its return family.
+
+`regular_line` uses the identity theorem and isolated zeros for the entire denominator along the line. `inverse_line` then gives both inverse identities in a common punctured neighborhood of zero. `fixedMap` transports a map of varying induced models to their models at zero via compact restriction. `normalized_common` deduces common factors at zero when the two families of extra operators are analytic on each vector and every normalized value in that punctured neighborhood intertwines the extra operators after this transport. This last compatibility is a hypothesis of the criterion.

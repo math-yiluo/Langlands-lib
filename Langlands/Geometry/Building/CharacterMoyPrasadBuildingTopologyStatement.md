@@ -1,0 +1,9 @@
+# Topology of the classical filtration on the reduced building
+
+`Langlands.Geometry.Building.CharacterMoyPrasadBuildingTopologyStatement` specializes the topology and jump assertions of `CharacterMoyPrasadTopologyStatement` to `P.characterMoyPrasad hP y` and `P.characterMoyPrasadPlus hP y` of `KPCharacterMoyPrasad` at any point `y` of `P.ReducedBuilding`. Here `P` is parahoric building data for the connected reductive group over a nonarchimedean local field `F` and `hP` states its apartment axioms.
+
+With the valuation normalized on `F`, these are the rational-point groups of Moy and Prasad (1996), §3.2, pp. 102–103, as described in `CharacterMoyPrasadTopologyStatement`. The use of the two building families is motivated by their descent formulas in `CharacterMoyPrasadDescentStatement`. No ramification or residue characteristic condition is imposed.
+
+In the canonical rational point topology, `HasMoyPrasadTopology` asserts decreasing compact open neighborhood bases, strict membership by union, finitely many jumps in each bounded interval at the fixed point, right constancy at the strict term and left constancy at each positive weak term. Both families are normal in the depth-zero group. Strict groups and positive weak groups are pro-\(p\), with \(p\) the residue characteristic.
+
+The weak zero term is parahoric at `y`. There exists a relative component model with reductive quotient `Q` of the neutral special fibre such that the neutral integral points equal that parahoric, the radical preimage is the strict zero term and the reduction kernel is the latter subgroup inside the neutral integral points. This is an existence assertion at `y`. The more precise comparison for every model with specified unramified integral points is formulated in an apartment in `CharacterMoyPrasadTopologyStatement`.

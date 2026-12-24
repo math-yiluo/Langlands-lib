@@ -44,9 +44,12 @@ The pages [GradedNilpotentTransport.md](GradedNilpotentTransport.md) and
 
 The statement is the residue-field input of Waldspurger, *Endoscopie et changement de
 caractéristique* (source `waldspurger-endoscopie-changement-caracteristique-preprint`),
-Lemmes 2.9.1, 2.9.2 and 2.10.2, pp. 26–28. There the cocharacter comes from a graded
-`sl₂`-triple `(X, H, Y)` with `H` in the grade `0`, integrated to `SL₂ → G₀`, and the surjectivity
-of the bracket with `X` comes from the representation theory of `sl₂`. Here the cocharacter is
-the one supplied by `GradedAssociatedCocharacterStatement`; the page
-[GradedAssociatedCocharacterProof.md](GradedAssociatedCocharacterProof.md) explains how it is
-obtained.
+Lemmes 2.9.1, 2.9.2 and 2.10.2, pp. 26–28. On p. 28 Waldspurger integrates the graded
+`sl₂`-triple to a homomorphism from `SL₂` to the ambient group `G_d`. The image of the
+diagonal torus lies in the grade-zero group `G_{d,v}`. Restriction to this torus in `SL₂`
+gives the cocharacter. On p. 27 surjectivity of the bracket with `X` follows from the
+representation theory of `sl₂` and projection to the grade of `X`.
+
+The Lean proof obtains both the cocharacter and bracket surjectivity from
+`gradedAssociatedCocharacter`, as explained in
+[GradedAssociatedCocharacterProof.md](GradedAssociatedCocharacterProof.md).

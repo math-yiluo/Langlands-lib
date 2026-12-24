@@ -40,11 +40,12 @@ It contains two definitions and one proposition; it proves nothing.
 * `grade a r` — the grade `r` of the tame grading, as above.
 * `weightAtLeast ν n` — for a cocharacter `ν : 𝔾_m ⟶ G`, the subspace `𝔤(≥ n; ν)` spanned by
   the weight spaces `weightSpace ν (Gm.powerHom _ i)` with `i ≥ n`, i.e. the vectors on which
-  `Ad(ν(t))` acts through the characters `t ↦ t ^ i`, `i ≥ n`. In E 2.9 the grading
-  `𝔤_d(i)` is the eigenspace decomposition of `ad H` for the neutral element `H` of an
-  `sl₂`-triple; when `H = dν(1)` for a cocharacter `ν` and the weights of `ν` are smaller than `p`
-  in absolute value, `𝔤_d(≥ i)` is `weightAtLeast ν i`. The cocharacter weights are used here
-  because they make sense in every characteristic.
+  `Ad(ν(t))` acts through the characters `t ↦ t ^ i`, `i ≥ n`. E §2.9 describes the grading
+  using `ad H` for the neutral element `H` of an `sl₂`-triple. If `H = dν(1)`, differentiating
+  `t ↦ t ^ i` shows that `ad H` acts on the weight `i` space by the image of `i` in `k`.
+  Hence each eigenspace is the sum of the weight spaces with that residue modulo `p`.
+  Distinct weights can have the same residue even when each has absolute value less than `p`.
+  The filtration here uses the integer weights of the cocharacter directly.
 
 ## The statement
 
@@ -72,11 +73,11 @@ the trivial cocharacter of `S` with `g = h = 1` satisfies the conclusion, since 
 * E Lemme 2.9.1 completes a nilpotent `X ∈ 𝔤_{d,v,r}` to an `sl₂`-triple `(X, H, Y)` with
   `H ∈ 𝔤_{d,v,0}` and `Y ∈ 𝔤_{d,v,-r}`, by projecting an ungraded triple to the grades and the
   argument of Carter, *Finite groups of Lie type*, p. 141.
-* In the proof of E Lemme 2.10.2 this triple is integrated to a homomorphism `SL₂ → G_d`; the image
-  of the diagonal torus is a split torus of `G_{d,v}` with Lie algebra spanned by `H`, which is
-  conjugated by a rational point of `G_{d,v}` into the maximal split torus `T_{d,v}`; `H` then
-  becomes a cocharacter of `T_{d,v}`, for which `X` has weight `2`. This is conclusion 1, with
-  `μ` the cocharacter and `g` the conjugating element.
+* In the proof of E Lemme 2.10.2 the triple integrates to a homomorphism `SL₂ → G_d`.
+  Restriction to `t ↦ diag(t,t⁻¹)` gives a cocharacter with differential `H` at `1` for which
+  `X` has weight `2`. Its image is a split torus in `G_{d,v}`. A rational point `g` of
+  `G_{d,v}` conjugates this torus into the maximal split torus `T_{d,v}`. This gives the
+  cocharacter `μ` and the weight of the conjugated element in conclusion 1.
 * E Lemme 2.9.2 says that `Ad(x)(X) = X + Z` has a solution `x ∈ G_{d,v}` for every
   `Z ∈ 𝔤_{d,v,r}(≥ 3)`; its proof shows that `ad X` maps `𝔤_{d,v,0}(i)` onto `𝔤_{d,v,r}(i + 2)`
   for `i ≥ 1` and solves the equation by successive approximation with exponentials of nilpotent
