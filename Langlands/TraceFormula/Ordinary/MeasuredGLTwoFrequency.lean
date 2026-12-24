@@ -71,6 +71,18 @@ private theorem proper_frequency_aux
     (P.twistOp i).toContinuousLinearEquiv.toContinuousLinearMap (b.separates_extend D.hG e k) p
   exact smul_trace hh ht
 
+/-- The Fourier comparison needs trace class only for the chosen index and label. -/
+theorem heightProper_of_traceClass (i : I₀)
+    (ht : IsTraceClass ((R.properTerm i).compression S dn k)) (p : A) :
+    IsTraceClass ((piDisc s L V B₀ P₀ hi p).proper i) ∧
+      operatorTrace ((piDisc s L V B₀ P₀ hi p).proper i) =
+        𝓕 b.val p * (R.properTerm i).trace S dn k := by
+  have hk : ∀ᵐ n ∂dn, b.extend D.hG e k n.val = k n :=
+    Filter.Eventually.of_forall (b.extend_normOne D.hG e k)
+  exact proper_frequency_aux (C := C) L V s e b k P₀ (R.full_lift e) i _
+    ⟨(R.labelSlice_proper_traceClass_iff L V s e hi hr k hk i).mpr ht,
+      R.labelSlice_proper_trace L V s e hi hr k hk i⟩ p
+
 variable [Fintype κ] [∀ l, Fintype (RegularClass (levi l))]
 
 /-- The trace of each proper compression has exactly the Fourier factor of the
@@ -78,12 +90,8 @@ height profile. The norm-one trace uses the same spectral label. -/
 theorem heightProper_trace (he : (J).Estimated S dn k) (i : I₀) (p : A) :
     IsTraceClass ((piDisc s L V B₀ P₀ hi p).proper i) ∧
       operatorTrace ((piDisc s L V B₀ P₀ hi p).proper i) =
-        𝓕 b.val p * (R.properTerm i).trace S dn k := by
-  have hk : ∀ᵐ n ∂dn, b.extend D.hG e k n.val = k n :=
-    Filter.Eventually.of_forall (b.extend_normOne D.hG e k)
-  exact proper_frequency_aux (C := C) L V s e b k P₀ (R.full_lift e) i _
-    ⟨R.labelSlice_proper_traceClass L V s e hi hr k hk he i,
-      R.labelSlice_proper_trace L V s e hi hr k hk i⟩ p
+        𝓕 b.val p * (R.properTerm i).trace S dn k :=
+  R.heightProper_of_traceClass L V s e b k i ((J).traceClass S dn k he (some i)) p
 
 /-- The proper part of the normalized virtual trace for a height extension. -/
 def properFrequency (p : A) : ℂ :=

@@ -1,0 +1,17 @@
+# Proof of smooth descent of auxiliary tests
+
+`archAuxiliary` proves `ArchAuxiliaryStatement`. The local conventions come from Arthur, §3.1, p. 123 and §3.2, pp. 131–133, and Mœglin–Waldspurger, I.2.4–5, pp. 34–38. See [Smooth tests and the auxiliary central character](ArchAuxiliaryStatement.md) for the formulas and the hypotheses on the multiplier. Write $\pi_1=$ `E.project`, $\chi_1=$ `S.χ` for the first extension and $\pi_2=$ `B.project`, $\chi_2=$ `T.χ` for the second. The space `auxiliaryTests S W` consists of the real-smooth $f$ with $f(cp)=\chi_1(c)^{-1}f(p)$ for $c$ in the auxiliary central torus and with $\pi_1(\{f\ne0\})$ contained in a compact set.
+
+## Support and the central character
+
+The projection $\pi_1$ is a continuous surjective homomorphism of rational points. Its source is σ-compact, being locally compact and second countable, and its target is locally compact and Hausdorff, hence a Baire space. So $\pi_1$ is open by the open mapping theorem `MonoidHom.isOpenMap_of_sigmaCompact`. The private lemma `lift_compact` shows that an open surjection out of a locally compact space lifts compact sets: cover the compact set downstairs by the images of interiors of compact neighbourhoods upstairs; a finite subcover gives a compact union whose image contains it. If $f(p)\ne0$, then $\pi_1(p)=\pi_1(q)$ for some $q$ in this union. The kernel description `Auxiliary.project_ker` writes $qp^{-1}=c$ in the image of the auxiliary central torus, so $cp=q$ lies in the compact set. In the reverse direction, the image under $\pi_1$ of a compact set meeting every orbit of nonvanishing is a compact bound for $\pi_1(\{f\ne0\})$, since central elements lie in the kernel of $\pi_1$. The auxiliary torus is central (`Auxiliary.central`), so the right transformation law $f(pc)=f(p)\chi_1(c)^{-1}$ of the statement and the left law of `auxiliaryTests` are the same condition.
+
+## Change of auxiliary data
+
+The private lemma `arch_glue` builds a complex linear map $e$ with $(ef)(q)=w(p,q)f(p)$ whenever $a(\pi_1p)=\pi_2q$. It fixes for each $q$ one lift $p$, which exists because $\pi_1$ is surjective, and shows that the value does not depend on the lift: another lift has the form $cp$, and the factor $\chi_1(c)$ in $w(cp,q)$ cancels the factor $\chi_1(c)^{-1}$ in $f(cp)$. Near $q$ the hypothesis `HasSmoothAuxiliaryLifts` supplies lifts $s(y)$ with $s$ and $y\mapsto w(s(y),y)$ smooth at $q$. On a neighbourhood of $q$ the function $ef$ equals $y\mapsto w(s(y),y)\,f(s(y))$, which is smooth at $q$ by composition and the real smoothness of multiplication on $\mathbb C$. The second transformation law for $w$ gives $(ef)(cq)=\chi_2(c)^{-1}(ef)(q)$. If $(ef)(q)\ne0$, then $f(p)\ne0$ for the chosen lift $p$, so $\pi_2(q)=a(\pi_1p)$ lies in the image under $a$ of the compact bound for $f$, which is compact.
+
+The same lemma applied to $a^{-1}$, the reciprocal multiplier $(q,p)\mapsto w(p,q)^{-1}$ and the reverse smoothness hypothesis gives a linear map $b$ in the other direction. Both composites are the identity: evaluate at a point, choose a compatible lift and use $w(p,q)^{-1}w(p,q)=1$. So $e$ and $b$ form a linear equivalence. Any linear equivalence with the prescribed formula agrees with it at every point $q$, since $q$ has a compatible lift $p$; this is uniqueness.
+
+## The algebraic dual
+
+The dual map of $e^{-1}$ satisfies $(d\delta)(ef)=\delta(e^{-1}ef)=\delta(f)$. If $d'$ also satisfies this identity, then $d'\delta$ and $\delta\circ e^{-1}$ agree on every $g=e(e^{-1}g)$, so $d'$ is the dual map of $e^{-1}$.

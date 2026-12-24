@@ -14,9 +14,12 @@ every frequency \(p\), the corresponding compression in
 \]
 where \(T_i\) is the ordinary proper term. Indeed `HeightProfile.compression`
 expresses the compressed operator as a scalar times the compression on the
-zero slice. `AtZero.labelSlice_proper_traceClass` and
-`AtZero.labelSlice_proper_trace` give trace class and the value of the trace
-there. Scalar multiplication of trace-class operators gives the formula.
+zero slice. `AtZero.heightProper_of_traceClass` needs only trace class
+for that index on the norm-one group. It uses
+`AtZero.labelSlice_proper_traceClass_iff` and `AtZero.labelSlice_proper_trace`
+to transfer trace class and compute the trace on the zero slice. Scalar
+multiplication of trace-class operators gives the formula. The translate
+estimates supply this hypothesis in `AtZero.heightProper_trace`.
 
 `AtZero.properFrequency` sums the traces of the proper compressions with
 their Weyl and determinant weights. For the rational GL₂ data of
