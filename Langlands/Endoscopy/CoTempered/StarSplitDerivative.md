@@ -1,0 +1,7 @@
+# Highest derivatives from splits with one negative copy
+
+`StarSplitDerivativeStatement` is a derived step for [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), Appendix C, Lemma C.3.1, pp. 170–171, Proposition C.4.1 and Corollary C.4.2, pp. 172–174. The order induction there uses an endoscopic split isolating one copy. Here one varies the signs outside the selected copies as well to recover integrality from the packet bound.
+
+Take source and target packets $L,M$ with characters on the full component quotients of good families $P,Q$. Assume the source pairing is injective, and $M$ is nonempty and multiplicity-free. Embed the two sets of irreducible labels by $s,t$ in an ambient set $U$ with a natural multiplicity operator $F$. Let $k$ be the size of a nonempty set of selected source occurrences. Put $D(p)(q)=(F^k e_{s(p)})(t(q))/k!$, with coefficients in $\mathbb C$.
+
+Assume the total $k$th power on $L$ is at most $k!$ at each ambient label and that the sum of the $D(L.label(a))$ equals $\varepsilon$ times the unweighted target vector. Suppose that for each occurrence vector $x$ with exactly one nonzero entry **among the selected occurrences**, the sum weighted by the source characters at the class of $x$ equals a target packet vector weighted by the target characters at some class $y$. Then $\varepsilon=1$ and `StableDerivative` holds with scalar one. In particular the individual divided coefficients are natural, and their sum takes values zero and one.
