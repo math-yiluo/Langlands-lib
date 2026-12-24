@@ -1,0 +1,11 @@
+# Completed local masses on the integral Lie cosets
+
+`Langlands.Ngo.CompletedCosetMassStatement` combines the completed weighted comparison with the integral Lie test and descent of the centralizer action to cosets. It is an internal form of the local count using the group models directly.
+
+Let $k$ be a nonarchimedean local field and fix a lift of geometric Frobenius. Its automorphism $ρ$ of the completed maximal unramified extension $L$ preserves and reflects membership in the valuation ring. Let $d$ be a `ReductiveLieOrbit` with affine torus stabilizer $J$ locally of finite type. Take the model in $d$ and a model $\mathcal J$ of $J$, both smooth with connected special fibres. Denote by $U$ and $N$ the resulting integral subgroups over $L$ and by $c$ the stabilizer identification at the extended Lie point $y$.
+
+Use the locus of cosets $gU$ for which $g^{-1}y$ extends to the Lie scheme of the model over $\mathcal O_L$. Assume $g^{-1}c(N)g\subseteq U$ for every representative passing this test. Then the Picard group $P=J(L)/N$ acts on the locus by left multiplication through $c$. There is a permutation taking $gU$ to $ρ(g)U$, compatible with the automorphism $s$ of $P$ induced by $ρ$.
+
+The twist coinvariants of $P$ admit an identification $C$ with the cocharacter coinvariants for $J$ over `SeparableClosure k`. There exists a $k$-isomorphism from the field of $d$ to this closure. For **every** such isomorphism there is a multiplicative equivalence $r$ on locally constant $H^1$ transporting cocycles by it. Each character $χ$ of the original $H^1$ with values in $\mathbb C^\times$ is obtained by evaluating a fixed dual parameter $ξ$ on $r$ of the classes using the cup pairing.
+
+Suppose the twisted action groupoid has finitely many isomorphism classes. It then satisfies `GroupoidCardinality.IsFinite`. For any centralizer Haar measure $dt$, write $v=\operatorname{vol}_{dt}(\mathcal J(\mathcal O_k))$. The stable count is $v$ times the stable orbital integral. For each $χ$ and every corresponding $ξ$, the weighted count with weight $a\mapsto ξ^{-1}(C([a]))$ on the twist is $v$ times `kappaLieIntegral d dt χ`. This formulation leaves the conjugation and finiteness hypotheses explicit. Identifying the locus with a geometric Springer fibre and comparing a prescribed cameral parameter require further arguments.
