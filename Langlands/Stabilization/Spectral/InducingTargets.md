@@ -1,0 +1,5 @@
+# Inducing targets over twisted normalizer elements
+
+The proper operators in Mœglin and Waldspurger, *Stabilisation de la formule des traces tordue*, vol. II, X.5.1, pp. 1204–1205, involve transport to a conjugate parabolic followed by a standard intertwiner. `InducingTargetsStatement` supplies the target presentation and the geometric data needed by the Library transport.
+
+Let $X$ be an inducing parabolic for a Levi $M$ of $G$ over a number field with induction data satisfying `HasCommonIwasawa`. Let $\theta$ be geometric in the sense of `LeviHeight.IsGeometricTwist`. For every $d\in G(F)$ such that $\tau=\operatorname{Int}(d)\circ\theta$ preserves the rational Levi image, there exists an inducing parabolic $Y$ for the same $M$ with an `X.Transport Y` over $\tau$. In particular the two Levi embeddings agree, the return change of parameter charts preserves measure, and the parabolic, Levi and radical isomorphisms are compatible with the ambient automorphism. The adelic radical image of $Y$ is exactly the image under $\tau$ of the one for $X$. No regularity condition on $d$ is needed.

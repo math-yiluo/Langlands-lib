@@ -1,0 +1,7 @@
+# Normalization over a rational semisimple class
+
+This is the change of representatives needed to compare the original descent and central projection in James Arthur, *A stable trace formula I*, §2, pp. 27–30, (2.4) and (2.6), with *A stable trace formula II*, §1, pp. 12–13, (1.4).
+
+`RationalPair.move` translates a rational Jordan product by a central element and conjugates it by a rational point. The resulting semisimple part is the translated conjugate of the original one. Central translation cancels in the unipotent coordinate. Consequently, if the central factor is a unit outside $S$, `same_move` puts the new pair in the same simultaneous class. The level test on the entire element is preserved by the central unit and the rational conjugation, using the corresponding change of adelic conjugator.
+
+For a pair and a chosen semisimple lift with the same projected rational class, `RationalPair.normalize` uses bijectivity of the component map to work in a single group. Assuming both semisimple lifts bounded outside $S$, all archimedean places in $S$ and hyperspecial levels away from $S$, `CentralQuotient.same_bounded_class_iff` supplies the required central unit and rational conjugator. `InvariantRow.normalize` applies this construction on an invariant fibre. Its result is a pair with exactly the prescribed lift, satisfying the outside test and equivalent to the original row. It makes no assertion about the measures of the two representatives.

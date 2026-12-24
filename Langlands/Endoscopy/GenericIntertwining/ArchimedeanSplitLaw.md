@@ -1,0 +1,7 @@
+# Haar measure on the smooth split Weyl quotient
+
+The split step of AGIKMS v3, §2.6, pp. 52–53 uses a root coordinate for the integral of §1.7, pp. 24–25. This module checks the Jacobian required by `WeylLift.integralOperator` for `SplitRadical.quotientMeasure`. Fix a `SplitRadical` and a Weyl lift from $P$ to $P$ represented by the image of the pinned Weyl matrix.
+
+Under `right_quotient`, right translation on the left quotient adds the corresponding field element to the root parameter. For injectivity, translate two equal classes so one parameter becomes zero. The height formula of `ArchimedeanSplitConvergence` forces $\log(1+\|x-y\|^2)H/2=0$. Here $H$ is nonzero since a linear form takes value two on it, so $x=y$. The quotient map is open and surjective, giving the homeomorphism `projection` from the nilradical to the integration domain. Its pushforward of the root Haar measure is the specified quotient measure.
+
+`measure_right` follows from translation invariance of additive Haar measure. `measure_conj` compares regular measures on compactly supported continuous real functions using `ParabolicPair.integral_nilradicalConj` and `modulus_splitCoord`. For $z=m\exp X$ with $m$ in the zero Levi, the pushforward by conjugation by $z$ scales the measure by $\exp(-2\rho(X))$. Transport this conjugation by `projection`. Under the hypothesis $\rho(w.\mathrm{split}(X))=-\rho(X)$, the factor equals $\exp(\rho(w.\mathrm{split}(X))-\rho(X))$, proving `measureLaw` with the inverse Jacobian required for the pushforward.

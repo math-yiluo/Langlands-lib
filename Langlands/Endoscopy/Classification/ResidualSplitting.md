@@ -1,0 +1,9 @@
+# The unmarked splitting from the induction character formula
+
+The [residual induction construction](ResidualInduction.md) uses a formal induction matrix on the whole spectrum and a direct sum of actual representations on the support of the smaller packet. `ProperInduction.InductionTrace` relates these inputs. It requires that each induction on this support be admissible and finitely generated over the complex group algebra, with character given by the same constant-term expansion as the formal matrix. The representation universe is `max g r` for groups in `Type g`, so the full induced spaces and the chosen models can be treated in a common universe.
+
+For a residual class $c$ on this support, suppose the induction splits into a [finite list of constituents](FiniteConstituents.md). Its trace is the sum of their characters. The two constant-term formulas give the same trace for the column $I(c)$ of the matrix. `InductionTrace.classes` applies [local character independence](LocalIndependenceProof.md) to identify that column with the sum of the listed classes, counted with repetition.
+
+`InductionTrace.unmarked` extracts such a list from semisimplicity. It extends the lists by the empty list off the support to index a single family over all residual classes. The required splitting and matrix equations are on the support only. `InductionTrace.unmarked_of_unitary` deduces the same result from unitarizability of these individual inductions.
+
+`ResidualTraceInput` uses the character formula and semisimplicity for the nonselfdual one-pair presentations. `residualInput_of_trace` combines the resulting splitting and [determinant commutation](ResidualTwists.md) with pair removal and normalization for the self-dual presentations. This internal reduction leaves the constant-term and transfer formulas, the packet actions and the representation hypotheses as inputs. It does not assume a marked decomposition of the target packet or its unitarity.
