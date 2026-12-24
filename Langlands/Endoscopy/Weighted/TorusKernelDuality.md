@@ -1,0 +1,9 @@
+# The logarithmic pairing on a geometric kernel torus
+
+`TorusLogCup.KernelDuality` gives sufficient conditions for the comparison with `tateClassPairing` in `DescendedTorusPairing`. Take a torus $T$ over a nonarchimedean local field $F$, a separable closure $K$ and a finite Galois splitting field $E$ inside $K$. The action map from $W$ to the absolute Galois group must be onto after restriction to $E$. The conditions on logarithms and the character of second cohomology are those of `TorusPeriodProjection` and `TorusKernelCup`, with the actual cocharacter lattice, coefficient units and local invariant of $E/F$. The exponential of a restricted logarithm must evaluate the projected dual point on the extended cocharacter. The construction assumes these compatibilities.
+
+`tensorPoints` evaluates a tensor in $T(E)$ and then extends to $T(K)$. In the other direction `finitePoint` restricts a fixed geometric dual point along extension of cocharacters. Surjectivity of restriction of Galois automorphisms and equivariance of cocharacter extension prove that the result is fixed over $E$.
+
+`KernelDuality.character` uses `torusSplitting` to represent an arbitrary locally constant cohomology class by a tensor cocycle. The comparison on cocycles in `IsSplittingMap` supplies the inflation identity for `KernelEvaluation.hasCupValue`. The resulting boundary, tensor representative and phase give exactly `HasTorusValueOver` for $E$. The equivalence `descendedTate_eq_iff` then identifies the kernel character with the positive local Tate pairing at the projected point.
+
+Finally `KernelDuality.natural` evaluates both sides on cycles. The class pairing reads the projected point and the geometric class. The kernel character on that same class evaluates the logarithmic pairing on the image of its representative. This gives the required naturality for the map from the torus class complex to the twisted complex.
