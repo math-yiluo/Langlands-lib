@@ -1,0 +1,9 @@
+# Descent by the inducing character
+
+For a parabolic model with Levi coordinates $X\times H$, `Coordinates.descend` takes the normalized constant term, transports it into the product coordinates, and applies a distribution on $X$. `Distribution.partialApplyFst` makes this a complex linear map between the actual Schwartz–Bruhat spaces. Its evaluation at $z\in H$ uses the slice with the residual variable fixed at $z$. Under `Coordinates.Components`, if the original test vanishes on the component corresponding to $z$, the entire slice is zero. This follows from the component law before integration in `Components.zero`.
+
+`ProperInduction.MatrixChart.residualMap` uses the character distribution of the inducing GL model for this operation. It preserves support on either component. It also sends a test supported as required at the padded representative to one supported at the residual representative. The proof uses `BlockInclusion.det_pad` on the kept blocks and the same kind for both groups. These support properties are independent of the ordinary induction character formula.
+
+Assuming that formula, `residual_contract` identifies the result with the contraction of the formal induction matrix via `MatrixChart.contract`. `residual_trace` thus computes every induced row by evaluation of the residual irreducible character on the descended test. The same kind on both groups gives sheet count one.
+
+`LinkedTests` states the endoscopic comparison with this specific linear map on tests. It still requires linked matching tensors for the two embeddings and the indicated extension of the character relation for sums of size other than one. `transfer_iff` proves equivalence to `ProperInduction.TransferTests` for the constructed induction by uniqueness of the residual test with a given underlying function. These are internal consequences of the parabolic coordinates, distribution tensor operations and the induction matrix construction.
