@@ -1,0 +1,10 @@
+# The coefficient on a section of the elliptic triples
+
+Kottwitz, *Stable trace formula: elliptic singular terms* (1986), §9.3, p. 392, chooses representatives of the isomorphism classes of elliptic endoscopic triples. In §9.4 on p. 393 the coefficient is
+
+$$\iota(G,H)=\tau_1(G)\tau_1(H)^{-1}
+\big|\operatorname{Aut}(H,s,\eta)/H_{\rm ad}(F)\big|^{-1}.$$
+
+The triples are the `GaloisEllipticTriple`s of [GaloisTriple](../GaloisTriple.md), whose extension $\mathcal H$ need not have a section over $\Gamma_F$. `TripleSection` uses `GaloisEllipticTriple.Equivalent` to specify one representative per class. For each representative, `TripleCoefficient A` is `ExtensionDatum.Coordinates` of the datum `A.D` ([GaloisCoefficient](../GaloisCoefficient.md)): a centre model of ${}^LG$ with centre $Z(\widehat G)$ and a centre model of $\mathcal H$ with centre $Z(\widehat H)$, both over the identity of $\Gamma_F$. Since inner automorphisms act trivially on the centres, every lift of each element of $\Gamma_F$ induces the same action, so no section is needed. These fix the actions used to compute both relative Tamagawa factors. The value `ExtensionDatum.value` is $\tau(G)\,\tau(H)^{-1}\,|\mathrm{Out}|^{-1}$ for the matrix quotient `A.D.Out`, the dual model of the automorphism quotient as in [GaloisTriple](../GaloisTriple.md). By `ExtensionDatum.comparison` it equals `Coefficient.kottwitzCoefficient` of the [coefficient dictionary](../../Coefficient/Global.md) on the auxiliary extension `ExtensionDatum.auxiliary`, with the same two factors.
+
+`GaloisTransfer.RegularCoefficientStatement` asserts existence of these sections and centre coordinates for a dual model of the quasi-split reference group. For every such choice of coordinates, it identifies the dictionary factors with `groupTau` for $G$ and $H$, asserts their positivity, and gives the displayed formula for `ExtensionDatum.value`. The comparison uses the dual centres computed at maximal tori, including independence under the inner identification of $G$ with its quasi-split form. The cohomology in the factors is that of `Coefficient.kerOne`, with the discrete topology on the dual coefficients.

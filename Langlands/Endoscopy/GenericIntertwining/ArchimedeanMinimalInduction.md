@@ -1,0 +1,8 @@
+# Inducing data for a minimal parabolic pair
+
+These lemmas give the geometric and representation theoretic hypotheses for applying cuspidal Jacquet continuation in the archimedean minimal principal series. They specialize the inducing data used for the split calculation of AGIKMS v3, §2.6, pp. 52–53. They are consequences of compactness and density, independent of the coefficient identity.
+
+* `cuspidal_of_minimal` takes a Cartan subalgebra of the zero Levi algebra. By `ParabolicPair.mem_zeroLevi_lieAlgebra`, its elements exponentiate inside the zero Levi for all real times. Minimality puts that subgroup in the maximal compact subgroup. The exponential criterion for `realKAlgebra` therefore puts this Cartan in the compact algebra.
+* `discreteSeries_of_minimal` uses compactness of the zero Levi and `finiteDimensional_of_compact_unitary_irreducible` to prove admissibility of an irreducible unitary representation. The subgroup on which the coefficients are tested is closed and compact. The continuous coefficients are square integrable there for Haar measure.
+* `NonzeroOnSmooth` means that a continuous Hilbert space functional is nonzero on some smooth vector. To deduce this property from nonvanishing on the Hilbert space, `smooth_witness` uses `topologicalClosure_harishChandraSpace` for the underlying Fréchet representation. The closed kernel of a nonzero continuous linear functional cannot contain all smooth vectors.
+* `WeylLift.act_irreducible` pulls irreducibility back along the surjective Levi isomorphism. Every subspace stable under the pulled back action is stable under the original one.

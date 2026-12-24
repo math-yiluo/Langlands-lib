@@ -1,0 +1,13 @@
+# Stable transfer from descent on matched tests
+
+`MixedStableStatement` isolates the linear algebra of the first diagram in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, Appendix C.3, p. 175. The one-step diagram is used in the Jacquet comparisons of §7.6. The classical side uses the whole disjoint union `TableIrr B` so the same operator can be iterated across groups. One may specialize the right side to the graded space of twisted characters and `J` to `SymmetricBlocks.totalDerivative`.
+
+`MixedStable.Tests` specifies the following inputs.
+
+* The allowed classical groups are closed under the nonzero entries of the ordinary operator `F`. There are component restrictions of tests, linear independence of full characters on the allowed groups and determinant twists in all groups. The matrix of `F` is invariant under simultaneous determinant twist of the two indices.
+* A test pair consists of a connected test at a specified group and a linear functional on the twisted space. The ordinary evaluation divides the restricted trace by the component index, including at degree zero. These evaluations cover those of all connected tests at allowed groups. The twisted evaluations separate the permitted submodule `grades`, which is invariant under `J`.
+* On any two finite sets of classical labels and twisted vectors, each pair of evaluations after one derivative is a common linear combination of the original pairs, tested on the permitted elements of those sets. The combination may depend on the finite sets. This is a test-function descent hypothesis. In particular, existence of such descent for geometric matching is not asserted here.
+
+For a key `x`, `MixedStable.Endpoint` requires a determinant action on its occurrences, trivial Arthur element, and the principal character relation at `x`. A specified twisted vector in `grades` must evaluate by the prescribed principal twisted character on tests matched to the connected ones at this group and vanish at tests indexed by other groups. This condition uses the matching and extension in the given packet table. No multiplicity assumption is imposed on the packet.
+
+The conclusion constructs a submodule invariant under `complexEnd F` and an injective linear map on it commuting with the two derivatives. Every compatible endpoint belongs to the same submodule and its unweighted packet sum maps to the specified twisted vector. This gives the data of `DerivativeRank.StableSubspace` simultaneously for the original and shortened packets, or for the source alone in the missing-block argument. The submodule need not exhaust the space of stable distributions.

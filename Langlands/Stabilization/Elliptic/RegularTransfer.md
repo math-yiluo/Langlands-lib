@@ -2,6 +2,8 @@
 
 `RegularTransferStatement` expresses the assignment used in Kottwitz, *Stable trace formula: elliptic singular terms* (1986), §6.10(b), p. 384, and just before Lemma 9.7, p. 396. It concerns the construction of the pair alone. It makes no claim about the product of local transfer factors. The ambient group here is the quasi-split group $G_0$ of §9.3, with simply connected derived subgroup.
 
+This statement uses a split [elliptic triple](EllipticTriple.md). The [general statement](GaloisTransfer/RegularTransfer.md), `Langlands.Stabilization.Elliptic.GaloisTransfer.RegularTransferStatement`, allows a separate lift of each Galois element in the extension. Both statements use the same representatives and pairs.
+
 A `StrongRepresentative` is a rational point $t$ of a maximal $F$-torus, whose image has that torus as its full scheme-theoretic centralizer. The torus must be elliptic. `StrongClass` takes the image of these representatives in the geometric conjugacy classes, so the rational representatives in one stable class give only one index. `StrongClass.rep` fixes coordinates for that class. A `RegularPair` consists of such a class for $G_0$ and an element of the Kottwitz group of its chosen centralizer.
 
 Let $T_H$ be the centralizer of a representative in an elliptic triple, $T$ a maximal torus of $G_0$, and $f:T_{H,\bar F}\to T_{\bar F}$ an isomorphism. Write $j_H$ and $j$ for the complex dual torus embeddings, including $\widehat H$ into $\widehat G$ in the first case. `AdmissibleVia` requires $x\in\widehat G$ with

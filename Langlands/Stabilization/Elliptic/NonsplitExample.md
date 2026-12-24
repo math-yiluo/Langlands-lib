@@ -62,3 +62,16 @@ The hypotheses hold for the absolute Galois group `W = Gal(ℚ̄/ℚ)`, `W₀ = 
 imaginary quadratic field `K`, and `τ` a complex conjugation. They fail for the real Weil
 group with `W₀ = ℂˣ`, where every element outside `ℂˣ` has square in `ℝ_{<0} ⊂ ℂˣ`
 different from `1`; the theorem then gives no conclusion.
+
+## Not a global elliptic datum
+
+The datum is an elliptic `ExtensionDatum`, not a `GaloisEllipticDatum` of
+`Langlands.Stabilization.Elliptic.GaloisTriple`, for `W = Gal(ℚ̄/ℚ)` and
+`W₀ = Gal(ℚ̄/K)` with `K` imaginary quadratic. The decomposition group at the real place
+contains a complex conjugation `τ`, which lies outside `W₀`, so `cocycle W₀ τ = -1`. Since
+`(1, τ)` lies in `lgroup W`, the condition `IsLocallyTrivialAt` at that place would force
+the cocycle value `1` at `τ`, so the field `real_lift` cannot hold. Equivalently, `W` acts
+trivially on `Z(Ĝ) = {±1}`, so every coboundary is trivial and the cocycle is not locally
+trivial at the real place. The module does not state this failure as a theorem. A
+`GaloisEllipticDatum` without a section, with trivial cocycle, is constructed in
+[UnitaryNonsplit](UnitaryNonsplit.md).

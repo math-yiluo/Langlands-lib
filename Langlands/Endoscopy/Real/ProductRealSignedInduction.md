@@ -1,0 +1,9 @@
+# Induction from the identity component for a connected Cartan
+
+Let $D$ be the norm-one subgroup and $H=D^\circ$. `InducedTerm` specifies an irreducible discrete series term with trivial split action and a unitary identification of its restriction to $D$ with the full finite-index induction of a given representation of $H$.
+
+`SignedComponentSeries.induce` constructs such a term when the elliptic Cartan in $D$ is connected, the given character on the rho cover is continuous and has no negative stabilizer, and the signed series on $H$ is supplied. Connectedness here concerns the Cartan. The component quotient $D/H$ may be nontrivial.
+
+The proof adapts the stabilizer argument of `ProductRealComponentModel` to the norm-one subgroup. The restricted parameter is regular by the identity-component Cartan equivalence. By `fixesCartanParameter_iff_of_regular`, its stabilizer fixes each vector of the norm-one Cartan algebra. Decomposing an ambient Cartan vector into its zero projection and its central split projection shows that the stabilizer fixes the original Cartan algebra pointwise. It thus belongs to the Cartan subgroup, contained in $H$ by connectedness. `intertwiner_eq_zero_of_fixesCartanParameter_mem` gives disjointness from conjugates outside $H$.
+
+As in `EllipticCartanInducedDiscreteSeries`, `exists_induced_ellipticCartanCoefficient` provides the constituent and an isometric embedding into the induced model. Its coefficients are square integrable by the finite-index embedding bound. The induction is irreducible by `isTopologicallyIrreducible_finiteIndexInducedAction` applied to disjointness. The embedding is nonzero and both actions are unitary and irreducible, so the bounded intertwiner criterion gives the asserted unitary equivalence. This argument uses only nonvanishing of the prescribed scalar to obtain the embedding.

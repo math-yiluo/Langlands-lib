@@ -1,7 +1,11 @@
 import Langlands.Stabilization.Elliptic.DualModel
 import Langlands.GroupScheme.Reductive.QuasiSplit
 
-/-! # Elliptic endoscopic triples over a number field -/
+/-! # Split elliptic endoscopic triples over a number field
+
+The data here have a section of the endoscopic extension over the Galois group. The
+general data of Kottwitz (1984), §§7.1–7.6, are in
+`Langlands.Stabilization.Elliptic.GaloisTriple`. -/
 
 noncomputable section
 
@@ -28,7 +32,12 @@ def IsLocallyTrivialAt {W : Type} [Group W] (M : MatrixLGroup W)
   ∃ z : ComplexGL M.n, z ∈ Endoscopy.Data.center M ∧
     ∀ (σ : U) (x : ComplexGL M.n), (x, d σ) ∈ M.group → z * c (d σ) * x = x * z
 
-/-- The untwisted elliptic datum with locally trivial global twisting class. -/
+/-- The split special case of an elliptic datum, with locally trivial global
+twisting class. The field `D` is an `EndoscopicDatum` of the untwisted L-group, so
+the extension `𝓗` comes with a continuous homomorphic section over the Galois group
+(`EndoscopicDatum.split`). Kottwitz (1984), §7.1, does not require such a section:
+the general datum is `GaloisEllipticDatum`, and `EllipticDatum.toGalois` maps this
+split datum to it. -/
 structure EllipticDatum (F : Type) [Field F] [NumberField F]
     (L : MatrixLGroup Gal(AlgebraicClosure F/F)) where
   a : Gal(AlgebraicClosure F/F) → ComplexGL L.n
@@ -50,8 +59,12 @@ def EllipticDatum.IsIso (A B : EllipticDatum F L) (x : ComplexGL L.n) : Prop :=
   let t : ComplexGL L.n := B.D.s
   ∃ z : ComplexGL L.n, z ∈ Endoscopy.Data.center L ∧ x * s * x⁻¹ = z * t
 
-/-- An elliptic datum together with its quasi-split group and the realization
-of the dual group inside the ambient matrix group. -/
+/-- The split special case of an elliptic triple: a split `EllipticDatum` together
+with its quasi-split group and a dual model of that group on the extension `𝓗`
+itself. Both the split datum and `DualModel.section_exists` give `𝓗` a section over
+the Galois group, which Kottwitz's triples (1984, §7.4) need not have. The general
+triple is `GaloisEllipticTriple`, and `EllipticTriple.toGalois` maps this split
+triple to it. -/
 structure EllipticTriple (F : Type) [Field F] [NumberField F]
     (L : MatrixLGroup Gal(AlgebraicClosure F/F)) extends EllipticDatum F L where
   H : GroupScheme (Spec (CommRingCat.of F))
@@ -89,7 +102,10 @@ def InnerRelated (e e' : A.H ≅ B.H) : Prop :=
 
 end EllipticTriple
 
-/-- The elliptic case of the comparison of data and triples in Kottwitz (1984), §7.6. -/
+/-- The comparison of data and triples of Kottwitz (1984), §7.6, restricted to the
+split special case: every datum and triple quantified here has a section of `𝓗` over
+the Galois group. The elliptic case for Kottwitz's general data is
+`GaloisEllipticTripleStatement`. -/
 def EllipticTripleStatement : Prop :=
   ∀ {F : Type} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
     {L : MatrixLGroup Gal(AlgebraicClosure F/F)}, IsQuasiSplit G →

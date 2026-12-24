@@ -43,8 +43,11 @@ need not have a homomorphic section. Isomorphisms (7.2) are elements `g ∈ Ĝ` 
 - `cocycle` with `isCocycle : IsCocycle L cocycle` and
   `conj : (s, 1) x (s, 1)⁻¹ = (cocycle x.2, 1) x` for `x ∈ 𝓗`, the form that the
   first half of (7.1.2) takes in the matrix model: conjugation by `s` multiplies each
-  element of `𝓗` by a central element, whose class in `H¹(W, Z(Ĝ))` is the image of
-  `s`. The local triviality in (7.1.2) is imposed separately where the datum is used.
+  element of `𝓗` by a central element. For `x = (g, w)` this gives
+  `g s g⁻¹ = (cocycle w)⁻¹ s`, so with the boundary `w ↦ s⁻¹ (g s g⁻¹)` the class in
+  `H¹(W, Z(Ĝ))` defined by `s` is the inverse of the class of `cocycle`. Local
+  triviality does not depend on this sign. The local triviality in (7.1.2) is imposed
+  separately where the datum is used.
 
 ## Definitions and results
 

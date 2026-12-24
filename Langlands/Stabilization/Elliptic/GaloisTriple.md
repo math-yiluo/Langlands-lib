@@ -28,10 +28,20 @@ inner automorphisms of `H₂` correspond bijectively to the isomorphisms of data
 `Ĥ₂`, and (7.6.1) `A(H, s, η) ≅ A(η(s), ρ)`. A triple is elliptic when its datum is.
 
 The embedding `η` concerns only the connected dual groups. Kottwitz does not ask the
-subgroup of `ᴸG` attached to the datum to be isomorphic to `ᴸH`, and it need not be:
-the module `Langlands.Stabilization.Elliptic.NonsplitExample` gives an elliptic datum for
-`PGL₂` whose subgroup has no homomorphic section over `Γ`, whereas `ᴸH = Ĥ ⋊ Γ` always
-has one.
+subgroup `𝓗` of `ᴸG` attached to the datum to be isomorphic to `ᴸH`, and it need not be.
+For the L-group of the quasi-split unitary group in two variables over a number field,
+`Langlands.Stabilization.Elliptic.UnitaryNonsplit.exists_galois_nonsplit` gives a
+`GaloisEllipticDatum` with trivial cocycle whose subgroup `𝓗` has no homomorphic section
+over `Γ`. The same theorem gives a separate subgroup of `GL₄(ℂ) × Γ` with the same dual
+group, the same outer action on it, and a section, as `ᴸH = Ĥ ⋊ Γ` always has.
+
+The module `Langlands.Stabilization.Elliptic.NonsplitExample` gives, for `PGL₂`, an
+elliptic `ExtensionDatum` without a section. It is not a `GaloisEllipticDatum` for
+`W₀ = Gal(ℚ̄/K)` with `K` imaginary quadratic: a complex conjugation `τ` in the
+decomposition group at the real place lies outside `W₀`, so the cocycle takes the value
+`-1` at `τ`. But `(1, τ)` lies in the L-group `SL₂(ℂ) × Γ`, so `IsLocallyTrivialAt` would
+require the value `1` there, and `real_lift` fails. Equivalently, `Γ` acts trivially on
+`Z(SL₂(ℂ)) = μ₂`, so every coboundary is trivial.
 
 ## The datum
 
@@ -72,10 +82,20 @@ The L-group `ᴸH` lies in the same `GL_n(ℂ)` as `ᴸG`, but `galoisGroup` nee
 `L.group`. This loses no generality. Each pinned automorphism `θ = ρ_H(σ)` of `Ĥ`
 differs from conjugation by the matrix coordinate of a lift of `σ` in `𝓗` by an inner
 automorphism of `Ĥ`, so the representation `ℂⁿ ∘ θ` of `Ĥ` is isomorphic to `ℂⁿ`.
-Decomposing `ℂⁿ` into isotypic components and normalizing intertwiners by fixed
-highest weight vectors makes the choice multiplicative on the finite image of `Γ` in
-`Aut(Ĥ)`, which gives a continuous homomorphism `Γ → GL_n(ℂ)` realizing the pinned action
-and hence an embedding of `Ĥ ⋊ Γ` into `GL_n(ℂ) × Γ` over `Γ`. This argument is not
+Write `ℂⁿ = ⊕_λ V_λ ⊗ M_λ` with `V_λ` a fixed standard model of the irreducible
+representation of highest weight `λ`, with a fixed highest weight vector, and `M_λ` its
+multiplicity space. A pinned automorphism `θ` preserves the pinned Borel subgroup and
+torus, so it permutes the highest weights, and `ℂⁿ ∘ θ ≅ ℂⁿ` shows that the
+multiplicity spaces of `λ` and of its image under `θ` have the same dimension. On each
+orbit of the finite image of `Γ` in `Aut(Ĥ)` on the highest weights, identify all
+multiplicity spaces with that of one chosen weight of the orbit, and let `θ` act on
+multiplicity spaces through these identifications. Normalize the intertwiners between
+`V_λ ∘ θ` and the standard model of its highest weight so that they send the fixed
+highest weight vector to the fixed highest weight vector; by Schur's lemma these
+normalized intertwiners compose. The resulting intertwiners of `ℂⁿ` then compose like
+the automorphisms `θ`, which gives a continuous homomorphism
+`Γ → GL_n(ℂ)` realizing the pinned action and hence an embedding of `Ĥ ⋊ Γ` into
+`GL_n(ℂ) × Γ` over `Γ`. This argument is not
 formalized here: the existence of a triple over each datum is a conclusion of
 `GaloisEllipticTripleStatement`, which this module states and does not prove.
 
