@@ -1,0 +1,9 @@
+# Signed integral coordinates for six flag orders
+
+The block orders used for the two paths in AGIKMS, Theorem 6.5.1, are defined on matrix indices. A cocharacter of the split block torus needs one integer for each moving or residual block. `FlagRanks` supplies this list of integers, proves that pairing it with the signed coordinates gives the negative rank of each matrix position, and proves that equal ranks force equal coordinate labels.
+
+The residual exponents in this construction are indexed by distinct positive values. The moving exponents are $(b-1)/2-i$, with the opposite wing carrying their negatives. Within a moving wing the exponent determines $i$. On the middle wing positivity distinguishes the residual labels from their duals and from the zero label, and injectivity distinguishes residual indices. Thus the exponent and wing together determine the label. This permits equal exponents across different wings.
+
+Write $x$ for the matrix exponents, $a$ for the wing signs and $r$ for the signed descending rank function of `BlockOrders`. Every order is of the form $u r(x_i)+v a_i$. For a positive moving label the integer in `linearValues` is $-u r(x_i)+v$. For a positive residual label it is $-u r(x_i)$. Negating the wing signs amounts to negating the wing coefficient. The signed ranks satisfy $r(-t)=-r(t)$, so opposite labels automatically get the required opposite weight. The rank of zero is zero.
+
+`FlagRanks.sorted`, `middle` and `bottom` use the coefficient pairs $(3,1)$, $(1,2N+1)$ and $(-1,2N+1)$, respectively, for $N$ matrix coordinates. Each takes either the original or the reversed wing signs. In each case the strict comparison theorem for the order shows that equality forces the same exponent and the same wing. These are integer coordinates for a block cocharacter. Their realization in a group scheme requires the corresponding torus homomorphisms.

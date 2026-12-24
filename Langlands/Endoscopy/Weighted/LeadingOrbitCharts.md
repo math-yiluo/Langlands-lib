@@ -1,0 +1,7 @@
+# Leading centralizers in the orbit apartment
+
+In the passage to the leading centralizer in Waldspurger, *Changement de caractéristique et intégrales orbitales pondérées*, §6.9, pp. 1805–1807, one needs compatible inclusions on the ambient group and on the Levi. `Inherited.OrbitCharts` records the two centralizers before moving to an apartment of maximal split rank. Each `Chart.CentralChart` uses the full functorial stabilizer of the leading Lie vector and carries a rational lift of the residual vector.
+
+`Chart.centralChart` assumes the leading subsystem and subsystem chart statements. The good prime bound makes the Weyl order a unit. With the realized coordinates, the zero roots of the leading lift specify the subsystem of the represented closed centralizer. Restricting the chart gives an isomorphic representative. The Lie image criterion for this representative supplies the residual lift because every root coordinate vanishes on the residual toral vector.
+
+`Inherited.LeadingInput.orbitCharts` also assumes the subsystem transport statement and a realized descent table for the ambient orbit chart. It restricts this table to the original Levi. There the zero roots are the intersection of the Levi roots with the remaining ambient roots. Applying the construction twice gives the two charts. On every affine refinement, conjugation commutes with the differential of the Levi inclusion. Hence the image of the Levi centralizer lies in the ambient centralizer, and `Chart.CentralChart.factor` factors the inclusion to give the commuting square.
