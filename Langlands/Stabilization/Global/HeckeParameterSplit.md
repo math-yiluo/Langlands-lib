@@ -1,0 +1,18 @@
+# The twisted comparison for a nonsimple parameter
+
+Arthur, *The Endoscopic Classification of Representations*, Theorems 1.3.2 and 1.3.3, pp. 22–23, and §1.4, pp. 27–28, give the general linear background for the use of a single block in the discrete spectrum. See §3.3, pp. 144–145, for the specialization to $t(\psi),c(\psi)$ and the main and proper terms after Corollary 3.3.2. For the unitary comparison see Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv:1206.0882v5, §4.3, pp. 92–94, Example 4.3.1 and (4.3.9)–(4.3.14). `HeckeParameterSplitStatement` is a derived form of the twisted comparison, isolating the proper terms when the multiset of blocks of $\psi$ has cardinality different from one. A repeated block counts with its multiplicity.
+
+## Two general linear inputs
+
+* `H.DiscreteBlocks P J` is the spectral input. A joint label with a nonempty set of selected parts has the standard unramified data of a single block $b=(\pi,n)$ of degree $N$. `P.HasBlock` tests the characteristic polynomial on every representative of the label at almost all finite places of the base, in every standard coordinate above each such place. The Frobenius power uses the residue degree. `P.blockPolynomial` multiplies the characteristic polynomials of the cuspidal Frobenius matrix scaled by $q_w^{-e}$ for $e=(n-1)/2,\ldots,-(n-1)/2$. There is no self-duality assumption on $b$.
+* `P.SeparatesBlocks` uses the consequence of Jacquet–Shalika uniqueness that equality of the standard polynomials of $\psi$ and $b$ at those unramified places implies equality of the multisets of real shifts. `isobaricShifts` forgets the cuspidal labels and retains one string per occurrence. Both inputs are hypotheses.
+
+## Vanishing and comparison
+
+`card_one_of_shifts` locates $(n-1)/2$ in one of the strings of $\psi$. Its length is at least $n$. Since all lengths are positive and their sum is $n$, this string is the only one. In `card_one_of_class_eq`, equality of the classes gives equality of the local conjugacy classes off a finite set. Choosing a common representative gives the polynomial identity required for separation.
+
+Consequently `empty_of_nonsimple` gives an empty selection for every joint label over $c(\psi)$ when $\psi$ is nonsimple. The closed span of the selection is zero, so each compressed operator is zero. `main_zero_of_empty` integrates its zero trace. `main_sum_zero` sums these zeros on the fibre at any radius. Conversely `simple_of_main_ne_zero` shows that any parameter identified with the class of an individual nonzero main term has exactly one block, hence no repetitions. The identification for such an individual term must be supplied.
+
+`HeckeParameterSplitStatement` takes the general comparison, expansion and level results as premises. For a stabilizing system it asks for common expansions and their specialization at the identity class map. Given cofinally many levels with joint data satisfying `AtRadius` at $t(\psi)$, `DiscreteBlocks` and an arbitrary additional condition `Q`, the conclusion holds cofinally for each global test with the very same test included from level and with `Q` retained. `HeckeStage.eventually_atLevel` puts the test at all sufficiently large levels.
+
+`H.ProperOnly` retains the full comparison on that fibre and records that the main sum is zero on the level test. The invariant contribution therefore equals the proper remainder, which in turn equals the weighted stable sum on every matching family of tests. `properOnly_of_comparison` proves these implications using the comparison identity, `main_sum_zero` and the level specialization. This leaves the analysis of the individual proper terms open.

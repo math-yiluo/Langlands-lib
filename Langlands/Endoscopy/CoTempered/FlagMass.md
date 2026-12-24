@@ -1,0 +1,7 @@
+# A flag integral with a prescribed compact orbit mass
+
+This construction combines the measure comparison in `FlagVolume` with the continued integral in `FlagIntegral` for a change of flags of the kind used in AGIKMS, Theorem 6.5.1. It takes the same geometric and representation data as `FlagCompact.integral`. Its only measure input is a positive finite mass $c$.
+
+Let $A$ be the source radical and $B$ the radical of the target pulled back by the lift. `FlagCompact.change_radical` identifies $B$ with the geometric radical image for the pulled-back presentation. Applying `FlagCompact.radical_cover` to each presentation gives both compact open covers. The common compact $K$ then supplies reference Haar measures on $B$ and $A\cap B$. `FlagCompact.fromMass` scales the first by $c$ and uses `flagVolume` on $(A\cap B)\backslash B$. The compatibility, right invariance, local finiteness and positivity used in the continued integral follow from these constructions.
+
+The resulting family has the specified change of flags. Its scalar on its domain is the indicated regular numerator divided by the regular denominator, which is nonzero there. For every parameter in this domain, `fromMass_orbit` gives mass $c$ on the image of $K\cap B$. By `fromMass_measure`, a nonzero regular measure on the same left quotient that is invariant by right translations and has this mass agrees with the integral's measure. The value of $c$ for particular self-dual coordinates and the scalar's behavior at the marked parameter remain separate computations.

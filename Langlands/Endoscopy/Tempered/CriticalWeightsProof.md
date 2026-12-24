@@ -1,0 +1,7 @@
+# Reading the weights and the unitary elliptic subset on a critical row
+
+`criticalWeights` uses surjectivity of the determinant map to compare two homomorphisms on every raw vector, and surjectivity of the presentation to compare two identifications. To compare two unitary labelings at a component, lift its image under the first labeling to a raw vector using surjectivity of the determinant readout. Injectivity of the first labeling identifies the component with the class of the signs of that vector. Both labelings give the same value there. Applying the equivalence to the inverse coordinate identity reduces it to the two readout conditions.
+
+Use these uniqueness properties to replace the homomorphism and labeling given by `CriticalComponentsStatement` with the prescribed ones. The selected rotations then give the exact unitary elliptic subset. Apply the plane part of `BarredWeightsStatement` to the realization to obtain positivity and the unitary weight.
+
+For a single regular index the pattern forces multiplicity two. The standard row calculation supplies a raw vector reflecting that plane. In the special orthogonal case the determinant condition is a one-term sum in $\mathbb Z/2$. The reflection entry is one, so the block dimension is even. This supplies the final parity premise for the single-plane weight. The rank-one conclusion uses the last clause of the barred weight formula directly.

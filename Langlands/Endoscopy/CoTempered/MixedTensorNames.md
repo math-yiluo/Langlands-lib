@@ -1,0 +1,5 @@
+# Weil labels for the mixed auxiliary parameter
+
+The auxiliary parameters of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §7.6, pp. 132–137, change the two special linear lengths while retaining the underlying Weil representations. `MixedTensorNamesStatement` implements this choice in the tensor catalog of a packet table with packet coordinates.
+
+For a realized packet case it gives one assignment from labels to Weil indices. Given a label and a pair of positive lengths, apply the inverse catalog equivalence to the assigned index and the lengths. At every key with compatible coordinates, for every label of the inducing parameter or the distinguished GL line, the resulting block has character equal to the product of the Weil character and the two special linear characters. The block for the original GL lengths agrees with the specified GL block. Its exchange is fixed by conjugate duality. No choice is prescribed at irrelevant labels. Good type and the determinant conditions in `MixedKeys.Names` are separate issues.

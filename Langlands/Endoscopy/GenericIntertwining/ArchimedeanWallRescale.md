@@ -1,0 +1,7 @@
+# Rescaling the two continued integrals
+
+AGIKMS §1.2 fixes Haar measures using the additive character. To apply the normalization in Appendix A.6 one can first prove the product identities for the standard character. This module transports those identities to the corresponding rescaled measures.
+
+For $r>0$, `WeylLift.Continuation.rescale` replaces $\mu$ by $r\mu$. Integrability is unchanged, so every shifted convergence region is unchanged. Keep all the denominators and multiply the numerators by $r$. The integral with respect to $r\mu$ gives the new initial formula. The compatibility of the numerators with the initial formula, smooth continuity and holomorphy of all the observations follow by scalar multiplication. `rescale_domain` identifies the domains where some denominator is nonzero. `rescale_value` uses the clearing identity for the index chosen by the new continuation, and uses the common zero value off the domain.
+
+With $r$ the volume ratio from `ArchimedeanWallCharacter`, `Wall.ProductTests.changeCharacter` takes the product tests for the standard character to the product tests with both operators multiplied by $r$. The coefficients of the composite and the reciprocal of the density acquire the same factor $r^2$. The accumulating sets of parameters can therefore be used unchanged. Finally `WeylLift.LineTests.changeCharacter` applies this in both orders. The common line remains admissible because the denominators were retained. The result takes the product comparison for the standard character as a hypothesis.
