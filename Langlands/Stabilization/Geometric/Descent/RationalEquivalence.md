@@ -1,0 +1,7 @@
+# Changing the semisimple lift of a simultaneous class
+
+`SameRationalClass.setoid` is the equivalence relation used to choose representatives before central projection in James Arthur, *A stable trace formula I*, §2, pp. 27–30, (2.4) and (2.6). It allows rational conjugation, multiplication by a central unit away from $S$ and conjugation of the unipotent coordinate by the local connected centralizer. Allowing a change in semisimple lift is useful when collecting terms over the rational classes of *A stable trace formula II*, §1, pp. 12–13, (1.4).
+
+The input `RationalComponentRatioStatement` identifies the connected centralizer upstairs with the inverse image of the connected centralizer downstairs. Thus two lifts of the same quotient point have identical neutral subgroups. `CentralQuotient.conj_mem_neutral` first conjugates by the given rational point using the induced isomorphism of connected centralizers, then uses this equality of subgroups. `RationalPair.InNeutral.transport` applies the result at all places of $S$ using compatibility of the rational diagonal with projection.
+
+For symmetry one inverts the central unit and the rational conjugator, and transports the inverse of the local conjugator to the new connected centralizer. For transitivity the first local conjugator is transported by the second rational conjugator and multiplied on the left by the second local conjugator. The products of the rational conjugators and of the central units then give the required relation on the semisimple parts. The identity elements witness reflexivity.
