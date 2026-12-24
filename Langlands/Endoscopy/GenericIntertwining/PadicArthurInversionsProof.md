@@ -1,0 +1,9 @@
+# From the same-Levi product to the Weyl normalization
+
+`padicArthurInversions` proves `PadicArthurInversionsStatement`, the scalar comparison in the p-adic decomposition at the start of Appendix A.6 of AGIKMS. The archimedean case is separate.
+
+The positivity test for each absolute coroot transports by `ArthurNormalization.positiveOn_conjugate`. The relative signed element carries the source split centre onto the target split centre. Applying the restriction formula and the bijection on absolute coroots therefore transports the full finite set `nilradicalWeights`. Conjugating the pullback by the lift recovers the target parabolic.
+
+Consider a positive weight at the source and choose a positive absolute coroot representing it. Its image is nonzero after restriction, since `weightTransport` is injective and preserves zero. The transformed coroot has one of the two signs. By disjointness of positive and negative restricted weights for the standard target Levi, absence from the positive weights is equivalent to membership of the negative. This proves the inversion-set formula using the two assumed standard nilradical comparisons.
+
+The standard source and the pullback both belong to the set of parabolic decompositions with the source Levi, as witnessed by the identity and the inverse lift. Apply `normalizingFactor_frameWeightData` with the assumed `WeightPartition` on this pair. In the product over inversions, the unit-valued Langlands constants cancel between `arrowAt` and `weylFactor`. Distributing the product of the central epsilon values over the remaining quotients gives `rankOneFactor` on each weight by commutativity and associativity. At the zero parameter every block exponent vanishes, giving `arrow`. No cancellation of a possibly zero local $L$-factor or analytic continuation is used.

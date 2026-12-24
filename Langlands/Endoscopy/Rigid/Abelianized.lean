@@ -59,8 +59,8 @@ section Reductive
 
 variable (F)
 
-/-- An object `[Z → G]` of Kaletha's category `𝓡` with the quotient `q : G → Ḡ = G/Z` and the
-simply connected cover `π : G_sc → D` of the derived subgroup `d : D → G`. -/
+/-- An object `[Z → G]` of Kaletha's category `𝓡` with a map `q : G → Ḡ`, intended as the quotient
+`G/Z`, and the simply connected cover `π : G_sc → D` of the derived subgroup `d : D → G`. -/
 structure ReductiveObject where
   Z : GroupScheme (Spec (CommRingCat.of F))
   G : GroupScheme (Spec (CommRingCat.of F))
@@ -75,8 +75,17 @@ structure ReductiveObject where
 variable {F}
 
 /-- The data form an object of `𝓡`: `G` and `Ḡ` are connected reductive, `z` is a finite central
-monomorphism, `q` is surjective on `K`-points with kernel `Z(K)` (so `Ḡ = G/Z`), and `π` is the
-simply connected cover of the derived subgroup `D` of `G`. -/
+monomorphism, `q` is surjective on `K`-points with kernel `Z(K)`, and `π` is the simply connected
+cover of the derived subgroup `D` of `G`.
+
+The conditions on `q` concern `K`-points only. When `F` has characteristic `0`, finite and smooth
+group schemes over `F` are determined by their `K`-points, and the conditions mean that `q` is the
+fppf quotient of `G` by `Z` (`GroupScheme.RelativeRoot.IsFppfQuotient
+(GroupScheme.SubgroupFunctor.range X.z) X.q`) and a central isogeny, so `Ḡ = G/Z`. In
+characteristic `p` they do not: `G = Ḡ = 𝔾_m`, `q = id` and `Z = μ_p` satisfy them since
+`μ_p(K) = 1`, and over an algebraic closure of `𝔽₂` the Frobenius isogeny `PGL₂ → PGL₂` with
+`Z = 1` satisfies them without being a central isogeny. Statements that need the genuine quotient
+take it as a hypothesis. -/
 structure ReductiveObject.IsValid (X : ReductiveObject F) (K : Type u) [Field K] [Algebra F K] :
     Prop where
   reductive : IsConnectedReductive X.G

@@ -1,0 +1,10 @@
+# Binary comparisons in the tempered step
+
+For the local Weil group of a $p$-adic field, fix one local system with group universe $u$ and representation universe $\max(u,h)$. At a binary even orthogonal index, `BinaryIsolation` requires the provisional distribution, isolated counts, assignment, comparison identities and identity-parabolic presentations of [ComponentEarlyRows](../Tempered/ComponentEarlyRows.md). It leaves out the component temperedness of positive counts. At these indices that condition would already require unitarity.
+
+* In the split case the additional data are the determinant action on the packet, a reflection acting by inversion and the eventual principal comparisons of [BinaryRay](BinaryRay.md).
+* In the nonsplit case one may give the bound of one on the total isolated count at each label. Alternatively one may give the determinant action and `BinaryIdentity`. The latter asks for principal matches of normalized identity indicators at cofinally small compact open levels in the identity subgroup, with extended character times the component index equal to two.
+
+Given a tempered parameter at a binary index and [the orthogonal identification](OrthogonalTests.md), these inputs give a component row, the tests of [ComponentLate](ComponentLate.md) and unitarity of each occurrence. `PadicRows` combines these data with the ordinary component rows off the binary indices. It requires the restricted comparison from smaller conclusions at every index of degree $N$, and the rows and identifications under those hypotheses. It suffices for `ComponentEarlyRows`. With `RowPrinciples` it also gives `ComponentEarly` and, under the smaller conclusions, the tests and unitarity for every tempered parameter there.
+
+This is a deduction using the full even orthogonal convention and the two character relations in AGIKMS, §§1.2 and 1.6, especially Remark 1.6.2(3), and the binary torus in Example 4.4.1. The matching and character calculations, assignment and identity-parabolic data are hypotheses. The criterion does not assert that these matches exist.

@@ -17,7 +17,11 @@ computed from a maximal torus `S`:
 
 `X^*(Z(Ĝ̄)⁺) = X_*(S̄) / (I X_*(S) + X_*(S_sc)) = π₁(Ḡ)/I π₁(G)`,
 
-and the characters killing the identity component are the torsion elements. A diagonalizable
+and the characters killing the identity component are the torsion elements. The definitions
+below take the module `π₁(Ḡ)/I π₁(G)` for every valid object `X`. `ReductiveObject.IsValid`
+constrains `q : G → Ḡ` only on `K`-points, so this module is Kaletha's `X^*(Z(Ĝ̄)⁺)` when `q` is
+the quotient `G → G/Z`. That holds in characteristic `0`, but not for every valid object in
+characteristic `p` (see `Langlands.Endoscopy.Rigid.Abelianized`). A diagonalizable
 complex group is determined by its character module, so the definitions use the group of complex
 points `Hom(π₁(Ḡ)/I π₁(G), ℂˣ)`:
 

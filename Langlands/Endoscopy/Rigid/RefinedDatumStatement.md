@@ -27,12 +27,22 @@ refining `D`: every endoscopic datum with `s ∈ Z(Ĥ)^Γ` comes from a refined 
 The dual group `Ĝ` of the matrix model is assumed reductive (`MatrixLGroup.IsReductiveModel`), and
 `q` has dense image.
 
+The statement also assumes that `XH.q : H → H̄` is a central isogeny
+(`GroupScheme.IsCentralIsogeny`: finite, flat and surjective, locally of finite presentation, with
+central scheme-theoretic kernel). In Kaletha's setting `H̄ = H/Z` for the finite central `Z`, and
+the quotient map has this property. The hypothesis is needed because `XH.IsValid K` constrains `q`
+only on `K`-points. Take the example of `Langlands/Endoscopy/Rigid/RefinedCenterStatement.md`:
+`F = K` an algebraic closure of `𝔽₂`, `Z = 1`, `H = H̄ = PGL₂`, and `q` the Frobenius isogeny.
+There `centerImage ṡ = 1` for every `ṡ`. So for `G = H = PGL₂`, the endoscopic datum with
+`s = -1 ∈ Z(SL₂)` has no refinement.
+
 Proof idea: `s` is semisimple, so it lies in a torus of `Ĝ` and hence in `Ĥ = Cent(s, Ĝ)°`; it
 commutes with `jH(T̂_H)`, so `s = jH(t)` (`IsDualGroupData.centralizer_le`). The element `t` is
 trivial on the coroots of `H` (`apply_eq_one_of_isDualRootHom` and `IsDualGroupData.roots_eq`),
 so `t = χ ∘ p` for a character `χ` of `π₁(H)`. As the cocycle is trivial, `s` commutes with 𝓗, so
 `t` is fixed by the image of `q`, hence by `Γ` (the action on `π₁(H)` is continuous and `q` has
-dense image). By `CenterImageSurjectiveStatement`, `χ = centerImage ṡ` for some `ṡ ∈ Z(Ĥ̄)⁺`.
+dense image). By `CenterImageSurjectiveStatement`, applied to `XH` with the central isogeny
+hypothesis, `χ = centerImage ṡ` for some `ṡ ∈ Z(Ĥ̄)⁺`.
 
 ## `RefinedIsomorphismStatement`
 

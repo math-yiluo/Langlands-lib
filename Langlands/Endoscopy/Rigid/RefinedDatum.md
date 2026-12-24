@@ -5,20 +5,27 @@ Source: T. Kaletha, *Rigid inner forms of real and p-adic groups*, Ann. of Math.
 printed pp. 598–599, with the endoscopic groups and admissible embeddings of R. P. Langlands and
 D. Shelstad, *On the definition of transfer factors*, Math. Ann. 278 (1987), §§1.2–1.3, in the
 form of the module `Langlands.Endoscopy.TransferFactor.EndoscopicGroup`. The groups `Z(Ĝ̄)⁺` and
-the isogeny `Z(Ĝ̄)⁺ → Z(Ĝ)` are those of `Langlands.Endoscopy.Rigid.RefinedCenter`.
+the map `Z(Ĝ̄)⁺ → Z(Ĝ)` are those of `Langlands.Endoscopy.Rigid.RefinedCenter`.
 
 ## The model
 
 The quasi-split group `G` with its finite central subgroup `Z` is a `ReductiveObject` `XG`
-(`[Z → G]` with `Ḡ = G/Z`), with an `F`-splitting `dG`, its dual torus `jG` and simple root
-homomorphisms `xG`, such that the matrix L-group `L` is the L-group of `G`
+(`[Z → G]`, with `XG.q : G → Ḡ` standing for `G → G/Z`), with an `F`-splitting `dG`, its dual
+torus `jG` and simple root homomorphisms `xG`, such that the matrix L-group `L` is the L-group of `G`
 (`IsDualGroupData L.group dG q jG xG`, where `q : W_F → Γ` is the projection). An (ordinary)
 endoscopic datum `(H, 𝓗, s, η)` is a `StandardEndoscopicDatum L`: the subgroup `𝓗` of `ᴸG` and
 the element `s`, with `η` the inclusion. The endoscopic group `H` is the group `XH.G` of a second
 `ReductiveObject` `XH`, whose central subgroup `XH.Z` is identified with `XG.Z` by an isomorphism
-`ζ`, so that `H̄ = H/Z` is `XH.Gbar`. Its dual group is `D.dual`, realized by the dual torus `jH`
-of a splitting `dH` (`IsEndoscopicGroup`), and the dual tori of `G` and `H` match through a map
-`ℓ` of cocharacter lattices (`IsCompatibleDualTori`).
+`ζ`, and `XH.Gbar` stands for `H̄ = H/Z`. Its dual group is `D.dual`, realized by the dual torus
+`jH` of a splitting `dH` (`IsEndoscopicGroup`), and the dual tori of `G` and `H` match through a
+map `ℓ` of cocharacter lattices (`IsCompatibleDualTori`).
+
+`ReductiveObject.IsValid` constrains `XG.q` and `XH.q` only on `K`-points. In characteristic `0`
+this makes them the quotients `G → G/Z` and `H → H/Z`, central isogenies (see
+`Langlands.Endoscopy.Rigid.Abelianized`). In characteristic `p` it does not: over an algebraic
+closure of `𝔽₂`, the Frobenius isogeny `PGL₂ → PGL₂` with `Z = 1` is a valid object. The
+definitions below make sense for every valid object. Statements that need `H̄ = H/Z` assume it,
+for example `GroupScheme.IsCentralIsogeny XH.q` in `RefinementExistsStatement`.
 
 Elements of `Z(Ĥ)` are characters of `π₁(H)` (`ReductiveCenterDual`), and elements of
 `Z(Ĥ̄)⁺` are characters of `π₁(H̄)/I π₁(H)` (`ReductiveDualPlus`).
@@ -69,5 +76,6 @@ The isomorphism `β` is determined by `g` up to inner automorphisms, which act t
 `π₁(H)` and `π₁(H̄)`, so the conditions on `β̄_*` do not depend on the choice.
 
 The results on these notions (the cocycle of a refined datum is trivial, every datum with trivial
-cocycle refines, and refined isomorphisms are ordinary isomorphisms) are stated in
+cocycle refines when `XH.q` is a central isogeny, and refined isomorphisms are ordinary
+isomorphisms) are stated in
 `Langlands.Endoscopy.Rigid.RefinedDatumStatement`.

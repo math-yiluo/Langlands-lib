@@ -95,8 +95,11 @@ subgroup `Z` (Kaletha 2016, §5.3), refining the standard endoscopic datum `D = 
   homomorphisms `xG` making `L` the L-group of `G`;
 * `H` is `XH.G`, the endoscopic group of `D` with the `F`-splitting `dH` (`IsEndoscopicGroup`),
   and the dual tori match through `ℓ`;
-* `Z` embeds canonically into `H` (`XH.Z` is identified with `XG.Z` by `ζ`), and `H̄ = H/Z` is
-  `XH.Gbar`;
+* `Z` embeds canonically into `H` (`XH.Z` is identified with `XG.Z` by `ζ`), and `XH.Gbar` stands
+  for `H̄ = H/Z`. `ReductiveObject.IsValid` constrains `XH.q` on `K`-points only, which makes it
+  the quotient `H → H/Z` in characteristic `0` but not in general in characteristic `p`;
+  statements that need the genuine quotient assume it (for example
+  `GroupScheme.IsCentralIsogeny XH.q`);
 * `ṡ ∈ Z(Ĥ̄)⁺` (`ReductiveDualPlus`) has image `s` in `Z(Ĥ)`, and `η(s)` is the element `D.s`. -/
 structure IsRefinedEndoscopicDatum (D : StandardEndoscopicDatum L) (q : WF →* (K ≃ₐ[F] K))
     (XG : ReductiveObject F) [IsAffineHom XG.G.X.hom] [LocallyOfFiniteType XG.G.X.hom]

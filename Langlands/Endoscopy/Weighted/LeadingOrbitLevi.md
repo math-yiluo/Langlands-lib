@@ -1,0 +1,9 @@
+# Restriction and heights for the Levi of the leading centralizer
+
+The centralizer step of Waldspurger, *Changement de caractéristique et intégrales orbitales pondérées*, §6.9, pp. 1805–1807, requires a compatible Levi chart and height space after the change of group. `Inherited.OrbitCharts.levi` first constructs the chart restriction in the original orbit apartment. Composing the two restrictions through the old Levi identifies its centralizer as a restricted chart inside the old group. The commuting square then lets `Chart.Restricts.of_comp` cancel the inclusion of the ambient centralizer.
+
+`Chart.Realizes.bijective_eval` works in any realized chart with invariant metric and finite dimensional real space. Injectivity is `ChartHeight.eval_injective`. For surjectivity, restriction embeds the rational characters in the character lattice. Divisibility of the real numbers extends an additive functional to that lattice. Rational scalar extension and the Euclidean coordinates give a vector representing the extended functional.
+
+First project the vector orthogonally onto the fixed space of the transport. The label of each rational character is fixed, by evaluating at torus points under a Galois realizer and using naturality of the character. Invariance of the metric makes the Riesz representative of this evaluation fixed as well. Thus projection preserves the prescribed values. Next project onto the fixed central directions. `Chart.eval_projection` shows that this second projection also preserves the values.
+
+Given the subsystem transport statement, a restriction has this same bijectivity in the ambient transport coordinates. The restricted and ambient weight actions agree. `Chart.Restricts.inherited` combines this identification and the realized Lie coordinates with a chosen normalization, base model and list of local parabolics to give the inherited data.

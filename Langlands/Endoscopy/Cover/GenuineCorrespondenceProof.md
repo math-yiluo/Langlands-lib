@@ -1,0 +1,5 @@
+# Genuine correspondence for the signed cover
+
+`Langlands.Endoscopy.Cover.genuineCorrespondence` proves `GenuineCorrespondenceStatement`. This is the correspondence of Kaletha, *On L-embeddings and double covers of tori over local fields*, Theorem 3.4.3 and Lemma 3.4.4, with the ordinary torus correspondence, its induction normalization and the given reciprocity properties explicit.
+
+The construction of continuous χ-data in `ChiExistence` uses only the field and signed set hypotheses. Next `CoverDatum.zetaCompatibility` applies the induction normalization to obtain the ordinary parameter and the character formula for every continuous set of ζ-data. The cochain comparison is provided by `ChiParameterProof.chiParameter`, and `doubleCover` supplies the topological exact sequence. The Galois action on the signed set is locally constant since the finite Galois group is discrete. Applying `CoverDatum.existsUnique_correspondence` now gives the uniquely normalized bijections in all gauges with the twist, product and transition identities.

@@ -1,0 +1,7 @@
+# Signed averages on conjugated triangular lifts
+
+`KPArchRadial.IsJordanLift P C a u γ` describes a continuous path in the pure archimedean cover. At the selected place the model projection is a triangle with repeated entry $a$, conjugated by $u$. All other linear components are constant. It extends the lift condition of `KPArchLiftCancellation` to the conjugated lines arising in the Jordan orbit.
+
+For a powered entry, `IsJordanLift.transfer` compares such a path with the distinguished matching path. It uses `HasUnitaryTriangles` to replace one coordinate of an assembly over the initial point. The resulting continuous lift differs from the given one by a constant kernel element on the connected parameter space. Evaluating one coordinate at a time removes the unitary conjugation and leaves only the inverse character of that kernel element as a multiplier.
+
+`signed_triangle_path` assumes the signed place-mass equation and the radial model at the selected place. The substituted point has constant radius along the matching path because its log radius depends only on the radius of the projected triangle. Thus the positive-centre average can be restricted to one compact set for the entire path. The averaged source is then a compact spherical test. The triangular integral identity and `signed_triangle_compact` yield integrability and vanishing. `IsJordanLift.signed_cancel` combines this with the lift comparison for any such conjugated lift of a powered triangle.

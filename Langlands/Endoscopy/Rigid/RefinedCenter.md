@@ -9,6 +9,13 @@ for an arbitrary object `[Z → G]` of `𝓡` (`ReductiveObject`, from
 `Langlands.Endoscopy.Rigid.Abelianized`); applied to `[Z → H]` it gives the objects of §5.3. The
 statements are in `Langlands.Endoscopy.Rigid.RefinedCenterStatement`.
 
+The definitions use only the map `q : G → Ḡ` of a valid object, and `ReductiveObject.IsValid`
+constrains `q` on `K`-points only. They are Kaletha's objects when `q` is the quotient `G → G/Z`,
+as it is in characteristic `0` (see `Langlands.Endoscopy.Rigid.Abelianized`). For other valid
+objects in characteristic `p`, for example the Frobenius isogeny `PGL₂ → PGL₂` over an algebraic
+closure of `𝔽₂` with `Z = 1`, they are still defined but do not have the properties described
+below for `G → G/Z`.
+
 ## Centres of dual groups through `π₁`
 
 As in `Langlands.Endoscopy.Rigid.Pairing`, the centres of the complex dual groups are described by
@@ -27,8 +34,10 @@ their character modules, the algebraic fundamental groups of `Langlands.GroupSch
 ## The isogeny and components
 
 `Z(Ĝ̄)⁺` (`ReductiveDualPlus` in `Langlands.Endoscopy.Rigid.Pairing`) is the preimage of `Z(Ĝ)^Γ`
-under the isogeny `Z(Ĝ̄) → Z(Ĝ)` dual to `q : G → Ḡ`; it is the group of characters of
-`π₁(Ḡ)/I π₁(G)`.
+under the map `Z(Ĝ̄) → Z(Ĝ)` dual to `q : G → Ḡ`; it is the group of characters of
+`π₁(Ḡ)/I π₁(G)`. When `q` is a central isogeny, such as `G → G/Z`, the map `q_* : π₁(G) → π₁(Ḡ)`
+is injective with finite cokernel and `Z(Ĝ̄) → Z(Ĝ)` is an isogeny. For the Frobenius isogeny of
+`PGL₂` in characteristic `2`, `q_*` is `0` on `π₁(PGL₂) = ℤ/2`.
 
 - `toYbarPlusRed hX : π₁(G) → π₁(Ḡ)/I π₁(G)` is `q_*` (`fundamentalGroupMap`) followed by the
   quotient map.
@@ -44,4 +53,5 @@ in `π₀(Z(Ĥ̄')⁺)`, whereas an isomorphism of ordinary data only compares t
 kernel, so that an ordinary datum has only finitely many refinements up to isomorphism; finiteness
 also follows from `π₀(Z(Ĝ̄)⁺)` being dual to the torsion of the finitely generated module
 `π₁(Ḡ)/I π₁(G)`. This file does not state these remarks; `RefinedCenterStatement` states the
-well-definedness of the map on `π₀` and the surjectivity of `Z(Ĝ̄)⁺ → Z(Ĝ)^Γ`.
+well-definedness of the map on `π₀` and, for a central isogeny `q`, the surjectivity of
+`Z(Ĝ̄)⁺ → Z(Ĝ)^Γ`.

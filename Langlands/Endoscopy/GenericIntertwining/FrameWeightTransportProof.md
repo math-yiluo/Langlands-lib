@@ -1,0 +1,9 @@
+# Transport of the frame weights and block exponents
+
+`frameWeightTransport` proves `FrameWeightTransportStatement`. The p-adic application is to the common-Levi conjugation in AGIKMS, Appendix A.6. The archimedean case is separate. The calculation of entries and centrality works over the field of the given frame.
+
+Let $X$ be the matrix of the lift and let $p(i)$ denote the occupied row of column $i$. As $X$ has a two-sided inverse given by the frame, no column can vanish and every row must occur. The map $p$ permutes the finite coordinate set. Comparing the entry $(p(i),j)$ of $XB$ and $(XBX^{-1})X$ shows that the $(i,j)$ entry of $B$ is nonzero exactly when the $(p(i),p(j))$ entry of its conjugate is nonzero. The exponents at these indices agree after transporting the cocharacter. This proves invariance of `NonnegativeOn`. Transport of the split centre and orthogonality of the signed action now give the equivalence for `PositiveOn`.
+
+The identity $XT_y=T_{ay}X$ for the diagonal torus and cancellation of $X$ on both sides of matrix products give the equivalence of the `CentralIn` tests. Thus the centrality condition in `leviWeights` also transports. For each absolute coroot the transported restriction is the restriction of its image, and the inverse signed action recovers every absolute coroot at the target. These facts prove the finite set equality.
+
+Finally, for `ExponentsMatch`, write a target cocharacter as $ay$. Conjugate the source Levi element evaluating $y$ at the chosen scalar. The torus identity gives exactly the desired target matrix. Composing the block valuation with the inverse Levi isomorphism recovers the original value on that element, and the dot products with the transported block characters agree. Hence the unramified character equalities hold for every parameter.

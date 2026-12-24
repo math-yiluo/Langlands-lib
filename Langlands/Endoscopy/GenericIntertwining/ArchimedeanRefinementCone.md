@@ -1,0 +1,11 @@
+# Simultaneous convergence chambers for a Levi refinement
+
+This is a geometric lemma for the convergence regions in the archimedean induction in stages of AGIKMS v3, §§2.1–2.3, in the proof of Theorem 1.8.1. It uses the Library's trace-form description of `positiveConeTranslate` and the choice of positive roots in `ParabolicRefinement`.
+
+Let $P$ be the outer pair and $Q$ a pair in its zero Levi. Write $C_T(d)$ for the translated positive cone of a pair $T$, defined by $\operatorname{Re}\nu(H_\alpha)>d$ on its positive roots with trace-dual vectors $H_\alpha$. For any real $c,d$, `exists_refinement_positive` gives a single $x\in C_Q(c)$ and a real $b$ such that for **every** $y\in C_P(b)$ the combined parameter belongs to $C_{P\operatorname{.refinement} Q}(d)$. More precisely `eventually_refinement_positive` permits any fixed $x\in C_Q(d)$ and works for all sufficiently large $b$.
+
+The two summands of the refined split part are orthogonal for the trace form, since the inner split part belongs to the zero Levi Lie algebra. `refinement_traceDual` therefore decomposes a trace-dual vector into the duals of the weight restrictions `refinementInnerRoot` and `refinementOuterRoot`.
+
+For `positiveRoot_refinement_cases`, choose a nonzero root vector. It remains an eigenvector on the outer split part. If the restriction is positive at the outer regular element, it is a positive outer root. Otherwise the sign rule for the refinement gives vanishing there and positivity at the inner regular element. A nonzero outer root cannot vanish at the regular element, so the outer restriction is zero. The vector centralizes the outer split part and pairs to zero with it by root-space orthogonality. It belongs to the zero Levi Lie algebra and witnesses a positive inner root.
+
+In the latter case the outer dual coordinate vanishes and the inner cone inequality suffices. In the former case, writing $X$ for the inner coordinate of the dual vector, it suffices to take $b\ge d-\operatorname{Re} x(X)$. Finiteness of the positive roots combines the eventual bounds. Finally choose $x$ in the nonempty cone at $\max(c,d)$ to meet both thresholds. This gives an overlap of chambers without asserting convergence away from them.

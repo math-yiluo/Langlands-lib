@@ -32,15 +32,27 @@ abelianized cohomology for rigid cocycles (Borovoi, 1998).
 - `ReductiveObject F` packages `[Z → G]` with `q : G → Ḡ` and the simply connected cover
   `π : G_sc → D` of the derived subgroup `d : D → G`; `ReductiveObject.IsValid X K` says that `G`,
   `Ḡ` are connected reductive, `z` is a finite central monomorphism, `q` is surjective on
-  `K`-points with kernel `Z(K)` (so `Ḡ = G/Z`), and `π` is the simply connected derived cover
+  `K`-points with kernel `Z(K)`, and `π` is the simply connected derived cover
   (`IsSimplyConnectedDerivedCover`).
+- The conditions on `q` concern `K`-points only. In characteristic `0` they mean that `q` is the
+  quotient of `G` by `Z`: finite and smooth group schemes over `F` are then determined by their
+  `K`-points, so `q` is the fppf quotient
+  (`GroupScheme.RelativeRoot.IsFppfQuotient (GroupScheme.SubgroupFunctor.range X.z) X.q`) and a
+  central isogeny, and `Ḡ = G/Z`. In characteristic `p` they do not. With `G = Ḡ = 𝔾_m`,
+  `q = id` and `Z = μ_p` they hold because `μ_p(K) = 1`, but `q` is not the quotient by `μ_p`.
+  Over an algebraic closure of `𝔽₂`, the Frobenius isogeny `q : PGL₂ → PGL₂` with `Z = 1`
+  satisfies them, but its kernel is not central, so it is not a central isogeny, and it induces
+  `0` on `π₁(PGL₂) = ℤ/2`. Statements that need the genuine quotient take it as a hypothesis,
+  for example `GroupScheme.IsCentralIsogeny X.q`.
 - Kaletha defines `Ȳ_{+,tor}(Z → G)` as the limit, over the maximal tori `S` of `G` with the
   isomorphisms `Ad(g)` of Lemma 4.2, of the colimits over splitting fields of
-  `[X_*(S/Z)/X_*(S_sc)]^N / I(X_*(S)/X_*(S_sc))`. Since `Ḡ_sc = G_sc`,
-  `X_*(S̄)/X_*(S_sc) = π₁(Ḡ)` and `X_*(S)/X_*(S_sc) = π₁(G)`, and the Library's algebraic
+  `[X_*(S/Z)/X_*(S_sc)]^N / I(X_*(S)/X_*(S_sc))`. The definitions here use `π₁(Ḡ)` for
+  `X_*(S/Z)/X_*(S_sc)` and `π₁(G)` for `X_*(S)/X_*(S_sc)`, with the Library's algebraic
   fundamental groups (`AlgebraicFundamentalGroup.fundamentalGroup`, computed on a chosen maximal
   torus and simply connected cover, with the canonical comparisons between choices and the Galois
-  action `fundamentalGroupGalois`) realize exactly this limit.
+  action `fundamentalGroupGalois`). When `q` is the quotient `G → G/Z`, its restriction to `S` is
+  `S → S/Z = S̄` and `Ḡ_sc = G_sc`, so `π₁(Ḡ) = X_*(S/Z)/X_*(S_sc)` and these groups realize
+  exactly Kaletha's limit. For an arbitrary valid `X` they are defined but can differ from it.
 - `augmentationImageRed` is `I π₁(G) ⊆ π₁(Ḡ)` (the image of `π₁(G)` under the map
   `fundamentalGroupMap` of `q`); `YbarPlusRed` is `π₁(Ḡ)/I π₁(G)`.
 - `IsNormZero` says that `x ∈ π₁(Ḡ)` is killed by the norm of a level whose group acts trivially

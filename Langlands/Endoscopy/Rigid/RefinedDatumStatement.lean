@@ -1,4 +1,5 @@
 import Langlands.Endoscopy.Rigid.RefinedDatum
+import Langlands.GroupScheme.CentralIsogeny.Basic
 
 /-! # Statements: refined endoscopic data (Kaletha 2016, §5.3) -/
 
@@ -32,7 +33,8 @@ def RefinedCocycleStatement : Prop :=
 /-- Every endoscopic datum `D` with `s ∈ Z(Ĥ)^Γ`, i.e. with trivial cocycle, comes from a refined
 one (Kaletha 2016, §5.3): given the endoscopic group `H` of `D` with its splitting, dual torus
 and canonical embedding of `Z`, some `ṡ ∈ Z(Ĥ̄)⁺` maps to `s`. The dual group `Ĝ` is a reductive
-model and the Weil group has dense image in `Γ`. -/
+model, the Weil group has dense image in `Γ`, and `H → H̄` is a central isogeny, as the quotient
+`H → H/Z` is (see `CenterImageSurjectiveStatement`). -/
 def RefinementExistsStatement : Prop :=
   ∀ (F K : Type u) [Field F] [Field K] [Algebra F K] [IsSepClosure F K]
     (WF : Type v) [Group WF] [TopologicalSpace WF] (L : MatrixLGroup WF)
@@ -46,7 +48,7 @@ def RefinementExistsStatement : Prop :=
     (xH : dH.rootIndex → Multiplicative ℂ →* ComplexGL L.n)
     (ℓ : cocharacterLattice dH.toSplitPinning.torus →+ cocharacterLattice dG.toSplitPinning.torus)
     (ζ : XG.Z ≅ XH.Z),
-    L.IsReductiveModel → DenseRange q →
+    L.IsReductiveModel → DenseRange q → GroupScheme.IsCentralIsogeny XH.q →
     IsDualGroupData L.group dG q jG xG → IsEndoscopicGroup D dH q jH xH →
     IsCompatibleDualTori dG dH jG jH ℓ →
     IsCanonicalCenterEmbedding dG dH ℓ XG.z (ζ.hom ≫ XH.z) → (∀ w, D.cocycle w = 1) →
