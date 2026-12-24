@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.LieTrace.OrdinaryGeometry
+import Langlands.Endoscopy.LieKernel.OrdinaryRoots
 
 /-! # Compatible kernels for ordinary endoscopic data -/
 
@@ -10,8 +10,8 @@ open scoped _root_.CategoryTheory.MonObj GroupScheme.Lie.FieldLie Weighted.Ratio
 
 universe u
 
-/-- Choose the three kernels with prescribed group Haar measures and
-self-dual Cartan measures in the torus exponential charts. -/
+/-- When the pinned map matches roots and coroots, choose the three kernels with
+prescribed group Haar measures and self-dual Cartan measures in the torus exponential charts. -/
 def OrdinaryExistenceStatement : Prop :=
   ∀ {F K : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] [CharZero F] [Field K] [CharZero K]
@@ -19,7 +19,8 @@ def OrdinaryExistenceStatement : Prop :=
     [IsAffineHom G.X.hom] [IsAffineHom S.X.hom] [IsAffineHom H.X.hom]
     [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType S.X.hom] [LocallyOfFiniteType H.X.hom],
     IsConnectedReductive G → IsConnectedReductive S → IsConnectedReductive H →
-    ∀ (C : OrdinaryContext K G S H) (dg : Ambient G) (ds : Ambient S) (dh : Ambient H)
+    ∀ C : OrdinaryContext K G S H, C.CarriesRoots →
+    ∀ (dg : Ambient G) (ds : Ambient S) (dh : Ambient H)
       (ψ : UnitaryAdditiveCharacter F),
       ∃ (P : Kernel G ψ) (R : Kernel S ψ) (Q : Kernel H ψ),
         P.dg = dg ∧ R.dg = ds ∧ Q.dg = dh ∧ C.Compatible P R Q ∧

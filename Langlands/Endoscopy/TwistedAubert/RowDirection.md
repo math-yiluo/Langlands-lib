@@ -1,0 +1,7 @@
+# The permutation of a whole cell and its specialization direction
+
+A whole cell in the geometric calculation of AGIKMS §4.3, pp. 84–86, assigns each source column to one target row. `RowAssignment.order` sends each column to its new position in the stable sort by row. The convention for a normalized operator with permutation $u$ uses the shape permuted by $u^{-1}$.
+
+`cell_permutation` identifies the minimal representative itself with the block permutation for that ordering. Its inverse stably sorts the row labels on individual coordinates by minimality and the cell label formula. The inverse of the block permutation performs the same sort. For ties within a single fine block one uses minimality of the block permutation, and for ties between different fine blocks one uses stability of the column sort. Uniqueness of stable sorting gives the identification. The Weyl intersections then show that the flattened source refinement is unchanged and the flattened target refinement is precisely the permuted shape.
+
+For a column assigned to row $j$, `direction` is the difference between the index of $j$ and that of its reflection. Every inversion of the stable sort strictly reverses row labels, so this direction satisfies the separation criterion of `NormalizedLine`. `ColumnOrbits.assignment_of_fixed` extracts a reflection-equivariant assignment from the fixed double coset equation. For such assignments the direction changes sign under the column involution and vanishes on its fixed points. The construction allows several columns in the middle row.

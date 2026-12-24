@@ -1,0 +1,9 @@
+# The two groups over a real Levi
+
+`Langlands.Endoscopy.MW.LeviCoverStatement` states the structure needed for the lift in Mœglin and Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1 (2016), I.3.5, printed p. 64, proof of (1) around (2). It concerns a real connected reductive component with its simply connected derived cover and any real parabolic pair in that group.
+
+Write $M$ for the Levi and $\rho:G_{\mathrm{SC}}\to G$ for the given projection. `LeviCover.pre` represents $M_{\mathrm{sc}}=\rho^{-1}(M)$, with inclusion `j` and map `p` to $M$. The condition `rep` identifies the inverse image on all test schemes. This group is connected reductive. Its derived group `sc`, included by `δ`, is equipped with the projection `π` to $M_{\mathrm{der}}$ as a simply connected cover. Thus it realizes $M_{\mathrm{SC}}$. The equation `cover_comp` identifies its map to $M$ with the restriction of `p`. `component` packages these choices for the Levi and `inclusion` is the composite into $G_{\mathrm{SC}}$.
+
+The quotient `q` of $M_{\mathrm{sc}}$ by $M_{\mathrm{SC}}$ is an fppf quotient onto an induced torus. This formulation of the structural input to (2) comes from realizing the inverse image as a split-torus centralizer in a simply connected group and using the induced cocenter theorem. It permits a direct Hilbert 90 argument for cocycle lifting. The statement here makes no cohomological assertion.
+
+The second conclusion says that every geometric $g$ in $G$ admits $m$ in $M$ and $x$ in $G_{\mathrm{SC}}$ with $\rho(x)=mg$. This explains the availability of correcting points in the simply connected cover in I.3.5. It follows from the central torus times derived group decomposition, since the central torus lies in the Levi. Geometric points use the chosen algebraic closure of the reals.

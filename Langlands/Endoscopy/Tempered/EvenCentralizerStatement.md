@@ -1,0 +1,5 @@
+# Orientation of the centralizer of a connected Levi
+
+`EvenCentralizerStatement` concerns the rational matrix group of the even orthogonal space with $m$ hyperbolic planes and the final binary plane of parameter $d$. Here $m$ can be zero. For every standard flag $s$, any full isometry commuting with all elements of the Levi of `standardParabolic F s` belongs to the special orthogonal group. The Levi is taken in the special orthogonal group, even if the full parabolic has more components.
+
+This is an internal linear algebra criterion for comparing representatives of the signed actions in AGIKMS, §1.10, pp. 29–30, and Lemma 6.3.1, pp. 106–107, in the tempered setting of Appendix D.2, pp. 181–182. If two full isometries induce the same conjugation on this Levi, their quotient centralizes it. The criterion lets one read their common determinant from either representative. Its geometric basis is that the Levi contains the rational points of the standard maximal torus, whose distinct weights in the split coordinates occur in reciprocal pairs. The assertion concerns the component alone and gives no equality of operators on an induced representation.

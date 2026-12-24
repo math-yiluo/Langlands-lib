@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.LieTrace.OrdinaryGeometry
+import Langlands.Endoscopy.LieKernel.OrdinaryRoots
 
 /-! # Invariant pairings for ordinary endoscopic data -/
 
@@ -10,8 +10,8 @@ open scoped _root_.CategoryTheory.MonObj GroupScheme.Lie.FieldLie Weighted.Ratio
 
 universe u
 
-/-- The inner twist and every admissible torus identification induce isometries
-for suitable invariant pairings on the three Lie algebras. -/
+/-- When the pinned map matches roots and coroots, the inner twist and every admissible
+torus identification induce isometries for suitable invariant pairings on the Lie algebras. -/
 def OrdinaryPairingsStatement : Prop :=
   ∀ {F K : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] [CharZero F] [Field K] [CharZero K]
@@ -19,7 +19,7 @@ def OrdinaryPairingsStatement : Prop :=
     [IsAffineHom G.X.hom] [IsAffineHom S.X.hom] [IsAffineHom H.X.hom]
     [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType S.X.hom] [LocallyOfFiniteType H.X.hom],
     IsConnectedReductive G → IsConnectedReductive S → IsConnectedReductive H →
-    ∀ C : OrdinaryContext K G S H,
+    ∀ C : OrdinaryContext K G S H, C.CarriesRoots →
       Nonempty (Pairing G) ∧ ∀ B : Pairing G, ∃ (D : Pairing S) (E : Pairing H),
         (∀ {x z} (X : RegularChart x) (Z : RegularChart z) (a : X.T ≅ Z.T)
           (h : affinePoints C.sc.cover (CommAlgCat.of F K)),

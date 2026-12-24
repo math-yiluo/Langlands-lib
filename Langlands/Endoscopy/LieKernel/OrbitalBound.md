@@ -1,0 +1,13 @@
+# Harish-Chandra's bound for normalized orbital integrals on one Cartan
+
+Let $G$ be a connected reductive group over a nonarchimedean local field $F$ of characteristic zero, with Lie algebra $\mathfrak g=\operatorname{Lie}(G)(F)$ (`Space G`). Give $G(F)$ a Haar measure and the regular centralizers a coherent system of Haar measures (`CoherentMeasures`), and let $J_G(Y,f)$ be the [normalized orbital integral](Comparison.md) `Kernel.J`:
+$$J_G(Y,f)=|D(Y)|_F^{1/2}\int_{G(F)/G_Y(F)} f(\operatorname{Ad}(g)Y)\,d\dot g$$
+for regular semisimple $Y$, with the quotient measure determined by the two Haar measures, and $J_G(Y,f)=0$ otherwise.
+
+`OrbitalBoundStatement` asserts: for every Schwartz–Bruhat test $f$ on $\mathfrak g$ and every regular semisimple $X$, with centralizer $T(F)$ in $G(F)$ (`torus G x`), there is a constant $c>0$ with $|J_G(Y,f)|\le c$ for every regular semisimple $Y$ whose centralizer in $G(F)$ is $T(F)$.
+
+Coherence applied with $g=1$ gives all these $Y$ the same Haar measure on $T(F)$, so for them $J_G(\cdot,f)$ is $|D|_F^{1/2}$ times the orbital integral over $G(F)/T(F)$ for one fixed quotient measure.
+
+The regular semisimple $Y$ with centralizer $T(F)$ are the regular elements of the Cartan subalgebra $\mathfrak t=\operatorname{Lie}(T)(F)$ (`Cartan G x`): a semisimple element is regular when its centralizer is a maximal torus, and $Y\in\mathfrak t$ is regular when no root of $T$ vanishes on it (Kottwitz, below, §7.4, p. 423). So the statement is Harish-Chandra's boundedness theorem on one Cartan subalgebra: Harish-Chandra, *Harmonic analysis on reductive p-adic groups* (notes by G. van Dijk, LNM 162, 1970), Part VI, §1, Theorem 13, p. 64, which states $\sup_{H\in\mathfrak a'}|\Phi_f(H)|<\infty$ for $f\in C_c^\infty(\mathfrak g)$, where $\Phi_f(H)=|\eta(H)|^{1/2}\int_{G/A}f(x^*H)\,dx^*$ and $\mathfrak a'$ is the set of regular elements of the Cartan subalgebra $\mathfrak a$ of the Cartan subgroup $A$; see also R. E. Kottwitz, *Harmonic analysis on reductive p-adic groups and Lie algebras* (Clay Mathematics Proceedings 4, 2005), Lemma 10.1, p. 432, and Theorem 17.10, p. 466. Here $\eta$ is the coefficient of $t^{\ell}$ in $\det(t-\operatorname{ad}H)$, $\ell$ the rank, so $|\eta|^{1/2}$ is the factor $|D|_F^{1/2}$ above.
+
+There are finitely many rational conjugacy classes of regular centralizers (`CartansStatement` in [Cartans](Cartans.md)), and $J_G(\cdot,f)$ is invariant under rational conjugation. So finitely many of these bounds give the single bound over all regular semisimple points that `OrbitalsStatement` in [Orbitals](Orbitals.md) asserts.
