@@ -1,0 +1,7 @@
+# Restriction of abelianization to a stabilizer complex
+
+`AbelianLift.Inclusion.ofTorus` gives the map of two-term complexes used in restricting the ambient character in Waldspurger IV §5.4. The construction takes equivariant maps of both groups, a commuting covering square, compatibility on rational points and containment of the lower torus in the ambient torus. It requires that the source regular cochains be locally constant and that locally constant cochains of the target be regular.
+
+The construction factors the map on the lower torus through the injective ambient torus inclusion. For an element of the upper stabilizer, the covering square puts the image of its projection in the ambient torus. The preimage property in `TorusAbelianization` then puts the image of the stabilizer element in the ambient covering torus. This gives the degree-zero map after applying the orbit factor's stabilizer coordinates. Injectivity of the two ambient torus inclusions proves equivariance and compatibility with the differentials. Local constancy is preserved by postcomposition.
+
+`map_unique` proves uniqueness of the map of complexes for fixed group maps. `eq_kernel` identifies the degree-zero map with the kernel map used by the twisted orbit embedding whenever the two comparisons use the same simply connected torus coordinates. Both maps agree on the image of each stabilizer element by the embedding formulas, and the orbit factor identifies this stabilizer with the entire coefficient group.

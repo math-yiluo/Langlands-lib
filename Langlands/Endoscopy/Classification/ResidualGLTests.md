@@ -1,0 +1,7 @@
+# Matrix tests for a single inducing block
+
+`GLTestChart` identifies a group $X$ with the general linear group of the dimension of a catalogue multiset. It specifies the field, identifies its units with the catalogue character domain, and requires local constancy of the allowed determinant characters in these coordinates. The topology used for tests is the one on $X$.
+
+Given a distribution $\theta$ on $X$, `data` takes the Schwartz–Bruhat space back to matrix coordinates. The character of a matrix test is the evaluation of $\theta$ on its pullback to $X$. Multiplication by a locally constant character preserves local constancy and compact support. The equivalence `tests` is pullback by the matrix isomorphism with inverse given by its inverse isomorphism. `character` and `twisted` identify the resulting evaluations with the original distribution on the corresponding test and on `Character.weightedTest`, respectively.
+
+This is an internal realization of `ECR.Parabolic.GeneralLinearData` for use with product Levi coordinates. For a proper presentation with one GL block, `single_dimension` reduces the multiset dimension to the block dimension. Given matrix identifications for the groups of the GL table and local constancy of the specified determinant characters there, `singleChart` constructs the chart on `ProperInduction.GLProduct`. Evaluation at the unique index is a continuous multiplicative isomorphism onto the factor in the forward direction used to pull back the characters.

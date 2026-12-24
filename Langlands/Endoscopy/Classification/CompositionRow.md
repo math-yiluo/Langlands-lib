@@ -1,0 +1,7 @@
+# Formal character rows and composition factors
+
+`Points.IsCompositionRow` requires the sum of irreducible characters in a finite list of local labels to equal a given admissible character on all Schwartz–Bruhat tests. The list may repeat labels. This definition uses `LocalGroup.ConstituentList.classes`, which assigns the coefficient one to each occurrence and sums the resulting formal rows.
+
+`compositionRow_iff` shows that such a list exists exactly for representations of finite length in the common representation universe. One direction follows from `Points.supported_of_realize` and the finite support criterion. In the other direction `Character.exists_irreducible_subquotients_distribution_sum` gives a finite list of irreducible admissible subquotients. Each yields a label by passing to its isomorphism class. Transport of admissibility and invariance of the character under equivalence identify the chosen model with the given subquotient for evaluating traces. Linearity of realization gives the list identity. This argument uses no semisimplicity hypothesis.
+
+`compositionRow` chooses the resulting formal row. `realize_compositionRow` gives its character and `compositionRow_unique` uses `localIndependence` to identify any other formal row giving that character. For the test linearity required in parabolic descent, `testLinearity` converts a pointwise finite expansion into equality in the Schwartz–Bruhat space and evaluates the distribution term by term. These are internal consequences for the point spectrum of local packet tables.
