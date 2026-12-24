@@ -1,0 +1,9 @@
+# Integrated action of a packet occurrence
+
+`PacketActionStatement` constructs the integrated operators needed for an occurrence in the packet expansions of Arthur (Theorem 1.5.2 and (1.5.3)–(1.5.5), pp. 45–46) and Mok (Theorem 2.5.2 and (2.5.1)–(2.5.8), pp. 34–35). It is an internal consequence of `PureFactorsStatement` and `UniformRangeStatement` with the following inputs.
+
+Fix an ordinary `HeckeDiscrete` datum, local symmetries and `AdelicHaarFactors` with local subgroups $U_i$. The Hilbert restricted product $R$ has actions pulled back from the local point groups, and all but finitely many $U_i$ fix their reference vectors. Take linear test maps $t_j$ from complex seminormed spaces $A_j$ to the symmetric Hecke module. Their images together span the module algebraically, and each map satisfies an ambient Haar $L^1$ bound by a constant times the seminorm. For each $j$, fix a set $W_j$ with dense linear span in $A_j$, a finite set of places $T_j$, and local subspaces $M_{ji}$ finite-dimensional on $T_j$.
+
+For $b\in W_j$, require that $t_j(b)$ is a `SeparatedTest` on $T_j$, including the ambient Haar ratio, with local operators integrating its factors. The local operators must take values in $M_{ji}$ on $T_j$. At other places they must be zero or the projection onto the reference line.
+
+Then there is a `PacketAction` on $R$, a linear family of trace class operators on the entire symmetric Hecke module given by strong integration against ambient Haar. `PacketAction.toTestAction` packages the same operators and the original action on $R$ for the ordinary discrete comparison. For each $j$, the operator family pulled back by $t_j$ is a continuous linear map and takes values in operators with a common finite-dimensional range bound. The statement leaves construction of the dense test families and local range bounds to the application.

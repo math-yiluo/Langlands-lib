@@ -1,0 +1,7 @@
+# Separation when a maximal split torus is central
+
+`CentralSplitSeparationStatement` specializes the height-zero term of Mœglin and Waldspurger, *Stabilisation de la formule des traces tordue*, vol. II, X.5.1, pp. 1204–1206. Let $G$ over the number field $F$ have a central maximal $F$-split torus. Assume induction data and a normalized datum with geometric twist and continuous twisting character trivial on rational points.
+
+There exists a `ProperFamily` indexed by the empty type, together with `ProperInputs` and the finite index structures. `SeparatesAtEveryLabel` holds for this family. In particular, for any label $s$, adelic levels, finite set $V$ and family of restricted tensors the height-zero coefficient is the selected canonical compression trace. Its label is `canonicalLabel` of $s$, equal to $s$ for trivial normalization. The remainder `orbitSum` vanishes for **every** integrable test on any height-zero slice. The integrated proper MW sum in the separation therefore also vanishes.
+
+The analytic input in `TraceCriterionStatement` comes from `canonicalDiscreteTraceClass_of_compact` of `ResidualTraceClass` and the absence of proper sources. Compactness follows from `AdelicSiegelFactors.centralSplitCompactQuotient` via the norm-one quotient. Centrality forces all rational parabolics to be the full group. These deductions account for the lack of spectral or proper-family hypotheses in this specialization.
