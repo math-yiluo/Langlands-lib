@@ -1,0 +1,16 @@
+# Reduction of the rational transfer to the twisted torus transfer: proof
+
+`rationalTransferExistenceTwistedReduction` proves `RationalTransferExistenceTwistedReductionStatement` (module `Langlands.Stabilization.Elliptic.GaloisTransfer.TwistedTorusTransfer`): `TwistedTorusTransferStatement` and `AdmissibleEllipticStatement` imply `RationalTransferExistenceStatement` for Galois elliptic triples.
+
+The module imports `Langlands.Stabilization.Elliptic.GaloisTransfer.TwistedTorusTransfer`, `Langlands.Stabilization.Elliptic.GaloisTransfer.RationalTransferExistenceReduction`, `Langlands.Stabilization.Elliptic.GaloisTransfer.AdmissibleImageGaloisStable`, `Langlands.Stabilization.Elliptic.GaloisTransfer.AdmissibleDescent` and `Langlands.Stabilization.Elliptic.RationalCentralizerTorus`.
+
+## The proof
+
+The notation is that of `Langlands.Stabilization.Elliptic.RationalTransferSteps`: $\bar F$ is `AlgebraicClosure F`, and for a `Choice` $a$ of $G$, $T_a$ is its rational maximal torus and $i_a$ its inclusion. The proof follows `rationalTransferExistenceReduction` (module `Langlands.Stabilization.Elliptic.GaloisTransfer.RationalTransferExistenceReduction`) from its third step on. Only the way it reaches a rational conjugate is different.
+
+1. `HasStrongImage M A r` gives a `Choice` $a$ of $G$, an isomorphism $f : T_{b,\bar F} \to T_{a,\bar F}$ from the torus of the endoscopic `Choice` $b$ = `r.a`, an element $x$ with `AdmissibleVia M A b a f x`, and the fact that the centralizer of $y = i_a(f(t))$ in $G_{\bar F}$ is represented by $i_{a,\bar F}$. Here $t$ = `r.t`.
+2. For each $\sigma$, `AdmissibleVia.galoisConj` gives an $x'$ with `AdmissibleVia M A b a (GaloisConj.iso σ f) x'`. Then `exists_isConjugationComparison` (module `Langlands.Stabilization.Elliptic.GaloisTransfer.RegularTransferUnique`) gives $g_\sigma$ with `a.IsConjugationComparison (AlgebraicClosure F) a g_σ (f.symm ≪≫ GaloisConj.iso σ f)`. The torus $T_b$ is a torus by the first clause of `IsMaximalTorus` (`r.a.isMaximal.1`). So `TwistedTorusTransferStatement` applies, and evaluated at $t$ it gives $g \in G(\bar F)$ and $\gamma_0 \in G(F)$ with $g y g^{-1} = \gamma_0$.
+3. `rationalCentralizerTorus`, applied to $\gamma_0$, $g$ and the centralizer condition of step 1, gives a `Choice` $a'$, a point $t'$ of $T_{a'}(F)$ with $i_{a'}(t') = \gamma_0$ and the centralizer of $\gamma_0$ in $G$ represented by $i_{a'}$, and an isomorphism $e : T_{a,\bar F} \to T_{a',\bar F}$ that is realized by conjugation by $g$ and takes $f(t)$ to $t'$.
+4. `DualModel.compare` turns the conjugation by $g$ into $x'$ with $x'\, \widehat{i_{a'}}(z)\, x'^{-1} = \widehat{i_a}(\hat e(z))$, and `admissibleVia_trans` gives `AdmissibleVia M A b a' (f ≪≫ e) (x'⁻¹ * x)`. The composite $f \circ e$ takes $t$ to $t'$.
+5. `admissibleDescent` descends $f \circ e$ to an isomorphism $f_0 : T_b \to T_{a'}$ over $F$ that takes $t$ to $t'$. Rewriting along the descent gives the admissibility of the base change of $f_0$.
+6. The hypothesis `AdmissibleEllipticStatement`, applied to $f_0$ and the ellipticity `r.elliptic` of $T_b$, shows that $T_{a'}$ is elliptic. So $(a', t')$ is a `StrongRepresentative` of $G$, and $f_0$ and $x'^{-1} x$ are the required isomorphism and conjugator.

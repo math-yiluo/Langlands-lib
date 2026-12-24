@@ -1,0 +1,9 @@
+# Removing a height shift in a twisted Jordan integral
+
+Fix an idèle character $\chi$ that is continuous, unitary, trivial on principal and split idèles, and nontrivial on the norm-one subgroup. Let $X$ be compact Hausdorff and second countable with a finite Borel measure $\kappa$, and let $f$ be continuous and compactly supported on $\mathbb A\times X$. Write $J_\beta(r)$ for `jordanTwistedIntegral` with shift $\beta$.
+
+`tendsto_jordanTwistedIntegral_sub` proves that $J_\beta(r)-J_\gamma(r)\to 0$ as $r\to+\infty$ for any two continuous real shifts. This internal estimate uses no cancellation condition at an individual place.
+
+The proof chooses a single closed bounded interval $[a,b]$ containing both ranges. Apply `tendstoUniformly_jordanTwistedBoundary` to the enlarged parameter space $[a,b]\times X$, with shift $(s,k)\mapsto s$ and test $(y,s,k)\mapsto f(y,k)$. This test has compact support since the new parameter varies over a compact interval. The boundary averages tend to zero uniformly. The oriented difference of the two indicators has absolute value at most one, so `jordanLogShell` satisfies the same uniform estimate. Using `integrable_jordanTwistedCutoff` and Fubini, the integral of the difference at almost every $k$ is given by `exists_jordanLogShell_integral`. A uniform shell bound $\delta$ therefore bounds the absolute value of the full difference by $c\,\delta\,\mathrm{vol}([a,b])\,\kappa(X)$ with a fixed positive Haar scalar $c$.
+
+`jordanTwistedMellin` integrates $\chi(t)g(t)|t|$ against idèle Haar measure over $\log|t|\geq -2r$. At zero shift, `jordanTwistedIntegral_zero` uses Fubini to identify $J_0(r)$ exactly with this truncated Mellin integral for $g(y)=\int_X f(y,k)\,d\kappa(k)$. Thus `tendsto_jordanTwistedIntegral_sub_mellin` represents $J_\beta(r)$ by this expression up to a term tending to zero. The result concerns the difference and does not assert convergence of the Mellin integral itself.
