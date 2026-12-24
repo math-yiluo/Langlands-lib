@@ -1,0 +1,15 @@
+# Reduction of the rational transfer to the twisted torus transfer
+
+This module states one proposition and proves nothing. `RationalTransferExistenceTwistedReductionStatement` asserts that `TwistedTorusTransferStatement` and `AdmissibleEllipticStatement` together imply `RationalTransferExistenceStatement`.
+
+- `RationalTransferExistenceStatement` (module `Langlands.Stabilization.Elliptic.GaloisTransfer.RationalTransfer`) is the existence half of Kottwitz, *Stable trace formula: elliptic singular terms*, Math. Ann. 275 (1986), §6.10(b), for a Galois elliptic triple `GaloisEllipticTriple F L`. An endoscopic strongly regular elliptic representative with strongly regular image in the quasi-split group $G$ has a rational image: a rational strongly regular elliptic representative of $G$ and an admissible isomorphism over $F$ of the two centralizers taking one point to the other.
+- `TwistedTorusTransferStatement` (module `Langlands.Stabilization.Elliptic.TwistedTorusTransfer`) is Kottwitz, *Rational conjugacy classes in reductive groups*, Duke Math. J. 49 (1982), Corollary 2.2, printed p. 788, read on rational points. It does not involve the endoscopic data.
+- `AdmissibleEllipticStatement` (module `Langlands.Stabilization.Elliptic.GaloisTransfer.RationalTransferSteps`) is step 5 of the rational transfer: a rational maximal torus of $G$ that receives a rational admissible isomorphism from an elliptic maximal torus of the endoscopic group is elliptic.
+
+The module imports `Langlands.Stabilization.Elliptic.TwistedTorusTransfer` and `Langlands.Stabilization.Elliptic.GaloisTransfer.RationalTransferSteps`.
+
+## Relation to the five steps
+
+`RationalTransferExistenceReductionStatement` in `Langlands.Stabilization.Elliptic.GaloisTransfer.RationalTransferSteps` splits the rational transfer into five steps. This statement replaces the first two, `AdmissibleImageGaloisStableStatement` and `StronglyRegularStableClassRationalStatement`, by `TwistedTorusTransferStatement`. Steps 3 and 4 are not hypotheses, because the Library proves them: `rationalCentralizerTorus` (module `Langlands.Stabilization.Elliptic.RationalCentralizerTorus`) proves `RationalCentralizerTorusStatement`, and `admissibleDescent` (module `Langlands.Stabilization.Elliptic.GaloisTransfer.AdmissibleDescent`) proves `AdmissibleDescentStatement` for Galois elliptic triples. Step 5 stays a hypothesis.
+
+Mathematically the reduction follows Kottwitz (1986), §6.10. Let $\gamma_H$ be the point of the endoscopic representative and $f : T_{H,\bar F} \to T_{a,\bar F}$ an admissible isomorphism to the rational maximal torus $T_a$ of a `Choice` $a$ of $G$, as given by `HasStrongImage`. Every Galois conjugate of $f$ is admissible, and two admissible isomorphisms to $T_{a,\bar F}$ differ by a conjugation in $G(\bar F)$. So Corollary 2.2 of Kottwitz (1982) gives $g \in G(\bar F)$ with $g\, i_a(f(\gamma_H))\, g^{-1} = \gamma_0 \in G(F)$. The centralizer of $\gamma_0$ is then a rational maximal torus, the conjugate of $f$ descends to $F$, and the target torus is elliptic: these are steps 3, 4 and 5.
