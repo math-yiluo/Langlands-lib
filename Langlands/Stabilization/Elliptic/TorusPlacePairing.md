@@ -1,0 +1,9 @@
+# Torus pairings at the places of a number field
+
+`LocalTorusComparison.finite_family` and `real_family` construct natural families of local pairings with the coordinates used by `AdelicTorusLocalCompatibilityStatement`. For tori the maps from local first cohomology to the characters of local components are bijective. The two theorems also characterize their values at the restriction of a global fixed character. For the standard embeddings, evaluation on a class $y$ gives $d$ if and only if `PairsAt` holds with value $d$ on `classEquiv` applied to $y$.
+
+At a finite place `finitePairing` transposes the component isomorphism of `torusDuality`. Finiteness of first cohomology makes transposition an isomorphism, and the characterization by `HasTorusValue` is unchanged. Applying `torusCupDescent` to the two characterized values gives naturality. At a real place the identification of the completion with the reals allows us to use `RealSign.pairing` and its graph and naturality theorems.
+
+Both families are transported by `transport_family` in `LocalTorusTransport`. To identify the graph after transport, `dualAt` restricts the fixed character along the decomposition homomorphism and carries it across the equivariant lattice isomorphism. For every choice of local embedding, `isDualImage_iff` proves that the resulting character is the unique one satisfying the evaluation equation `IsDualImage`. Indeed, that equation specifies the character on the entire image of a surjective lattice map. This removes the existential quantifier over local characters in `PairsAt`. The result then follows by the formula for the transported evaluation.
+
+At a complex place `complex_value` characterizes `PairsAt` for the identity class. Here every local Galois automorphism is the identity, so the norm-zero condition forces the cocharacter to vanish. Conversely the zero cocharacter and the trivial cocycle give the value one.

@@ -1,0 +1,11 @@
+# Whittaker comparisons for products of regular operators
+
+This is a reduction for AGIKMS v3, Theorem 1.8.1, p. 27, using Proposition 1.7.2, pp. 25–26 and the inversion products of §§2.1–2.3. It operates on normalized meromorphic Weyl families at a common regular value. `ComparisonAt` records regularity at $\nu$ and the smooth functional equation
+
+$$\Omega'\circ(cN(\nu))=\Omega.$$
+
+The scalar $c$ carries the ratio of $L$-values contributed by a step or product of steps. `eval` expresses the same equation on vectors. `rebase` changes the exponent used to define the compact-picture tests. `transfer` passes the comparison to another regular family agreeing on compact-finite tests on the common regular domain. It uses `Agrees.specialize` and unitarity, so no pointwise equality of meromorphic representatives at a singularity is assumed.
+
+`left` gives the comparison with scalar one for translation by a compact representative carrying the parabolic. For a product $w=ba$, the source of the second operator has inducing data $(a\sigma,a\nu)$. Its target is identified with the prescribed target by `Product.align`. Pull the final functional back through this identification. `Product.comparison_join` uses `regularAt_joinFamily` with the two admissibility hypotheses, distributes the two scalars by `join_smul`, and applies the second equation to the output of the first scaled operator. The resulting equation has scalar $ce$. `Product.comparison_of_agrees` passes this result to a specified regular family when it agrees with the product on compact tests.
+
+For a list enumerating the signed inversions once, `classical` uses `ClassicalTable.prod_weight` to split the weight product into the pair and residual products. The stability and duality hypotheses of `ClassicalTable.Stable` cancel both. `exceptional` does this with source functional $\Omega_\epsilon\circ L(\epsilon)$ on the original induction. `twisted` uses the GL inversion list and the reversal of the ordered pair weights in `InversionProduct.twisted`. Each conclusion is the corresponding unscaled functional equation. These implications require identification of the accumulated scalar with the indicated weight product and the stated stability data.

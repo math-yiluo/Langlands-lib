@@ -1,0 +1,7 @@
+# A character-weighted Jordan cutoff
+
+The function `jordanTwistedCutoff` multiplies `jordanArchCutoff` by an idèle character $\chi$. The local calculation assumes $\chi$ trivial both on the split one-parameter subgroup and on the idèles supported at the chosen infinite place $w$. Assume also additive cancellation for the test on each local dilation orbit with nonzero coordinate at $w$.
+
+Write the idèle variable as $t u j_w(z)$, with $t$ at the shifted boundary, $u$ of norm one, and $j_w$ the local inclusion. The character equals $\chi(u)$, so it factors out of the local integral. The calculation from `KPRankTwoJordanArchLimit` identifies the remaining integral with the archimedean primitive. The product formula for the weighted idèle measure and Fubini then express each integrable truncation as a positive constant times `jordanTwistedBoundary` of that primitive. The constant is independent of the shift and test.
+
+Suppose $\chi$ is continuous and unitary, trivial on principal idèles and nontrivial on the norm-one subgroup. For a continuous shift on a compact second countable Hausdorff parameter space with finite Borel measure, a continuous compactly supported test, and eventual integrability of the truncated functions, `tendsto_jordanTwistedCutoff` gives limit zero for the integrated truncation. This uses the compact support and continuity of the primitive and the twisted boundary limit with covolume-one measures.
