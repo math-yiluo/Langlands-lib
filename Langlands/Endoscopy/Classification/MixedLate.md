@@ -1,0 +1,11 @@
+# Reusing the mixed rows for late comparison and unitarity
+
+`MixedLateStatement` concerns the local Weil group of a finite extension of the p-adic field. Fix a local system `L`, put `D := L.lateComparisons C` and take its component claims `A`. The same packet table, component labels and operators occur throughout.
+
+* For a non-tempered parameter outside `DistinctGood`, assume `A.Below G`, `A.AllParameters G`, the general linear identification `TowerStrings` and `ProperRow`. Then the induction has positive inducing data and every packet occurrence is unitarizable. `ProperRow` permits either a `MixedRow` or the residual induction input for this key.
+* At degree $N$, `MixedLateSources` gives `ComponentLateSteps`. The first step obtains the late input from the smaller conclusions and all current relations. The second gives unitarity given those hypotheses and the late input.
+* With these sources at every degree, the smaller conclusions, the tempered relations and the co-tempered relations give the full relations, the late input and the unitary stage at each index. Already the sources at degree four and the corresponding hypotheses for $\mathrm{SO}_5$ give the relations and unitarity for `mixedPlane`, with both a Deligne plane and an Arthur plane.
+
+The sources assume the restricted comparison under the smaller conclusions, the mixed construction `MixedInput`, the earlier global comparison data of `EarlierInput`, the tempered tests of `PadicTests` and the string data on proper non-tempered rows. The additional `coProper` field concerns only co-tempered, non-tempered rows outside `DistinctGood`. Outside both ranges the mixed construction already supplies the induction. None of these inputs is asserted to exist here.
+
+This is an internal combination of [GeneralStep](GeneralStep.md) with [PadicLate](PadicLate.md). It follows the reduction to proper induction and late discrete comparison in Arthur, *The Endoscopic Classification of Representations*, Proposition 2.4.3 and §7.4, pp. 417–424, and Mok, *Endoscopic classification of representations of quasi-split unitary groups*, §8.4, pp. 238–241. See also AGIKMS, arXiv:2410.13504v3, §1.10, especially Remark 1.10.6 on postponing unitarity.

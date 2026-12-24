@@ -1,0 +1,7 @@
+# Haar volume in exponential coordinates on the nilradical
+
+AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.2, uses a measure specified on the Lie algebra of a unipotent radical. Here we establish a fact needed to implement that convention for a real reductive group. Let $P$ be a parabolic pair and $b$ a real basis of its nilradical $\mathfrak n$. Write $B$ for the linear coordinate isomorphism from $\mathbb R^d$ taking the standard basis to $b$. The homeomorphism `expChart P b` sends $x$ to $\exp(Bx)$. The measure `expVolume P b` is its pushforward of Lebesgue measure.
+
+`contractingExp` uses conjugation by inverse powers of a regular split element. The nilradical exponential intertwines these automorphisms with the corresponding adjoint actions in coordinates. Their convergence to the identity element of the group implies convergence to zero on the vector space via the inverse homeomorphism. The known local density of Haar measure in the exponential chart is continuous and positive at zero. The contracting chart criterion from `ArchimedeanWallVolume` then proves `expVolume_haar`.
+
+For a second basis with coordinate isomorphism $B'$, `expVolume_change` factors the first chart through the second by $f=(B')^{-1}B$. Pushing Lebesgue measure forward by $f$ gives the factor $|\det(f)^{-1}|$. Thus the construction keeps track of the choice of top form. It leaves the choice of basis and any additional scalar from the additive character explicit.

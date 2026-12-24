@@ -1,11 +1,56 @@
-# The rank bound of split charts
+# The word model and the rank bound of split charts
 
-The module `Langlands.Endoscopy.Weighted.FacetSplitModelProof` proves
-`Facet.SplitChartRankStatement` (module
-`Langlands.Endoscopy.Weighted.FacetSplitSubsystem`) as the theorem
-`Langlands.Endoscopy.Weighted.Facet.splitChartRank`.
+The module `Langlands.Endoscopy.Weighted.FacetSplitModelProof` proves two
+statements of the module `Langlands.Endoscopy.Weighted.FacetSplitSubsystem`:
 
-## Statement
+- `Facet.SplitWordModelStatement`, as the theorem
+  `Langlands.Endoscopy.Weighted.Facet.splitWordModel`;
+- `Facet.SplitChartRankStatement`, as the theorem
+  `Langlands.Endoscopy.Weighted.Facet.splitChartRank`.
+
+## The word model
+
+### Statement
+
+Let `k` be a finite field and `F` a nonarchimedean local field with frames
+`A : FieldFrame k F`, `B : TameFrame A` and a tame grading `P : TameGrading B`.
+Let `D` be a based root datum with root sets `W` and `R`, `C : Chart R P` a
+chart, and `w : Words W` a system of words. If `C` is normalized by `w`
+(`C.NormalizedBy w`), then there is a split chart `M : SplitChart W k` over the
+residue field whose root vectors are the word vectors of `w` (`M.FromWords w`)
+and which is rational over `k` (`M.Rational`).
+
+### Proof
+
+`C.NormalizedBy w` provides a chart `M₀ : Chart W P` with `M₀.FromWords w`. The
+proof uses only this chart, not the restriction to `C`.
+
+1. `SplitWordModel.chart_root_eq_reflectionWord` (module
+   `Langlands.Endoscopy.Weighted.FacetSplitWordData`) shows that every root of
+   `W` is the reflection word of its word applied to the root of its starting
+   simple root.
+2. `M₀.FromWords w` contains a matching `b` of the base of the words with the
+   simple roots of the split pinning of `M₀` (over the separable closure of
+   `F`), compatible with the Levi coordinates `M₀.L`. Then
+   `SplitWordModel.exists_splitPinning` (module
+   `Langlands.Endoscopy.Weighted.FacetSplitWordModel`) gives a split pinning
+   `q` of a connected reductive group over `k`, with Levi coordinates for `W`
+   and a compatible matching `b'`.
+3. `SplitWordModel.exists_splitChart` (same module), applied to `q`, its Levi
+   coordinates, `b'` and the identity of step 1, gives the rational split chart
+   over `k` built from the words.
+
+The supporting modules are `Langlands.Endoscopy.Weighted.FacetSplitRootMaps`
+(Kostant root maps from normalized simple-root parametrizations, in every
+characteristic), `Langlands.Endoscopy.Weighted.FacetSplitRootMapsBaseChange`
+(their scalar extension to an algebraic extension field),
+`Langlands.Endoscopy.Weighted.FacetSplitWordData` and
+`Langlands.Endoscopy.Weighted.FacetSplitWordModel`. Their pages describe the
+constructions.
+
+## The rank bound
+
+### Statement
 
 Let `k` be a field, `k̄ = AlgebraicClosure k`, `D` a based root datum with
 character lattice `D.X`, and `S : SplitChart R k` split coordinates over `k` for
@@ -14,7 +59,7 @@ a set `R` of roots of `D`. Then the split rank of the base change of `S.G` to
 
 The proof gives equality: the split rank is exactly `Module.finrank ℤ D.X`.
 
-## Proof
+### Proof
 
 Write `q = S.p.toSplitPinning`. This is the split pinning of the base change of
 `S.G` to `k̄` that the Galois pinning data `S.p` carry. Its torus `q.torus` is the

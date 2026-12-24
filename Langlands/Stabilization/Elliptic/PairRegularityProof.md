@@ -1,0 +1,7 @@
+# Proof of strong regularity under dual torus comparison
+
+`pairRegularity` works over the algebraic closure. The maximal torus remains maximal after base change and splits over this field. By `normalizerPointsInfiniteField`, each point in the abstract normalizer of its geometric points induces a torus automorphism $d$. If the point commutes with the image of $t$, the conjugation identity and the monomorphism of the torus inclusion imply $d(t)=t$.
+
+`compare_weyl` uses the comparison property in each dual model. A dual element inducing pullback by $d$ maps under $j$ to a dual element inducing pullback by $f d f^{-1}$, by functoriality of `dualPullback`. Thus a geometric normalizer point of $G$ acts by $f d f^{-1}$ on the torus of $r$. This automorphism fixes the geometric torus point of $r$. By `exists_torus_point_of_commute` the normalizer point belongs to the torus. Its conjugation on that commutative group is trivial, so cancellation of the torus inclusion shows $f d f^{-1}=1$ and hence $d=1$.
+
+The original normalizer point therefore centralizes the entire torus and belongs to it by `maximalTorusCentralizer`. The first part of `StrongRegularityStatement` now gives the centralizer equality on geometric points. Finally `centralizer_of_points` represents the point centralizer by a closed subgroup, applies `affineCartierSmooth` in characteristic zero and uses `SubgroupFunctor.IsRepresentedBy.eq_iff_algClosed_points_of_smooth` to obtain the equality on all test schemes.

@@ -1,0 +1,7 @@
+# Matching the assembled blocks with the transferred joint fibre
+
+`criticalTransfer` writes the seed as $s+s^\vee+r$ using `Assembled.induced`. Degree is additive and unchanged by duality. Positivity comes from the row bounds, and ellipticity fixes every block of $r$. The three polynomial factors multiply by the multiset product formula. The shift identity identifies the union of archimedean multisets with the shifted highest weights of the ambient parameter. Summing their imaginary parts and squared deviations gives its radius. Its own family and the Satake formula now witness `LeviBlocks`.
+
+Use the graph of `HeckeTransfer.transfer` in both directions. In the forward direction choose the two matching representatives and discard the finitely many places where they are undefined or differ from the given families. The matching element supplies both lifts. The ambient Satake formula and polynomial product give the required test. Conversely, take the given source family and the ambient parameter family. At almost every place choose a representative of the latter class. The two characteristic polynomials agree on every standard summand by the block test and the Satake formula. Separation gives equality of ambient classes, so the same element witnesses matching. The joint fibre equivalence follows by adjoining the radius calculation.
+
+For separation at a place, both central elements are the identity by triviality of the prescribed subgroup. Splicing preserves the identity and the ordinary twist is the identity automorphism.

@@ -1,0 +1,9 @@
+# The ambient character on the refined Lie orbit
+
+`ShiftedClass.PinnedChart.DualRestriction` organizes the dual data for a fixed pinned chart and a covering square into the ambient group. This is a specialization of the comparison in `AmbientCharacter` to the stabilizer complex of `ShiftedAbelianLift`, the torus inclusion in `ShiftedTorusInclusion` and the cocharacter coordinates in `CoveringLevi.PinnedLieTarget`. The three naturality conditions concern the ambient inclusion, the map to the twisted complex and the map from the torus class complex. The last one uses the local Tate pairing on the actual upper torus. The existence of compatible dual complexes and pairings is an input.
+
+The ambient dual torus has the cocharacter coordinates of the chart. Its endoscopic point is the chart's own parameter $s$. The restriction condition evaluates the composite of the degree-zero projection and the descended differential on every extended pinned cocharacter. Applying it to $s$ and using the adjoint equation gives `projected`, since these cocharacters exhaust the geometric lattice. The theorem `descendedTate_restrict` now identifies the twisted character with the pinned orbit character in `lie_character`.
+
+The character `omega` pairs $(\alpha,1)$ with the abelianization of a rational ambient point. Its parameter follows from `TorusAbelianization.hasParameter_iff`. The proof of `weight_eq` applies `AbelianLift.Inclusion.weight_eq_restrict` to the inclusion induced by the covering square. In the projected endoscopic relation the ratio $t_w/\theta(t_w)$ disappears by invariance of the dual projection.
+
+Finally `factor_point` substitutes this character equality in `PinnedChart.factor_point`. The point of the refined orbit and the argument of the ambient character use the very same `scOrbitTransporter`. The inverse already occurs in the action on the Lie point, so the character is evaluated at the transporter itself.

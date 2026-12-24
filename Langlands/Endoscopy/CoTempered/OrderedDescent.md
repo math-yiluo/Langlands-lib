@@ -1,0 +1,7 @@
+# A common terminal comparison for induction and the reflection
+
+`OrderedDescentStatement` is an internal reduction for the index-two case of the co-tempered scalar relation. It links the functor on the full induction to the connected model for a reflection in the comparison of Aubert duals.
+
+Let the restriction map have image the identity subgroup, and let $\chi$ be a character trivial there. `OrderedDescent.Reflection` requires a connected operator model with a natural comparison to the restriction of a full functor. The comparison map to the target induction must intertwine the outside representative up to $\chi$. It also requires stability under retracts and the ordinary or componentwise pieces for the operator comparison. These data give an equivalence of the full functor image to the target twisted by $\chi$, together with a model satisfying `AubertModel.Descent` and the piece condition. No support condition on the target is required.
+
+For matched presentations, assume `OrderedImagesStatement`, compatibility on the old key, the specified duality on the full group and a label-preserving residual correspondence. `OrderedDescent.Comparisons` uses the signed Euler data on the old row and exact terminal data on each old induction. For a single block it requires the reflection comparison with the center correction. For other block counts it requires an equivalence of the full terminal image with the corrected target induction. These hypotheses imply `OrderedTerminal.Terms` and `MatchedInductions` for the same packet and operators.

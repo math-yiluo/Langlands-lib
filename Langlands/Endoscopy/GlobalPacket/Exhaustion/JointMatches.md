@@ -1,0 +1,9 @@
+# Joint packet comparison on the symmetric Hecke module
+
+`JointMatchesStatement` gives a sufficient condition for `OccurrenceModel.Matches` at a fixed radius and a fixed fibre of the Hecke label map. It is a derived reduction for the discrete multiplicity problems of Arthur, §1.5, Theorem 1.5.2 and (1.5.3)–(1.5.5), and Mok, §2.5, Theorem 2.5.2 and (2.5.1)–(2.5.8).
+
+For each member of a nonempty family, fix a finite set of finite places containing the base set and local trace values at finite places. The family has two linear maps on each seminormed parameter space, one to symmetric tests and one to tests of the specified level. Their underlying functions must agree. A continuous linear map records the joint infinite trace table, indexed by tuples of infinite-place occurrences. The images of the closed spans of the designated sets of parameters must together span the symmetric test space algebraically.
+
+Assume `WeightedProducts` and `PacketProducts` with these same data, a rank bound for the selected action, the radius identity at each level, and uniqueness and trivial pairing of distinguished occurrences outside the displayed places. The statement also assumes level coverage and local involutions, common norms and character and fullness conditions, a counted discrete spectrum, ordinary Levi data with subsingleton height space, the expansions, class identity and admissibility, and the structural statements listed as implications in the Lean declaration.
+
+The conclusion includes isometric actions and simultaneous realization of products and adjoints. On an algebraically spanning family it gives matching lifts, the weighted identity including the proper contribution, and the corresponding occurrence trace formulas and vanishing. In particular the two sides use the same local values. Constructing the families, proving the input comparisons and identifying the full automorphic spectrum are separate problems.
