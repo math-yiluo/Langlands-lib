@@ -1,0 +1,9 @@
+# Keeping the supplementary traces in finite orbit selection
+
+`supplementarySections` proves `SupplementarySectionsStatement`. The additional finite lists implement the simultaneous selection in Arthur, *The endoscopic classification of representations*, §3.5, pp. 159, 162 and 164, at (3.5.8), (3.5.11) and (3.5.12).
+
+At one place choose the bound and the set of orbits supplied by `Sections` at $o$. Form the union of the requested supplementary occurrences and all terms of all requested characters. In each Levi coordinate take the finite preimage of their orbits under the injection into the disjoint union. Interpolate the indicator of $o$ on this preimage. The section retains the prescribed values on its set of orbits and gives zero outside. Since $o$ belongs to that set, every requested occurrence has exactly the indicator value. In each character expansion the resulting sum is the entry at $o$.
+
+For a tuple of orbits, take these bounds before specifying any lists and use `Inputs.bounds` to obtain a global family bound. There are two finite sets of global indices to consider. Boundedness gives a set supporting every weighted evaluation at this bound. The support assertion of `ProductRows` gives a set supporting the desired weighted entry. Add the active indices of their union to the list of unweighted characters. Apply the local result to the images of this enlarged list under localization and to the extra trace lists. Assemble the resulting local families using `ProductRows.families`.
+
+The tensor formula gives the unweighted equality on the enlarged list. Multiplication by the global coefficient now gives the weighted equality throughout the active part of the union. Outside the union both weighted sides vanish. On inactive indices the ramified character vanishes and the entry is zero by definition. This proves the full weighted identity for the same product whose factors give the additional trace values.

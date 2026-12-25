@@ -1,0 +1,9 @@
+# Comparison of transporters through the maximal unramified extension
+
+`Langlands.Ngo.Counting.completedAction` proves `CompletedActionStatement`.
+
+For a field embedding $r:U\to K$ over $F$, the induced map of spectra is an effective epimorphism and hence an epimorphism, also in the slice over $F$. Its composite with the projection to the base test is the projection for $K$. Naturality of the action therefore rewrites the equality of translates over $K$ as the pullback of the equality over $U$, and cancellation detects that equality. The same argument applies to the torus coordinates by writing `coefficientStabilizerEquiv_val` as postcomposition with the stabilizer inclusion and the canonical base change map.
+
+Take $U$ to be the inertia fixed field. The definition of `IsCompletedPointMap` gives points over $U$ whose two extensions are the points under comparison. For the coordinate assertion the ambient and torus maps use the same embedding into the completion, by equality on every element of $U$. Applying each cancellation result to both extensions proves the two equivalences.
+
+For existence, apply `completedTorusComparison` to the neutral model of a bounded torus model. This gives triviality on inertia for the locally constant torus cocycles. Over the separable closure, the coefficient stabilizer equivalence intertwines Galois actions and implies commutativity of the stabilizer. Apply `inertiaTransport` with the geometric action itself as target and the inclusion of inertia invariants as comparison map. The Galois orbit maps are locally constant by `GaloisPoint.conjugate_isLocallyConstant`. Thus one can replace any transporter between the rational sections by an inertia-fixed one. By `completedPointDescent`, the image of this fixed subgroup is exactly the set of periodic completed points. The first equivalence now transfers the transporter equality in both directions.
