@@ -1,0 +1,11 @@
+# From pointwise Fourier comparisons to matching tests
+
+`comparisonReduction` proves `ComparisonReductionStatement`. The reductions implement the span argument motivated by Waldspurger (1995), VIII.7, remark (8) on the entire row family. The proof uses the bounded image and geometric assertions as hypotheses. Nonvanishing of the Weil constants follows from the norm assertion in `WeilStatement`.
+
+In the ordinary case fix a regular frequency $z$. Choose the reverse transversal $Z$ and a stable class transversal at each of its points using `OrdinaryFinite`. For each row use its own two transversals and these same reverse choices in the kernel comparison. Distribute the scalar multiplications and interchange the two finite sums. This gives an equality of vectors on all rows,
+
+$$\gamma_G C_G(z)=\gamma_H\sum_k n_k^{-1}\Delta(Z_k,z) C_H(Z_k),$$
+
+where $n_k$ is the size of the stable class transversal at $Z_k$. The diagram at $(Z_k,z)$ supplies regularity of $Z_k$. Thus the source column lies in the target span, also when the sum is empty. Apply weighted matching with the bounded images of the two kernels and the supplied cutoff condition. Evaluation at an arbitrary row gives the desired identity of orbital sums. `OrdinaryFinite` gives the required existence of both transversals independently of the vector identity.
+
+For a Levi triple, evaluate the nonstandard comparison at each row to obtain equality of the columns multiplied by the two Weil constants at every corresponding pair of frequencies. Centralizer compatibility gives regularity of the pair. Given a regular frequency on the first side, toral coverage places it in a regular stable class. Choose a rational point in the image class under `Nonstandard.tripleClasses`. Its characterization gives correspondence. For a frequency on the second side use the inverse class bijection. The two vector inclusions now follow by scalar multiplication, so apply weighted matching once in each direction. Evaluate the two identities at arbitrary rows, reversing the second equality. The comparison supplies existence of the required transversals. In both reductions the convergence clauses come directly from the analytic kernel hypotheses.
