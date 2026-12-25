@@ -1,0 +1,9 @@
+# Prescribing essential lifted traces on averaged local tests
+
+`localTraceInterpolation` proves [`LocalTraceInterpolationStatement`](LocalTraceInterpolation.md), with the same universe parameters. The first part constructs the columns of a right inverse to the matrix of inverse-argument character values.
+
+For a selected $r$, `RGroup.exists_trace_ne_zero` gives a label $a$ with $\operatorname{tr}_a(r)\ne0$. On the union of central translates of the conjugacy class of $r$, take the ratio $\operatorname{tr}_a(x)/\operatorname{tr}_a(r)$ and extend it by zero. Centrality ensures that this union is closed under conjugation, and translation by the central subgroup preserves it. Thus the function is a class function with central character $\chi$. The distinctness assumption makes its restriction to the selected elements the indicator of $r$.
+
+Expand this function by `eq_sum_pairing_smul`. By `hasScalarCharacter_of_pairing_ne_zero` any term with nonzero coefficient belongs to the specified label set, so the sum can be restricted to those labels. Complex conjugation preserves the indicator and changes each character value to its value at the inverse. `EssentialBlock.interpolate` takes the linear combination of the resulting columns with the prescribed coefficients.
+
+For each block prescribe the value of the desired orbit function at every selected row. Apply `BaseChange.exists_twistedDistribution_test_values` with identity automorphism and identity endomorphisms to all constituent labels together. The disjointness hypothesis supplies inequivalence across this entire list. By `BaseChange.twistedDistribution_one` the resulting test has the required ordinary constituent character values. Its raw trace on each row therefore equals the desired value at that row's orbit. Finally `Realizes` gives a test in the subspace by averaging. Every summand for a given index has that same prescribed value by `belongs`, and the averaging denominator is nonzero.
