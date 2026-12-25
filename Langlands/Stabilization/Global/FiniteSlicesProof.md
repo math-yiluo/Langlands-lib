@@ -1,0 +1,9 @@
+# Proof of closure under finite-place products
+
+`finiteSlices` proves [FiniteSlicesStatement](FiniteSlices.md) for the product in Arthur §3.5, p. 163, (3.5.12), and Mok, arXiv:1206.0882v5, §4.3, p. 99, (4.3.31). The argument uses the [slice criterion](PlaceTests.md).
+
+Write $[a,b]$ for `splice` at the given place $v$. Its two coordinate rules imply multiplicativity on the direct product and the identity $[[t,y],[x,t]]=t$. It is continuous by continuity of projection and inclusion. If $f([t,y])g([x,t])$ is nonzero, write each argument as a point in a compact set times a central element. Splicing these expressions puts $t$ in the continuous image of the product of the two compact sets times the central subgroup. For right translation by $z$ in that subgroup, apply equivariance of $f$ at $[z,1]$ and of $g$ at $[1,z]$. Their inverse character values multiply to the inverse character at $z$. A local symmetry changes just the first argument if it acts at $v$ and just the second argument otherwise.
+
+When $v$ is finite, the projections $k\mapsto[k,1]$ and $k\mapsto[1,k]$ preserve the included finite adelic group. `sliceLevel` intersects inverse images of two open subgroups under these continuous homomorphisms. `sliceSmooth` uses the resulting subgroup for right invariance. Each infinite slice of the product is a constant times an infinite slice of $g$, so plot smoothness is preserved.
+
+`sliceBound` applies the same construction to the two levels in the specified Hecke bounds and intersects with the prescribed finite compact open subgroup. The twist commutes with the projections, which gives the required twisted right invariance. Both compact actions at infinity affect only the second argument. Their matrix coefficients therefore stay in the given coefficient space for $g$. Finally every pair of generating slices gives a product of the indicated form. The slice criterion extends closure to their spans.

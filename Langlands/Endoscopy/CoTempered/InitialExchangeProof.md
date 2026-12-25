@@ -6,7 +6,7 @@ The proof is by induction on $k$, where $2k$ is the multiplicity of $(b,1)$ in $
 
 **Removing one pair.** `InitialRankOne.remove` gives a member $t$ with $[\sigma]\le I[t]$. `PairRestriction` at $t$ then gives $\phi(\sigma)=\phi(t)+2\cdot(b,1)$, and the generator values of $\sigma$ and $t$ agree on $\phi(t)$. So $t$ has multiplicity $2k-2$ at $(b,1)$, the class $b$ still occurs only at length one, and the other length-one multiplicities are still at most one. The private lemma `descend` shows that every block of $\phi(t)$ of length $d\ge 2$ still has multiplicity at most one and vanishing full derivative. Such a block lies over a class different from $b$, so the block of length $d-2$ that the derivative criterion `Criterion.deriv_eq_none_iff` asks for in $\phi(\sigma)$ is also in $\phi(t)$. The generator values entering the criterion are unchanged.
 
-**The first pair ($k=1$).** Now $b$ is absent from $\phi(t)$, and $t$ satisfies `InitialDiscrete`. `InitialRankOne.split` gives $I[t]=[x]+[y]$, where the values of $x$ and $y$ at $(b,1)$ are opposite and $[t]\le F[x]$, $[t]\le F[y]$. Since $[\sigma]\le I[t]$, the member $\sigma$ is $x$ or $y$. Suppose $\sigma=x$ and write $F[x]=[t]+w$ with $w$ effective. The alternating formula of `InitialRankOne.alternating` gives
+**The first pair ($k=1$).** Now $b$ is absent from $\phi(t)$, and $t$ satisfies `InitialDiscrete`. Applying `InitialRankOne.atMember` with $[\sigma]\le I[t]$ gives $I[t]=[x]+[y]$, where the values of $x$ and $y$ at $(b,1)$ are opposite and $[t]\le F[x]$, $[t]\le F[y]$. Since $[\sigma]\le I[t]$, the member $\sigma$ is $x$ or $y$. Suppose $\sigma=x$ and write $F[x]=[t]+w$ with $w$ effective. The accompanying alternating formula gives
 
 $$[x]+[\widehat x]=IF[x]=[x]+[y]+Iw.$$
 

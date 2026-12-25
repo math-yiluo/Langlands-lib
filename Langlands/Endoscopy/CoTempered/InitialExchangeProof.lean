@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.CoTempered.InitialExchange
+import Langlands.Endoscopy.CoTempered.InitialUnitary
 
 /-! # The sign exchange for an isolated class of even multiplicity -/
 
@@ -27,8 +27,7 @@ private theorem base (R : InitialRankOne S j a b F I) (ht : InitialDiscrete S t)
     (hb : ∀ d, (b,d) ∉ S.param t) (hi : single (j σ) 1 ≤ I (single (j t) 1)) :
     ∃ τ, j τ = a (j σ) ∧ S.gen τ b 1 = -S.gen σ b 1 ∧
       I (single (j t) 1) (j τ) ≠ 0 := by
-  obtain ⟨x,y,hs,hg,hx,hy⟩ := R.split t ht hb
-  have he := R.alternating t ht hb σ hi
+  obtain ⟨⟨x,y,hs,hg,hx,hy⟩,he⟩ := R.atMember ht hb hi
   have hm : σ = x ∨ σ = y := by
     by_contra! hn
     have hc := single_le_iff.mp hi
