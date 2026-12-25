@@ -1,0 +1,9 @@
+# Proof of the restriction description
+
+`traceFiberRestriction` uses the continuity and invariances of `orbitalTraceParameter`. The germ map is a composite of two surjective quotient maps.
+
+Suppose a test vanishes on the full fibers over $C$. On each component the nonzero locus is closed by local constancy. Intersect it with a compact set witnessing compact support modulo the centre, then take its image under the parameter. The image is compact and disjoint from $C$. Central equivariance and invariance of the parameter imply that this image contains the parameters of all nonzero values on that component. Intersecting the complementary neighborhoods over the finite set of components gives uniform vanishing. Conjugation preserves parameters, so all regular orbital integrals there are zero. This also proves the implication from agreement on the fibers with a test in the orbital kernel.
+
+Conversely, if the germ is zero, take a neighborhood on which all regular evaluations vanish. Compactness of $C$ and the clopen bases of the finite completion give a clopen neighborhood inside it, by a finite union of basic open boxes. Cutting down the test to its inverse image preserves local constancy, central equivariance and compact support modulo the centre. On each orbit the cutoff is constant, so the resulting test lies in the orbital kernel and retains the required values on the fibers.
+
+Finally, a componentwise conjugate is again a test. Conjugating by $y_i$ in the argument amounts to right translation by $y_i$ on the left quotient in the orbital integral. Compatibility gives invariance of the quotient measure under this translation. The discriminant factor is unchanged since the orbital index is fixed. Subtracting the conjugated test reduces the last assertion to the vanishing argument.

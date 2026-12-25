@@ -1,0 +1,11 @@
+# Assembling the two mixed table comparisons with component-tempered input
+
+The theorem `mixedComponentTableAssembly` proves `MixedComponentTableAssemblyStatement`.
+
+For the first part, take a preimage under the inverse permutation of a class in the given group. The action formula preserves the group coordinate, so equality of dependent pairs identifies the preimage group and gives the required preimage of the class.
+
+For the second part, apply the selection-table calculation once to the original segment. The same result works for every selection. A presentation preserves the group family and changes the degree by twice the total GL degree (the private lemma `upPresentation`). Thus membership in the fixed family with its degree parity passes from the residual key to the ambient one. Applied to the inner presentation, this shows that the projection fixes every input column of the ambient standard character, so the agreement assumed in `Rows` gives the agreement for the projected operator. For the inducing standard character, rewrite with the common standard family `A.F = D.F` and use the agreement calculated by the selection result.
+
+The inverse relations on the two groups determine the forward permutation by applying its inverse. On the inducing group use the inverse identity of the selection result. On the ambient group compare dependent pairs using uniqueness of the group at the given index and the assumed equality of the two dual maps.
+
+For the enlarged row, the original presentation again preserves family membership. The ambient swap gives the parameter with the two added copies, so the universal segment conclusion of the selection-table calculation applies to the segment supplied by `Rows`. For a mark on the upper line, transport the unprojected `Line` to the calculated scope via its equality to the original scope. Projecting the identity between the positive operator and the operator of the segment gives the identity for the projected operator; the group condition on the inner presentation comes from the diagrams, and the other fields are those of the line. Apply `MixedComponentPositiveStatement` with these data, separation, the projection laws, the previous-length law, the ambient character agreement and missing-block vanishing.
