@@ -1,0 +1,9 @@
+# Proof of the real kernel comparison
+
+`Langlands.Endoscopy.Cover.realKernel` proves `RealKernelStatement`. It gives the injection and the comparison of finite characters in Kaletha, *Covers of reductive groups and functoriality*, arXiv:2209.14357v2, §2.9, Proposition 2.9.1 and Corollary 2.9.2, pp. 42–43. The proof uses the projection to the compact factor of Lemma A.4, p. 73, directly.
+
+The cocycle identity on $(\sigma,\sigma,\sigma)$ makes the value at $(\sigma,\sigma)$ invariant. This gives the descent in `realValue`. The other three entries equal one by normalization, so the descended value determines the entire cocycle (`realValue_injective`). Conversely pull a character of $M_\Gamma$ back to $M$, place it at $(\sigma,\sigma)$, and take one elsewhere. Checking the eight triples uses invariance of this pullback, and local constancy holds because the domain is discrete (`realValue_surjective`).
+
+To separate two classes in $M_\Gamma$, give it the discrete topology. Every circle character can be viewed as a complex character and thus realized by the preceding construction. The compact projection recovers the original character, so injectivity of the discrete bidual map `evalDual` separates the classes (`realEmbedding_injective`). The naturality equality holds by definition on representatives.
+
+By `represents_unique` every continuous character with values in $\mu_n$ is represented by a cocycle $t$, which satisfies $t^n=1$ by `represents_pow`. The character at the nonidentity pair therefore already has norm one at each argument. This proves the restriction formula `realRestriction_eq` and hence injectivity. For surjectivity realize a $\mu_n$-valued character as a complex character by inclusion. The corresponding cocycle has $n$th power one by injectivity of `realValue`. Continuous evaluation at this cocycle lands in $\mu_n$ and restricts to the prescribed character.
