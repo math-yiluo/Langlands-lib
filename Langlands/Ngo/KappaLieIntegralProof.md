@@ -1,0 +1,7 @@
+# Independence of the normalized Lie orbital sum
+
+`Langlands.Ngo.kappaLieIntegral_comparison` proves `KappaLieIntegralStatement` for the specialization of Ngô, *Le lemme fondamental pour les algèbres de Lie*, Definition 1.7.1, p. 16, to the Lie lattice test.
+
+The rational fixed group is locally compact via its homeomorphism `GaloisPoint.rationalFixedHomeomorph` with the rational points of the reductive group. The measure `lieGroupHaar` is right invariant by reductivity (`lieGroupHaar_right`). The family `d.family dt` used by `kappaLieIntegral` is `sectionFamily` for `lieGroupHaar` and $dt$, so `sectionFamily_isNormalized` shows that it is normalized for these two measures. The coefficient stabilizer is commutative by the specified centralizer isomorphism, so its rational points commute with every geometric stabilizer element (`commute_isotropy`).
+
+Consequently `orbitalTransport` relates the chosen family to any other normalized family by rational translations preserving the corresponding quotient measures. The conjugation orbit maps are locally constant for the Krull topology (`GaloisPoint.conjugate_isLocallyConstant`). Apply `orbitalIndependence` with the weight `lieOrbitWeight d χ` to obtain equality of the weighted sums for every normalized family $A$. Apply its trivial-weight identity to the chosen family itself to obtain the stable integral `ReductiveLieOrbit.orbital`: the trivial cohomology character gives the constant weight one by unfolding `lieOrbitWeight`.
