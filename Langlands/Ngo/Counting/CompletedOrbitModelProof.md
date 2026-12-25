@@ -1,0 +1,7 @@
+# The completed action on integral and stabilizer coordinates
+
+`completedOrbitModel` proves `CompletedOrbitModelStatement`. The preservation of the valuation ring follows from `completedFieldAut_integer`. The change from points of the base change to coefficient points intertwines the conjugation of coefficients with $\sigma$. Before this change of coordinates, `mem_baseChange_integralPoints_rationalConjugate_iff` proves integral stability using the valuation extension. Apply `completedLang` with exponent one to both smooth models and map the ambient solutions through the coefficient isomorphism.
+
+For the integral test write a fixed group element and its image as extensions of $a\in G(F)$. The first is `rationalFixedHomeomorph` applied to $a$ and the second has the coefficient coordinates of `rationalExtend` applied to $a$. Membership follows in both directions by injectivity of the coefficient isomorphism, `mem_integralPoints_rationalExtend_iff_valued` and `mem_fixedIntegral`.
+
+Replace the target section by $x_L$. Compose the coefficient isomorphism for the stabilizer model with `coefficientStabilizerEquiv`. Its Frobenius identity follows from the conjugation formulas for each factor. For a rational stabilizer element, the formula on underlying sections is the projection followed by the rational inclusion into $G$, on both the Galois and the completed side. Since the projection for the Galois field is an epimorphism, this rational point of $G$ is the unique one in the defining property of $E$. This gives compatibility with extension.
