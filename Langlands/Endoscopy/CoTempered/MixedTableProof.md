@@ -1,0 +1,11 @@
+# Proof for the two inner tempered packets
+
+The theorem `mixedTable` proves `MixedTableStatement`. The proof takes the four conclusions in order.
+
+**Uniqueness of the tempered label.** Take two standard quotients from the same family that are equal as elements of the disjoint union `TableIrr B`. They are then equal as classes of the same group, and injectivity of the family (`MixedHead.Family.distinct`) identifies the two occurrences. Quotients from the two different families have first projections `(B.P x).group` and `(B.P y).group`. These groups are distinct by hypothesis, so such quotients never coincide.
+
+**Detected constituents.** By the coverage hypothesis `Fiber.Covers`, a constituent detected on an input with parameter $\phi$, or with parameter $\phi + 2(b,n)$, is a constituent of the standard module of the same tempered occurrence. Such a constituent is either the specified quotient or, by the other-constituent property `MixedHead.Family.other`, tempered.
+
+**Generator values.** On a `Fiber`, the value of `TableOcc.gen` at the label of a coordinate is the sign at that coordinate. This follows from `TableOcc.gen_of_label`, because coordinates with the same label lie in equal blocks (`Fiber.reads`) and the generators of equal blocks agree in the component quotient. Applied on the ambient fiber to the first inserted place of the GL factor, whose label is $(b,n)$, this gives the value at the added generator.
+
+**The matched occurrence.** Fix a matched occurrence. Reindex the multiset of labels of `z` along the place equivalence `h.places`. This splits it into a sum over the residual places and a sum over the inserted places. The first summand consists of the residual labels. Since `h.t = 1`, the good GL index is unique, so the second summand runs over the two Boolean places, and both carry the label $(b,n)$. For the generator values, choose a residual coordinate `l` carrying the label $(c,d)$, together with its image `h.keep l`. The restriction formula in `R.Realizes h L`, evaluated at the padded generator `BlockProjection.pad h.keep (e l) = e (h.keep l)`, identifies the sign of the matched ambient occurrence with the sign of the residual occurrence. By the observation on generator values, this is the asserted equality of generator values.
