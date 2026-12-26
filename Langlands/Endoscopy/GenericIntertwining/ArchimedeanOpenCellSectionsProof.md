@@ -1,0 +1,9 @@
+# A normalized family of open-cell tests
+
+`openCellJacquetSections` proves `OpenCellJacquetSections`. The geometric construction follows the extension by covariance and zero in Wallach, *Real Reductive Groups II*, p. 400. The scalar normalization ensures that evaluation of a Whittaker functional on these tests detects the same inducing vector at every exponent.
+
+Write $k$ for `c.long`. The homeomorphism `cellChart` sends $n$ to $b=k^{-1}n^{-1}k$ in the opposite radical, so $kb=n^{-1}k$. Compose this chart with the linear realization into the ambient algebra to get the embedding $j$. The inverse character $\psi(n)=\chi(n)^{-1}$ on the measured domain is continuous and equals one at the identity. Choose a smooth nonnegative bump $\beta$ in the ambient algebra which is one at $j(1)$, with compact support inside the units, and whose support pulls back into the region $\operatorname{Re}\psi>0$. Such a neighborhood exists by the embedding property. The ambient support pulls back to a compact set on the group by `isCompact_preimage_coe_toUnits`, and then on the opposite radical by closedness. The chart thus gives compact support on the Jacquet domain.
+
+The integral $I=\int \beta(j(n))\psi(n)\,d\mu(n)$ has positive real part. Indeed the real part of its integrand is continuous, compactly supported, nonnegative, and one at the identity, and the Haar measure is positive on open sets. Divide the bump by $I$ to obtain the normalized scalar profile $\varphi(n)=I^{-1}\beta(j(n))$.
+
+For each exponent and smooth vector, `ParabolicPair.exists_section_on_opposite` from `ArchimedeanOppositeSection` extends the normalized bump times the vector on $k\bar N$ to a smooth induced section. The factorization $kb=n^{-1}k$ gives its stated values. The bump and $I$ were chosen independently of both the vector and the exponent.

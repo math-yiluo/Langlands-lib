@@ -1,0 +1,9 @@
+# Extending a profile on the opposite radical
+
+For the inducing subgroup $S=MAN$ and the opposite radical $\bar N$, `exists_section_on_opposite` extends a profile $b\mapsto\varphi(\iota b)v$ to a normalized induced section with these values at $kb$. Here $k$ is any group element, $\iota$ is the ambient algebra realization, $\varphi$ is smooth, the profile scalar has compact support on $\bar N$ and $v$ is a smooth inducing vector. This is the extension by covariance and zero used for Jacquet tests, as in Wallach, *Real Reductive Groups II*, p. 400.
+
+Write $\pi$ for the inducing representation of $S$. Injectivity of `oppositeCellMap` gives uniqueness in the product $bs$. `exists_covariant` extends $f$ by $F(bs)=\pi(s^{-1}) f(b)$ and zero off this product. Right multiplication by $S$ preserves the product and its complement, giving covariance everywhere.
+
+`smooth_on_cell` checks the section in coordinates $bs\exp X$. Factor $s\exp X s^{-1}=b' m' a' n'$ by `exists_local_opposite_coordinates`. The function near zero is the fixed operator $\pi(s^{-1})$ applied to the product of three smooth factors. They are the scalar from $a'$ given by `inducingRep_inv_mul_exp_mul`, the profile evaluated at $bb'$ and the vector $\sigma((m')^{-1})v$. The last factor uses `contDiffAt_hilbertOrbit_exp` for the zero Levi, since inversion negates the exponential coordinate. This works for arbitrary Hilbert inducing data.
+
+The image of the compact scalar support in $G/S$ is closed since $S$ is closed. Every point over that image has the preceding coordinates and the function vanishes locally everywhere else. Left translation by $k$ gives the requested values. The exponential chart criterion and `isSmoothAlong_of_locally_comp_cover` at the identity covering supply the required directional smoothness. Covariance then proves membership by `mem_normalizedInductionSmooth_of_covariant`.

@@ -1,0 +1,7 @@
+# Exceptional places for a diagonal section
+
+Let $x$ be sections satisfying the prescribed jet and open conditions. On the first quotient chart write $f$ for their ambient discriminant. The set `exceptionalPlaces` consists of the maximal ideals containing $f$, with the marked place omitted. For a liftable jet, `lowerDiscriminant_ne_zero` gives $f\ne 0$. Any ideal containing $f$ divides $(f)$, which has only finitely many ideal divisors in this Dedekind domain. The unit condition on the rest of the marked fibre shows that the chart parameter is a unit at each exceptional place.
+
+For a closed branch on either chart, `ClosedBranch.positive_iff` identifies positive valuation of the reduced discriminant $\Delta$ with membership of the ambient discriminant in the contracted ideal. Indeed the valuation has the specified upper centre, and the polynomial identities in `DiagonalResultant` give $\Delta\mid f$ and $f\mid\Delta^2$ on the cover, with $f$ now denoting the discriminant on the chart in question. The upper ideal is prime, so membership of the two evaluations is equivalent.
+
+Consequently the valuation is zero outside the retained and exceptional places on the first chart, by integrality. It is also zero over the entire zero fibre of the second chart. At an exceptional place transversality gives the upper bound one by `ClosedBranch.simple`. Thus the valuation there lies in $(0,1]$. This argument only uses the chosen centre and works for every lift of the place.

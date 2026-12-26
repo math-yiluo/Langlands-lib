@@ -1,0 +1,7 @@
+# Global compact finiteness and integrability of semisimple orbital terms
+
+Kottwitz, *Stable trace formula: elliptic singular terms* (1986), §8, Proposition 8.2, supplies the global compact finiteness used to form the sums of §9. The formulation here ranges over the geometric classes with a `SemisimpleDatum` for the given target. These are counted once per geometric class regardless of the reference group, section or presentation of its centralizer. `SemisimpleOrbits` additionally specifies an adelic conjugacy class in the corresponding geometric adelic locus.
+
+`SemisimpleFinitenessStatement` asserts that a compact set in the adelic group meets only finitely many of these geometric loci and only finitely many pairs of a geometric class and an adelic conjugacy class above it. The torus containment and compact finiteness of `SemisimpleOrbitStatement` permit the characteristic polynomial argument used for strongly regular classes to apply here.
+
+In each such geometric class the map from the centralizer quotient to the adelic group given by conjugation is a closed embedding. For continuous compactly supported complex tests the orbit functions are integrable with respect to the quotient measures of `RegularOrbitalMeasures`. For any choice of representatives the ordinary orbital values have finite support on the adelic conjugacy classes. These conclusions concern orbital integrals before insertion of the obstruction and centralizer signs.
