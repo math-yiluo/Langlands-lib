@@ -8,6 +8,13 @@ conventions in endoscopic transfer* (2012), (5.5.2), modelled by `IsWhittakerNor
 `Langlands.Endoscopy.TransferFactor.Whittaker`. The factor (5.10) is `IsRigidFactorValue'` of
 `Langlands.Endoscopy.Rigid.TransferFactor`. The file states the results and does not prove them.
 
+**Scope.** `RigidWhittakerTrivialStatement`, `RigidWhittakerIndependenceStatement`
+and `RigidWhittakerTransferStatement` are vacuous. Their
+`TransferFactor.IsQuasiSplitTransferData` requires a correspondence that fails on
+$\mu_4$. See the [scope discussion](../TransferFactor/WeilRelativeStatements.md#scope)
+and the [relative identity with pinned Weil data](WeilTransferStatement.md).
+`RigidWhittakerInvarianceStatement` is independent of this hypothesis.
+
 Kaletha defines, for a rigid inner twist `(ψ, z) : G → G'` and the Whittaker datum `𝔴`,
 
 `Δ'[ė, 𝔴, ψ, z](γ, δ') = Δ'_λ(γ, δ) · ⟨inv(δ, δ'), ṡ_{γ,δ}⟩`      (5.10)
@@ -18,7 +25,8 @@ Kottwitz–Shelstad 2012, §5.1, `Δ'` for `(H, s, η)` is the factor `Δ` of th
 `D' = (H, s⁻¹, η)` (`IsInverseDatum`). `IsWhittakerNormalizedPrime D … D' ε Δ` says that `Δ` is
 `ε Δ_0` for `D'`, where the number `ε` stands for the root number `ε_L(V, ψ)`.
 
-Common hypotheses: `F` is a `p`-adic field (a nonarchimedean local field of characteristic `0`)
+For the three assertions using `IsQuasiSplitTransferData`, `F` is a `p`-adic field
+(a nonarchimedean local field of characteristic `0`)
 with separable closure `K`, and `inv` is the invariant `Local.invariant F K` of its given
 valuation and topology. `W` is the canonical extension, `iotaT` a family with the properties of
 Theorem 4.8 (`IsKalethaTorusFamily`), and `(H, 𝓗, ṡ, η)` a refined endoscopic datum for

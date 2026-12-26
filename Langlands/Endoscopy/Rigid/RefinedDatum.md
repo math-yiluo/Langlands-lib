@@ -20,12 +20,21 @@ the element `s`, with `η` the inclusion. The endoscopic group `H` is the group 
 `jH` of a splitting `dH` (`IsEndoscopicGroup`), and the dual tori of `G` and `H` match through a
 map `ℓ` of cocharacter lattices (`IsCompatibleDualTori`).
 
-`ReductiveObject.IsValid` constrains `XG.q` and `XH.q` only on `K`-points. In characteristic `0`
-this makes them the quotients `G → G/Z` and `H → H/Z`, central isogenies (see
-`Langlands.Endoscopy.Rigid.Abelianized`). In characteristic `p` it does not: over an algebraic
-closure of `𝔽₂`, the Frobenius isogeny `PGL₂ → PGL₂` with `Z = 1` is a valid object. The
-definitions below make sense for every valid object. Statements that need `H̄ = H/Z` assume it,
-for example `GroupScheme.IsCentralIsogeny XH.q` in `RefinementExistsStatement`.
+`ReductiveObject.IsValid` tests the kernel and surjectivity of the structural map on
+`K`-points. For `XH`, interpreting `H̄` as `H/Z` via `XH.q` requires
+`GroupScheme.RelativeRoot.IsFppfQuotient (GroupScheme.SubgroupFunctor.range XH.z) XH.q`.
+This identifies the kernel with the specified subgroup on every test scheme. In
+characteristic zero with `K` a separable closure, `hXH : XH.IsValid K` gives this
+by `hXH.isFppfQuotient` in [ReductiveQuotientProof](ReductiveQuotientProof.md).
+The same conclusion applies to `XG` given its validity.
+
+For the lift in `RefinementExistsStatement`, `GroupScheme.IsCentralIsogeny XH.q`
+suffices with the other hypotheses. The proof applies `centerImageSurjective`,
+which uses injectivity on algebraic fundamental groups. It needs no identification
+of the kernel with `XH.z`. In characteristic `p`, even the identity of `𝔾_m` with
+`Z = μ_p` satisfies the point conditions and is a central isogeny, although `1 + ε`
+over the dual numbers belongs to `μ_p` and lies outside its kernel. See
+[Abelianized](Abelianized.md) for this distinction.
 
 Elements of `Z(Ĥ)` are characters of `π₁(H)` (`ReductiveCenterDual`), and elements of
 `Z(Ĥ̄)⁺` are characters of `π₁(H̄)/I π₁(H)` (`ReductiveDualPlus`).

@@ -11,6 +11,12 @@ proof uses R. P. Langlands and D. Shelstad, *On the definition of transfer facto
 group) and `Langlands.Endoscopy.TransferFactor.InnerForm` (the relative factor of an inner form).
 The file states the results and does not prove them.
 
+**Scope.** Both `RigidFactorTrivialStatement` and `RigidFactorTransferStatement` are
+vacuous. Their `TransferFactor.IsQuasiSplitTransferData` requires a correspondence on
+all commutative group schemes, which fails already on $\mu_4$. See the
+[scope discussion](../TransferFactor/WeilRelativeStatements.md#scope) and the
+[relative identity with pinned Weil data](WeilTransferStatement.md).
+
 ## `RigidFactorTrivialStatement`
 
 Let `F` be a `p`-adic field (a nonarchimedean local field of characteristic `0`) with separable

@@ -34,16 +34,25 @@ abelianized cohomology for rigid cocycles (Borovoi, 1998).
   `Ḡ` are connected reductive, `z` is a finite central monomorphism, `q` is surjective on
   `K`-points with kernel `Z(K)`, and `π` is the simply connected derived cover
   (`IsSimplyConnectedDerivedCover`).
-- The conditions on `q` concern `K`-points only. In characteristic `0` they mean that `q` is the
-  quotient of `G` by `Z`: finite and smooth group schemes over `F` are then determined by their
-  `K`-points, so `q` is the fppf quotient
-  (`GroupScheme.RelativeRoot.IsFppfQuotient (GroupScheme.SubgroupFunctor.range X.z) X.q`) and a
-  central isogeny, and `Ḡ = G/Z`. In characteristic `p` they do not. With `G = Ḡ = 𝔾_m`,
-  `q = id` and `Z = μ_p` they hold because `μ_p(K) = 1`, but `q` is not the quotient by `μ_p`.
-  Over an algebraic closure of `𝔽₂`, the Frobenius isogeny `q : PGL₂ → PGL₂` with `Z = 1`
-  satisfies them, but its kernel is not central, so it is not a central isogeny, and it induces
-  `0` on `π₁(PGL₂) = ℤ/2`. Statements that need the genuine quotient take it as a hypothesis,
-  for example `GroupScheme.IsCentralIsogeny X.q`.
+- `IsValid` tests surjectivity and the kernel of `q` only on `K`-points.
+  `GroupScheme.IsCentralIsogeny X.q` says that `q` is finite and fppf with central
+  scheme-theoretic kernel. This suffices for the lift in `CenterImageSurjectiveStatement`.
+  Identifying `Ḡ` with `G/Z` via `q` requires the **specified** kernel. The condition
+  `GroupScheme.RelativeRoot.IsFppfQuotient (GroupScheme.SubgroupFunctor.range X.z) X.q`
+  says that `q` is an fppf cover and that the range of its kernel inclusion equals the
+  range of `z` as subgroup functors on every test scheme.
+- In characteristic zero with `K` a separable closure of `F`, `hX : X.IsValid K` gives
+  both conclusions by `reductiveQuotient` in [ReductiveQuotientProof](ReductiveQuotientProof.md).
+  Use `hX.isFppfQuotient` for the quotient or `hX.isCentralIsogeny` for the isogeny.
+  With a local invariant `hinv`, the corresponding lemmas are
+  `hX.isFppfQuotient_of_isLocalInvariant hinv` and `hX.isCentralIsogeny_of_isLocalInvariant hinv`.
+- In characteristic `p`, take `G = Ḡ = 𝔾_m`, `q = id` and `z` the inclusion of `μ_p`.
+  The point conditions hold since `μ_p(K) = 1`, and `q` is a central isogeny.
+  Over `F[ε]/(ε²)` the unit `1 + ε` has p-th power `1`, yet `q` sends it to `1 + ε ≠ 1`.
+  Thus the range of `z` differs from the kernel of `q`. Even centrality of the kernel
+  can fail under the point conditions alone. Over an algebraic closure of `𝔽₂`, Frobenius
+  on `PGL₂` with `Z = 1` satisfies them, has noncentral kernel and induces `0` on
+  `π₁(PGL₂) = ℤ/2`.
 - Kaletha defines `Ȳ_{+,tor}(Z → G)` as the limit, over the maximal tori `S` of `G` with the
   isomorphisms `Ad(g)` of Lemma 4.2, of the colimits over splitting fields of
   `[X_*(S/Z)/X_*(S_sc)]^N / I(X_*(S)/X_*(S_sc))`. The definitions here use `π₁(Ḡ)` for

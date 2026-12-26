@@ -1,0 +1,9 @@
+# A finite group of regular rational classes
+
+Fix a real K-space, a point $p$ with strongly regular model $m$, and finite geometric outer order of the twist on its component. This construction derives a finite abelian group of indices from the frame condition of Mœglin and Waldspurger, volume 1, I.1.11. The group depends on the base point. It parametrizes rational conjugacy classes in the geometric orbit across the components of the K-space.
+
+Let $Z$ be the full centralizer at $p$, let $G$ be the group of that component, and write $G_{\mathrm{sc}}$ for the chosen simply connected cover of its derived group. The set `classFiber` in `KCentralH1` consists of classes of $H^1(\mathbb R,Z)$ mapping into the image of $H^1(\mathbb R,G_{\mathrm{sc}})$ in $H^1(\mathbb R,G)$. We prove that this set is a subgroup.
+
+For a maximal torus $T$ enclosing $Z$, `torusChoice` uses the component's own derived group and cover. The subgroup `classGroupIn` is the inverse image in $H^1(\mathbb R,Z)$ of the image of the covering torus in $H^1(\mathbb R,T)$. The lifting criterion `mem_torusImage` and functoriality for $Z\to T\to G$ give `mem_classGroupIn`, identifying membership with the defining condition of `classFiber`. This proves independence of $T$. Finite outer order and reductivity give such a torus by `RegularModel.exists_enclosingTorus`, so `classSubgroup` can be defined without a torus parameter. Its finiteness follows from `regular_h1_finite` for the full centralizer.
+
+The equivalence `subgroupEquiv` retains the cohomology class of the corrected conjugator. Composing it with the orbit classification gives `rationalSubgroupEquiv` on rational orbits and `transversalSubgroupEquiv` on any system of representatives. Finally `extend_character` uses surjectivity of character restriction for finite abelian groups over the complex numbers. The construction makes no identification of geometric and stable classes at singular points.

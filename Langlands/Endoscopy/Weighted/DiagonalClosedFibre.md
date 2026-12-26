@@ -1,0 +1,7 @@
+# Closed points in the marked fibres
+
+For either chart, `zeroFibre` is the set of maximal ideals of the deck invariants containing the chart parameter. It equals the image of all split fibre points under `FibrePoint.basePlace` and hence is finite. Moreover this map is constant along each combined Galois and deck orbit.
+
+First consider a maximal ideal on the covering chart containing the parameter. Map the chart into an algebraic closure of its residue field and choose a compatible embedding of the splitting field $K$. Scalar extension to $K$ gives a point of the split chart with parameter zero. At this point the $n$th power of each other coordinate is the same nonzero constant as at the chosen origin of the chart. Thus the ratio to the origin coordinate is a power of the given primitive $n$th root of unity. All coordinates come from $K$. They satisfy the defining equations there by injectivity, so the chart presentation gives a split fibre point with the prescribed kernel.
+
+Every maximal ideal downstairs lifts to a maximal ideal upstairs by integrality, and containment of the invariant parameter is preserved in both directions. This proves the image assertion. Finally deck transformations fix invariant functions and coefficient automorphisms preserve vanishing, which proves constancy of the lower place on orbits. This identifies where the open conditions on the split fibres can be applied to closed points.

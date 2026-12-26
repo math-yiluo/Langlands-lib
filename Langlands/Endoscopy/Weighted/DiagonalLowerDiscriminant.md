@@ -1,0 +1,7 @@
+# The ambient discriminant on the quotient charts
+
+For a tuple of sections realizing the prescribed jet of a diagonal model, `lowerDiscriminant` evaluates the ambient discriminant in generator coordinates on either affine chart. The result belongs to the deck invariants. Indeed the action on sections intertwines the generator action and the deck action, as one checks on the polynomial variables by linearity. The ambient discriminant is invariant under the generator action by compatibility of the endoscopic chart.
+
+When the jet is liftable, the discriminant on the first chart is nonzero. The expansion at the twisted point represents a regular parameter. Evaluate on a regular toral representative of that parameter. The projected discriminant is nonzero by regularity, so the function giving it by expansion cannot be zero.
+
+On the first marked fibre the discriminant avoids every maximal ideal downstairs other than the retained place. On the second marked fibre it avoids every maximal ideal. To see this, represent a point in the fibre by a split fibre point using `zeroFibre_eq`. In the first case a point over a different lower place cannot belong to the orbit of the marked point since the orbit has constant lower place. The corresponding open condition on the sections therefore gives the assertion by evaluation modulo the ideal. On the second fibre the open condition applies to every representative.

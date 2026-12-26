@@ -78,14 +78,13 @@ variable {F}
 monomorphism, `q` is surjective on `K`-points with kernel `Z(K)`, and `π` is the simply connected
 cover of the derived subgroup `D` of `G`.
 
-The conditions on `q` concern `K`-points only. When `F` has characteristic `0`, finite and smooth
-group schemes over `F` are determined by their `K`-points, and the conditions mean that `q` is the
-fppf quotient of `G` by `Z` (`GroupScheme.RelativeRoot.IsFppfQuotient
-(GroupScheme.SubgroupFunctor.range X.z) X.q`) and a central isogeny, so `Ḡ = G/Z`. In
-characteristic `p` they do not: `G = Ḡ = 𝔾_m`, `q = id` and `Z = μ_p` satisfy them since
-`μ_p(K) = 1`, and over an algebraic closure of `𝔽₂` the Frobenius isogeny `PGL₂ → PGL₂` with
-`Z = 1` satisfies them without being a central isogeny. Statements that need the genuine quotient
-take it as a hypothesis. -/
+The conditions on `q` concern `K`-points only. In characteristic zero with `K` a separable
+closure of `F`, `reductiveQuotient` in `Rigid.ReductiveQuotientProof` gives both
+`GroupScheme.RelativeRoot.IsFppfQuotient (GroupScheme.SubgroupFunctor.range X.z) X.q`
+and `GroupScheme.IsCentralIsogeny X.q`. The first identifies the scheme kernel with the
+specified subgroup. In characteristic `p`, `q = id` on `𝔾_m` with `Z = μ_p` satisfies
+the point conditions and is a central isogeny, yet its kernel misses `1 + ε` in
+`μ_p(F[ε]/(ε²))`. -/
 structure ReductiveObject.IsValid (X : ReductiveObject F) (K : Type u) [Field K] [Algebra F K] :
     Prop where
   reductive : IsConnectedReductive X.G
