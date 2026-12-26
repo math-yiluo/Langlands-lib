@@ -1,0 +1,29 @@
+# Rational fibres in an inner form and the reference torus
+
+This module proves `RegularFibreCountStatement` of [RegularFibreCount](RegularFibreCount.md): the theorem `Langlands.Stabilization.Elliptic.regularFibreCount`. The theorem `regularFibreCount_of_inputs` derives the statement from two statements about inner twistings in `Langlands.Stabilization.Singular`:
+
+- `Singular.GeometricTwistStatement`, of which only the first conjunct is used: the isomorphism of an `InnerIdentification` satisfies `Singular.IsInnerGeometric`;
+- `Singular.CentreTransportStatement`, of which only the third conjunct is used: an equivariant isomorphism of the two centre actions identifies their `tauOne` factors.
+
+`regularFibreCount` applies it to their proofs `Singular.GeometricTwist.geometricTwist` (module `Langlands.Stabilization.Singular.GeometricTwistProof`) and `Singular.centreTransport` (module `Langlands.Stabilization.Singular.CentreTransportProof`). The proof also uses the theorem `Singular.innerFundamental` (at universe level 0) of `Langlands.Stabilization.Singular.InnerFundamentalProof`: an identification over $\bar F$ that is inner to the Galois action gives a Galois-equivariant isomorphism of the modules `atChoice` of two `Choice`s. The rational transport of tori comes from the module [InnerTorusTransport](InnerTorusTransport.md).
+
+The torus duality `TorusShaDualityStatement`, the explicit hypothesis of the target statement, enters through `regularClassCount`. The module uses neither `RegularInnerFormStatement` nor the existence of quasi-split inner forms or of rational representatives in the quasi-split form.
+
+## The argument
+
+Let $S$ be a `RegularSetting F G` with quasi-split group $J$ and inner identification $e : J_{\bar F} \to G_{\bar F}$, and let $z$ be a strongly regular elliptic class of $J$ with representative `z.rep`.
+
+1. **Simple connectedness.** `isSimplyConnected_derived_of_inner'` shows that the derived group of any `Choice` of $J$ is simply connected when the derived group of a `Choice` of $G$ is. It base changes the derived subgroups along the inner identification. This applies to `z.rep.a`, and with the identity identification to the `Choice` of any rational representative in $G$.
+2. **The dual-centre factors.** By the first conjunct of `GeometricTwistStatement`, `S.e.ψ.toBaseChangeIso` satisfies `Singular.IsInnerGeometric`. `Singular.innerFundamental` then gives an equivariant isomorphism of the centre actions of `z.rep.a` and `S.a`, and `CentreTransportStatement` gives `groupTau z.rep.a = groupTau S.a`.
+3. **The counts for the reference class.** `regularClassCount` at `z.rep.a` in the quasi-split group gives the finiteness of the dual cokernel, the equality of its order with the order of the relative Hasse kernel, and the ratio. The ratio is rewritten with the equality of step 2. `kottwitzGroup_exact` gives the finiteness of the Kottwitz group.
+4. **The fibre over an adelic class with a rational lift.** Let $r$ be a strongly regular representative in $G$ whose adelic class is $a$. `rationalImage` recovers the geometric class of $r$ as the image `S.e.image z`, so `isConj_iff` gives $c \in G(\bar F)$ with $r = c^{-1}\,\psi(z)\,c$. `InnerTorusTransport.exists_torusIso_of_inner`, applied with $g = c^{-1}$, gives an isomorphism $i$ over $F$ from the torus of `z.rep` to the torus of $r$ that agrees with $\operatorname{Int}(c^{-1}) \circ \psi$ on $\bar F$-points. `relativeEquiv` turns $i$ into a bijection between the relative Hasse kernels of `z.rep.a` and `r.a`. `fibreAt` identifies the fibre with the relative Hasse kernel of `r.a`, using `adelicFibre`. Composing the two bijections gives the finiteness of the fibre, the bijection with the relative Hasse kernel and its cardinality.
+
+## Helper lemmas
+
+- `fixedPoint`: if an affine scheme over $F$ has a $\bar F$-point fixed by every Galois automorphism, then its structure map has a section. The coordinates of the point are Galois-fixed, hence rational (`InfiniteGalois.mem_range_algebraMap_iff_fixed`).
+- `trivialOnClosure`: a cocycle $\xi$ for the cover $\operatorname{Spec}\bar F \to \operatorname{Spec} F$ of the form $\sigma \mapsto g\,\sigma(g)^{-1}$ with $g \in H(\bar F)$ is trivial. In the torsor `CocycleTorsor.torsor ξ` the point $g^{-1} \cdot x$ is Galois-fixed. `fixedPoint` gives a rational section, and `Cocycle.isTrivial_of_torsor_section` concludes.
+- `pointMapK`, `galMap`, `push_comp`, `push_conj` and `push_galois` are the maps on $\bar F$-points induced by homomorphisms and by Galois automorphisms, and their compatibilities. `push_conj` says that a homomorphism to a commutative group kills inner conjugation.
+- `kernelTransport`: let $\psi : J(\bar F) \to G(\bar F)$ be inner to the Galois action, and let $i$ be a homomorphism of tori with $i_G \circ i = \operatorname{Int}(g) \circ \psi \circ i_J$ on $\bar F$-points. Then $i$ maps classes of $\ker^1(F, T_J)$ that become trivial in $J$ to classes that become trivial in $G$. The proof projects to the torus quotient $q : G \to D$ of `regularTorusQuotient`, where the conjugations by $g$ and by the Galois twists of $\psi$ disappear (`push_conj`), and concludes with `trivialOnClosure`.
+- `kernelId` (functoriality of `NumberFieldHasseKernel.map` for the identity) and `reverseConj` (inverting the relation $y = g\,\psi(x)\,g^{-1}$) prepare the inverse direction.
+- `relativeEquiv` applies `kernelTransport` to $i$ and to $i^{-1}$ to give a bijection of relative Hasse kernels `NumberFieldHasseKernel.Relative a.inclusion ≃ NumberFieldHasseKernel.Relative b.inclusion`. The two maps are inverse by `hasseKernel_map_comp` and `kernelId`.
+- `fibreAt` identifies `S.Fibre z a` with the relative Hasse kernel of `r.a.inclusion` by `adelicFibre`, after identifying $a$ with the localization of the rational class of $r$.

@@ -1,0 +1,27 @@
+# Aligned resolutions and the torus of a special point
+
+This module states three facts about a special point $q$ in an admissible elliptic torus. They come from Labesse, *Stable twisted trace formula: elliptic terms* (2004), §II.4 and §IV.3, and are inputs of the comparison stated by `EndoscopicRestrictionStatement`. The theorem `endoscopicRestriction_of_inputs` in the module `EndoscopicRestrictionReduction` derives that comparison from them and from other statements of the Library. This module contains the statements only and proves none of them.
+
+Notation. $T$ is an `EndoscopicTorus L`: an admissible maximal torus $T$ of $G^*$ (the field `R.T`), the fixed group $T^\theta$ (the field `I`) with its torus resolution `T.R`, and the fixed torus $U_{\rm sc}=T_{\rm sc}^\theta$ (the field `Usc`, with inclusion `j : Usc → Tsc`). `T.Elliptic` says $U_{\rm sc}$ is anisotropic. For a special point $q$, $I_q$ is its stable centralizer, `StableModel L q` a closed model of $I_q$ over $F$, and a `TorusResolution M.i` supplies the simply connected cover $G_{\rm sc}$ (`CG`), a maximal torus $S_{\rm sc}$ (`Ssc`) of the simply connected cover of the derived group of $I_q^\circ$, a maximal torus `T` of $G^*$ with preimage `Tsc` in $G_{\rm sc}$, the map `f : Ssc → Tsc` and the quotient $V=T/S$.
+
+## `EndoscopicTorus.ResolutionAlignment`
+
+`T.ResolutionAlignment R` consists of the nine fields of `EndoscopicTorus.Alignment` other than `contains`, for a torus resolution `R` of a stable model in place of the resolution of a `SpecialData`. These are isomorphisms of the covers $G_{\rm sc}$, of the maximal tori, of their preimages in $G_{\rm sc}$ and of the quotients $V$. They commute with the maps to $G^*$, with `tsc`, with `r : Tsc → T` and with the quotient maps `v`. An alignment of `T` with a `SpecialData` whose model and resolution are `M` and `R`, and whose point lies in the image of `T.incl`, is the same data.
+
+## `AlignedResolutionStatement`
+
+For a connected reductive $G$, a twisted inner form `D`, an elliptic `T`, and a special point $q$ (`D.IsSpecialPoint q`) lying in the image of `T.incl` (the geometric points of $T$ in $G^*$), there are a model `M` of $I_q$ and a torus resolution `R` of `M.i` with `T.ResolutionAlignment R`.
+
+Source: Labesse IV.3, p. 518. With $T$ the centralizer of a maximal torus of the connected component of $I_{\delta^*}$, $T^\theta$ defined over $F$ and elliptic, Labesse writes the surjection $H^0(\mathbb A_F/F, T^\theta\to G^*_{\rm ab})\to H^0_{\rm ab}(\mathbb A_F/F, I^*\backslash G^*)$. Doing so uses the same torus $T$, the same cover $G_{\rm sc}$ and the same $T_{\rm sc}$ in the complexes of both groups. The statement says such a choice exists. The reason is as follows. Since $q\in T$ and the twist preserves an admissible pair containing $T$, every point of $T$ in $I_q$ is fixed by $\theta$, so $T\cap I_q=T^\theta$. Then $T^\theta$ contains a maximal torus of $I_q^\circ$, and its centralizer in $G^*$ is $T$. Taking $S_{\rm sc}$ over $T^\theta$, the toral subgroup of the resolution of $I_q$ is $T^\theta$, and its centralizer is $T$. So both complexes have the terms $T_{\rm sc}$, $T$ and $V=T/T^\theta$.
+
+## `SpecialTorusStatement`
+
+For an elliptic `X : SpecialData D`, an elliptic `T` and an alignment `a : T.Alignment X`, the torus $S_{\rm sc}$ of `X.R` is anisotropic. Also, the composite `X.R.f ≫ a.sc.inv : Ssc → Tsc` of `T.R` factors through the fixed torus, i.e. there is `g : Ssc → Usc` with `g ≫ T.j = X.R.f ≫ a.sc.inv`.
+
+This is the hypothesis of Labesse II.4.4, pp. 495–496, that $S_{\rm sc}$ is "the maximal torus in $I_{\rm SC}$ that projects into $S=T^\theta\subset I$", together with the ellipticity of $S_{\rm sc}$ that the global argument of IV.3 uses. The reason is this. Through the alignment, the image of $S_{\rm sc}$ in $G^*$ lies in $T\cap I_q=T^\theta$. For $s\in S_{\rm sc}$, the element $\theta(f(s))f(s)^{-1}$ lies in the finite kernel of $T_{\rm sc}\to T$, so it is trivial because $S_{\rm sc}$ is connected. Hence $f(S_{\rm sc})\subset T_{\rm sc}^\theta$. The kernel of $S_{\rm sc}\to U_{\rm sc}$ is finite, and $U_{\rm sc}$ is anisotropic, so $S_{\rm sc}$ is anisotropic.
+
+## `PreFactorStatement`
+
+Under the hypotheses of `SpecialTorusStatement`, let `g : Ssc → Usc` satisfy `g ≫ T.j = X.R.f ≫ a.sc.inv`. Let `κ : T.DualPoint` be a Galois-fixed character of the cocharacter lattice of $U_{\rm sc}$, and let `P : T.PreTorus κ` be a torus realizing the lattice `T.preLattice κ` inside $X_*(U_{\rm sc})$. If $\kappa$ is trivial on the image of $X_*(S_{\rm sc})$ under `g`, then `g` factors through `P.i`: there is `j : Ssc → P.A` with `j ≫ P.i = g`.
+
+Labesse proves the factorization in the first assertion of Lemma II.4.4, pp. 495–496. The coroots of $T^\theta$ in $I_\delta$ have images $N\check\alpha$ or $2N\check\alpha$ according to the type of $\alpha$. The coroots generate $\check X(S_{\rm sc})$ over $\mathbb Z$, since the simple coroots for a choice of positive roots form a basis (Labesse §II.4, p. 493). The kernel hypothesis on $\bar\kappa$ puts the images of these generators in the lattice generated by $\check R'_{\bar\kappa}$, so the image of the entire cocharacter lattice lies there. Here $T_{\bar\kappa}$ is the torus `P.A`, whose cocharacter lattice `T.preLattice κ` is generated by `T.preCoroots κ`. The factorization of tori follows from the containment of Galois lattices, since `P.i` is injective on cocharacters.

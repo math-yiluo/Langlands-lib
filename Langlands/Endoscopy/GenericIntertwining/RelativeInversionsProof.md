@@ -1,0 +1,9 @@
+# Reindexing the second inversion product
+
+`relativeInversions` proves `RelativeInversionsStatement` for the change of Levi in AGIKMS, Proposition 1.7.2 and Appendix A.6.
+
+`reindex` works for either kind of label. The first and direct inversion sets reduce to the defining filters for a single arrow. For the second product, map an index $x$ in the signed source to $u(x)$ in the middle positive set, where $u$ is the first action. Its left inverse $j$ gives injectivity and the identity $f(x)=(f\circ j)(u(x))$. To get surjectivity it suffices to lift each middle positive label to the signed source. The second inversion condition then holds by definition.
+
+For a middle weight choose a positive absolute coroot representing it. Apply the first inverse to this coroot and restrict to the source split centre. Commutation of restriction with transport gives the desired image, so the source restriction is nonzero. The coroot or its negative is positive. The resulting weight thus belongs to the signed source. Evaluation on transformed cocharacters identifies transport with `move` and gives the composition law. For a folded label lift an absolute coroot in the same way and use `ClassicalFold.step` and `ClassicalFold.signed`. Applying `reindex` twice gives the three product identities.
+
+For `shape_transport`, the orbit classification `classicalOrbitFibre` shows that a middle label is fixed by the diagram, and equivariance gives fixedness of its inverse image. For a fixed vector, membership of its positive representative in the absolute positive set is equivalent to membership of the vector in the signed absolute set, by `ClassicalFold.mem_labels`. This last test is Weyl invariant. Among the three allowed diagram forms, odd unitary type is equivalent to linear type, odd dimension and nontrivial diagram action. Conjugation by the first Weyl action preserves this condition too, which settles both tests in `shape`.

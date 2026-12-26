@@ -1,0 +1,11 @@
+# Restriction from all positive weights
+
+`padicMatrixPaths` proves `PadicMatrixPathsStatement` for the p-adic normalization in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, Proposition 1.7.2 and Appendix A.6, Lemma A.6.1. The argument is a construction from the weight paths and the folded paths.
+
+**An index for all positive weights.** Write $T$ for `positiveWeights L`. By `ClassicalWeight.disjoint`, $T$ and $-T$ are disjoint. The private lemma `positive_index` takes the `Path` with positive sets $T,-T,T$ in that order, so the middle set is the opposite chamber, and with both maps the identity. The identity maps preserve the signed unions $T\cup -T$. A weight $β$ returns exactly when $β\in T$, $-β\in -T$ and $β\in T$, that is, when $β\in T$. So the returning set is $T$.
+
+**One family of subpairs.** Let $Q$ be any path whose returning set is $T$. Apply the p-adic part of `classicalMatrixParameter` once to the model $Y$ on $Q$. It gives stability of every fibre and a `PadicClassical.Parameter` $J$ on $Q$ whose weight pairs are the subpairs of the fibres, whose pinned representations are the diagram restrictions of $Y$, whose splitting is $S$ and whose torus value is $τ$. The continuity field of $J$ gives continuity of every subpair.
+
+**Restriction to a signed path.** Let the two relative signed elements $L\to M\to N$ vary. `classicalWeightPath` gives a path $P$ with an element $x$ and a map $c$ satisfying `ClassicalWeight.Realizes`, and `classicalFold` gives paths $A,R$ satisfying `ClassicalFold.Realizes`. A returning weight of $P$ lies in its first positive set, which the realization identifies with $T$. Hence the returning set of $P$ is contained in $T$, the returning set of $Q$.
+
+The model on $P$ uses this inclusion in its hypotheses on pinned models and on root-line bases, and copies every other field of $Y$. In particular its diagram, its triangular coordinate map and its triangular matrix are those of $Y$. The parameter on $P$ uses the same inclusion in its opposite-pair, pinned-basis and Levi conditions, and copies every other field of $J$. Its pairs, pinned representations, splitting and torus value are therefore those of $J$, which gives the four identifications of the statement.
