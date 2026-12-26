@@ -1,0 +1,28 @@
+# The action on Levi heights and its regularity criterion
+
+`Langlands.Stabilization.Spectral.leviHeightAction` proves `LeviHeightActionStatement`. The two quotients in the proof arise in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 2, X.5.1, pp. 1204–1205. The comparison below uses the action on real heights and a finite sum of iterates.
+
+## Coordinates and properness
+
+Write $j:M\to G$ for the composite of the Levi inclusion $l$ with the parabolic inclusion $p$. The map from the real dual of the rational characters of $M$ to the dual for $P$ is injective by the retraction of $l$ and surjective by the Levi character comparison. Composing with the coordinates dual to the parameter chart gives the linear equivalence `chart`. The positive split centre of $M$ already realizes every height by `positiveCentreLogEquiv`.
+
+If the rational image of $M$ is all of $G(F)$, density in the reduced group $G$ gives containment of the identity morphism's image in the closed image of $j$. Thus $p$ has full range. Conversely, full range makes $p$ an isomorphism and then $l$ an isomorphism. This gives equality on rational images and sends the positive split centre of $M$ into that of $G$, so the ambient central heights span the entire coordinate space.
+
+For a proper parabolic, evaluation on the adjoint determinant character of $P$ is a nonzero functional on the height coordinates. Indeed, restrict characters to the Levi split component and pair with the defining cocharacter. The resulting real dual vector is positive on the adjoint determinant by `parabolicModulus_positive_on_definingCocharacter`. The same character evaluates to zero on the heights coming from the ambient split centre. The canonical torus lifts through $p$ by `splitCentreParabolicLift`, and its lift is central since $p$ is monic. The adjoint determinant restricts trivially to this lift. Its kernel therefore contains the full span of ambient central heights, which is thus a proper subspace. For `leviDatum X θ`, `LeviDatum.IsProper` says that `centralHeights X` is not the whole coordinate space, so the two equivalences (central heights are everything if and only if $p$ has full range, if and only if the rational image of $M$ is $G(F)$) give the properness test.
+
+## Rational normalization
+
+The algebraic twist followed by conjugation by the rational point $d$ gives an automorphism $u$ of $G$. Its adelic map is $\operatorname{Ad}(d)\theta$. Equality of the two rational images of $j$ and $u\circ j$ implies equality of their closed subgroup functors. For each containment, naturality and injectivity of the principal point map give the inclusion on rational points. The connected reductive source is smooth and reduced, and its rational points are dense. The two closed presentations thus give a scheme automorphism $e$ of $M$ with $j\circ e=u\circ j$, by `IsClosedSubgroup.sourceIsoOfRangeEq`. Transport the induced map on the character dual through `chart` to obtain $B$. Naturality of the character logarithm gives $B\,H_M(m)=H_M(e(m))$. If $\operatorname{Ad}(d)\theta$ carries $j(m)$ to $j(m')$, then $j(e(m))=j(m')$, and injectivity of $j$ on adelic points gives $e(m)=m'$; so $B$ has the values on heights that `IsAction` prescribes. The inverse scheme map and surjectivity of height give surjectivity of $B$, hence bijectivity in finite dimension. Since every vector is a height, the values on heights also determine $B$ uniquely, and `action_eq_of_unique` identifies `action X θ d` with $B$. On ambient central points conjugation drops out and the algebraic twist preserves the canonical split component, giving invariance of the central span.
+
+## Fixed heights and the determinant
+
+Let $W$ denote the ambient central span and $Z$ the span from the fixed split centre. Let $n>0$ be a period of $\theta$ on the ambient split centre and write $S_k=1+B+\cdots+B^{k-1}$, with $S_0=0$ (the private `orbitSum`, defined by $S_{k+1}=BS_k+1$). Clearly $Z\subseteq W\cap\ker(B-1)$: for a generator $m$ with $\theta$-fixed central image, conjugation by $d$ drops out and the defining property of $B$ gives $BH_M(m)=H_M(m)$. For a generating point $m$ of $W$ with central image $z=j(m)$, the recursion $v_0=1$, $v_{k+1}=e(v_k)\,m$ in $M(\mathbb A)$, with $e$ the automorphism of $M$ above, gives
+
+$$
+ H_M(v_k)=S_k H_M(m),\qquad
+ \theta(j(v_k))\,z=\theta^k(z)\,j(v_k),
+$$
+
+and each $j(v_k)$ lies in the ambient split centre. Indeed $j(e(v_k))=\operatorname{Ad}(d)\theta(j(v_k))=\theta(j(v_k))$ because $j(v_k)$ is central, and additivity of the height gives $H_M(v_{k+1})=BH_M(v_k)+H_M(m)$. At $k=n$ the period gives $\theta^n(z)=z$, and since $z$ is central, cancelling it gives $\theta(j(v_n))=j(v_n)$. Hence $S_nW\subseteq Z$. On fixed vectors $S_n$ acts as multiplication by $n$, giving the reverse inclusion $W\cap\ker(B-1)\subseteq Z$.
+
+By `quotientDet_ne_zero_iff_ker`, nonvanishing of `L.det d`, the determinant of $B-1$ on the quotient by $W$, means $(B-1)x\in W$ implies $x\in W$. The private lemma `regular` proves the equivalence with the implication for $Z$ from $BW\subseteq W$, $Z\subseteq W\cap\ker(B-1)$ and $S_nW\subseteq Z$. Suppose first that the implication holds for $Z$. If $(B-1)x\in W$, then $(B-1)S_n x=S_n(B-1)x\in Z$, so $S_n x\in Z$. Induction on $k$, using $BW\subseteq W$, gives $S_k x-kx\in W$; hence $nx\in W$ and $x\in W$. Conversely, suppose the implication holds for $W$ and $(B-1)x\in Z$. Then $x\in W$, so $S_n x\in Z$ is fixed by $B$. Since $(B-1)x\in Z$ is fixed as well, $n(B-1)x=S_n(B-1)x=(B-1)S_n x=0$, and $x$ is fixed. Then $nx=S_nx\in Z$, so $x\in Z$.
