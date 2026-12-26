@@ -1,0 +1,9 @@
+# Even orthogonal induction with a trivial residual parameter
+
+For $G=\mathrm{SO}_{2m+2}(\mathbb C)$ and cuts $c$, the middle coordinate space has dimension $2(m+1-\mathrm{last})$. When this is zero, the dual Levi image uses only general linear blocks. This module also treats the same block embedding with identity on a nonempty middle space. All declarations are in `Langlands.Endoscopy.GenericIntertwining.ComplexClassical`.
+
+`evenGLEmbedding` sends a tuple $a$ of invertible blocks to the matrix `leviHom .sp c ℂ (a, 1)`. In `glBlocks_mem_evenSO`, `preservesSplit_leviHom` applies since the middle identity preserves the split form. The determinant formula `det_leviHom` reduces to the determinant of that identity. Thus the image lies in the special orthogonal group even though the coordinate indexing uses `.sp`.
+
+`evenGLParameter` composes this embedding with the tuple of block homomorphisms from $W_{\mathbb C}$. The matrix formula is `coe_evenGLParameter`. If the residual character of $\chi$ is trivial, `evenGLParameter_evenParameter` identifies the image of the restricted diagonal homomorphisms with `evenParameter m χ`. Indeed the middle diagonal in `leviHom_diagonal` is then the identity. In `conjugateIn_evenGLParameter` the chosen block conjugators give one special orthogonal conjugator through the same embedding.
+
+For unitary inducing data, `isEvenParameter_evenGLParameter` combines these results with `evenCutInduction_equivalent` from `ComplexClassicalStages`. The image of any family conjugate block by block to the restricted diagonal maps is a parameter of the iterated normalized induction if the residual character is trivial. In `isEvenParameter_evenGLParameter_full`, the last cut is $m+1$, so the residual tuple has empty index set and the condition holds automatically. For a nonempty middle space, triviality here refers to the torus character on its residual coordinates.

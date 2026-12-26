@@ -1,0 +1,7 @@
+# Proof of the signed expansion for an irreducible representation
+
+`SignedTests` gives the geometric chart, push, pairing and a test of integral one before the choice of representation. When the group measure is multiplied by a positive scalar, multiply the stabilizer measure by the same scalar. Quotient compatibility then holds for the original quotient measure, so all the assumed quotient orbital distributions are still available.
+
+Apply `signedFinite` to the given equivariant injection into the skew matrices. Using this finiteness and the quotient formulas, `signedCone` supplies a germ with the required finite cone and homogeneous distributions. Take the integral lattice from `signedNilContraction` and choose a nonzero scalar of norm less than one. Restrict the contraction property to the shell. The theorem `signedShell` now gives the twisted germ for the irreducible representation and its extension with common coefficients across normalized lifts.
+
+Apply the test construction to the germ with those coefficients. It rescales the distinguished measure and divides its coefficient by the same factor, preserving the expansion for the selected lift. For any other normalized first tensor factor, `twistedPush` places the difference of the two lifts of each Lie test in the span of twisted conjugation differences. The twisted trace vanishes on this span by `twistedDifferences_le_ker`. Thus the normalized germ works for every lift, with compact isolation for the selected one.

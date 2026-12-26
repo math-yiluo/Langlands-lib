@@ -51,6 +51,8 @@ quotient torus. All the work happens in the helper modules:
   fixes that Borel subgroup, hence centralizes `j`, hence lies in the torus.
 - *Reflections.* The reflection `a ↦ a / α^∨(α(a))` of an endoscopic pair is an automorphism
   because `⟨α, α^∨⟩ = 2`, which is part of `T.OrbitProperties`.
+  Writing `Q` for the geometric quotient torus, the same map in additive notation is
+  `𝟙 Q - (α ≫ α^∨)`. The composite applies the character first and the cocharacter second.
 - *Inclusion.* Each endoscopic reflection is the descent along `N` of a product of
   reflections along a twisted orbit of roots. That product is realized by a normalizing point
   whose automorphism commutes with `θ`.

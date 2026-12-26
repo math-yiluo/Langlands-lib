@@ -43,7 +43,7 @@ theorem hom_ext_of_isSplitTorus {X T : CommGroupScheme (Spec (CommRingCat.of k))
   rw [key f, key g]
   simp only [h]
 
-/-- On characters, precomposition with `1 - α ∘ α^∨` is the reflection of a root datum
+/-- On characters, precomposition with `𝟙 T - (α ≫ α^∨)` is the reflection of a root datum
 whose pairing is the character pairing. -/
 theorem one_sub_comp_comp {T : CommGroupScheme (Spec (CommRingCat.of k))} {J : Type*}
     (P : RootDatum J (characterLattice T) (cocharacterLattice T))
@@ -55,7 +55,7 @@ theorem one_sub_comp_comp {T : CommGroupScheme (Spec (CommRingCat.of k))} {J : T
   rfl
 
 /-- An automorphism of a split torus acting on characters as the reflection of a root
-datum on the character lattice is `1 - α ∘ α^∨`. -/
+datum on the character lattice is `𝟙 T - (α ≫ α^∨)`. -/
 theorem hom_eq_of_characterAut_eq_reflection {T : CommGroupScheme (Spec (CommRingCat.of k))}
     (hT : IsSplitTorus T.toGrp) {J : Type*}
     (P : RootDatum J (characterLattice T) (cocharacterLattice T))
