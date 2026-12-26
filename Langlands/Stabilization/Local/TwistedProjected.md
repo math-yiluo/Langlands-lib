@@ -1,0 +1,11 @@
+# Compact support under auxiliary projection and stable subtraction
+
+The last paragraph of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 2, VIII.2.5, pp. 960–961, passes compactness from the ordinary integral of VIII.1.9(1)–(2), pp. 954–955, to the stable subtraction by induction. The stable rows occur at the ambient endoscopic parameters of VIII.3.9, pp. 968–969. `TwistedProjectedStatement` gives a sufficient criterion for these bounds in the presence of auxiliary central extensions.
+
+`UpperSource` equips the upper group of a `StableSpace` with ordinary orbital data and trivial twisting character. An `UpperRecursion` uses these groups, the upper inclusions of the auxiliary Levi charts, and compatible source measures. It takes `PointExpansion` for each uncorrected weighted row and a solution of the ordinary compact recursion on the upper groups. The point input is the support-compatible form of the extension by linearity discussed in vol. 1, II.1.5, pp. 194–196.
+
+There is a separate lifting hypothesis. Given a stable geometric distribution \(d\) carried downstairs on \(O\) in the sense of `StableSupport`, the base form for subtraction must be realized by the top compact integral of some upper geometric distribution \(u\). A finite-orbit set carrying \(u\) must project into the closure of \(O\). This is an equality of forms on ordinary test classes at that node. The lift can depend on both \(d\) and \(O\). No properness of the projection or pointwise locality of the singular weighted integral is assumed.
+
+`ProjectedSystem` organizes these recursions in a dimension-decreasing stable subtraction. At every node, for a fixed ordinary test class, one compact subset of the lower twisted Levi controls the subtracted integral for all \(d,O\). The same assertion holds on stable test classes using the chosen lift of tests. In either case the value is zero whenever \(O\) misses the Levi conjugates of this compact set. `ProjectedRows` identifies the stable terms at each ambient parameter with such values, giving `StableRowSupport` before the parameter sum.
+
+This assertion concerns support. It leaves existence of the distribution lifts, construction of the ordinary rows, and independence of the chosen stable test lift as separate questions.

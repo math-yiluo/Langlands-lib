@@ -2,7 +2,8 @@
 
 `DiagramUnramifiedToriStatement` isolates the construction up to equation (2)
 in the proof of Waldspurger, *L’endoscopie tordue n’est pas si tordue*,
-§5.7(ii), manuscript pp. 69–70. See also the diagram conditions in §3.2,
+15 May 2006 manuscript, §5.9(ii), pp. 69–70. The weighted paper cites
+this lemma as [9], 5.7(ii). See also the diagram conditions in §3.2,
 p. 26, the integrality convention in §4.6, p. 50, and *À propos du lemme
 fondamental pondéré tordu*, §5.2, p. 147. For the application inside the
 Levi, the groups denoted by \(G,H\) here play the roles of \(M,M'\).

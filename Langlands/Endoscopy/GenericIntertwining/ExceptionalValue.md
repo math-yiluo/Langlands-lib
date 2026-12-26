@@ -1,0 +1,13 @@
+# The normalized self-intertwiner from the residual chain
+
+`PositiveStep.OrderedCoefficients` requires the list of coefficients in the specified root order to agree with the analytic list on a punctured neighborhood of the chain parameter. This condition keeps the order and all multiplicities.
+
+This is a conditional calculation of the form of the exceptional identity in AGIKMS v3, Theorem 1.8.1(1). The lift \(u_0\) acts on the original parabolic and the positive chain is for the residual representative \(u_0\epsilon^{-1}\). The hypothesis on the source line identifies its action with the transport of \(\pi_z\) by \(\epsilon\). This allows a change of representation by equality at zero without identifying different induced spaces by fiat.
+
+All three representatives here belong to one connected reductive rational model by `C.level.reductive`. In the full even orthogonal case only the residual product belongs to \(SO\), the group for the connected calculation of §2.3. The two determinant-minus-one elements belong to the disconnected ambient group. The transfer between those induced models remains necessary.
+
+`PositiveStep.chain_coefficient` extracts a coefficient identity on a set accumulating at the chain's starting point. First replace the regular integral by any extension agreeing on its domain. Order the regular chain's coefficient product by the given duplicate-free inversion list and use the eventual equality of coefficient lists there.
+
+`PositiveStep.exceptional_value` applies this lemma with the unnormalized positive family and the grade comparison. The Jacquet evaluation is meromorphic by `jacquet_meromorphic`. The product limit comes from stability under the signed permutation. The decomposition of the Arthur line identifies its scalar with the nonvanishing product of the step scalars near zero off the center. Thus the punctured hypothesis \(\kappa/r=1/B\), with \(B\) the Arthur scalar, gives the cancellation needed by `IntegralFamily.exceptional_of_coefficient`.
+
+The conclusion uses the canonical same-Levi normalized value for the **original** family, multiplied by the correction at zero and transported by the original lift. Its source functional sees left translation by \(\epsilon\), and the target functional comes from exact alignment of the lifts. Inputs include a compatible same-Levi presentation of the translated integral, existence of its normalized value, analyticity of the correction, the punctured scalar comparison, both residual Jacquet continuations, the positive chain and the indicated factor data. There is no hypothesis of a normalized value on the residual family.

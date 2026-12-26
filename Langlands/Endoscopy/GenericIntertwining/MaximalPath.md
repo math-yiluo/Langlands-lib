@@ -1,0 +1,13 @@
+# A path of maximal integrals
+
+This is the nonempty-word reduction on a positive line inside a connected reductive rational model, following AGIKMS v3, §§2.1–2.3. The compact model requires connectedness through `C.level.reductive`.
+
+The translated comparison has the form of Theorem 1.8.1(1) with both lifts and the conjugator in that one model. For the full even orthogonal group the two determinant-minus-one elements lie outside \(SO\). The path can concern their residual product in \(SO\), but applying this calculation to the disconnected group requires a separate transfer of induced models, operators and functionals.
+
+`MaximalPath` is indexed by the actual integral family, a signed permutation, the list of crossed roots, and the two Whittaker functionals along the line. Its first move starts at the identity permutation. Each subsequent move uses a prefix with the correct target, keeps its final functional as the middle functional, and pulls the new target functional back through the product alignment. Each input is a maximal integral comparison within the initial region near every sufficiently large natural parameter. It may use an independent realization of that integral. The path has no constructor for the empty word.
+
+`MaximalPath.chain` intersects the eventual conditions in the first-step and adjoining-step lemmas of `MaximalIntegral`. Thus for every sufficiently large natural number the continued family has a regular chain near that number. Separately, `MaximalPath.word` uses the inversion formula for a maximal move. Appending the new root inserts it in the inversion set, and it was absent from the preceding set. This proves both the absence of repetitions and the equality of the final root set with the inversion set.
+
+`PositiveStep.framed_value_of_path` and `framed_exceptional_of_path` assume that arbitrarily large natural parameters lie in the Jacquet domain and satisfy the grade comparison there. The proof selects one such parameter for which the regular chain exists and applies the corresponding integral specialization with the proved word properties. In the exceptional equation the path ends at the residual lift. The measure, normalization and specialized operator belong to the original self-lift, and the source functional is evaluated after translation by the given conjugator.
+
+These applications require the indicated path with its maximal inputs, compatible classical frame and transported local data, Jacquet continuations, existence of the normalized value and realization of the selected meromorphic entry with the prescribed quotient measure on an accumulating subset of the initial domain. They make no assertion that these inputs exist for every inducing representation.

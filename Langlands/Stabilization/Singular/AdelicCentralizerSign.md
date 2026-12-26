@@ -1,0 +1,7 @@
+# Evaluation of centralizer signs and the rational product
+
+Kottwitz, *Stable trace formula: elliptic singular terms* (1986), §§5.1–6 and 9.1–2, uses the product of local signs of the connected centralizers. The following formulation isolates the normalization on the image of rational classes.
+
+For a connected reductive group $G$ over a number field $F$, `adelicSection` evaluates an adelic point along an $F$-algebra homomorphism to a field $K$ and identifies the result with a section of the group over $K$. In characteristic zero `signAt` takes the sign of the identity component of its centralizer. `HasAdelicCentralizerSign` requires that only finitely many finite places have sign different from one and that the product over the finite places times the product over all infinite places equals the specified unit in $\mathbb Z$.
+
+`AdelicCentralizerSignStatement` asserts that evaluation on the diagonal agrees with extension of rational points and that evaluation preserves conjugacy. The local signs of two such conjugate points agree if the first evaluated full centralizer is connected reductive. If a rational point has connected reductive full centralizer, every adelic conjugate of its diagonal image has adelic centralizer sign one. The last assertion includes the finite support condition. It follows by comparing local centralizers with scalar extensions of the rational centralizer and applying the group sign product formula.

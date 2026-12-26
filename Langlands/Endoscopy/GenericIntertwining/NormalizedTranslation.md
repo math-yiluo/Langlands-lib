@@ -1,6 +1,8 @@
 # Translation of the normalized operator
 
-AGIKMS v3, §1.8 and §2.3, place the source Whittaker functional in the exceptional identity on the model conjugated by \(\epsilon\). This module identifies the operator obtained by returning from that model with the normalized operator defined directly on the original model. The argument uses the compatibility with conjugation of the same-Levi operators that enters the calculation in §A.6.
+The exceptional identity in AGIKMS v3, Theorem 1.8.1(1), places the source Whittaker functional on the model conjugated by \(\epsilon\). Lemma 2.1.8 gives the residual representative. Section 2.3 treats representatives in the identity component. This module identifies the operator obtained by returning from the conjugated model with the normalized operator defined directly on the original model. The argument uses the compatibility with conjugation of the same-Levi operators that enters the calculation in §A.6.
+
+The general conjugation square and the `FiberValue` argument allow disconnected groups. The later `CompactModel` specialization assumes a connected reductive group scheme by `level.reductive`. Its lifts and conjugator share that ambient group. In the full even orthogonal case only the residual product of the two determinant-minus-one elements lies in the special orthogonal group. Applying the connected calculation there requires a separate transfer of induced models and operators.
 
 Let \(\epsilon\) carry the parabolic decomposition \(D\) to \(F\), let \(w\) carry the Levi of \(D\) to that of \(E\), and set \(b=w\epsilon^{-1}\) using the given representatives. Write \(P=w^{-1}Ew\) and \(P'=b^{-1}Eb\). For same-Levi families \(R\) at \(\pi\) and \(R'\) at \(\epsilon\pi\), `Conjugator.Square` is the single identity
 

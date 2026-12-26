@@ -1,8 +1,9 @@
 # The integral torsion coordinate of the diagram
 
 `DiagramTorsionCoordinateStatement` expresses the lift following (2) in
-Waldspurger, *L’endoscopie tordue n’est pas si tordue*, §5.7(ii), manuscript
-p. 70. The conventions for the twisted unit and the central cocycle are in
+Waldspurger, *L’endoscopie tordue n’est pas si tordue*, 15 May 2006
+manuscript, §5.9(ii), p. 70. The weighted paper cites this lemma as
+[9], 5.7(ii). The conventions for the twisted unit and the central cocycle are in
 §4.4, pp. 48–49. The transform \(\nu\) is the coordinate used in *À propos
 du lemme fondamental pondéré tordu*, §5.2, p. 147.
 

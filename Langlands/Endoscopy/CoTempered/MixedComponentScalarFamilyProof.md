@@ -1,0 +1,19 @@
+# Deriving the original scalar from the mixed comparison with component-tempered input
+
+The theorem `mixedComponentScalarFamily` proves `MixedComponentScalarFamilyStatement`. It carries out the last induction step of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups* (arXiv:2410.13504v3), §7.6, for a row with an inner presentation. Only the step that the Lean proof takes is described here.
+
+## The three smaller keys
+
+The hypothesis `MixedComponentScalar.FamilyModels` supplies the coordinates `A`. Then `mixedKeys` (the proof of `MixedKeysStatement`) builds the pair `P` of the two exchanged parameters and their presentations. The degree of the first, `P.x`, is strictly smaller than the original degree (`P.smaller`). The second, `P.y`, has the same group as the first (`P.group`). The inner presentation that the hypothesis gives has degree at most that of `P.x`. So all three keys lie strictly below the original degree. The second part of `PacketInput` then gives the relations `Relations`, hence the local intertwining relation `ALIR`, at each of them. The compatibility part of `ALIR` gives counts and a realization of the induction at each presentation. These are the inputs at which the hypothesis is evaluated, and it returns the existence inputs, the normalization and the row `R : FamilyRow`.
+
+## Tempered members of the two diagonal packets
+
+The degrees of the two diagonal keys are bounded by the group equalities `R.groupD`, `R.groupE` and by `residualBound`. `MixedPlane.notBinary` uses `MixedPlane.BinaryTempered`, `MixedPlane.BinaryBound` and `StandardRange`. It shows that in neither diagonal group is the identity component abelian of index two (`AbelianIndexTwo`). For the key `R.d` it compares kinds and degrees with the residual group directly. For `R.e` it uses that `P.y` lies in the family of that residual group. Under this condition, component temperedness of a member is the same as temperedness (`componentMembers_iff_of_not_abelianIndexTwo`). So the private lemma `diagonalMembers` turns the component-tempered subset given by `ComponentTemperedInput` (through `componentSubset_iff`) into `TemperedMembers` at both diagonal keys.
+
+## The finite action and the lift
+
+The finite group is the normalizer of the first presentation. Its action on each induced space comes from `PacketTable.Transfers.Operators.multiplicativeAction`, applied to the normalization, the composition of translates and the multiplicativity of the extension. Together with the realizations and the two tempered-member assertions, this completes the models `R.models` of type `StarMixedModels`, and the hypothesis then gives the orders and realizations of `MixedComponentLift`. `mixedComponentLiftFamily` (the proof of `MixedComponentLiftFamilyStatement`) applied to these data, the Weil coordinates `Coordinates.ρ`, the block traces and the vanishing `R.outside` at missing lengths gives the lift `StarLiftC`. This is the first conclusion.
+
+## The original scalar
+
+`starPacketC` (the proof of `StarPacketCStatement`) applied to the lift gives the data of `StarPacketMixed`. These are a presentation at a smaller key with counts and a marked occurrence, and star data and maps `M` at that occurrence (`StarAt`). They also include the scalar action `Acts` on every copy of the marked summand, the specialization of `M`, the commuting main diagram and the implication from the smaller equation to the original one. `starMixedAction` (the proof of `StarMixedActionStatement`, with the one-block result from `MixedLift.Lemmas` and the summand result from `StarCaseCLemmas`) turns `StarAt` and `Acts` into the action `M.Acts`. The scalar equivalence `StarCaseCLemmas.scalar` (`StarScalarStatement`) uses the specialization and the scalar and path identity of the commuting diagram. It turns this action into the smaller equation. The implication then gives `c.X.D.Equation`, the second conclusion.

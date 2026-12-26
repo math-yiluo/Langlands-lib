@@ -1,0 +1,7 @@
+# The centralizers in an adelic geometric class
+
+Kottwitz, *Stable trace formula: elliptic singular terms* (1986), §§5.1–6, 6.2 and 9.1–2, uses the connected centralizers in one geometric class. `SemisimpleCentralizerStatement` gives the geometric comparison needed to use the signs there.
+
+In a `SemisimpleDatum` the reference point lies in the group $J$ and its full centralizer is represented by a connected reductive group $H$. The inner identification from $J$ to $G$ fixes the geometric class under discussion. Every rational point of $G$ in that class has connected reductive full centralizer. All adelic conjugates of its diagonal image have centralizer sign one, including the finite support assertion.
+
+Take an adelic point in the class, defined by conjugacy after extending the adele ring to the algebraic closure of the ground field. At every evaluation of the adeles in a characteristic-zero extension field $K$, the full centralizer over $K$ becomes isomorphic to $H$ over an algebraic closure of $K$. Indeed one can specialize the conjugacy using an embedding of the algebraic closure of the ground field into that of $K$. Thus the evaluated centralizer is connected reductive. The predicate specifying the adelic sign is invariant under conjugacy. When $H$ is a torus each evaluated full centralizer is a torus, each local sign is one, and the adelic product exists and equals one. In general the conjugacy assertion compares the two sign predicates without asserting finite support for every adelic class.

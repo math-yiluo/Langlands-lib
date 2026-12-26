@@ -1,5 +1,7 @@
 # Quotient mass under residual translation
 
+The quotient pushforward lemmas in `Conjugator` allow disconnected groups. The counted construction in `CompactModel` requires a connected reductive group scheme through `C.level.reductive`. For the full even orthogonal group the determinant-minus-one lift and conjugator lie outside the connected subgroup. Only their residual product is in that subgroup. Applying this calculation there needs a separate comparison with the full group.
+
 `Conjugator.translateMeasure` sends a measure on the residual quotient to its pushforward by the quotient identification.
 
 This is a measure and continuation calculation for the exceptional reduction in AGIKMS v3, §§2.1–2.3, with the nonarchimedean rational models of `QuotientHaar` and `WeylPrefix`. Let \(w\) be a lift from the source to the target, and let \(\epsilon\) conjugate the source decomposition to a second one. The residual lift is \(b=w\epsilon^{-1}\). Both use the same target radical. The quotient identification `Conjugator.quotient` takes the class of each representative to its own class.

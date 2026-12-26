@@ -2,8 +2,9 @@
 
 `DiagramTwistedPointStatement` takes the [torus lift](DiagramTorsionCoordinate.md)
 to the twisted group. This is the point constructed in Waldspurger,
-*L’endoscopie tordue n’est pas si tordue*, manuscript §5.7(ii), p. 70,
-with the two origins as in §4.4, p. 49. See also *À propos du lemme
+*L’endoscopie tordue n’est pas si tordue*, 15 May 2006 manuscript,
+§5.9(ii), p. 70, with the two origins as in §4.4, p. 49. The weighted
+paper cites this lemma as [9], 5.7(ii). See also *À propos du lemme
 fondamental pondéré tordu*, §§1.8 and 5.2, pp. 112–113 and 147.
 
 Let \(K\) be the separable closure of the local field \(F\), and take a
