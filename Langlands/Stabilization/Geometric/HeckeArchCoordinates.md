@@ -1,0 +1,9 @@
+# Archimedean coordinates for compact averages
+
+The Hecke test space on the central height domains of Arthur, *A stable trace formula I*, §1, pp. 13–14, uses smooth archimedean dependence and finite compact type. This module treats a single smooth coordinate expression under a continuous family of left and right translations. It provides the local calculation for averaging tests to obtain finite compact type.
+
+An `ArchEntry` is an entry of a representation matrix evaluated at a translated local coordinate. Multiplication of the three matrices for the left translate, the variable point and the right translate expresses this as a finite sum of entries of the variable point. Their coefficients are continuous functions of the translating parameters, by continuity of the representation entries and of the completion embedding. The fixed change of origin is absorbed in the left matrix.
+
+For a finite tuple of such sums, `ArchAverage.rows` gives a real continuous linear map on the enlarged tuple of entries together with a scalar. It evaluates the matrix of coefficients on the tuple and multiplies the scalar by the weight. The family is continuous in operator norm because its source is finite dimensional and evaluation on each fixed vector is continuous.
+
+For a smooth function $\varphi$ of the original tuple and a continuous weight $b$, integrate the pullback of $(z,t)\mapsto t\varphi(z)$ along these linear maps. The smooth compact linear integral theorem applies for a finite measure on a compact second countable Hausdorff parameter space with measurable open sets. Restriction to scalar coordinate $1$ yields `smooth_rows`. Applying the construction to the disjoint union of the finite entry indices proves `translate_chart`. It computes a weighted integral of a single expression. A general locally smooth test may require several expressions over the compact parameter space.

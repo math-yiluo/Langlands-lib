@@ -1,0 +1,7 @@
+# Nilpotence index of the regular signed representatives
+
+`SignedLowerRankStatement` is an internal linear algebra step in the analysis of the regular labels in `SignedGermData`. Let $E/F$ be a finite extension in characteristic zero, with an involutive $F$-automorphism $\sigma$ of $E$, possibly trivial. Let $i$ be an $F$-linear map onto the skew subspace of the signed adjoint in size $n+1$. Fix a preimage $z$ of the lower unit shift. If $i(y)^n=0$, the $F$-rank of the map $v\mapsto [i(y),i(v)]$ is strictly smaller than the corresponding rank for $z$.
+
+The comparison comes from the dimension of the centralizer. The shift is cyclic, so its commuting matrices are polynomials in the shift. With trivial involution only odd powers contribute in the skew subspace, and `SkewRankStatement` gives the lower bound for a shorter nilpotent. With nontrivial involution one can recover the full matrix commutator image as the direct sum over $F$ of the skew commutator image and its multiple by a nonzero anti-invariant scalar. This permits the full matrix bound of `MatrixLowerRankStatement`.
+
+Consequently, given `SignedGermData` with distinguished representative $z$, one can retain the regular representatives, their orbit separation and quotient orbital formulas, with $i(x_r)^m=0$ exactly when $m\ge n+1$. Indeed, they are nilpotent with the same commutator rank as the shift, and their matrix size gives the upper bound. No transitivity between distinct regular labels is assumed or asserted.

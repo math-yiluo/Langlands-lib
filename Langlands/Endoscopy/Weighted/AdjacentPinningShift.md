@@ -1,0 +1,9 @@
+# A common boundary shift for an adjacent pair
+
+This is the pinning adjustment on the positive side of an exceptional reflection in the proof of Mœglin–Waldspurger I.6.3 (13). The calculation works on a whole tuple of adjacent pairs. It assumes the root and coroot actions, the reflection value of the uncorrected word ratio, and the action of the adjusted ratios on pinning vectors. It makes no claim that an arbitrary cycle satisfies those assumptions.
+
+`roots` records the two simple-root values and `highest` is the product of their coroots. Given desired values $(z_1,z_2)$, `solve` takes a cube root $x$ of $z_1^2 z_2$ and sets $y=z_1 z_2/x$. The Cartan relations give precisely these root values on $a(x)b(y)$. Under `Action`, reflection interchanges the two coroots and inverts them. Hence the reflection coboundary is the inverse highest coroot at $z_1 z_2$.
+
+Suppose the initial coefficients are $c$, the desired coefficients $(d,d)$ are twist fixed, and $d^2=zm$, with $z$ the inversion correction and $m/(c_1 c_2)$ the highest-coroot parameter of the word ratio. `Action.shift` prescribes the root values $(d,d)/c$. The differential rule and the equation relating the point to the twisted coefficients put the shifted point in the common root kernel. The single inversion formula then cancels the word and boundary at the reflection, including the auxiliary coordinate.
+
+`Supported` requires a cycle with trivial reflection value whose point and cochains on the centralizer are in the respective root kernels with distinguished auxiliary coordinate one. `Action.supported` derives these properties for the same shift. The original cycle equation gives invariance of all root arguments at the reflection, since they kill the differential. With the specified regularity, square roots, invariance of correction functions and pinning-vector hypothesis, `corrected_slice` applies to the adjusted ratio.
