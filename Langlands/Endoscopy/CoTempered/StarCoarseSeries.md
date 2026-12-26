@@ -1,0 +1,9 @@
+# From the coarse geometric filtration to its simple factors
+
+`StarCoarseSeriesStatement` is an auxiliary consequence of a filtration of the shape suggested by AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, Theorem C.1.1, pp. 166–167, at the inducing rank in the cuspidal case. It applies to the actual normalized Jacquet module of a normalized induction in table coordinates. Existence of the coarse filtration is a hypothesis.
+
+Let $Y$ be the specified segment representation, $R$ the general linear factor at the reflected end, and $\tau,\theta$ the corresponding residual labels. Assume $Y$ and $R$ irreducible and normalized induction with $Y$ of finite length on the table. `StarGeometricProjection.Coarse` places $Y\boxtimes\tau$ and $R\boxtimes\theta$ at two distinct grades of a finite filtration. The grades may come in either order and their representations may be equivalent. The remaining grades are zero if there is no lower Levi of this rank. Otherwise all but one of them are zero, with `MiddleImage` describing that one grade.
+
+For a lower Levi $P$, `MiddleImage` requires the normalized Jacquet module $J$ of $\tau$ at $P$ to be admissible and of finite length. It gives an exact functor preserving zero morphisms whose value on $J$ is equivalent to the grade. On each occurring irreducible admissible tensor $Z\boxtimes q$ it must give $Z\boxtimes\operatorname{Ind}_P(Y\boxtimes q)$ up to equivalence, with the induction admissible.
+
+`Refined` gives the lower series, the induction series for its factors and the resulting upper series in the format of `TableJacquetData.GeometricSeries` at the given Levi. The reflected residual label $\theta$ remains the specified one. There is no restriction on the exponent or inequivalence of the two ends.

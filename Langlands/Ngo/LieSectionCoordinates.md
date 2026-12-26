@@ -1,0 +1,7 @@
+# Tangent coordinates for the integral Lie test
+
+`Langlands.Ngo.LieSectionCoordinatesStatement` is an internal comparison for the integral orbits used in the local counting problem of Ngô §8.2. The unit Lie test uses sections of a relative Lie scheme. Compactness results for Lie lattices use the image of a map of dual-number tangent modules. The statement compares the two descriptions on the given model.
+
+For an affine group scheme $G$ over a commutative ring $R$ and a relative Lie scheme $V$, `lieSectionEquiv V` identifies the tangent kernel over $R$ with sections of $V$ on the identity test. It uses the symmetric algebra chart of `relativeVectorAffine` and the change from the coefficient test to the identity test. The section action of a rational point corresponds to the adjoint action of the same point in coefficient coordinates.
+
+Now suppose $R$ is a domain with fraction field $K$, $G$ is an affine group over $K$, and $M$ is an integral model. For relative Lie schemes $V$ of the model and $W$ of the generic group, taking a Lie section to the generic fibre with `M.liePointMap V W` agrees in these coordinates with `M.lieMap`. Consequently a tangent vector over $K$ gives an integral section exactly when it belongs to `M.lieLattice` after the scalar restriction encoded by `GenericLie.equiv`. This is an equality of membership tests. Compactness and orbit finiteness require further arguments.
