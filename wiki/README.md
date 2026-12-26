@@ -16,6 +16,7 @@ results are its Lean declarations.
 - [Frobenius and character weights in Ngô's quotient counts](../notes/ngo/quotient-counts.md) — Relates the two Frobenius conventions in §8.1 and Appendix A.3 to the Lean formulas for rational torsors, stack twists and lattice quotients.
 
 - [Source map for local intertwining and the Arthur–Mok classification](../notes/endoscopy/classification-sources.md) — Locates the AGIKMS v3 arguments, their hypotheses and the dependencies on transfer and stabilization.
+- [The mixed GL comparison at the selected occurrence](../notes/endoscopy/mixed-operator-comparison.md) — Tracks the degree and parity bounds, the two applications of the twisted GL identity and the transfer tests that identify the packet coefficient in AGIKMS §7.6.
 
 - [Interfaces for ordinary and twisted endoscopic classification](../notes/endoscopy/classification-interfaces.md) — Compares conventions, specifies local and global maps and separates the steps of induction on standard dimension.
 - [Conventions of Arthur and Mœglin–Waldspurger for the stabilized trace formula](../notes/stabilization/conventions.md) — Matches the printed formulas to Lean declarations for twisted spaces, auxiliary data, exceptional places, measures, coefficients and the trivial twist, including the conditions relating Labesse's elliptic coefficient to the KS and MW normalizations.
