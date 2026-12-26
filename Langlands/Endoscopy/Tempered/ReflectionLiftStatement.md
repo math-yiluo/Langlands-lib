@@ -1,0 +1,10 @@
+# Reading good reflections from connected Levi coordinates
+
+`ReflectionLiftStatement` derives `InducedLabels.ReflectionChart` for a packet presentation and its specified operators. This is a group calculation for the good GL generators of AGIKMS, arXiv:2410.13504v3, §1.10 pp. 29–30 and Lemma 6.3.1 pp. 106–107, as used for the even orthogonal case of Appendix D.2 pp. 181–182. It addresses the lift in the determinant comparison of `ReflectionSignStatement`.
+
+The ambient group is identified with the full rational isometry group, with identity component corresponding to the special subgroup. The representatives act on the given Levi section by the signed action `R.SignedLifts q Y`. The predicate `ReflectionCoordinates` enumerates the GL blocks by the presentation labels, matches their widths, and identifies their groups by multiplicative equivalences carrying the pinned twists at good labels to the indicated automorphisms. The last clause requires these coordinates to realize the specified matrix embedding on the Levi section. There are two models for this clause.
+
+* In block coordinates the flag has no wing or the last cut is $m$. A homomorphism from the connected residual matrix group to the residual packet group gives the required compatibility for every residual point. A square root of $d$ must exist in the indicated extension field.
+* In wing coordinates one uses the finished cuts and the identity in the residual factor. The wing supplies a square root already over the base field.
+
+The conclusion gives one field and group chart for all good reflections. For each such label, after multiplication on the left by an element in the identity component, the representative or its inverse reads as the prescribed matrix of a signed permutation with one flipped block of the required width. The chart allows the simultaneous last-axis change of coordinates of a turned wing. The reason is that the signed action determines the conjugation on the connected Levi, and the full centralizer of this Levi lies in the special group. No compatibility with an extension of the inducing representation or normalization of an integral is concluded here.

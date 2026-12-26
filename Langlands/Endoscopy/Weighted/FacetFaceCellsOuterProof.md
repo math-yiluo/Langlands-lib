@@ -1,15 +1,15 @@
 # The cell decomposition of the inner face terms, from the cell data
 
-The theorem `faceCells_of` derives `FaceCellsOuterStatement` (module `FacetFaceCellsOuter`) from
+The theorem `faceCells_of_reductions` derives `FaceCellsOuterStatement` (module `FacetFaceCellsOuter`) from
 statements of the Library. It is steps (3)–(9) of the proof of Lemme 5.1 of Waldspurger,
 *Endoscopie et changement de caractéristique : intégrales orbitales pondérées* (2009), §5.3,
-pp. 1787–1791. The hypotheses are:
+pp. 1787–1791. The proof uses the following hypotheses.
 
 - `DoubleCosetsStatement` (module `FacetDoubleCosets`) and `TranslatedLawStatement` (module
   `FacetTranslatedLaw`);
 - `LeviFixesStatement` (module `FacetLeviFixes`) and `FaceLeviStatement` (module
   `FacetFaceLevi`), each over both fields;
-- `CommonModelStatement` (module `FacetModel`), `RadicalMeasureStatement` (module
+- `CommonReductionStatement` (module `FacetModelPieces`), `RadicalMeasureStatement` (module
   `FacetRadicalTest`), `LeviMassStatement` (module `FacetLeviMass`) and `HeightLawStatement`
   (module `FacetHeightLaw`);
 - `NestedParabolicStatement` (module `LeadingFaceProjection`), over both fields;
@@ -17,15 +17,17 @@ pp. 1787–1791. The hypotheses are:
   `SubsystemTransportStatement` and `SubsystemLatticeStatement`, each over both fields.
 
 `RadicalIntegralStatement` is the Library theorem `radicalIntegral`, and the finiteness of the
-grades is `finiteGrade`. This file does not prove the hypotheses.
+grades is `finiteGrade`. The specialization `faceCells_of` takes `CommonModelStatement`
+in place of `CommonReductionStatement` and applies `CommonModelStatement.reductions`
+from `FacetPairedReduction` to obtain the two full reductions.
 
 ## Proof
 
 Fix the data of the statement and an inner face `j`. Let `s` be the transport of the Levi of
 the slices. It is invariant and has the positions `v₀` and `v`, by restriction from `t`.
 
-1. **A compact of the Levi.** `exists_paired_at` (module `FacetLeviSlice`, from
-   `CommonModelStatement`) gives a residual `Z₁` of `s` at `v` and compacts `U₁`, `U₁'` of the
+1. **A compact of the Levi.** `exists_paired_at_of_reductions` (module `FacetPairedReduction`,
+   from `CommonReductionStatement`) gives a residual `Z₁` of `s` at `v` and compacts `U₁`, `U₁'` of the
    two Levi data at `Z₁`. By `LeviFixesStatement` at `v`, the inclusion `J.l` of the Levi maps
    the compact of `U₁` into that of `U`. This gives `j₁ = L.inclusion U U₁`, and likewise
    `j₁'`.

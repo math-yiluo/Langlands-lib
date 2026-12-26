@@ -5,6 +5,7 @@ import Langlands.Endoscopy.Weighted.FacetTranslatedLaw
 import Langlands.Endoscopy.Weighted.FacetLeviFixes
 import Langlands.Endoscopy.Weighted.FacetFaceLevi
 import Langlands.Endoscopy.Weighted.FacetLeviSlice
+import Langlands.Endoscopy.Weighted.FacetPairedReduction
 import Langlands.Endoscopy.Weighted.FacetLeviMass
 import Langlands.Endoscopy.Weighted.LeadingFaceProjection
 import Langlands.Endoscopy.Weighted.FacetRadicalIntegralProof
@@ -12,7 +13,7 @@ import Langlands.Endoscopy.Weighted.FacetRadicalIntegralProof
 /-! # The cell decomposition of the inner face terms, from the cell data
 
 `FaceCellsOuterStatement` follows from the statements on the double cosets, the translated law,
-the Levi fixers, the faces in the Levi, the common models, the radical measures, the Levi masses,
+the Levi fixers, the faces in the Levi, the common reductions, the radical measures, the Levi masses,
 the height laws, the nested parabolics and the slices in the Levi. See
 `FacetFaceCellsOuterProof.md`. -/
 
@@ -37,16 +38,16 @@ private theorem map_comp_point {F : Type u} [Field F] {G H K : GroupScheme (Spec
 /-- **The cell decomposition of the inner face terms** (Waldspurger 2009, §5.3, proof of
 Lemme 5.1, steps (3)–(9)), from the statements it uses: the paired double cosets
 (`DoubleCosetsStatement`), the translated law (`TranslatedLawStatement`), the Levi fixers
-(`LeviFixesStatement`), the faces in the Levi (`FaceLeviStatement`), the common models
-(`CommonModelStatement`), the radical measures (`RadicalMeasureStatement`), the Levi masses
+(`LeviFixesStatement`), the faces in the Levi (`FaceLeviStatement`), the common reductions
+(`CommonReductionStatement`), the radical measures (`RadicalMeasureStatement`), the Levi masses
 (`LeviMassStatement`), the height laws (`HeightLawStatement`), the nested parabolics
 (`NestedParabolicStatement`) and, for the slices in the Levi, `LeviParabolicsStatement`,
 `LeviBaseStatement`, `SubsystemTransportStatement` and `SubsystemLatticeStatement`. -/
-theorem faceCells_of (hD : DoubleCosetsStatement.{i,x,y,r,u,u',w})
+theorem faceCells_of_reductions (hD : DoubleCosetsStatement.{i,x,y,r,u,u',w})
     (hTL : TranslatedLawStatement.{i,x,y,r,u,u',w})
     (hF : LeviFixesStatement.{i,x,y,r,u,w}) (hF' : LeviFixesStatement.{i,x,y,r,u',w})
     (hFL : FaceLeviStatement.{i,x,y,r,u,w}) (hFL' : FaceLeviStatement.{i,x,y,r,u',w})
-    (hM : CommonModelStatement.{i,x,y,r,u,u'})
+    (hR : CommonReductionStatement.{i,x,y,r,u,u'})
     (hRM : RadicalMeasureStatement.{i,x,y,r,u,u',w})
     (hLM : LeviMassStatement.{i,x,y,r,u,u',w}) (hH : HeightLawStatement.{i,x,y,r,u,u',w})
     (hN : NestedParabolicStatement.{i,x,y,r,u,w}) (hN' : NestedParabolicStatement.{i,x,y,r,u',w})
@@ -67,7 +68,7 @@ theorem faceCells_of (hD : DoubleCosetsStatement.{i,x,y,r,u,u',w})
   have hsv : s.Position v := L.restriction.position hv
   have hTsub : (a j).levi ⊆ T := (a j).proper.subset
   -- a common compact of the Levi
-  obtain ⟨Z₁, ⟨U₁⟩, ⟨U₁'⟩⟩ := L.exists_paired_at L' hM hgood hrank hv
+  obtain ⟨Z₁, ⟨U₁⟩, ⟨U₁'⟩⟩ := L.exists_paired_at_of_reductions L' hR hgood hrank hv
   -- the parabolic `Q j ∩ L` of the Levi
   obtain ⟨-, hFL2, -⟩ := hFL hgood hrank he h₀ L
   obtain ⟨J₂, hw, hv2, hq3⟩ := hFL2 (Q j) hTsub
@@ -172,5 +173,24 @@ theorem faceCells_of (hD : DoubleCosetsStatement.{i,x,y,r,u,u',w})
   · exact L'.exists_sum_slices Q' radicalIntegral U' i' ψ j J'.sub J₂' hw' hv2' hq' hp' j₁'
       (fun _ => rfl) (hL' (j₁'.trans i').restricts Y₀'.f L'.inherited.f) hn' hC'
       (fun c => (hsl c).2.some) (fun c => (hrest c).2.2.some) hw₀ Φ hΦ' κ hκ' ψ₂ rfl
+
+/-- Specialize the cell decomposition to reductions supplied by common models. -/
+theorem faceCells_of (hD : DoubleCosetsStatement.{i,x,y,r,u,u',w})
+    (hTL : TranslatedLawStatement.{i,x,y,r,u,u',w})
+    (hF : LeviFixesStatement.{i,x,y,r,u,w}) (hF' : LeviFixesStatement.{i,x,y,r,u',w})
+    (hFL : FaceLeviStatement.{i,x,y,r,u,w}) (hFL' : FaceLeviStatement.{i,x,y,r,u',w})
+    (hM : CommonModelStatement.{i,x,y,r,u,u'})
+    (hRM : RadicalMeasureStatement.{i,x,y,r,u,u',w})
+    (hLM : LeviMassStatement.{i,x,y,r,u,u',w}) (hH : HeightLawStatement.{i,x,y,r,u,u',w})
+    (hN : NestedParabolicStatement.{i,x,y,r,u,w}) (hN' : NestedParabolicStatement.{i,x,y,r,u',w})
+    (hP : LeviParabolicsStatement.{i,x,y,r,u,w}) (hP' : LeviParabolicsStatement.{i,x,y,r,u',w})
+    (hB : LeviBaseStatement.{i,x,y,r,u}) (hB' : LeviBaseStatement.{i,x,y,r,u'})
+    (hT : SubsystemTransportStatement.{i,x,y,r,u})
+    (hT' : SubsystemTransportStatement.{i,x,y,r,u'})
+    (hL : SubsystemLatticeStatement.{i,x,y,r,u})
+    (hL' : SubsystemLatticeStatement.{i,x,y,r,u'}) :
+    FaceCellsOuterStatement.{i,x,y,r,u,u',w} :=
+  faceCells_of_reductions hD hTL hF hF' hFL hFL' hM.reductions hRM hLM hH hN hN' hP hP'
+    hB hB' hT hT' hL hL'
 
 end Langlands.Endoscopy.Weighted.Facet

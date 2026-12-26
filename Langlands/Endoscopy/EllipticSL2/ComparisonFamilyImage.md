@@ -1,0 +1,12 @@
+# Geometric matching of independently specified functions for elliptic SL₂
+
+`ComparisonFamilyImageStatement` states a simultaneous image problem for the quadratic norm-one tori of Kaletha, *Lectures on the Stable Trace Formula with Emphasis on SL₂*, Example 3.37, pp. 74–75. The comparison of genuine and auxiliary functions follows the conventions of Kaletha, *Covers of reductive groups and functoriality*, §§4.5 and 4.7. The joint image criterion is a derived statement in this particular model. This module states it without proof.
+
+The two parts `RealComparisonFamilyImage` and `PadicComparisonFamilyImage` concern the real field and a p-adic field respectively. Choose a Haar measure on the group and a reference group test $f_0$. For any family of nonsquares $d_i$, fix at each index a torus Haar measure, a pinning parameter and the additive character parameter used by `realLambda` or `padicLambda`. Presentations may repeat. Prescribe a continuous genuine function $\phi_i$ on each root cover and independently prescribe continuous functions $A_{i,\rho}$ in the auxiliary spaces for all continuous twists $\rho$ of the quadratic units.
+
+The statement equates two conditions.
+
+* A single group test $f$ preserves the regular elliptic stable integrals and split regular orbital integrals of $f_0$ and satisfies `TransfersComparisonFamily` for these prescribed functions. This requires regular matching for every non-norm representative and every compatible system of quotient measures. The auxiliary identities use all continuous $\chi$-data, their matching inverse restrictions, and all parameters $s$ in the comparison.
+* There is a unique family of coefficients $c_i(\theta)$ giving the genuine and auxiliary character integrals of the prescribed functions as in `HasCharacterIntegrals`. It satisfies `RealTransferCoefficients` or `PadicTransferCoefficients` respectively. These impose rapid decay or finite support at each index and agreement under changes of quadratic generator after division by the pinning sign times the local lambda factor.
+
+The group test is smooth with compact support in the real case and Schwartz–Bruhat in the p-adic case. Uniqueness on the second side concerns the coefficients only. The formulation combines the fixed-test orbital comparison of `CharacterOrbits` with the image problem of `TraceCharacterImage`, allowing tests on the two presentations to be specified before checking compatibility.

@@ -1,0 +1,9 @@
+# Representatives in one compact Cartan frame
+
+Fix a signed plane chart $e$ and a complexification $E$. For a frame $F$ on a compact Cartan, `Frame.rotationLifts` is the set of Cartan points whose rotations in $e$ are real special orthogonal conjugates of the given real isometry. This is a comparison through `Frame.realRotation`. It requires no identification of the ambient real reductive group with an orthogonal group.
+
+Take a tuple $a$ of circle values with nonzero type D denominator. If the isometry has a [mark](ProductRealOrbitLabels.md) with signs $r$, `mem_rotationLifts_iff` describes its lifts by signed permutations. The move must send the frame values to the coordinates of $a$, transport the signs of $e$ to $r$, and invert an even number of circles. Indeed, the mark has the same complex orientation as $E$. Thus the chart transition has determinant one, leaving only the inversions in the determinant condition of [real plane matching](ProductRealPlaneOrbit.md).
+
+Every member of `RotationOrbit` has such a mark. Its positive planes have the same cardinality as those of $e$. Extend a bijection of positive planes to a permutation of all planes and use no inversions. Under real linear independence of the frame forms, [surjectivity](ProductRealFrameOnto.md) realizes the reordered circle tuple. This proves `rotationLifts_nonempty` for the charted orbit.
+
+For a connected Cartan and a positive system as in the frame, `regular_iff_denominator` combines `denominator_values_ne` with the converse. The root product is nonzero only if every positive root character differs from one. Root multiplicity one and the Cartan regularity criterion then give regularity in the ambient group. The signed permutation formula for the denominator transports nonvanishing to **every** lift, proving `regular_of_mem_rotationLifts` independently of the existence argument.

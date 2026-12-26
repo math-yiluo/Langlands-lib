@@ -1,0 +1,7 @@
+# Component maps at the two ranks of the mixed induction
+
+`MixedHeadRowsStatement` specializes the component calculations of `MixedHeadMapsStatement` to the smaller mixed pair of case (4c) in AGIKMS §7.6. It uses `MixedDiagonalKeysStatement`, `MixedPresentationStatement`, `MixedHeadPlacesStatement` and `MixedHeadMapsStatement`. The pair has compatible names in a tensor catalog, the table has the standard range, and the presentation property holds at every key.
+
+One diagonal presentation works for all choices of the inner parameters. Its two groups agree with those of the hatted mixed presentation, it retains the same GL factor, and both diagonal parameters are tempered. For each ordinary inner presentation, `MixedHead.Rows` also yields temperedness of the two inner parameters and the component maps at the residual and ambient ranks, with the determinant, generator, correction and split formulas of `MixedHead.Maps.Laws`.
+
+The ambient restriction preserves the marked GL basis vector indexed by `false` whenever both GL insertions are of good type. This statement concerns the actual coordinates before passing to the relations between isomorphic occurrences. If the base multiset is empty, the maps and temperedness also hold for every pair `InnerKeys`, including the exceptional split plane where the inner relation need not be an admissible presentation. No chosen GL generator is required in this latter assertion.

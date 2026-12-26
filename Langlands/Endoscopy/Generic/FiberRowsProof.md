@@ -1,0 +1,9 @@
+# Constructing the twisted Lie row
+
+`fiberRows` proves `FiberRowsStatement` at its full universe generality. It applies `fiberChart` to the representation $H\to A$ obtained from $\rho$ by forgetting the unit structure, so the conjugation formula $i(j\cdot v)=\rho(j)\,i(v)\,\rho(j^{-1})$ is the one required there. Take $U$ to be the source of the smaller chart $f$ that `fiberChart` returns. For each listed index $n$ the separable annihilator of $i(\xi_n)$ and the skew realization give a closed $H$-orbit of $\xi_n$ by `skewOrbitClosed`. Rewrite the normalization of $T$ at that index using $T.\mathrm{rep}(\gamma,j_n)=\iota(e(\xi_n))$ and apply the orbital formula of `fiberChart`, which yields a `ChartOrbit` at $\xi_n$.
+
+For the resulting chart orbit, take the transporter equivalence of `fiberChart` with $\xi=\eta=\xi_n$ and $y=\iota(j)$. Since $\theta$ fixes $\iota(j)$ and $\iota$ is injective, the left side becomes $j^{-1}e(\xi_n)j=e(\xi_n)$ and the right side becomes $j^{-1}\cdot\xi_n=\xi_n$, equivalently $j\cdot\xi_n=\xi_n$. This identifies the ordinary centralizer of $e(\xi_n)$ in $H$ with the stabilizer of $\xi_n$ as subgroups of $H$.
+
+`term_of_stabilizer` substitutes that subgroup equality, retaining the original Haar and compatible quotient measures. On quotient representatives the orbit function is the test composed with the given closed embedding. This composite is continuous with compact support, hence integrable for the regular quotient measure. Its integral gives exactly the unweighted `OrbitTerm` integral.
+
+Choose these terms with the prescribed weights. Sum along the injection into the representative indices using `Fintype.sum_of_injective`. The vanishing clause of `fiberChart` handles every omitted index. For a listed index the individual orbital formula and multiplication by the weight give the corresponding summand, including the common scalar.

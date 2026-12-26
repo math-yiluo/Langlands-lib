@@ -1,0 +1,15 @@
+# Constructing the parameter of a split classical Levi
+
+`splitBCBlockParameter` proves `SplitBCBlockParameterStatement` for the p-adic symplectic and split odd special orthogonal groups. It supplies the central character input in AGIKMS v3, §1.7, Proposition 1.7.2 and Appendix A.6, Lemma A.6.1. The archimedean application is separate.
+
+## Residual coordinates
+
+The representative of the residual packet parameter satisfying `Index.Fits` has determinant one and an invariant nondegenerate pairing. By `parityMatrix` its matrix $A$ at each group element satisfies $A^{\mathsf T}BA=B$ for an invertible $B$. Thus $A^{\mathsf T}$ is conjugate to $A^{-1}$. Taking characteristic polynomials yields the reciprocal spectrum condition. Both this condition and determinant one pass to conjugate matrices. Equality of Arthur parameter classes gives a conjugating matrix taking the chosen representative to the one restricting to the supplied L-parameter. We evaluate at the inverse lift of $-1$, using the ground Weil group identification in either split family.
+
+A coordinate restricts trivially precisely when its index is at least the last cut. One implication follows by testing on the level vector in the split centre. For the converse, every nontrivial coordinate would lie in a general linear interval. The zero fibre of the absolute standard weights therefore consists of two disjoint signed copies of the residual interval, with an extra zero for the symplectic group. Its cardinality is the standard degree of the residual parameter. `classicalResidualDiagonal` labels the spectrum by this fibre. Extend the labels of positive axes additively by `GLBlocks.fromAxes`. Every torus agreeing on the residual axes gives the required diagonal there, by inversion on negative axes and the value one at zero.
+
+## General linear coordinates and central action
+
+`padicArtinWeights` shows that the inverse lift still lies above $-1$ for base reciprocity. Apply `splitBCTorus` there, prescribing the residual coordinates just constructed. It provides triangular forms on positive general linear blocks and occurrences on the original representation. For a coordinate in a general linear interval, evaluation at the level vector excludes zero and all negative axes from its fibre. Equality of levels characterizes membership in that same interval, whose slots give the required bijection. For the opposite block the tempered Levi parameter gives the contragredient class. `classicalBlockDiagonals` gives its reciprocal diagonal, and negation transports the indexing bijection.
+
+This establishes `ArtinBlocks.StandardDiagonals` and `ArtinBlocks.OppositeBlocks`. With the given continuous pairs and `BlockPairs`, `padicSplitBlocks` constructs the split parameter with exactly these pairs and this torus. Transport the occurrence condition from the original field to the bottom field by `padicBaseFrame` applied to `BC.realizes`. Finally `GLBlocks.Occurs.central` uses irreducibility to establish the scalar action at every split central $y(-1)$ in any bottom-field realization.

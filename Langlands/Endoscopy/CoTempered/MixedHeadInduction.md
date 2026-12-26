@@ -1,0 +1,7 @@
+# Determinant twists in the mixed standard comparison
+
+`MixedHeadInductionStatement` completes the passage from componentwise test descent to the comparison for the standard modules in the proof of AGIKMS, arXiv 2410.13504v3, §7.6, Lemma 7.6.1. It is a derived result about the determinant compatibility needed for the even orthogonal case.
+
+Fix the base, mixed and diagonal keys, the occurrence maps `U` satisfying `Maps.Laws` and a family of standard modules. `InductionData` supplies the ordinary induction formula and constant term, equality of the diagonal and mixed groups, the matching data and GL trace formula in `Descent`, and the specified principal relations. When the mixed group has even orthogonal kind, it also requires determinant data at each of the three keys. `Determinant` allows either a determinant twist with an action on the packet or a connected kind with zero component determinant, covering a trivial remainder.
+
+Given presentations, temperedness and ECR2 at the base and diagonal keys and the statements for descent, transfer and the normalized kernel, one obtains `MixedHead.Comparison` with `U.Records`. Its erasure, correction and generator are the prescribed ones. In particular, erasure preserves old generators and kills the mixed generator. Both twist comparisons are consequences of the data. The existence of the standard family, individual induction formula, packet actions and matching diagrams is outside this result.

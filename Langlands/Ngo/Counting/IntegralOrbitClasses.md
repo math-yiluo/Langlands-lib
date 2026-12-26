@@ -1,0 +1,7 @@
+# Integral orbits in a geometric orbit
+
+`IntegralOrbitClassesStatement` gives a set-level description of the twisted isomorphism classes in the local mass calculation of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.2.4 and Proposition 8.2.5. This internal form uses the Lang adjustments underlying `TwistedCoset.DescentStatement` and `TwistedLocusStatement`. It treats all twists together and retains no automorphism counts.
+
+Let $G$ act on $X$ with compatible coefficient actions $\sigma,\delta$. Fix $x$ under $\delta$, a $\sigma$-stable integral subgroup $K$ and a $K$-stable test $U$. Present the cosets $gK$ with $g^{-1}x$ in $U$ as a space $M$ with Frobenius $\tau$ and an action of $P$. Require that $\tau$ comes from $\sigma$ and that stabilizer multiplication comes from the action of $P$ through an equivariant surjection $\varphi:G_x\to P$. Its kernel must be central in $G_x$. Assume the Lang equation $a\sigma(d)=d$ is solvable internally for each $a$ in $K$ and likewise in the kernel.
+
+Then the skeleton of the twisted action groupoid is in bijection with the $K^\sigma$-orbits of the $\delta$-fixed points of $Gx$ lying in $U$. For a twisted point with coset $gK$ and twist lifted to $j\in G_x$ such that $j\sigma(g)=g$, its class maps to the orbit of $g^{-1}x$. This allows finiteness to be checked on integral orbits of rational points. It does not assert finiteness for arbitrary actions.

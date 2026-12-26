@@ -1,0 +1,9 @@
+# Reduction to transverse section equations
+
+`DiagonalModel.TransverseEquation` asks for the local equation at every integral parameter represented by a solution to the prescribed interpolation problem in degree $m$ that meets the reduced discriminant transversely away from the marked fibres. It quantifies over the choice of tame resultant and tests transversality in a fixed universe of extension fields.
+
+`LocalData.standard_of_transverse` reduces `StandardLocalIdentity` to these equations over sufficiently large unramified stages. For each admissible pencil exponent $r$ and each jet index $N$, it suffices to have arbitrarily large choices of $m$, with the residue size bound allowed to depend on the choice. The equations are required on fixed relative degree models with a liftable prescription, under the prime, chamber, frame and normalization hypotheses of the local identity and with the split Cartan at infinity.
+
+Apply descent from nearby solutions. Fix a base parameter, representative and diagram depth. Take $r=(p+1)|\Gamma|$, which is tame by the quotient order assumption. Use the jet index determined by the depth and choose $m$ under the transverse equation hypothesis above the two thresholds of `DiagonalModel.exists_transverse`. Enlarge the residue bound to accommodate both that existence theorem and the construction of a degree-$3r\varphi(r)$ model. These choices occur before varying the unramified stage.
+
+On a qualifying stage, take the normalized scalar diagram, a fixed degree model and the jet of the transported representative. The Weyl order is a unit, so the jet is liftable and a tame resultant exists. Choose a transverse tuple in the selected degree and lift it to an integral parameter. The hypothesized equation at this parameter gives the section equation. Its jet approximation gives a nearby solution by `ScalarDiagram.nearby_of_sectionEquation`, completing the reduction via `standard_of_nearby_stages`.
