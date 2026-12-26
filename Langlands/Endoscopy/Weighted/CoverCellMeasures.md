@@ -1,0 +1,7 @@
+# Stabilizer measures on the covering faces
+
+This is the restriction to Levi faces of the measure comparison used in the change of variables in Waldspurger, §5.4, p. 155. The family of measures comes from `CoverMeasures`. For a covering motion and a correction in the common Levi, `CellRestriction.ofMotionInvariant` constructs the transport of the weighted Lie term between the specified representatives on a face. It assumes `MotionInvariant` for the covering measures, as obtained from the descent normalization in `CoverMotionMeasures`.
+
+For each representative the face stabilizer maps isomorphically onto its ambient stabilizer. `CellRow.Comparison.exists_map` uses the equality of ambient vectors to express `map_stabilizer` at the representative used in the descent. Both vertical maps in the square of stabilizers thus transport their given Haar measures. The square commutes because the action restricts to the face and `rS_points` identifies the images of the two correcting elements. The map on the ambient stabilizers transports the measures by hypothesis. Injectivity of pushforward along the target vertical isomorphism then gives `map_face`.
+
+The face Levi is reductive, so its Haar measure is also right invariant. The corrected automorphism of `CoverCellMotion` together with `map_face` now gives the transport, including compatibility with the quotient measures, for this individual face.

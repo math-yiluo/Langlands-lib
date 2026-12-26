@@ -1,0 +1,9 @@
+# Common changes of Jacquet measure
+
+This module addresses the measure normalization in the archimedean induction in stages used for AGIKMS, Theorem 1.8.1 and §§2.1–2.3. A split step in a Levi gives a comparison on the full cell with a product measure. For a sequence of such steps it is useful to fix a single full measure independently of the decomposition.
+
+`withJacquetMeasure` changes the Haar measure of a cell $c$ while preserving its domain, opposite radical, long representative and inclusion into the Whittaker subgroup. If another cell has the same opposite subgroup and representative, `exists_withJacquetMeasure` identifies it with such a replacement. The domain is determined by conjugating the opposite subgroup.
+
+Suppose the replacement measure is $k\,μ_c$, with $k$ nonnegative. `EntireJacquet.with_measure` multiplies the entire family by the complex image of $k$. Indeed, scalar multiplication of the measure preserves integrability in the original chamber and scales each integral. Multiplication by a constant also preserves analyticity along flat families. For $k>0$, `JacquetComparison.with_measure` retains everywhere nonvanishing of both families. The operator is unchanged and the same factor multiplies both sides of the Whittaker identity.
+
+For a real reductive group with its Borel measurable structure, assume that $c$ has the opposite radical of the source pair. Its domain is closed as the preimage of the closed radical under conjugation. It is therefore locally compact and second countable. `JacquetComparison.change_cell` uses uniqueness of Haar measure and positivity of `Measure.haarScalarFactor` to change a common cell on both sides to any other cell with the same opposite subgroup and representative. `MinimalCells.original_comparison` applies this result to pass from the normalized product measure on a minimal refinement to the original full cell measure. This argument makes no change to the measure in the Weyl operator itself.
