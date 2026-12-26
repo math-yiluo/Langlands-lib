@@ -30,7 +30,7 @@ structure OnCover (C : ZCover S) (T : TransferSetup R ζ) where
   refineTarget : GlobalCentralExtension T.aux.H model
   iso : (model.component (refineTarget.index T.aux.index)).G ≅ group.group.G
   forget : group.group.G ⟶ R.group.G
-  triangle : refineTarget.map T.aux.index ≫ iso.hom ≫ forget = T.aux.projection T.aux.index
+  triangle : refineTarget.map T.aux.index ≫ iso.hom ≫ forget = T.aux.projection
 
 variable {C : ZCover S}
 

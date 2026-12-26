@@ -21,9 +21,11 @@ For a relevant induced datum, `InducedDatum.Transfer` takes as input the
 hypotheses for the transfer graph of `TransferData`, with exceptional set
 inside $V$. `relevel` identifies the source tests at the level of all the
 specified ordinary orbital integrals. On the target, restriction on the
-auxiliary group is again prescribed on generators. Here the local index is
-unique (`Realization.Auxiliary.localIndex_eq`). The subspace of stably null
-tests and descent of restriction to the stable orbital quotient are inputs.
+auxiliary group has a product formula on generators evaluated on the
+designated tuple `fun v => A.setup.aux.localIndex v.val`. Surjectivity
+of `restrict` is a separate hypothesis (`onto`). The subspace of stably
+null tests and descent of restriction to the stable orbital quotient are
+inputs.
 The equation `commute` says that restricting a representative gives its
 prescribed stable class. `Transfer.toStable` composes the source change,
 ordinary quotient map, canonical `transferAt` and this descent. This gives a

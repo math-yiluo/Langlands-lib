@@ -40,7 +40,7 @@ variable {S : Setting F} {D : S.Datum} {R : Realization D}
 /-- A homomorphism `G̃'_C → G̃'_A` over `G'` between two choices of auxiliary data. -/
 structure Auxiliary.Map (C A : R.Auxiliary) where
   map : (C.H.component C.index).G ⟶ (A.H.component A.index).G
-  projection_comp : map ≫ A.projection A.index = C.projection C.index
+  projection_comp : map ≫ A.projection = C.projection
 
 namespace Auxiliary.Map
 
@@ -53,12 +53,8 @@ def localMap (v : Place F) : (C.localTarget v).G ⟶ (A.localTarget v).G :=
 
 theorem localMap_comp (v : Place F) : m.localMap v ≫ A.localProjection v = C.localProjection v := by
   simp only [localMap, Auxiliary.localProjection]
-  rw [← m.projection_comp]
-  erw [Functor.map_comp, Category.assoc, Category.assoc, Iso.hom_inv_id_assoc]
-  erw [Functor.map_comp]
-  conv_rhs => rw [Auxiliary.projection]
-  erw [Functor.map_comp]
-  rfl
+  rw [← m.projection_comp, Functor.map_comp]
+  erw [Category.assoc, Category.assoc, Iso.hom_inv_id_assoc]
 
 /-- The map `G̃'_C(F_v) → G̃'_A(F_v)` on points. -/
 def localPoints (v : Place F) : (C.localTarget v).points →* (A.localTarget v).points :=

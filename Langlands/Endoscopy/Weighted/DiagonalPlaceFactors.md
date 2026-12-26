@@ -1,0 +1,7 @@
+# Local factors from the split and exceptional branches
+
+`AuxiliaryInputs` groups three hypotheses for the auxiliary fields of characteristic $p$ and their unramified quotients. These are the integral face model, simple base transfer, and the transverse moment formula. The construction is conditional on these local results.
+
+Fix normalized model data at the auxiliary place by `decomposedPlace_nonempty`, restricting the action through the deck homomorphism of the branch. For a tame branch of reduced discriminant order at most one, `Branch.measure` uses the first two local inputs to supply the common mass. `MeasuredBranch.factor` uses this mass and the moment hypothesis to produce a local factor. Its degree is the degree of the branch. Its parameter is represented by evaluating the very same sections on the branch, by `MeasuredBranch.represents`.
+
+For a transverse tuple and a `BranchList`, the split branch satisfies the bound by `splitAuxiliary_order` and its group has order one. At each exceptional place the bound follows from `BranchList.order` and the local group is tame by `ClosedBranch.tame`. Form the list `BranchList.factors` with the split factor first. Its length is one plus the number of exceptional places, and its degrees in order are one followed by the degrees of the contracted closed points. Both identities follow from list mapping and the degree field of each branch.

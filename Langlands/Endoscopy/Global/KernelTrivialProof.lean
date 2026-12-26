@@ -86,8 +86,7 @@ theorem exists_map_embeddingPoint_dualTorus (A : R.Auxiliary) (P : A.KernelProje
     ∃ b : Choice F R.group.G, ∀ (z : TorusDualPoints b)
       (hz : (R.dualModel.embed b z, (1 : S.W)) ∈ D.datum.group),
       P.map (A.embeddingPoint ⟨_, hz⟩) = 1 := by
-  obtain ⟨i, a, b, f, hf, hemb⟩ := A.dual
-  obtain rfl := A.subsingleton_index.elim i A.index
+  obtain ⟨a, b, f, hf, hemb⟩ := A.dual
   refine ⟨b, fun z hz => ?_⟩
   have hGr := (A.H.component A.index).reductive
   have : Smooth (A.H.component A.index).G.X.hom := hGr.smooth

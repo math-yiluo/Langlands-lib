@@ -95,6 +95,8 @@ $c(w) \circ X_*(i)$ times the pullback of $P_Z(x)$ along $X_*(p) \circ X_*(i)$, 
 factor is trivial by `comp_project_comp_inject`. So $w \mapsto c(w) \circ X_*(i)$ is a kernel
 parameter for $P$. By `IsKernelParameter.unique` it equals $c_0$. The `natural` field of the torus
 correspondence, applied to $i$, then gives $\chi_0(y) = \chi(i(y))$.
+The kernel and inverse image are induced tori. These two torus witnesses
+justify naturality, and the second also justifies automorphy above.
 
 The main theorem sets `maxHeartbeats` to 1000000 because elaborating the proof exceeds the default
 budget.

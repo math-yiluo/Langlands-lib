@@ -44,7 +44,7 @@ def lEmbedding (A : R.QuasiSplitAuxiliary) : D.datum.group →* A.weilL.group :=
 * the characters satisfy `λ̃'_A = λ̃'_B ∘ kernelMap` on `C̃'_A(𝔸)`. -/
 structure Hom (A B : R.QuasiSplitAuxiliary) where
   map : (A.H.component A.index).G ⟶ (B.H.component B.index).G
-  projection_comp : map ≫ B.projection B.index = A.projection A.index
+  projection_comp : map ≫ B.projection = A.projection
   kernelMap : A.extension.globalKernel.Z ⟶ B.extension.globalKernel.Z
   kernel_comp : CommGroupScheme.groupHom kernelMap ≫ B.extension.globalKernel.embed B.index =
     A.extension.globalKernel.embed A.index ≫ map

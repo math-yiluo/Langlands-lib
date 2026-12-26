@@ -46,48 +46,48 @@ theorem Comparison.threshold (C : Comparison Lv ζ i A)
 namespace Common
 
 variable {S : Setting F} {d : S.Datum} {Z : GlobalCentralTorus S.G} {R : Realization d}
-  {ζ : Z.Character} {T : TransferSetup R ζ} {i : S.G.Index} {j : T.aux.H.Index}
-  {A : CentralDatum F (S.G.component i).G} {B : CentralDatum F (T.aux.H.component j).G}
+  {ζ : Z.Character} {T : TransferSetup R ζ} {i : S.G.Index}
+  {A : CentralDatum F (S.G.component i).G} {B : CentralDatum F (T.aux.H.component T.aux.index).G}
 
 /-- Compatible source and auxiliary levels over the same places. -/
-structure Pair (D : TransferData T) (i : S.G.Index) (j : T.aux.H.Index)
-    (A : CentralDatum F (S.G.component i).G) (B : CentralDatum F (T.aux.H.component j).G) where
+structure Pair (D : TransferData T) (i : S.G.Index)
+    (A : CentralDatum F (S.G.component i).G) (B : CentralDatum F (T.aux.H.component T.aux.index).G) where
   src : A.Level
   tgt : B.Level
   same : tgt.V = src.V
   outside : D.exceptional ⊆ src.V
   left : OutsideFits (coordinates T.sourceLevels ζ) i src
-  right : OutsideFits (coordinates T.targetLevels T.targetCharacter) j tgt
+  right : OutsideFits (coordinates T.targetLevels T.targetCharacter) T.aux.index tgt
 
 variable (D : TransferData T) (C : Comparison T.sourceLevels ζ i A)
-  (C' : Comparison T.targetLevels T.targetCharacter j B)
+  (C' : Comparison T.targetLevels T.targetCharacter T.aux.index B)
 
 include C C' in
 /-- The integral levels and good places in the transfer datum supply pairs
 at every finite set containing its exceptional set. -/
 theorem pair_at (V : Finset (Place F)) (h : D.exceptional ⊆ V) :
-    ∃ P : Pair D i j A B, P.src.V = V := by
+    ∃ P : Pair D i A B, P.src.V = V := by
   have ha := D.good.admissible.infinite_mem
   obtain ⟨L, hL, hl⟩ := C.levels D.exceptional ha D.good.sourceIntegral
     (fun p hp => (D.sourceGood p hp).1) i A C.datum V h
   obtain ⟨M, hM, hm⟩ := C'.levels D.exceptional ha D.good.targetIntegral
-    (fun p hp => (Target.good_iff T p).mpr (D.targetGood p hp).1) j B C'.datum V h
+    (fun p hp => (Target.good_iff T p).mpr (D.targetGood p hp).1) T.aux.index B C'.datum V h
   exact ⟨⟨L, M, hM.trans hL.symm, hL.symm ▸ h, hl, hm⟩, hL⟩
 
 variable {D}
 
-theorem Pair.arch (P : Pair D i j A B) : ∀ w, Sum.inl w ∈ P.src.V :=
+theorem Pair.arch (P : Pair D i A B) : ∀ w, Sum.inl w ∈ P.src.V :=
   fun w => P.outside (D.good.admissible.infinite_mem w)
 
-theorem Pair.targetArch (P : Pair D i j A B) : ∀ w, Sum.inl w ∈ P.tgt.V :=
+theorem Pair.targetArch (P : Pair D i A B) : ∀ w, Sum.inl w ∈ P.tgt.V :=
   fun w => P.same.symm ▸ P.arch w
 
 /-- The projected source realization for the pair. -/
-def source (P : Pair D i j A B) : T.source.At P.src.V →ₗ[ℂ] P.src.space :=
+def source (P : Pair D i A B) : T.source.At P.src.V →ₗ[ℂ] P.src.space :=
   realize C.fits C.datum C.arch P.src P.arch
 
 /-- The projected auxiliary realization in the original target coordinates. -/
-def target (P : Pair D i j A B) : T.target.At P.tgt.V →ₗ[ℂ] P.tgt.space :=
+def target (P : Pair D i A B) : T.target.At P.tgt.V →ₗ[ℂ] P.tgt.space :=
   Target.realize T C'.fits C'.datum C'.arch P.tgt P.targetArch
 
 variable (D)
@@ -96,7 +96,7 @@ variable (D)
 including any prescribed extra places. -/
 theorem covers_finite (E : Finset (Place F)) {I J : Type*} [Fintype I] [Fintype J]
     (f : I → A.D.normOne) (g : J → B.D.normOne) :
-    ∃ P : Pair D i j A B, E ⊆ P.src.V ∧
+    ∃ P : Pair D i A B, E ⊆ P.src.V ∧
       (∀ a, ∃ t, A.project (f a) = (P.src.adelic (source C P t)).val) ∧
       (∀ b, ∃ t, B.project (g b) = (P.tgt.adelic (target C' P t)).val) := by
   obtain ⟨P₀, _⟩ := pair_at D C C' D.exceptional subset_rfl
@@ -109,12 +109,13 @@ theorem covers_finite (E : Finset (Place F)) {I J : Type*} [Fintype I] [Fintype 
     hv P.src (Finset.subset_union_left.trans hvw) P.arch P.left, fun b => ?_⟩
   have hw' : W ⊆ P.tgt.V := P.same.symm ▸ Finset.subset_union_right.trans hvw
   obtain ⟨t, ht⟩ := hw P.tgt hw' P.targetArch P.right b
-  obtain ⟨u, rfl⟩ := RealizedTests.TargetLevels.toLevels_surjective T P.tgt.V t
-  exact ⟨u, ht⟩
+  refine ⟨RealizedTests.TargetLevels.ofLevels T P.tgt.V t, ?_⟩
+  rw [target, Target.realize_ofLevels]
+  exact ht
 
 variable {D}
 
-theorem source_lift {P Q : Pair D i j A B} (h : P.src.V ⊆ Q.src.V) (f : T.source.At P.src.V) :
+theorem source_lift {P Q : Pair D i A B} (h : P.src.V ⊆ Q.src.V) (f : T.source.At P.src.V) :
     Q.src.lift (source C Q (transition T.source.unit (blocks_mono h) f)) =
       P.src.lift (source C P f) :=
   lift_transition C.fits C.datum C.arch C.enlargement h P.arch P.left Q.left
@@ -126,13 +127,13 @@ private def liftAt (M : B.Level) (ha : ∀ w, Sum.inl w ∈ M.V)
 
 /-- Use the common section of the auxiliary datum, indexing its inputs by
 the same set of places as the source realization. -/
-def targetLift (P : Pair D i j A B) : T.target.At P.src.V →ₗ[ℂ] B.D.normOne :=
+def targetLift (P : Pair D i A B) : T.target.At P.src.V →ₗ[ℂ] B.D.normOne :=
   liftAt C' P.tgt P.targetArch P.same
 
 private theorem liftAt_transition (L M : B.Level)
     (ha : ∀ w, Sum.inl w ∈ L.V) (hb : ∀ w, Sum.inl w ∈ M.V)
-    (hl : OutsideFits (coordinates T.targetLevels T.targetCharacter) j L)
-    (hm : OutsideFits (coordinates T.targetLevels T.targetCharacter) j M)
+    (hl : OutsideFits (coordinates T.targetLevels T.targetCharacter) T.aux.index L)
+    (hm : OutsideFits (coordinates T.targetLevels T.targetCharacter) T.aux.index M)
     {V W : Finset (Place F)} (he : L.V = V) (he' : M.V = W) (h : V ⊆ W)
     (hg : ∀ p : FinitePlace F, Sum.inr p ∈ W → Sum.inr p ∉ V → T.target.Good p)
     (g : T.target.At V) :
@@ -140,7 +141,7 @@ private theorem liftAt_transition (L M : B.Level)
   subst V W
   exact Target.lift_transition T C'.fits C'.datum C'.arch C'.enlargement h ha hl hm hg g
 
-theorem target_lift {P Q : Pair D i j A B} (h : P.src.V ⊆ Q.src.V) (g : T.target.At P.src.V) :
+theorem target_lift {P Q : Pair D i A B} (h : P.src.V ⊆ Q.src.V) (g : T.target.At P.src.V) :
     targetLift C' Q (transition T.target.unit (blocks_mono h) g) = targetLift C' P g :=
   liftAt_transition C' P.tgt Q.tgt P.targetArch Q.targetArch P.right Q.right P.same Q.same h
     (fun p _ hn => (D.targetGood p (fun hp => hn (P.outside hp))).1) g
@@ -148,12 +149,12 @@ theorem target_lift {P Q : Pair D i j A B} (h : P.src.V ⊆ Q.src.V) (g : T.targ
 open ProjectedTransfer
 
 variable {Y : Type*} [AddCommGroup Y] [Module ℂ Y] (φ : B.D.normOne →ₗ[ℂ] Y)
-  (rows : ∀ P : Pair D i j A B, Set (Row D P.src.V))
+  (rows : ∀ P : Pair D i A B, Set (Row D P.src.V))
   (hr : ∀ P, Compatible (rows P) (source C P) (φ.comp (targetLift C' P)))
 
 /-- With compatible rows, the paired levels give the family used in projected
 transfer. The auxiliary evaluation is any fixed linear map after the common lift. -/
-def family : Levels D A (Pair D i j A B) Y where
+def family : Levels D A (Pair D i A B) Y where
   level := Pair.src
   outside := Pair.outside
   realize := source C
@@ -161,7 +162,7 @@ def family : Levels D A (Pair D i j A B) Y where
   rows := rows
   compatible := hr
 
-theorem enlarges {P Q : Pair D i j A B} (h : P.src.V ⊆ Q.src.V) :
+theorem enlarges {P Q : Pair D i A B} (h : P.src.V ⊆ Q.src.V) :
     (family C C' φ rows hr).family.Enlarges P Q :=
   (family C C' φ rows hr).enlarges_of_lift h (source_lift C h)
     (fun g => congrArg φ (target_lift C' h g))

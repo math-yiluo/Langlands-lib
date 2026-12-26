@@ -3,7 +3,7 @@
 `RealizedLevels.Common` compares two families of projected tests attached
 to `D : TransferData T` for an ordinary transfer setup `T`.
 Fix a source component `i` with central datum `A`
-and an auxiliary component `j` with central datum `B`. The two groups use
+and the designated auxiliary component `T.aux.index` with central datum `B`. The two groups use
 their respective transfer levels and central characters.
 
 The results are conditional on `RealizedLevels.Comparison` for each
@@ -37,8 +37,9 @@ Indeed, `Comparison.threshold` takes the union of the thresholds of
 `CoverageStatement` for a finite family. A pair at `D.exceptional`
 supplies the initial outside levels for that statement. Apply `pair_at`
 again to the union of both thresholds with `E` and `D.exceptional`.
-Surjectivity of `TargetLevels.toLevels` returns the auxiliary tensors
-to the target coordinates.
+`TargetLevels.ofLevels` restricts the resulting auxiliary tensors to the
+designated summand. By `Target.realize_ofLevels` this preserves their
+values on the component of `B`, including after adelic extension.
 
 ## Passage to projected transfer
 

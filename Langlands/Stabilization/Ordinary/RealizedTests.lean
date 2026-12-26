@@ -37,15 +37,34 @@ variable {S : Setting F} {d : S.Datum} {Z : GlobalCentralTorus S.G}
 def source (T : TransferSetup R ζ) : LocalLabels T.source S.G :=
   ofLevels T.sourceLevels ζ
 
-/-- The target has one local component, the unique component of the auxiliary group. -/
-def target (T : TransferSetup R ζ) : LocalLabels T.target T.aux.H where
+/-- The designated local label is the only possible label at a finite place.
+Indeed, a change of finite label would give distinct global indices with identical
+archimedean labels. -/
+theorem finiteIndex_eq (T : TransferSetup R ζ) (p : FinitePlace F)
+    (j : (T.aux.H.localGroup (.inr p)).Index) : j = T.aux.localIndex (.inr p) := by
+  let E := Finset.univ.image (Sum.inl : NumberField.InfinitePlace F → Place F)
+  have hE : ∀ w, Sum.inl w ∈ E := fun w => Finset.mem_image.mpr ⟨w, Finset.mem_univ _, rfl⟩
+  obtain ⟨i, hi⟩ := T.aux.H.components.2 (Function.update T.aux.localIndex (.inr p) j)
+  have he : i = T.aux.index := by
+    apply T.aux.H.oneToOne E hE
+    funext v
+    obtain ⟨v, hv⟩ := v
+    obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hv
+    exact (congrFun hi (.inl w)).trans (Function.update_of_ne (by simp) _ _)
+  subst i
+  have h := congrFun hi (.inr p)
+  rw [Function.update_self] at h
+  exact h.symm
+
+/-- In a singleton family every point can be read as a point on the target. -/
+def target (T : TransferSetup R ζ) [Subsingleton T.aux.H.Index] : LocalLabels T.target T.aux.H where
   label _ _ := ()
   point v j := by
-    have e : j = T.aux.localIndex v := T.aux.localIndex_eq v j
+    have e : j = T.aux.localIndex v := (subsingleton_localIndex T.aux.H v).elim _ _
     subst e
     exact MonoidHom.id _
 
-theorem target_point_self (T : TransferSetup R ζ) (v : Place F)
+theorem target_point_self (T : TransferSetup R ζ) [Subsingleton T.aux.H.Index] (v : Place F)
     (x : ((T.aux.H.localGroup v).component (T.aux.localIndex v)).points) :
     (target T).point v (T.aux.localIndex v) x = x := rfl
 

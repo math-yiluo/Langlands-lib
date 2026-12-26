@@ -1,0 +1,9 @@
+# Topology of parabolic factors in a central height domain
+
+The parabolic coordinates used in induction on the central height domains of Arthur, *A stable trace formula I*, §1, pp. 13–14 and §2, pp. 30–34, require the Levi projection in the topology of the local components. The rational maps defining the parabolic and radical instead start with coefficient points.
+
+`localize` takes the product of the inverse base change comparisons followed by the component localization isomorphisms. Naturality of base change and the comparison square of the Levi embedding give `componentMap_localize`. Surjectivity of the product equivalence then proves that the coefficient Levi intersected with the height group equals `ambientLevi`. The parabolic and radical are closed by taking inverse images of the closed ranges of the point maps along the inclusion of the height group. In the radical case we use the composite of the two closed immersions.
+
+`continuous_of_closed_factors` is a general topological argument. In a locally compact Hausdorff second countable group with closed factors $P,M,U$ and internal decomposition $P=MU$, the projection has graph given by $m^{-1}p\in U$. This is a closed subgroup of $P\times M$, hence σ-compact. Projection onto the first coordinate is a continuous surjective homomorphism onto the locally compact Hausdorff group $P$. The open mapping theorem makes it a quotient map. The Levi projection becomes the second coordinate after composition with this quotient map and is therefore continuous.
+
+For the rational parabolic the decomposition and its continuous projection use `UnipotentRadicalCellsStatement` and inclusion of the infinite places, as in `LeviParabolicSubgroups`. The same height containment gives `radical_image`, identifying the entire parameter image with the image of the radical subgroup under the two subtype inclusions. No conclusion about the measures or the choice of maximal compact subgroup is needed here.

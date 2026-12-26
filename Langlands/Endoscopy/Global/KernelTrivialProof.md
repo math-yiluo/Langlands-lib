@@ -59,12 +59,11 @@ $\widetilde C'\to\widetilde G'\to G'$.
 
 ## The proof of `exists_map_embeddingPoint_dualTorus`
 
-The field `dual` of `Realization.Auxiliary` gives a component index `i`, choices `a` of a
+The field `dual` of `Realization.Auxiliary` gives, at `i = A.index`, choices `a` of a
 maximal torus $\widetilde T'$ of $\widetilde G'$ and `b` of a maximal torus $T'$ of $G'$, and a
 map `f : a.torus ⟶ b.torus` with `f ≫ b.inclusion = a.inclusion ≫ (projection)`, such that
 $\widetilde\xi'$ sends `R.dualModel.embed b z` to `(A.dualModel i).embed a` of the pullback of
-`z` along `f`. Since $\widetilde G'$ has one component (`subsingleton_index`), `i` is
-`A.index`.
+`z` along `f`.
 
 The kernel embedding $\widetilde C'\to\widetilde G'$ is central (field `central` of the central
 torus), and $\widetilde T'$ is a maximal torus of the connected reductive group $\widetilde G'$,

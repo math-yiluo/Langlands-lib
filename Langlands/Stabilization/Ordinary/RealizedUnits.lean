@@ -232,9 +232,9 @@ theorem geometric_transition (h : V ⊆ W)
     (hV : ∀ w : NumberField.InfinitePlace F, Sum.inl w ∈ V)
     (hg : ∀ p : FinitePlace F, Sum.inr p ∈ W → Sum.inr p ∉ V → T.target.Good p)
     (f : T.target.At V) :
-    (target T).geometric (fun w => h (hV w)) T.central.torus
+    TargetLevels.geometric T (fun w => h (hV w))
       (transition T.target.unit (blocks_mono h) f) =
-        enlarge T.targetLevels T.targetCharacter h ((target T).geometric hV T.central.torus f) := by
+        enlarge T.targetLevels T.targetCharacter h (TargetLevels.geometric T hV f) := by
   rw [geometric_toLevels, RealizedLevels.Target.toLevels_transition T h hg, geometric_toLevels]
   exact RealizedTests.geometric_transition T.targetLevels T.targetCharacter h hV
     (fun p hp hn => (RealizedLevels.Target.good_iff T p).mpr (hg p hp hn)) _

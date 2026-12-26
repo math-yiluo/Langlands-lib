@@ -60,13 +60,16 @@ end Dual
 * `natural`: functoriality for homomorphisms `f : T → T'` of tori over `F`. -/
 structure IsGlobalTorusCorrespondence {W : Type} [Group W] [TopologicalSpace W]
     (q : W →* Field.absoluteGaloisGroup F) (pair : GlobalTorusPairingFamily F W) : Prop where
-  automorphic : ∀ (T : CommGroupScheme (Spec (CommRingCat.of F))) (c : W → DualTorus F T),
+  automorphic : ∀ (T : CommGroupScheme (Spec (CommRingCat.of F))), IsTorus T.toGrp →
+    ∀ (c : W → DualTorus F T),
     IsContinuousDualCocycle F q T c →
       ∀ x, pair T c (AdelicGroupPoints.rational F T.toGrp x) = 1
-  cohomologous : ∀ (T : CommGroupScheme (Spec (CommRingCat.of F))) (c : W → DualTorus F T),
+  cohomologous : ∀ (T : CommGroupScheme (Spec (CommRingCat.of F))), IsTorus T.toGrp →
+    ∀ (c : W → DualTorus F T),
     IsContinuousDualCocycle F q T c → ∀ (t : DualTorus F T) (x : AdelicGroupPoints F T.toGrp),
     pair T (fun w => c w * (dualAct q (dualGalois F T) w t * t⁻¹)) x = pair T c x
-  natural : ∀ (T T' : CommGroupScheme (Spec (CommRingCat.of F))) (f : T ⟶ T')
+  natural : ∀ (T T' : CommGroupScheme (Spec (CommRingCat.of F))),
+    IsTorus T.toGrp → IsTorus T'.toGrp → ∀ (f : T ⟶ T')
     (c : W → DualTorus F T'), IsContinuousDualCocycle F q T' c →
     ∀ x, pair T (fun w => (c w).comp (cocharacterMap F (AlgebraicClosure F) f).toMultiplicative) x =
       pair T' c (affinePointsTarget T.toGrp (CommGroupScheme.groupHom f)
@@ -244,7 +247,8 @@ theorem IsCanonicalCharacter.of_coboundary {pair : GlobalTorusPairingFamily F S.
   refine ⟨fun w => c w * (dualAct S.projection.toMonoidHom (dualGalois F A.Kernel) w t * t⁻¹),
     fun x => ?_, fun z => ?_⟩
   · rw [hP, hc, A.embeddingPoint_snd]
-  · rw [e, hpair.cohomologous A.Kernel c hc.isContinuousDualCocycle]
+  · rw [e, hpair.cohomologous A.Kernel A.extension.globalKernel.induced.isTorus c
+      hc.isContinuousDualCocycle]
 
 end Realization.Auxiliary
 
@@ -286,7 +290,8 @@ theorem exists_canonicalCharacter (h : KernelTrivialStatement (F := F))
     (hpair : IsGlobalTorusCorrespondence S.projection.toMonoidHom pair)
     (P : A.KernelProjection) : ∃ χ, A.IsCanonicalCharacter pair P χ := by
   obtain ⟨c, hc⟩ := A.exists_kernelParameter h P
-  exact ⟨⟨pair A.Kernel c, hpair.automorphic A.Kernel c hc.isContinuousDualCocycle⟩,
+  exact ⟨⟨pair A.Kernel c, hpair.automorphic A.Kernel A.extension.globalKernel.induced.isTorus
+    c hc.isContinuousDualCocycle⟩,
     c, hc, fun _ => rfl⟩
 
 end Realization.Auxiliary

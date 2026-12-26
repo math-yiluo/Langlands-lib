@@ -28,13 +28,13 @@ theorem good_iff (p : FinitePlace F) : (TargetLevels.tests T).Good p ↔ T.targe
   · rintro ⟨_, hh, hu, ho⟩
     refine ⟨inferInstance, fun _ => hh _, fun _ z hz => hu _ z hz, fun _ => ho _⟩
   · rintro ⟨_, hh, hu, ho⟩
-    refine ⟨⟨fun a b => (T.aux.localIndex_eq _ a).trans (T.aux.localIndex_eq _ b).symm⟩,
+    refine ⟨⟨fun a b => (LocalLabels.finiteIndex_eq T p a).trans (LocalLabels.finiteIndex_eq T p b).symm⟩,
       fun j => ?_, fun j z hz => ?_, fun j => ?_⟩
-    · obtain rfl := T.aux.localIndex_eq (.inr p) j
+    · obtain rfl := LocalLabels.finiteIndex_eq T p j
       exact hh ()
-    · obtain rfl := T.aux.localIndex_eq (.inr p) j
+    · obtain rfl := LocalLabels.finiteIndex_eq T p j
       exact hu () z hz
-    · obtain rfl := T.aux.localIndex_eq (.inr p) j
+    · obtain rfl := LocalLabels.finiteIndex_eq T p j
       exact ho ()
 
 /-- The comparison of blocks carries the target unit to the unit of the tests built
@@ -46,8 +46,8 @@ theorem block_unit {p : FinitePlace F} (hp : T.target.Good p) :
   change TargetLevels.place T (.inr p) _ = _
   rw [PlaceTests.unit, PlaceTests.unit, dite_eq_left hp, dite_eq_left hq]
   funext j
-  obtain rfl := T.aux.localIndex_eq (.inr p) j
-  rfl
+  obtain rfl := LocalLabels.finiteIndex_eq T p j
+  exact TargetLevels.place_apply T _ _
 
 /-- Tensor extension by the units commutes with the comparison of target tensors,
 when all added places are good. -/
@@ -71,36 +71,49 @@ theorem toLevels_transition {V W : Finset (Place F)} (h : V ⊆ W)
   | add a b ha hb =>
     rw [map_add, map_add, ha, hb, map_add, map_add]
 
-variable {i : T.aux.H.Index} {A : CentralDatum F (T.aux.H.component i).G}
+variable {A : CentralDatum F (T.aux.H.component T.aux.index).G}
   (hF : FitsStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels)
-  (hA : Matches T.central.torus T.targetCharacter i A)
-  (hK : ArchFits (coordinates T.targetLevels T.targetCharacter) i A)
+  (hA : Matches T.central.torus T.targetCharacter T.aux.index A)
+  (hK : ArchFits (coordinates T.targetLevels T.targetCharacter) T.aux.index A)
 
 /-- The realization of target tensors in the tests of a level of a central datum
-on the auxiliary group. -/
+on the designated auxiliary component. -/
 def realize (L : A.Level) (harch : ∀ w, Sum.inl w ∈ L.V) : T.target.At L.V →ₗ[ℂ] L.space :=
   (RealizedLevels.realize hF hA hK L harch).comp (TargetLevels.toLevels T L.V)
 
 theorem realize_apply (L : A.Level) (harch : ∀ w, Sum.inl w ∈ L.V) (g : T.target.At L.V) :
     (realize T hF hA hK L harch g).val =
-      level (coordinates T.targetLevels T.targetCharacter) i L (TargetLevels.toLevels T L.V g) :=
+      level (coordinates T.targetLevels T.targetCharacter) T.aux.index L (TargetLevels.toLevels T L.V g) :=
   rfl
 
-/-- The target realization has the same range as the realization of the tests
-built from the target levels. -/
+/-- Restricting a level tensor to the distinguished summand leaves all its values
+on the designated global component unchanged. -/
+theorem realize_ofLevels (L : A.Level) (harch : ∀ w, Sum.inl w ∈ L.V)
+    (f : (TargetLevels.tests T).At L.V) :
+    realize T hF hA hK L harch (TargetLevels.ofLevels T L.V f) =
+      RealizedLevels.realize hF hA hK L harch f := by
+  apply Subtype.ext
+  funext y
+  rw [realize_apply, RealizedLevels.realize_apply, level_eq_pointEval _ _ _ _ harch,
+    level_eq_pointEval _ _ _ _ harch]
+  exact TargetLevels.pointEval_toLevels T harch _ f
+
+/-- The two realizations have the same range on the designated component. -/
 theorem range_realize (L : A.Level) (harch : ∀ w, Sum.inl w ∈ L.V) :
     LinearMap.range (realize T hF hA hK L harch) =
-      LinearMap.range (RealizedLevels.realize hF hA hK L harch) :=
-  LinearMap.range_comp_of_range_eq_top _
-    (LinearMap.range_eq_top.mpr (TargetLevels.toLevels_surjective T L.V))
+      LinearMap.range (RealizedLevels.realize hF hA hK L harch) := by
+  apply le_antisymm
+  · exact LinearMap.range_comp_le_range _ _
+  · rintro _ ⟨f, rfl⟩
+    exact ⟨_, realize_ofLevels T hF hA hK L harch f⟩
 
 /-- Tensor extension of target tensors by the local units is compatible with the
 common section. -/
 theorem lift_transition
     (hE : EnlargementStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels)
     {L M : A.Level} (h : L.V ⊆ M.V) (harch : ∀ w, Sum.inl w ∈ L.V)
-    (hL : OutsideFits (coordinates T.targetLevels T.targetCharacter) i L)
-    (hM : OutsideFits (coordinates T.targetLevels T.targetCharacter) i M)
+    (hL : OutsideFits (coordinates T.targetLevels T.targetCharacter) T.aux.index L)
+    (hM : OutsideFits (coordinates T.targetLevels T.targetCharacter) T.aux.index M)
     (hg : ∀ p : FinitePlace F, Sum.inr p ∈ M.V → Sum.inr p ∉ L.V → T.target.Good p)
     (g : T.target.At L.V) :
     M.lift (realize T hF hA hK M (fun w => h (harch w))
@@ -118,10 +131,10 @@ theorem covers_finite
     (hC : CoverageStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels)
     {E : Finset (Place F)} (hE : ∀ w, Sum.inl w ∈ E)
     (hV : ∀ V : Finset (Place F), E ⊆ V ->
-      ∃ L : A.Level, L.V = V ∧ OutsideFits (coordinates T.targetLevels T.targetCharacter) i L)
+      ∃ L : A.Level, L.V = V ∧ OutsideFits (coordinates T.targetLevels T.targetCharacter) T.aux.index L)
     {J : Type*} [Fintype J] (f : J → A.D.normOne) :
     ∃ (L : A.Level) (hL : E ⊆ L.V),
-      OutsideFits (coordinates T.targetLevels T.targetCharacter) i L ∧
+      OutsideFits (coordinates T.targetLevels T.targetCharacter) T.aux.index L ∧
       ∀ j, ∃ g : L.space, g ∈ (realize T hF hA hK L (fun w => hL (hE w))).range ∧
         A.project (f j) = (L.adelic g).val := by
   obtain ⟨L, hL, ho, hc⟩ := RealizedLevels.covers_finite hF hA hK hC hE hV f

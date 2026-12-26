@@ -21,7 +21,7 @@ variable {F : Type} [Field F] [NumberField F] {S : Setting F} {d : S.Datum}
   {H : GlobalKGroup F} {D' : DiscreteSystem.{w} H}
 
 /-- Transport the prescribed target coordinates along the identification of groups. -/
-def targetCoordinates (T : TransferSetup R D.ζ) (e : H = T.aux.H) : Coordinates T.target H :=
+def targetCoordinates (T : TransferSetup R D.ζ) (e : H = T.aux.H) : Coordinates.Target T.target H :=
   e.symm ▸ Coordinates.target T
 
 /-- Restrictions to discrete levels on the two sides of one endoscopic transfer.

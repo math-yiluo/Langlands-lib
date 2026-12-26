@@ -42,7 +42,9 @@ equality holds before any membership assertion. With the hypotheses for
 realization in `L.space`, `realize_domainEquiv` gives the same equality
 for the realized test. `Target.realize_domainEquiv` uses
 `TargetLevels.geometric_toLevels` to give it for the original target
-tensors with the auxiliary character.
+tensors with the auxiliary character on the designated component `T.aux.index`.
+The geometric realization here is `TargetLevels.geometric`, obtained by
+including that summand by zero on other tuples.
 
 For a discrete system, `geometric_atLevel` assumes `Coordinates.Fits` at
 the given level. It identifies `DiscreteDomain.geometric` of the projected

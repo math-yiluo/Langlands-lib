@@ -9,7 +9,9 @@ transfer hypotheses below.
 Fix `T : TransferSetup R D.ζ` and `P : TransferData T`. `Restrictions`
 identifies the second discrete system's group, central torus and character
 with the auxiliary ones. For each place set \(V_i\) in the family, let
-\(r_i,u_i\) be the source and target maps from `Coordinates.Fits.adelic`.
+\(r_i,u_i\) be the maps given by `Coordinates.Fits.adelic` on all source
+components and `Coordinates.Target.Fits.adelic` on the designated target
+summand, included by zero on the other components.
 They use localization, the joint infinite block, height restriction and
 extension by units. For selected strongly regular rows \(J_i\), write
 \(N_i\) for the common kernel of the target orbital evaluations on those

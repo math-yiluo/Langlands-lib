@@ -22,21 +22,24 @@ The groups are the Library's group schemes with local models
 `GlobalCentralTorus` and its automorphic characters `GlobalCentralTorus.Character`
 (module `Langlands.Stabilization.Geometric.CentralCharacter`).
 
-## One component at every place
+## Connected groups inside K-families
 
-`subsingleton_localIndex` proves that a global K-group with at most one component has at
-most one component at every place. The proof uses the field `components` of `GlobalKGroup`:
-the map sending a global component to its family of local components is bijective. Two local
-indices $a,b$ at $v$ give two families that agree away from $v$. These families come from
-global components, which are equal, so $a=b$.
+Arthur's K-group convention (*A stable trace formula I*, pp. 52–53) keeps the
+inner forms indexed by the image of the cohomology of the simply connected
+cover. In particular a real place can have several components. Selecting the
+connected group in §4, p. 58, amounts to choosing an index. Requiring a singleton
+family would force that image to be trivial by `Frame.IsK`. The elementary
+lemma `subsingleton_localIndex` in `Auxiliary` addresses the special case of a
+singleton family, using the bijection between global indices and tuples of
+local indices. This hypothesis does not enter the auxiliary data.
 
 ## The structure `Realization.Auxiliary`
 
 For `R : Realization D`, a term `A : R.Auxiliary` consists of the following.
 
-* `base`: a global K-group with one component (`baseIndex`), each component identified with
-  the realizing group `R.group.G` by `baseIso`. It is $G'$ with its local models and its
-  chosen integral subgroups at finite places.
+* `base` is the full global K-group with its local models and integral subgroups.
+  `baseIso` identifies the component at `baseIndex` with the realizing group `R.group.G`.
+  The designated component `index` of `H` maps there by `index_base`.
 * `H` and `extension : GlobalCentralExtension H base`: the group $\widetilde G'$ and the
   central extension $\widetilde G'\to G'$. Its kernel `extension.globalKernel` is the central
   induced torus $\widetilde C'$ with its local models.
@@ -44,6 +47,9 @@ For `R : Realization D`, a term `A : R.Auxiliary` consists of the following.
   isomorphism, so $\widetilde G'_{\rm der}$ is simply connected.
 * `galoisL` and `dualModel`: the Galois form of the L-group of $\widetilde G'$, with a dual
   model (`Langlands.Stabilization.Elliptic.DualModel`) of each component.
+  `localDualModel` uses the designated local component and the L-group restricted
+  along the ambient map of Galois groups. `baseClosure` and `closure` identify the
+  choices of algebraic closures used for localization with the ambient ones.
 * `embedding`: the L-embedding $\widetilde\xi'$, a homomorphism from the group $\mathcal G'$
   of the datum (`D.datum.group`) to $\mathrm{GL}_n(\mathbb C)\times W$. It is `continuous`
   and `injective`. By `lies_over`, it is the identity on the $W$-coordinate. By `mem`, its
@@ -51,8 +57,8 @@ For `R : Realization D`, a term `A : R.Auxiliary` consists of the following.
   lies in the Galois form, so $\widetilde\xi'$ takes values in the Weil form
   ${}^L\widetilde G'$ inflated along the projection $W\to\mathrm{Gal}(\bar F/F)$.
 * `dual`: on $\widehat G'$ the embedding is dual to the projection
-  $\widetilde G'\to G'$. There are a component of $\widetilde G'$, choices of maximal tori
-  $\widetilde T'$ of it and $T'$ of $G'$ (`AlgebraicFundamentalGroup.Choice`), and a map of
+  $\widetilde G'\to G'$. At the designated component there are maximal tori
+  $\widetilde T'$ of $\widetilde G'$ and $T'$ of $G'$ (`AlgebraicFundamentalGroup.Choice`), and a map of
   tori $f:\widetilde T'\to T'$ that is the restriction of the projection. For every point $z$
   of the dual torus $\widehat T'$ whose image $(z,1)$ lies in $\mathcal G'$, the first
   coordinate of $\widetilde\xi'(z,1)$ is the image of $z$ under the dual
@@ -67,12 +73,13 @@ the data and does not state that relation.
 
 ## Derived objects
 
-* `projection i`: the projection $\widetilde G'\to G'$ on a component.
-* `subsingleton_index`: $\widetilde G'$ has one component, because the extension is
-  bijective on components. `index` is that component and `group` is $\widetilde G'$ as a
-  `Component F`.
-* `localIndex v`, `localTarget v`: the local component $\widetilde G'_v$ at $v$.
-  `localIndex_eq` proves that it is the only local component.
+* `imageIso` uses `index_base` and `baseIso` to identify the image component
+  with $G'$. The map `projection` composes the designated component map with
+  this identification. `quasiSplit_base` transports quasi-splitness through `baseIso`.
+* `group` is the designated connected group. `localIndex v` is the image of
+  `index` under localization and `localTarget v` is the corresponding local
+  component. `localIndex_base` identifies its image under the local extension
+  with the localization of `baseIndex`.
   `localIso v` identifies the base change of $\widetilde G'$ to $F_v$ with $\widetilde G'_v$.
 * `localProjection v`: the projection $\widetilde G'_v\to G'_v$ of group schemes over $F_v$,
   where $G'_v$ is `R.localGroup v`. `localProjectionPoints v` is the induced homomorphism
@@ -116,9 +123,10 @@ For a central induced torus `Z : GlobalCentralTorus S.G` of $G$, a term
 * `project`: the map $\widetilde Z'\to Z$. `inject`: the map
   $\widetilde C'\to\widetilde Z'$, compatible with the embeddings in $\widetilde G'$
   (`inject_embed`).
-* `preimage`: on each component, the square formed by the embedding of $\widetilde Z'$, the
+* `preimage` says that on the designated component the square formed by the embedding of $\widetilde Z'$, the
   projection to $Z$, the projection $\widetilde G'\to G'$ and the embedding of $Z$ is a
-  pullback. So $\widetilde Z'$ is the inverse image of $Z$.
+  pullback. `familyPreimage` requires corresponding pullbacks over central closed
+  embeddings in the respective base components throughout the family.
 * `extendedCharacter`: a character of $\widetilde Z'(\mathbb A)/\widetilde Z'(F)$ whose
   restriction to $\widetilde C'(\mathbb A)$ along `inject` is $\widetilde\lambda'$
   (`restricts`).

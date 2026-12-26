@@ -1,0 +1,12 @@
+# Restriction on centralizer quotients and compact invariant tests
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, III.2.3(1)–(3) and III.2.4, pp. 326–327, identify the left coset spaces at a point of the inner twisted space and its image in the ambient group. They transport the orbital measure and restrict compact tests, obtaining a map of invariant quotients. Their common choice of Haar measure on the extra quotient identifies the two ambient measure lines.
+
+`CentralizerRestrictionStatement` isolates two implications in rational coordinates. The first is a general measure comparison. Given a continuous homomorphism $i:G\to H$, closed subgroups $Z,T$ with $i^{-1}T=Z$, and the compatible quotient measures in `OrbitMeasure`, `CommonFactor` requires a measurable family $a(y)\in T$ with $H=a(Y)i(G)$. In the decomposition of III.2.3(1), products of powers of the point and central elements supply stabilizing representatives. The two Haar formulas in `CommonFactor` use the **same** measure on $Y$ for $a(y)i(x)$ in the group and $a(y)i(z)$ in the stabilizer. These formulas are inputs. The conclusion `QuotientComparison` gives a measurable equivalence taking $Zx$ to $Ti(x)$ and transporting the specified quotient measure. It does not assume that the stabilizing representatives commute with $i(G)$.
+
+The second implication uses `CompactInclusion` between two `SourceSpace`s. It assumes a closed embedding of the point spaces compatible with conjugation, a map of regular points, the common factor at each full centralizer, matching square roots of discriminants and compatible characters trivial on the extra representatives. Trivial characters suffice in the case of III.2.4. It gives the full centralizer comparison and constructs `TestRestriction` from `OrdinaryRestriction`, including descent from Schwartz–Bruhat tests to invariant classes. For a class $v$ on the target, the equality is
+
+$$k_X(p)^{-1} I_X(p,\operatorname{res}v)
+= k_H(jp)^{-1} I_H(jp,v).$$
+
+Here $I$ is `tests.eval`, normalized by the square root of the discriminant using the **neutral** centralizer, and $k$ is `Source.index`, the index of its rational points in the full centralizer. The inverse indices convert both evaluations to the full convention. No equality of the two indices is imposed. The conclusion concerns compact invariant classes. Construction of the ambient extension, existence of the simultaneous Haar formulas, and the separate weighted comparison on neutral quotients are outside this implication.

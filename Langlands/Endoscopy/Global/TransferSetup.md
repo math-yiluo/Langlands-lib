@@ -9,7 +9,7 @@ sides.
 
 The source [tests](PlaceTests.md) use the original local components. Their
 space depends only on the original group, the central data and the levels.
-The target uses the single component of the auxiliary group at each place.
+The target uses the designated component of the auxiliary group at each place.
 `target_character` pulls the defining adelic character identity back along
 the single-place map. Thus `target_eval` gives
 \[

@@ -39,10 +39,15 @@ over a number field, and then the statement.
   `Langlands.GroupScheme.Derived.CentralQuotientDimension` applies to the derived subgroups
   `C.derived` and `C'.derived`.
 
-For the statement, write `E := A.extension`, a `GlobalCentralExtension A.H A.base`. Its
-component map `E.map i` goes from `(A.H.component i).G` to
-`(A.base.component (E.index i)).G`. It is an fppf quotient (`E.quotient i`) by the range of
-`E.kernel.embed i`, which is central (`E.kernel.central i`). So the second fact gives
-`(A.H.component i).derivedDimension = (A.base.component (E.index i)).derivedDimension`.
-The field `A.baseIso` is an isomorphism `(A.base.component (E.index i)).G ≅ R.group.G`, and
-the first fact finishes the proof.
+The proof of `componentDimension` takes a frame of the auxiliary K-family.
+Over the algebraic closure `ψsc` identifies the simply connected covers. The
+maps from those covers to the derived groups are isomorphisms by `simplyConnected`.
+Composing their base changes with the frame isomorphism identifies the two
+geometric derived groups. Their Lie dimensions agree by `Lie.dimension_eq_of_iso`,
+and `TorusExistence.finrank_lieKernel_baseChange` gives the equality over the
+original field.
+
+It therefore suffices to compute the dimension at `A.index`. There
+`A.extension.quotient` and `A.extension.kernel.central` give the central
+quotient in the second fact. The first fact applies to `A.imageIso`, which
+identifies its base component with `R.group`.

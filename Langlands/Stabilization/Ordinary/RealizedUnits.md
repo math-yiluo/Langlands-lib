@@ -64,6 +64,9 @@ identity vanish regardless of the smaller height.
 
 ## Auxiliary group
 
+The target is realized by zero extension from the tuple of designated
+components. A newly added finite place has a unique local index by
+`LocalLabels.finiteIndex_eq`, and the infinite block is unchanged.
 `TargetLevels.geometric_transition` proves the formula for the target of
 `TransferSetup` when the added places are good for `T.target`. The proof
 uses `geometric_toLevels`, `RealizedLevels.Target.toLevels_transition`

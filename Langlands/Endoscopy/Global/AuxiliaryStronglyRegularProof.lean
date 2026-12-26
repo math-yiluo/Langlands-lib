@@ -243,17 +243,17 @@ theorem Realization.Auxiliary.stronglyRegularStatement :
     eqToIso (congrArg (fun k => ((A.base.localGroup v).component k).G) he) ≪≫
       ((A.base.localization v).component (A.extension.index A.index)).iso.symm ≪≫
       (GroupScheme.baseChange (algebraBaseMap F (AtPlace F v))).mapIso
-        (A.baseIso (A.extension.index A.index))
+        A.imageIso
   have hψ : ((A.H.localization v).component A.index).iso.inv ≫
       (GroupScheme.baseChange (algebraBaseMap F (AtPlace F v))).map
-        (A.extension.map A.index ≫ (A.baseIso (A.extension.index A.index)).hom) =
+        (A.extension.map A.index ≫ A.imageIso.hom) =
       (A.extension.localExtension v).map ((A.H.localization v).index A.index) ≫ ψ.hom := by
     have h2 := (Iso.eq_inv_comp ((A.H.localization v).component A.index).iso).mpr hloc
     change _ = (A.extension.localExtension v).map ((A.H.localization v).index A.index) ≫
       eqToHom (congrArg (fun k => ((A.base.localGroup v).component k).G) he) ≫
         ((A.base.localization v).component (A.extension.index A.index)).iso.inv ≫
           (GroupScheme.baseChange (algebraBaseMap F (AtPlace F v))).map
-            (A.baseIso (A.extension.index A.index)).hom
+            A.imageIso.hom
     rw [← Category.assoc ((A.extension.localExtension v).map _), h2, Category.assoc,
       Category.assoc, Iso.hom_inv_id_assoc, Functor.map_comp]
   have hy' : rationalPoints.map e.source.inclusion t =

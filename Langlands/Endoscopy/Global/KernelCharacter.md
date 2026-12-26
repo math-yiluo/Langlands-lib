@@ -30,7 +30,14 @@ for tori used here (Langlands, *Representations of abelian algebraic groups*; Bo
 L-functions*, §9): `automorphic` (a continuous cocycle gives a character trivial on $T(F)$),
 `cohomologous` (a continuous cocycle and its product with a coboundary give the same character)
 and `natural` (functoriality for homomorphisms of tori). The module assumes these properties as
-hypotheses and constructs no correspondence.
+hypotheses and constructs no correspondence. The family is indexed by
+commutative group schemes for ease of evaluation. Each law requires
+`IsTorus` on the groups involved, including both ends of the morphism
+in `natural`. For example, the inclusion of the finite subgroup
+$\mu_2\subset\mathbb G_m$ is outside this domain. Its map on geometric
+cocharacters is zero, so imposing the same naturality law for it and
+for the trivial homomorphism would incorrectly force every paired
+character of $\mathbb G_m$ to be trivial on adelic signs.
 
 ## The map from the L-group to the L-group of a central torus
 

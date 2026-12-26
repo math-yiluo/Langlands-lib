@@ -40,11 +40,11 @@ variable {S : Setting F} {D : S.Datum} {R : Realization D} (A : R.QuasiSplitAuxi
 
 /-- The base `G'` is quasi-split as a multiple group. -/
 theorem base_isQuasiSplit : A.base.toMultipleGroup.IsQuasiSplit :=
-  ⟨Classical.choice A.base.nonempty, A.quasiSplit_base _⟩
+  ⟨A.baseIndex, A.quasiSplit_base⟩
 
 /-- `G̃'` is quasi-split as a multiple group. -/
 theorem isQuasiSplit : A.H.toMultipleGroup.IsQuasiSplit :=
-  ⟨A.index, A.quasiSplit A.index⟩
+  ⟨A.index, A.quasiSplit⟩
 
 /-- In the case of equal derived dimension, the base is isomorphic to the quasi-split inner
 form of `G`. -/
@@ -55,7 +55,7 @@ theorem innerAtEquality (hR : Realization.DerivedDimensionStatement (F := F))
       Nonempty (t.star.G ≅ (A.base.component k).G) := by
   rw [hA S D R A i] at h
   obtain ⟨e⟩ := (hR S D R j).2 h
-  exact ⟨S.twist, Classical.choice A.base.nonempty, ⟨e ≪≫ (A.baseIso _).symm⟩⟩
+  exact ⟨S.twist, A.baseIndex, ⟨e ≪≫ A.baseIso.symm⟩⟩
 
 /-- `G̃'` precedes `G` in the induction order, unless `G` is quasi-split and `G'` is
 isomorphic to `G* = G`. -/

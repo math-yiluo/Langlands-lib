@@ -11,7 +11,7 @@ The Library has two structures for these data over a realization `R` of a datum:
 * `Realization.Auxiliary` (module `Langlands.Endoscopy.Global.Auxiliary`), without the
   condition that `G̃'` is quasi-split;
 * `Realization.QuasiSplitAuxiliary` (module `Langlands.Endoscopy.Global.QuasiSplitAuxiliary`),
-  with the same fields and the additional field `quasiSplit : ∀ i, IsQuasiSplit (H.component i).G`.
+  with the same fields and the additional field `quasiSplit : IsQuasiSplit (H.component index).G`.
 
 This module relates them.
 
@@ -22,7 +22,7 @@ In namespace `Langlands.Endoscopy.Global.Realization`:
 * `QuasiSplitAuxiliary.toAuxiliary A : R.Auxiliary` forgets the field `quasiSplit`; every other
   field is copied. The lemmas `toAuxiliary_H`, `toAuxiliary_extension`,
   `toAuxiliary_kernelCharacter`, `toAuxiliary_embedding` record the copied fields, and
-  `toAuxiliary_quasiSplit` says the components of `G̃'` of the forgotten data are quasi-split.
+  `toAuxiliary_quasiSplit` says the designated component of `G̃'` remains quasi-split.
 * The derived notions agree definitionally: `toAuxiliary_projection` (the projection
   `G̃' → G'`), `toAuxiliary_index`, `toAuxiliary_group`, `toAuxiliary_localIndex`,
   `toAuxiliary_localTarget`, `toAuxiliary_localProjection`,
@@ -38,6 +38,6 @@ In namespace `Langlands.Endoscopy.Global.Realization`:
   `Auxiliary.toQuasiSplit_toAuxiliary` and `QuasiSplitAuxiliary.toAuxiliary_toQuasiSplit`
   (both by `rfl`), hence `QuasiSplitAuxiliary.toAuxiliary_injective`.
 * `quasiSplitAuxiliaryEquiv : R.QuasiSplitAuxiliary ≃
-  {A : R.Auxiliary // ∀ i, IsQuasiSplit (A.H.component i).G}`.
+  {A : R.Auxiliary // IsQuasiSplit (A.H.component A.index).G}`.
 
 Everything in the module is proved; it states no unproved proposition.

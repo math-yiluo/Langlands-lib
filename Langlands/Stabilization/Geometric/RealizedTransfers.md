@@ -19,7 +19,7 @@ Equivalence of two chosen data implies equality of the two indices by
 injectivity of the map forgetting the unramified condition.
 
 Each choice includes a realization, dual centre coordinates for the
-rational weight, an auxiliary extension with quasi-split components, the
+rational weight, an auxiliary extension with a designated quasi-split component, the
 central torus and target character of `TransferSetup`, and `TransferData`
 with exceptional set contained in $V$. In particular the character law
 uses both the projected source character and the auxiliary character.
@@ -31,7 +31,7 @@ function $\iota(G,G')$ uses independence of the representative.
 The two derived dimension laws and the principal-datum criterion are
 explicit inputs. `RealizedTransfer.auxiliary` uses them to produce the
 induction order in `AuxiliaryTransfer`. Equality of derived dimensions
-requires a source that is not quasi-split, and the base of the extension
+requires a source that is not quasi-split, and the designated base component
 is then isomorphic to the quasi-split inner form. This step uses no
 comparison of coefficients on smaller groups.
 
@@ -43,6 +43,11 @@ is external. `Compatible` requires the selected strongly regular rows to
 depend only on the source restriction and their joint vanishing to kill
 the target restriction modulo the stable kernel. `Match` takes a finite
 transfer of lifts, allowing addition of a stably null geometric test.
+For the realization in `Ordinary.HeightRows`, `targetRealize` extends a
+connected target test by zero off the designated tuple of local components.
+`Match` then allows the whole coset modulo `stablyNull`. Its other
+representatives need not have the support of this chosen lift. The inputs
+here do not assert coverage of the full auxiliary test space by such lifts.
 
 `Inputs` requires surjectivity on the source, local transfer and
 determination, the unit fundamental lemma outside the exceptional set,

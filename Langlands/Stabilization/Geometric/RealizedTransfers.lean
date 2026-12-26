@@ -31,7 +31,7 @@ restriction maps from the finite stages to the geometric tests. -/
 structure RealizedTransfer (D : DistributionBasis ζ V T) (c : ProperClass S V) where
   rep : S.RealizedRepresentative c.val.toEell
   setup : TransferSetup rep.realization ζ
-  qs : ∀ i, IsQuasiSplit (setup.aux.H.component i).G
+  qs : IsQuasiSplit (setup.aux.H.component setup.aux.index).G
   data : TransferData setup
   good : data.exceptional ⊆ V
   tests : GeometricTests setup.targetCharacter V

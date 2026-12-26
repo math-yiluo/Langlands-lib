@@ -27,9 +27,14 @@ def toAuxiliary : R.Auxiliary where
   baseIso := A.baseIso
   H := A.H
   extension := A.extension
+  index := A.index
+  index_base := A.index_base
   simplyConnected := A.simplyConnected
   galoisL := A.galoisL
   dualModel := A.dualModel
+  baseClosure := A.baseClosure
+  closure := A.closure
+  localDualModel := A.localDualModel
   embedding := A.embedding
   continuous := A.continuous
   lies_over := A.lies_over
@@ -46,13 +51,11 @@ theorem toAuxiliary_kernelCharacter : A.toAuxiliary.kernelCharacter = A.kernelCh
 
 theorem toAuxiliary_embedding : A.toAuxiliary.embedding = A.embedding := rfl
 
-/-- The components of `G̃'` of the forgotten data are quasi-split. -/
-theorem toAuxiliary_quasiSplit (i : A.toAuxiliary.H.Index) :
-    IsQuasiSplit (A.toAuxiliary.H.component i).G :=
-  A.quasiSplit i
+/-- The designated component remains quasi-split after forgetting. -/
+theorem toAuxiliary_quasiSplit : IsQuasiSplit (A.toAuxiliary.H.component A.toAuxiliary.index).G :=
+  A.quasiSplit
 
-theorem toAuxiliary_projection (i : A.H.Index) : A.toAuxiliary.projection i = A.projection i :=
-  rfl
+theorem toAuxiliary_projection : A.toAuxiliary.projection = A.projection := rfl
 
 theorem toAuxiliary_index : A.toAuxiliary.index = A.index := rfl
 
@@ -97,6 +100,7 @@ def Central.toAuxiliary (C : A.Central Z) : A.toAuxiliary.Central Z where
   inject := C.inject
   inject_embed := C.inject_embed
   preimage := C.preimage
+  familyPreimage := C.familyPreimage
   extendedCharacter := C.extendedCharacter
   restricts := C.restricts
 
@@ -112,16 +116,21 @@ namespace Auxiliary
 variable (A : R.Auxiliary)
 
 /-- Auxiliary data whose group `G̃'` is quasi-split, as quasi-split auxiliary data. -/
-def toQuasiSplit (h : ∀ i, IsQuasiSplit (A.H.component i).G) : R.QuasiSplitAuxiliary where
+def toQuasiSplit (h : IsQuasiSplit (A.H.component A.index).G) : R.QuasiSplitAuxiliary where
   base := A.base
   baseIndex := A.baseIndex
   baseIso := A.baseIso
   H := A.H
   extension := A.extension
+  index := A.index
+  index_base := A.index_base
   simplyConnected := A.simplyConnected
   quasiSplit := h
   galoisL := A.galoisL
   dualModel := A.dualModel
+  baseClosure := A.baseClosure
+  closure := A.closure
+  localDualModel := A.localDualModel
   embedding := A.embedding
   continuous := A.continuous
   lies_over := A.lies_over
@@ -130,7 +139,7 @@ def toQuasiSplit (h : ∀ i, IsQuasiSplit (A.H.component i).G) : R.QuasiSplitAux
   dual := A.dual
   kernelCharacter := A.kernelCharacter
 
-theorem toQuasiSplit_toAuxiliary (h : ∀ i, IsQuasiSplit (A.H.component i).G) :
+theorem toQuasiSplit_toAuxiliary (h : IsQuasiSplit (A.H.component A.index).G) :
     (A.toQuasiSplit h).toAuxiliary = A :=
   rfl
 
@@ -148,7 +157,7 @@ theorem QuasiSplitAuxiliary.toAuxiliary_injective :
 
 /-- Quasi-split auxiliary data are the auxiliary data whose group `G̃'` is quasi-split. -/
 def quasiSplitAuxiliaryEquiv :
-    R.QuasiSplitAuxiliary ≃ {A : R.Auxiliary // ∀ i, IsQuasiSplit (A.H.component i).G} where
+    R.QuasiSplitAuxiliary ≃ {A : R.Auxiliary // IsQuasiSplit (A.H.component A.index).G} where
   toFun A := ⟨A.toAuxiliary, A.toAuxiliary_quasiSplit⟩
   invFun A := A.1.toQuasiSplit A.2
   left_inv A := A.toAuxiliary_toQuasiSplit

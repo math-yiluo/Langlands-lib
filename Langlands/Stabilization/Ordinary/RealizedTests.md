@@ -17,9 +17,14 @@ place to the component indices of `B`, and a homomorphism of point groups
 on each component. `ofLevels Lv ζ` is the identity choice for the tests
 `Lv.tests ζ` built from levels `Lv : TransferLevels G` on `G` itself; the
 source of a transfer setup `T` uses `source T = ofLevels T.sourceLevels ζ`.
-`target T` uses the unique local component of the auxiliary group: every
-local index equals `T.aux.localIndex v`, and on that index the point map is
-the identity (`target_point_self`).
+`finiteIndex_eq` shows that a finite local index equals the designated one.
+Indeed, changing just this index gives a tuple realized by a global index by
+`GlobalKGroup.components`. The infinite localizations already determine the
+global index by `oneToOne`, so the change was trivial. At infinity there
+can be several labels. `target T` gives full point maps only under
+`Subsingleton T.aux.H.Index`, using `subsingleton_localIndex` and the
+identity at the designated index (`target_point_self`). For a general
+family `RealizedTarget` includes the designated tests as a summand.
 
 For a point \(x\) of \(G_V\) on the component tuple \(j\), with \(V\)
 containing every infinite place, `pointEval` is the product functional on
@@ -62,7 +67,8 @@ The three statements below are stated for the tests `Lv.tests ζ` on an
 arbitrary global K-group `G` with central torus `Z`, levels `Lv`, any
 character `ζ` of `Z` and finite set `V`, for every proof `harch` that `V`
 contains the infinite places. They apply to the source of a transfer
-setup and, through `RealizedTarget`, to its target on the auxiliary group.
+setup and to the tests built from levels on the full auxiliary family.
+`RealizedTarget` uses them to study the image of the designated summand.
 
 - `SmoothStatement F G Z ζ Lv V`: every realized elementary tensor
   satisfies `GeometricTests.SmoothOnDomain`: near each point it is a

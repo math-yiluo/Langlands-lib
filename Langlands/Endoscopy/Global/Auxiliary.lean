@@ -42,8 +42,8 @@ trace formula I*, §4, p. 58): a central extension `G̃' → G'` by an induced t
 simply connected derived group, an L-embedding `ξ̃' : 𝒢' → ᴸG̃'`, and a character `λ̃'` of
 `C̃'(𝔸)/C̃'(F)`.
 
-* `base` is `G'` as a global K-group with one component, identified with the realizing group
-  by `baseIso`; `H` is `G̃'` and `extension` is the extension, whose kernel
+* `base` and `H` are the full global K-families of `G'` and `G̃'`. The designated
+  components `baseIndex` and `index` correspond under `extension`, whose kernel
   `extension.globalKernel` is the induced torus `C̃'` with its local models.
 * `galoisL` is the Galois form of the L-group of `G̃'`, with dual models of the components.
 * `embedding` is `ξ̃'`, defined on `𝒢'` with values in the Weil form of `ᴸG̃'`: a continuous
@@ -54,24 +54,32 @@ simply connected derived group, an L-embedding `ξ̃' : 𝒢' → ᴸG̃'`, and 
 * `kernelCharacter` is `λ̃'`. -/
 structure Auxiliary where
   base : GlobalKGroup F
-  baseIndex : Subsingleton base.Index
-  baseIso : ∀ k, (base.component k).G ≅ R.group.G
+  baseIndex : base.Index
+  baseIso : (base.component baseIndex).G ≅ R.group.G
   H : GlobalKGroup F
   extension : GlobalCentralExtension H base
+  index : H.Index
+  index_base : extension.index index = baseIndex
   simplyConnected : ∀ i, IsIso (H.component i).π
   galoisL : MatrixLGroup (Field.absoluteGaloisGroup F)
   dualModel : ∀ i, DualModel F (H.component i).G galoisL
+  baseClosure : ∀ v, (base.localization v).closure = (S.G.localization v).closure
+  closure : ∀ v, (H.localization v).closure = (S.G.localization v).closure
+  localDualModel : ∀ v, DualModel (AtPlace F v)
+    ((H.localGroup v).component ((H.localization v).index index)).G
+    (galoisL.weilPullback (S.G.localization v).closure.res.toMonoidHom)
   embedding : D.datum.group →* ComplexGL galoisL.n × S.W
   continuous : Continuous embedding
   lies_over : ∀ x, (embedding x).2 = x.1.2
   mem : ∀ x, ((embedding x).1, S.projection (embedding x).2) ∈ galoisL.group
   injective : Function.Injective embedding
-  dual : ∃ (i : H.Index) (a : Choice F (H.component i).G) (b : Choice F R.group.G)
+  dual : ∃ (a : Choice F (H.component index).G) (b : Choice F R.group.G)
     (f : a.torus ⟶ b.torus),
     CommGroupScheme.groupHom f ≫ b.inclusion =
-      a.inclusion ≫ extension.map i ≫ (baseIso (extension.index i)).hom ∧
+      a.inclusion ≫ extension.map index ≫
+        (eqToIso (congrArg (fun k => (base.component k).G) index_base) ≪≫ baseIso).hom ∧
     ∀ (z : TorusDualPoints b) (hz : (R.dualModel.embed b z, (1 : S.W)) ∈ D.datum.group),
-      (embedding ⟨(R.dualModel.embed b z, 1), hz⟩).1 = (dualModel i).embed a
+      (embedding ⟨(R.dualModel.embed b z, 1), hz⟩).1 = (dualModel index).embed a
         (dualPullback a b ((CommGroupScheme.baseChange
           (algebraBaseMap F (AlgebraicClosure F))).map f) z)
   kernelCharacter : extension.globalKernel.Character
@@ -80,29 +88,32 @@ namespace Auxiliary
 
 variable {R} (A : R.Auxiliary)
 
-/-- The projection `G̃' → G'` on a component. -/
-def projection (i : A.H.Index) : (A.H.component i).G ⟶ R.group.G :=
-  A.extension.map i ≫ (A.baseIso (A.extension.index i)).hom
+/-- Identification of the actual image component with the realization. -/
+def imageIso : (A.base.component (A.extension.index A.index)).G ≅ R.group.G :=
+  eqToIso (congrArg (fun k => (A.base.component k).G) A.index_base) ≪≫ A.baseIso
 
-/-- `G̃'` has one component. -/
-theorem subsingleton_index : Subsingleton A.H.Index :=
-  ⟨fun _ _ => A.extension.bijective.1 (@Subsingleton.elim _ A.baseIndex _ _)⟩
+/-- The projection `G̃' → G'` of the designated connected groups. -/
+def projection : (A.H.component A.index).G ⟶ R.group.G :=
+  A.extension.map A.index ≫ A.imageIso.hom
 
-/-- The component index of `G̃'`. -/
-def index : A.H.Index := Classical.choice A.H.nonempty
+/-- The designated base component is quasi-split. -/
+theorem quasiSplit_base : IsQuasiSplit (A.base.component A.baseIndex).G :=
+  IsQuasiSplit.of_iso A.baseIso R.quasiSplit
 
 /-- The group `G̃'`. -/
-def group : Component F := A.H.component A.index
+abbrev group : Component F := A.H.component A.index
 
 /-- The index of the local component of `G̃'` at `v`. -/
 def localIndex (v : Place F) : (A.H.localGroup v).Index := (A.H.localization v).index A.index
 
-/-- The local group `G̃'_v`, the unique component of the local K-group of `G̃'` at `v`. -/
+/-- The local group `G̃'_v`, the designated component of the local K-group of `G̃'` at `v`. -/
 def localTarget (v : Place F) : Component (AtPlace F v) :=
   (A.H.localGroup v).component (A.localIndex v)
 
-theorem localIndex_eq (v : Place F) (j : (A.H.localGroup v).Index) : j = A.localIndex v :=
-  @Subsingleton.elim _ (@subsingleton_localIndex F _ _ A.H A.subsingleton_index v) _ _
+/-- The localized projection preserves the designated indices. -/
+theorem localIndex_base (v : Place F) :
+    (A.extension.localExtension v).index (A.localIndex v) = (A.base.localization v).index A.baseIndex :=
+  (A.extension.localizes v A.index).choose.trans (congrArg (A.base.localization v).index A.index_base)
 
 /-- The identification of `G̃'_v` with the base change of `G̃'`. -/
 def localIso (v : Place F) :
@@ -113,7 +124,7 @@ def localIso (v : Place F) :
 /-- The projection `G̃'_v → G'_v` of group schemes over `F_v`. -/
 def localProjection (v : Place F) : (A.localTarget v).G ⟶ R.localGroup v :=
   (A.localIso v).inv ≫
-    (GroupScheme.baseChange (algebraBaseMap F (AtPlace F v))).map (A.projection A.index)
+    (GroupScheme.baseChange (algebraBaseMap F (AtPlace F v))).map A.projection
 
 /-- The projection `G̃'(F_v) → G'(F_v)` on points. -/
 def localProjectionPoints (v : Place F) :
@@ -165,7 +176,8 @@ trace formula I*, p. 58), with the canonical extension of `λ̃'` to it.
 * `embed` is the central embedding of `Z` in `G'`;
 * `torus` is `Z̃'` as a central induced torus of `G̃'` with its local models;
 * `project : Z̃' → Z` and `inject : C̃' → Z̃'` are compatible with the embeddings, and
-  `Z̃'` is the fibre product of `G̃' → G'` and `Z → G'` on each component;
+  `Z̃'` is the fibre product of `G̃' → G'` and `Z → G'` on the designated component. The same inverse image
+  condition holds over the corresponding base components of the family.
 * `extendedCharacter` is a character of `Z̃'(𝔸)/Z̃'(F)` restricting to `λ̃'` on `C̃'`. -/
 structure Central where
   embed : Z.Z.toGrp ⟶ R.group.G
@@ -176,8 +188,11 @@ structure Central where
   inject : A.extension.globalKernel.Z ⟶ torus.Z
   inject_embed : ∀ i,
     CommGroupScheme.groupHom inject ≫ torus.embed i = A.extension.globalKernel.embed i
-  preimage : ∀ i, IsPullback (torus.embed i) (CommGroupScheme.groupHom project)
-    (A.projection i) embed
+  preimage : IsPullback (torus.embed A.index) (CommGroupScheme.groupHom project)
+    A.projection embed
+  familyPreimage : ∀ i, ∃ e : Z.Z.toGrp ⟶ (A.base.component (A.extension.index i)).G,
+    IsCentral e ∧ IsClosedSubgroup e ∧ IsPullback (torus.embed i)
+      (CommGroupScheme.groupHom project) (A.extension.map i) e
   extendedCharacter : torus.Character
   restricts : ∀ c : A.KernelPoints,
     extendedCharacter.character (affinePointsTarget A.extension.globalKernel.Z.toGrp

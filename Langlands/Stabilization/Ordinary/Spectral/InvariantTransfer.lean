@@ -64,7 +64,7 @@ structure Link (X : Site.{w,u,v} F) (c : X.Proper) (Y : Site.{w,u,v} F) where
   group : Y.S.G = setup.aux.H
   torus : HEq Y.data.Z setup.central.torus
   character : HEq Y.data.ζ setup.targetCharacter
-  quasi : ∀ i, IsQuasiSplit (setup.aux.H.component i).G
+  quasi : IsQuasiSplit (setup.aux.H.component setup.aux.index).G
   transfer : TransferData setup
   inputs : transfer.Hypotheses
   outside : transfer.exceptional ⊆ X.level.V
@@ -86,7 +86,7 @@ theorem decrease (h : DimensionBounds F) :
 include E in
 theorem target_quasi : Y.S.G.toMultipleGroup.IsQuasiSplit := by
   rw [E.group]
-  exact ⟨E.setup.aux.index, E.quasi _⟩
+  exact ⟨E.setup.aux.index, E.quasi⟩
 
 include E in
 theorem places : Y.level.V = X.level.V := E.target.places

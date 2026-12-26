@@ -26,7 +26,9 @@ elliptic class has a `RealizedRepresentative`, a `TransferSetup` with the
 common source levels and the target site's levels, and `TransferData`.
 `Restrictions` identifies the target group, torus and character with the
 auxiliary ones. Its `Valid` hypotheses provide the transfer on restricted
-tensors from §4, pp. 61–65. The target group is quasisplit. `Link.shift`
+tensors from §4, pp. 61–65. The designated auxiliary component is
+quasisplit and witnesses the same property of its K-group. Transfer uses
+only this summand, with zero in the remaining entries. `Link.shift`
 is the nonnegative parameter added to the radius. Identification of this
 parameter with the norm of the imaginary differential in Arthur's
 coordinates is an additional requirement for specializing the recursion.

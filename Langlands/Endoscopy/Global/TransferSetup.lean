@@ -54,7 +54,7 @@ variable {R : Realization D} {ζ : Z.Character} (T : TransferSetup R ζ)
 
 abbrev source := T.sourceLevels.tests ζ
 
-/-- The single component of the auxiliary group over the completion. -/
+/-- The designated component of the auxiliary group over the completion. -/
 abbrev target : PlaceTests F := fun v =>
   { I := Unit
     inhabited := inferInstance

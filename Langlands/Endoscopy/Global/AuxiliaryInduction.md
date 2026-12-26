@@ -42,7 +42,7 @@ For `A : R.QuasiSplitAuxiliary`:
   component `j` of `S.G` have the same derived dimension, then for `t = S.twist` and some
   component `k` of the base, `t.star.G` is isomorphic to `(A.base.component k).G`. The proof
   composes the isomorphism `S.twist.star.G ≅ R.group.G` from the equality case with the
-  inverse of `A.baseIso k`.
+  inverse of `A.baseIso` at `k = A.baseIndex`.
 * `smaller hR hA hproper`: assume the two statements, and assume (`hproper`) that if `S.G` is
   quasi-split then `S.twist.star.G` is not isomorphic to `R.group.G`. Then
   `A.H.Smaller S.G`. The strict case is immediate. In the case of equality `A.H` is

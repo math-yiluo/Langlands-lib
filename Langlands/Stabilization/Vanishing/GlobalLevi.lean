@@ -97,8 +97,8 @@ structure AuxiliaryLevi {J : SourceTests S ζ V} {C : ZCover S} (A : InducedDatu
   levi : IsLeviIn sub
   lift : D.setup.aux.group.G ⟶ A.setup.aux.group.G
   lifted : IsLeviIn lift
-  preimage : IsPullback lift (D.setup.aux.projection D.setup.aux.index)
-    (A.setup.aux.projection A.setup.aux.index) sub
+  preimage : IsPullback lift (D.setup.aux.projection)
+    (A.setup.aux.projection) sub
   center : D.setup.central.embed ≫ sub =
     CommGroupScheme.groupHom D.identify.hom ≫ A.setup.central.embed
 

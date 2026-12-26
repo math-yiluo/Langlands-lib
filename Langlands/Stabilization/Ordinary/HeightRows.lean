@@ -1,6 +1,7 @@
 import Langlands.Stabilization.Geometric.RealizedTransfers
 import Langlands.Stabilization.Geometric.HeightDomainProducts
 import Langlands.Stabilization.Geometric.OrbitalNormalizations
+import Langlands.Stabilization.Ordinary.RealizedTarget
 
 /-! # Rows of ordinary transfer on the height domain -/
 
@@ -46,30 +47,32 @@ theorem sourceRealize_tprod (f : ∀ i : ↥(blocks V), T.source.Local i) (x : Z
       ∏ i : ↥(blocks V), sourceBlock T V harch i.val i.property (f i) x := by
   simp [sourceRealize]
 
-/-- A point of the auxiliary group at a place of `V`, in the single local component. -/
-def targetPoint (x : T.central.torus.Domain V) (v : V) : (T.aux.localTarget v.val).points :=
-  cast (congrArg (fun k => ((T.aux.H.localGroup v.val).component k).points)
-    (T.aux.localIndex_eq v.val (x.1 v))) (x.2.val v)
+/-- Evaluate a target block after inclusion of its designated summand. -/
+def targetBlock (b : Block F) (hb : b ∈ blocks V) :
+    T.target.Local b →ₗ[ℂ] (T.central.torus.Domain V → ℂ) :=
+  LinearMap.pi fun x =>
+    (RealizedTests.LocalLabels.ofLevels T.targetLevels T.targetCharacter).block harch x.1 x.2.val
+      ⟨b, hb⟩ ∘ₗ RealizedTests.TargetLevels.block T b
 
-def targetBlock : (b : Block F) → b ∈ blocks V →
-    T.target.Local b →ₗ[ℂ] (T.central.torus.Domain V → ℂ)
-  | none, _ =>
-    { toFun := fun f x => (f (fun _ => ())).val (fun w => targetPoint T V x ⟨.inl w, harch w⟩)
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-  | some p, h =>
-    { toFun := fun f x => (f ()).val (targetPoint T V x ⟨.inr p, (some_mem_blocks V p).mp h⟩)
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-
+/-- Realize the connected target on the designated tuple and extend by zero. -/
 def targetRealize : T.target.At V →ₗ[ℂ] (T.central.torus.Domain V → ℂ) :=
-  PiTensorProduct.lift (domainProduct fun i : ↥(blocks V) => targetBlock T V harch i.val i.property)
+  RealizedTests.TargetLevels.geometric T harch
 
 theorem targetRealize_tprod (f : ∀ i : ↥(blocks V), T.target.Local i)
     (x : T.central.torus.Domain V) :
     targetRealize T V harch (PiTensorProduct.tprod ℂ f) x =
       ∏ i : ↥(blocks V), targetBlock T V harch i.val i.property (f i) x := by
-  simp [targetRealize]
+  rw [targetRealize, RealizedTests.TargetLevels.geometric_toLevels,
+    RealizedTests.TargetLevels.toLevels, PiTensorProduct.map_tprod,
+    RealizedTests.LocalLabels.geometric_tprod]
+  rfl
+
+/-- Support on the tuple of localizations of the designated component. -/
+def OnTarget (φ : T.central.torus.Domain V → ℂ) : Prop :=
+  ∀ x, x.1 ≠ T.aux.H.indices V T.aux.index → φ x = 0
+
+theorem targetRealize_onTarget (g : T.target.At V) : OnTarget T V (targetRealize T V harch g) :=
+  RealizedTests.TargetLevels.geometric_eq_zero T harch g
 
 end Realization
 
@@ -173,14 +176,15 @@ def SigmaFiniteQuotients {v : Place F} {A : LocalTestData v} (m : A.Measures) : 
   ∀ s : A.Index, SigmaFinite (m.quotient s.1 s.2)
 
 /-- On each strongly regular stable class of the auxiliary group, the sum of the normalized
-lifts is a nonzero multiple of the stable orbital integral on the height domain at one of
-the lifts. -/
+lifts on tests supported on the designated tuple is a nonzero multiple of the stable
+orbital integral on the height domain at one of the lifts on that tuple. -/
 def StableNormalization (b : T.target.Target) {tests : GeometricTests T.targetCharacter V}
     {B : DistributionBasis T.targetCharacter V tests} (N : B.RegularNormalization) : Prop :=
   ∀ δ : T.targetCharacter.RegularStableClass V,
     ∃ (a : ℂˣ) (c : ↥δ.orbits) (y : TargetTuple T V),
       y.points = ⟨(N.lifts δ).component c, ((N.lifts δ).point c).val⟩ ∧
-        ∀ f : tests.space, ∑ c', (N.lifts δ).value c' f = (a : ℂ) * targetStable T V b y f.val
+        ∀ f : tests.space, OnTarget T V f.val →
+          ∑ c', (N.lifts δ).value c' f = (a : ℂ) * targetStable T V b y f.val
 
 end Orbital
 
@@ -226,7 +230,7 @@ def IsCharacterMap (T : TransferSetup R ζ) (i : S.G.Index)
       characterUnits F (S.G.component i).G χ.toMul _
         (((S.G.localization v).component i).toPlacePoints x) =
       characterUnits F T.aux.group.G
-        (characterRestrict (T.aux.projection T.aux.index) (p χ)).toMul _
+        (characterRestrict (T.aux.projection) (p χ)).toMul _
         (((T.aux.H.localization v).component T.aux.index).toPlacePoints y)
 
 /-- The same character comparison works at every place for each global component. -/
@@ -239,7 +243,7 @@ def EllipticImageCompatible (T : TransferSetup R ζ) : Prop :=
   (∀ i, ∃ p, IsCharacterMap T i p ∧
     Function.Injective (fun L : RealCharacterDual F R.group.G => L.comp p)) ∧
   Function.Surjective (realCharacterDualMap F _ _ (CommGroupScheme.groupHom T.central.project)) ∧
-  LinearMap.ker (realCharacterDualMap F _ _ (T.aux.projection T.aux.index)) ≤
+  LinearMap.ker (realCharacterDualMap F _ _ (T.aux.projection)) ≤
     LinearMap.range (realCharacterDualMap F _ _ (T.aux.extension.globalKernel.embed T.aux.index))
 
 attribute [local instance] Component.pointTopology

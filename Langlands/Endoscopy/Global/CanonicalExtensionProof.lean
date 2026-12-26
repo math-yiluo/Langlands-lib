@@ -101,9 +101,9 @@ theorem inject_comp_project (C : A.Central Z) : C.inject ≫ C.project = 0 := by
   have : IsClosedImmersion C.embed.hom.hom.left := C.closed
   have hmono : Mono C.embed.hom.hom := Over.mono_of_mono_left _
   have hk := kernel_comp_map_eq_one A.extension A.index
-  have hw : (C.torus.embed A.index).hom.hom ≫ (A.projection A.index).hom.hom =
+  have hw : (C.torus.embed A.index).hom.hom ≫ (A.projection).hom.hom =
       (CommGroupScheme.groupHom C.project).hom.hom ≫ C.embed.hom.hom :=
-    congrArg (fun g => g.hom.hom) (C.preimage A.index).w
+    congrArg (fun g => g.hom.hom) C.preimage.w
   have hie : (CommGroupScheme.groupHom C.inject).hom.hom ≫ (C.torus.embed A.index).hom.hom =
       (A.extension.globalKernel.embed A.index).hom.hom :=
     congrArg (fun g => g.hom.hom) (C.inject_embed A.index)
@@ -117,7 +117,7 @@ theorem inject_comp_project (C : A.Central Z) : C.inject ≫ C.project = 0 := by
   rw [← hw, ← Category.assoc (CommGroupScheme.groupHom C.inject).hom.hom, hie]
   change x ≫ (A.extension.globalKernel.embed A.index).hom.hom ≫
     ((A.extension.map A.index).hom.hom ≫
-      (A.baseIso (A.extension.index A.index)).hom.hom.hom) = 1
+      A.imageIso.hom.hom.hom) = 1
   rw [← Category.assoc _ (A.extension.map A.index).hom.hom, hk, MonObj.one_comp,
     MonObj.comp_one]
 
@@ -141,7 +141,7 @@ theorem comp_project_comp_inject (C : A.Central Z) (t : DualTorus F Z.Z) :
 with the projection: if `f : T_H → T` covers `H → G`, then `Z̃' → T_H → T` equals `Z̃' → Z → T`. -/
 theorem torus_factor_comp (C : A.Central Z) {a : Choice F (A.H.component A.index).G}
     {b : Choice F R.group.G} (fab : a.torus ⟶ b.torus)
-    (hfab : CommGroupScheme.groupHom fab ≫ b.inclusion = a.inclusion ≫ A.projection A.index)
+    (hfab : CommGroupScheme.groupHom fab ≫ b.inclusion = a.inclusion ≫ A.projection)
     (kt : C.torus.Z ⟶ a.torus)
     (hkt : CommGroupScheme.groupHom kt ≫ a.inclusion = C.torus.embed A.index)
     (k : Z.Z ⟶ b.torus) (hk : CommGroupScheme.groupHom k ≫ b.inclusion = C.embed)
@@ -149,13 +149,13 @@ theorem torus_factor_comp (C : A.Central Z) {a : Choice F (A.H.component A.index
   refine CommGroupScheme.hom_ext_points fun U x => ?_
   rw [← cancel_mono b.inclusion.hom.hom]
   have e1 : (CommGroupScheme.groupHom fab).hom.hom ≫ b.inclusion.hom.hom =
-      a.inclusion.hom.hom ≫ (A.projection A.index).hom.hom :=
+      a.inclusion.hom.hom ≫ (A.projection).hom.hom :=
     congrArg (fun g => g.hom.hom) hfab
   have e2 : (CommGroupScheme.groupHom kt).hom.hom ≫ a.inclusion.hom.hom =
       (C.torus.embed A.index).hom.hom := congrArg (fun g => g.hom.hom) hkt
-  have e3 : (C.torus.embed A.index).hom.hom ≫ (A.projection A.index).hom.hom =
+  have e3 : (C.torus.embed A.index).hom.hom ≫ (A.projection).hom.hom =
       (CommGroupScheme.groupHom C.project).hom.hom ≫ C.embed.hom.hom :=
-    congrArg (fun g => g.hom.hom) (C.preimage A.index).w
+    congrArg (fun g => g.hom.hom) C.preimage.w
   have e4 : (CommGroupScheme.groupHom k).hom.hom ≫ b.inclusion.hom.hom = C.embed.hom.hom :=
     congrArg (fun g => g.hom.hom) hk
   change (x ≫ ((CommGroupScheme.groupHom kt).hom.hom ≫ (CommGroupScheme.groupHom fab).hom.hom))
@@ -236,9 +236,7 @@ theorem Realization.Auxiliary.Central.canonicalExtensionStatement :
   have hφc : ∀ y, Continuous fun g => (φ y g : ℂ) := fun y =>
     (hcont y).comp ((continuous_subtype_val.prodMk continuous_const).subtype_mk _)
   -- maximal tori and central factorizations
-  obtain ⟨i, a, b, fab, hfab, hemb⟩ := A.dual
-  have hi : i = A.index := @Subsingleton.elim _ A.subsingleton_index _ _
-  subst hi
+  obtain ⟨a, b, fab, hfab, hemb⟩ := A.dual
   have hGred := R.group.reductive
   have := hGred.smooth
   have := hGred.isAffineHom
@@ -339,7 +337,8 @@ theorem Realization.Auxiliary.Central.canonicalExtensionStatement :
     intro x
     rw [← hfc x, hfdef x]
     exact (inv_mul_cancel_right (G := DualTorus F C.torus.Z) _ _).symm
-  refine ⟨⟨pair C.torus.Z c, hpair.automorphic C.torus.Z c hcc⟩, ⟨c, hext, fun _ => rfl⟩, ?_⟩
+  refine ⟨⟨pair C.torus.Z c, hpair.automorphic C.torus.Z C.torus.induced.isTorus c hcc⟩,
+    ⟨c, hext, fun _ => rfl⟩, ?_⟩
   rintro χ₀ ⟨c₀, hc₀, hχ₀⟩ y
   have hker : A.IsKernelParameter P
       (fun w => (c w).comp (cocharacterMap F (AlgebraicClosure F) C.inject).toMultiplicative) := by
@@ -349,6 +348,7 @@ theorem Realization.Auxiliary.Central.canonicalExtensionStatement :
   have hc := hc₀.unique hker
   subst hc
   rw [hχ₀ y]
-  exact (hpair.natural A.Kernel C.torus.Z C.inject c hcc y).symm
+  exact (hpair.natural A.Kernel C.torus.Z A.extension.globalKernel.induced.isTorus
+    C.torus.induced.isTorus C.inject c hcc y).symm
 
 end Langlands.Endoscopy.Global

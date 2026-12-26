@@ -41,9 +41,12 @@ transversals, and `V` a finite set of places containing every infinite place
   point of the height domain `Z.Domain V`; `sourceRealize` is the tensor-product lift
   of these blocks through `domainProduct`, so that on a pure tensor it is the product
   of the blocks (`sourceRealize_tprod`).
-* `targetPoint`, `targetBlock`, `targetRealize`, `targetRealize_tprod`: the same for the
-  target tests on the height domain `T.central.torus.Domain V` of the auxiliary group,
-  which has one local component at each place.
+* `targetBlock`, `targetRealize`, `targetRealize_tprod` perform the corresponding
+  evaluation on `T.central.torus.Domain V` after including the designated
+  summand by `RealizedTests.TargetLevels.block`. The realization is exactly
+  `RealizedTests.TargetLevels.geometric`. `OnTarget` requires vanishing off
+  `T.aux.H.indices V T.aux.index`, and `targetRealize_onTarget` proves it by
+  `geometric_eq_zero`.
 
 A map into a space of geometric tests is tied to these realizations by the equation
 `(src f).val = sourceRealize T V harch f` (resp. `targetRealize`).
@@ -83,9 +86,11 @@ A map into a space of geometric tests is tied to these realizations by the equat
   integrate products over the places of `V`.
 * `StableNormalization T V b N`: for each strongly regular stable class `δ` of the
   auxiliary group, the sum over its orbits of the normalized lifts of the regular
-  normalization `N` is a nonzero multiple of `targetStable` at the tuple of one of the
-  lifts. This compares the full sum for the orbital lifts in `N.null` with the full
-  sum for the chosen local quotient measures, transversals and discriminant. Its
+  normalization `N` agrees on tests satisfying `OnTarget` with a nonzero multiple
+  of `targetStable` at a lift on the designated tuple. This includes existence
+  of such a lift for every class. It compares the sum for the orbital lifts in
+  `N.null` with the sum for the chosen local quotient measures, transversals
+  and discriminant on the connected target. Its
   scalar can depend on the class. The condition `RegularModTorus` in
   `RegularStableClass.regular` excludes any nonidentity geometric central translate
   conjugate to the point.

@@ -71,8 +71,10 @@ structure StableIndices (χ : Z₁.Character) (V : Finset (Place F)) where
 namespace InducedDatum
 variable {C : ZCover S} {J : SourceTests S ζ V} (A : InducedDatum J C)
 
-/-- Source and target realization of finite transfer. On the target, restriction
-to the height domain is followed by passage to the stable quotient. -/
+/-- Source and target realization of finite transfer. The product formula for
+restriction to the height domain is evaluated at the designated tuple of
+local indices. Surjectivity of restriction is a separate hypothesis.
+Restriction is followed by passage to the stable quotient. -/
 structure Transfer (h : A.group.IsRelevant) where
   hypotheses : (A.data h).Hypotheses
   good : (A.data h).exceptional ⊆ V

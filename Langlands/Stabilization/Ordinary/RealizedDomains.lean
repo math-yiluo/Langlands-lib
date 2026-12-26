@@ -115,17 +115,17 @@ theorem realize_domainEquiv {Lv : TransferLevels G} (hF : FitsStatement F G Z ζ
       (LocalLabels.ofLevels Lv ζ).geometric harch Z f ⟨G.indices L.V i, x⟩ :=
   level_domainEquiv Lv hA L harch f x
 
-/-- Agreement for the auxiliary group in its original target coordinates. -/
+/-- Agreement for the designated auxiliary component in its original target coordinates. -/
 theorem Target.realize_domainEquiv {S : Setting F} {d : S.Datum}
     {Z : GlobalCentralTorus S.G} {R : Realization d} {ζ : Z.Character} (T : TransferSetup R ζ)
-    {i : T.aux.H.Index} {A : CentralDatum F (T.aux.H.component i).G}
+    {A : CentralDatum F (T.aux.H.component T.aux.index).G}
     (hF : FitsStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels)
-    (hA : Matches T.central.torus T.targetCharacter i A)
-    (hK : ArchFits (coordinates T.targetLevels T.targetCharacter) i A)
+    (hA : Matches T.central.torus T.targetCharacter T.aux.index A)
+    (hK : ArchFits (coordinates T.targetLevels T.targetCharacter) T.aux.index A)
     (L : A.Level) (harch : ∀ w, Sum.inl w ∈ L.V) (g : T.target.At L.V)
-    (x : T.central.torus.domain L.V (T.aux.H.indices L.V i)) :
+    (x : T.central.torus.domain L.V (T.aux.H.indices L.V T.aux.index)) :
     (Target.realize T hF hA hK L harch g).val (domainEquiv hA harch x) =
-      (LocalLabels.target T).geometric harch T.central.torus g ⟨T.aux.H.indices L.V i, x⟩ := by
+      TargetLevels.geometric T harch g ⟨T.aux.H.indices L.V T.aux.index, x⟩ := by
   rw [TargetLevels.geometric_toLevels]
   exact level_domainEquiv T.targetLevels hA L harch _ x
 

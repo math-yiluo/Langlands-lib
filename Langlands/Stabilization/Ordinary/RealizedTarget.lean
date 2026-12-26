@@ -20,20 +20,15 @@ namespace TargetLevels
 /-- The tests built from the target levels on the auxiliary group. -/
 abbrev tests : PlaceTests F := T.targetLevels.tests T.targetCharacter
 
-/-- At one place: the single target component is the component at the local index. -/
-def place (v : Place F) : (T.target v).Test →ₗ[ℂ] (tests T v).Test where
-  toFun f i := by
-    have e : i = T.aux.localIndex v := T.aux.localIndex_eq v i
-    subst e
-    exact f ()
-  map_add' f g := by
-    funext i
-    obtain rfl := T.aux.localIndex_eq v i
-    rfl
-  map_smul' r f := by
-    funext i
-    obtain rfl := T.aux.localIndex_eq v i
-    rfl
+/-- Include the target summand at one place, with zero on the remaining components. -/
+def place (v : Place F) : (T.target v).Test →ₗ[ℂ] (tests T v).Test :=
+  (LinearMap.single ℂ (fun i => ↥((tests T v).componentTests i)) (T.aux.localIndex v)).comp
+    (LinearMap.proj ())
+
+theorem place_apply (v : Place F) (f : (T.target v).Test) :
+    place T v f (T.aux.localIndex v) = f () := by
+  exact @Pi.single_eq_same (tests T v).I (fun i => ↥((tests T v).componentTests i))
+    (fun _ => inferInstance) _ (T.aux.localIndex v) (f ())
 
 /-- At one place, back to the single target component. -/
 def placeInv (v : Place F) : (tests T v).Test →ₗ[ℂ] (T.target v).Test where
@@ -41,23 +36,15 @@ def placeInv (v : Place F) : (tests T v).Test →ₗ[ℂ] (T.target v).Test wher
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The joint test at infinity. -/
-def joint : (T.target).infinite.Test →ₗ[ℂ] (tests T).infinite.Test where
-  toFun f j := by
-    have e : j = fun w => T.aux.localIndex (.inl w) :=
-      funext fun w => T.aux.localIndex_eq (.inl w) (j w)
-    subst e
-    exact f fun _ => ()
-  map_add' f g := by
-    funext j
-    obtain rfl : j = fun w => T.aux.localIndex (.inl w) :=
-      funext fun w => T.aux.localIndex_eq (.inl w) (j w)
-    rfl
-  map_smul' r f := by
-    funext j
-    obtain rfl : j = fun w => T.aux.localIndex (.inl w) :=
-      funext fun w => T.aux.localIndex_eq (.inl w) (j w)
-    rfl
+/-- Include just the joint summand at the designated tuple at infinity. -/
+def joint : (T.target).infinite.Test →ₗ[ℂ] (tests T).infinite.Test :=
+  (LinearMap.single ℂ (fun i => ↥((tests T).infinite.componentTests i))
+    (fun w => T.aux.localIndex (.inl w))).comp (LinearMap.proj (fun _ => ()))
+
+theorem joint_apply (f : T.target.infinite.Test) :
+    joint T f (fun w => T.aux.localIndex (.inl w)) = f (fun _ => ()) := by
+  exact @Pi.single_eq_same (tests T).infinite.Label (fun i => ↥((tests T).infinite.componentTests i))
+    (fun _ => inferInstance) _ (fun w => T.aux.localIndex (.inl w)) (f (fun _ => ()))
 
 /-- The joint test at infinity, back to the single target components. -/
 def jointInv : (tests T).infinite.Test →ₗ[ℂ] (T.target).infinite.Test where
@@ -70,21 +57,32 @@ def block : ∀ b : Block F, T.target.Local b →ₗ[ℂ] (tests T).Local b
   | none => joint T
   | some p => place T (.inr p)
 
-/-- The inverse comparison on one block. -/
+/-- Restriction to the designated summand of a block. -/
 def blockInv : ∀ b : Block F, (tests T).Local b →ₗ[ℂ] T.target.Local b
   | none => jointInv T
   | some p => placeInv T (.inr p)
 
-theorem block_blockInv : ∀ (b : Block F) (f : (tests T).Local b), block T b (blockInv T b f) = f
+theorem blockInv_block : ∀ (b : Block F) (f : T.target.Local b), blockInv T b (block T b f) = f
+  | none, f => by
+    funext j
+    obtain rfl : j = fun _ => () := Subsingleton.elim _ _
+    exact joint_apply T f
+  | some p, f => by
+    funext i
+    cases i
+    exact place_apply T _ f
+
+theorem block_blockInv [Subsingleton T.aux.H.Index] :
+    ∀ (b : Block F) (f : (tests T).Local b), block T b (blockInv T b f) = f
   | none, f => by
     funext j
     obtain rfl : j = fun w => T.aux.localIndex (.inl w) :=
-      funext fun w => T.aux.localIndex_eq (.inl w) (j w)
-    rfl
+      funext fun w => (subsingleton_localIndex T.aux.H (.inl w)).elim _ _
+    exact joint_apply T (jointInv T f)
   | some p, f => by
     funext i
-    obtain rfl := T.aux.localIndex_eq (.inr p) i
-    rfl
+    obtain rfl := LocalLabels.finiteIndex_eq T p i
+    exact place_apply T _ (placeInv T _ f)
 
 variable (V : Finset (Place F))
 
@@ -92,62 +90,83 @@ variable (V : Finset (Place F))
 def toLevels : T.target.At V →ₗ[ℂ] (tests T).At V :=
   PiTensorProduct.map fun b : ↥(blocks V) => block T b.val
 
-/-- The inverse comparison of tensors. -/
+/-- Restriction of tensors to the designated summand. -/
 def ofLevels : (tests T).At V →ₗ[ℂ] T.target.At V :=
   PiTensorProduct.map fun b : ↥(blocks V) => blockInv T b.val
 
-theorem toLevels_ofLevels (f : (tests T).At V) : toLevels T V (ofLevels T V f) = f := by
+theorem ofLevels_toLevels (f : T.target.At V) : ofLevels T V (toLevels T V f) = f := by
+  suffices h : ofLevels T V ∘ₗ toLevels T V = LinearMap.id from LinearMap.congr_fun h f
+  refine PiTensorProduct.ext (MultilinearMap.ext fun g => ?_)
+  simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, LinearMap.id_apply,
+    toLevels, ofLevels, PiTensorProduct.map_tprod]
+  exact congrArg _ (funext fun b => blockInv_block T b.val (g b))
+
+theorem toLevels_ofLevels [Subsingleton T.aux.H.Index] (f : (tests T).At V) : toLevels T V (ofLevels T V f) = f := by
   suffices h : toLevels T V ∘ₗ ofLevels T V = LinearMap.id from LinearMap.congr_fun h f
   refine PiTensorProduct.ext (MultilinearMap.ext fun g => ?_)
   simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, LinearMap.id_apply,
     toLevels, ofLevels, PiTensorProduct.map_tprod]
   exact congrArg _ (funext fun b => block_blockInv T b.val (g b))
 
-theorem toLevels_surjective : Function.Surjective (toLevels T V) :=
+theorem toLevels_surjective [Subsingleton T.aux.H.Index] : Function.Surjective (toLevels T V) :=
   fun f => ⟨ofLevels T V f, toLevels_ofLevels T V f⟩
 
 variable {V} (harch : ∀ w : NumberField.InfinitePlace F, Sum.inl w ∈ V)
 
-/-- Evaluation in the target coordinates is evaluation of the compared tensor. -/
-theorem pointEval_toLevels (j : T.aux.H.Indices V) (x : T.aux.H.ComponentPoints V j)
-    (f : T.target.At V) :
-    (LocalLabels.target T).pointEval harch j x f =
-      (LocalLabels.ofLevels T.targetLevels T.targetCharacter).pointEval harch j x
-        (toLevels T V f) := by
-  suffices h : (LocalLabels.target T).pointEval harch j x =
-      (LocalLabels.ofLevels T.targetLevels T.targetCharacter).pointEval harch j x ∘ₗ
-        toLevels T V from LinearMap.congr_fun h f
-  refine PiTensorProduct.ext (MultilinearMap.ext fun g => ?_)
-  simp only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, toLevels,
-    PiTensorProduct.map_tprod, LocalLabels.pointEval_tprod]
-  refine Finset.prod_congr rfl fun b _ => ?_
-  rcases b with ⟨_ | p, hp⟩
-  · have key : ∀ (lab : ∀ w, (T.aux.H.localGroup (.inl w)).Index)
-        (y : ∀ w, ((T.aux.H.localGroup (.inl w)).component (lab w)).points)
-        (J : (T.target).infinite.Test),
-        (J fun _ => ()).val (fun w => (LocalLabels.target T).point (.inl w) (lab w) (y w)) =
-          (joint T J lab).val y := by
-      intro lab y J
-      obtain rfl : lab = fun w => T.aux.localIndex (.inl w) :=
-        funext fun w => T.aux.localIndex_eq (.inl w) (lab w)
-      rfl
-    exact key (fun w => j ⟨.inl w, harch w⟩) (fun w => x ⟨.inl w, harch w⟩) _
-  · have key : ∀ (i : (T.aux.H.localGroup (.inr p)).Index)
-        (y : ((T.aux.H.localGroup (.inr p)).component i).points) (φ : (T.target (.inr p)).Test),
-        (T.target (.inr p)).eval () ((LocalLabels.target T).point (.inr p) i y) φ =
-          (tests T (.inr p)).eval i y (place T (.inr p) φ) := by
-      intro i y φ
-      obtain rfl := T.aux.localIndex_eq (.inr p) i
-      rfl
-    exact key _ _ _
+/-- Inclusion after restriction preserves the value at every point on the tuple
+of localizations of the designated global component. -/
+theorem pointEval_toLevels (x : T.aux.H.ComponentPoints V (T.aux.H.indices V T.aux.index))
+    (f : (tests T).At V) :
+    (LocalLabels.ofLevels T.targetLevels T.targetCharacter).pointEval harch
+      (T.aux.H.indices V T.aux.index) x (toLevels T V (ofLevels T V f)) =
+    (LocalLabels.ofLevels T.targetLevels T.targetCharacter).pointEval harch
+      (T.aux.H.indices V T.aux.index) x f := by
+  induction f using PiTensorProduct.induction_on with
+  | add _ _ ha hb => simp only [map_add, ha, hb]
+  | smul_tprod r g =>
+    simp only [map_smul, toLevels, ofLevels, PiTensorProduct.map_tprod, LocalLabels.pointEval_tprod]
+    congr 1
+    refine Finset.prod_congr rfl fun b _ => ?_
+    rcases b with ⟨_ | p, hp⟩
+    · exact congrArg (fun u : ↥((tests T).infinite.componentTests
+        (fun w => T.aux.localIndex (.inl w))) => u.val (fun w => x ⟨.inl w, harch w⟩))
+          (joint_apply T (jointInv T (g ⟨none, hp⟩)))
+    · exact congrArg (fun u : ↥((tests T (.inr p)).componentTests (T.aux.localIndex (.inr p))) =>
+        u.val (x ⟨.inr p, (some_mem_blocks V p).mp hp⟩))
+          (place_apply T (.inr p) (placeInv T (.inr p) (g ⟨some p, hp⟩)))
 
-/-- The target realization on the height domain of the auxiliary torus factors
-through the tensors built from the target levels. -/
+/-- Realization on the full height domain by zero extension. -/
+def geometric : T.target.At V →ₗ[ℂ] (T.central.torus.Domain V → ℂ) :=
+  (LocalLabels.ofLevels T.targetLevels T.targetCharacter).geometric harch T.central.torus ∘ₗ
+    toLevels T V
+
 theorem geometric_toLevels (f : T.target.At V) :
-    (LocalLabels.target T).geometric harch T.central.torus f =
+    geometric T harch f =
       (LocalLabels.ofLevels T.targetLevels T.targetCharacter).geometric harch T.central.torus
-        (toLevels T V f) :=
-  funext fun y => pointEval_toLevels T harch y.1 y.2.val f
+        (toLevels T V f) := rfl
+
+/-- A tuple different from the designated tuple differs at infinity. -/
+theorem geometric_eq_zero (f : T.target.At V) (x : T.central.torus.Domain V)
+    (hx : x.1 ≠ T.aux.H.indices V T.aux.index) : geometric T harch f x = 0 := by
+  have hn : (fun w => x.1 ⟨.inl w, harch w⟩) ≠ fun w => T.aux.localIndex (.inl w) := by
+    intro e
+    apply hx
+    funext v
+    rcases v with ⟨w | p, h⟩
+    · exact congrFun e w
+    · exact LocalLabels.finiteIndex_eq T p _
+  induction f using PiTensorProduct.induction_on with
+  | add _ _ ha hb => simp only [map_add, Pi.add_apply, ha, hb, add_zero]
+  | smul_tprod r g =>
+    rw [map_smul, Pi.smul_apply, geometric_toLevels, toLevels, PiTensorProduct.map_tprod,
+      LocalLabels.geometric_tprod]
+    suffices h : joint T (g ⟨none, none_mem_blocks V⟩) (fun w => x.1 ⟨.inl w, harch w⟩) = 0 by
+      rw [Finset.prod_eq_zero (Finset.mem_univ (⟨none, none_mem_blocks V⟩ : ↥(blocks V)))
+        (congrArg (fun u : ↥((tests T).infinite.componentTests (fun w => x.1 ⟨.inl w, harch w⟩)) =>
+          u.val (fun w => x.2.val ⟨.inl w, harch w⟩)) h), smul_zero]
+    exact @Pi.single_eq_of_ne (tests T).infinite.Label
+      (fun i => ↥((tests T).infinite.componentTests i)) (fun _ => inferInstance) _ _ _ hn
+      (g ⟨none, none_mem_blocks V⟩ (fun _ => ()))
 
 variable (hs : SmoothStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels V)
   (hc : CompactSupportStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels V)
@@ -161,10 +180,31 @@ def toHecke : T.target.At V →ₗ[ℂ] (GeometricTests.hecke T.targetCharacter 
 
 theorem toHecke_apply (f : T.target.At V) :
     (toHecke T harch hs hc hZ K hK f).val =
-      (LocalLabels.target T).geometric harch T.central.torus f :=
-  (geometric_toLevels T harch f).symm
+      geometric T harch f := rfl
 
-theorem toHecke_surjective
+/-- The image consists of exactly the tests supported on the designated tuple,
+assuming the lifting statement for the full family. -/
+theorem mem_range_toHecke_iff
+    (hl : LiftStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels V)
+    (φ : (GeometricTests.hecke T.targetCharacter V harch hZ K).space) :
+    φ ∈ LinearMap.range (toHecke T harch hs hc hZ K hK) ↔
+      ∀ x : T.central.torus.Domain V, x.1 ≠ T.aux.H.indices V T.aux.index → φ.val x = 0 := by
+  constructor
+  · rintro ⟨f, rfl⟩
+    exact geometric_eq_zero T harch f
+  · intro hφ
+    obtain ⟨f, hf⟩ := hl harch hZ K hK φ.property
+    refine ⟨ofLevels T V f, Subtype.ext (funext fun x => ?_)⟩
+    rw [toHecke_apply]
+    by_cases hx : x.1 = T.aux.H.indices V T.aux.index
+    · refine Eq.trans ?_ (congrFun hf x)
+      rcases x with ⟨j, y⟩
+      change j = _ at hx
+      subst j
+      exact pointEval_toLevels T harch y.val f
+    · exact (geometric_eq_zero T harch _ x hx).trans (hφ x hx).symm
+
+theorem toHecke_surjective [Subsingleton T.aux.H.Index]
     (hl : LiftStatement F T.aux.H T.central.torus T.targetCharacter T.targetLevels V) :
     Function.Surjective (toHecke T harch hs hc hZ K hK) :=
   (RealizedTests.toHecke_surjective hs hc hl harch hZ K hK).comp (toLevels_surjective T V)

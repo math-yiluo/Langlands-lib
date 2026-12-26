@@ -53,7 +53,7 @@ structure DimensionBounds (F : Type) [Field F] [NumberField F] : Prop where
 
 theorem rank_lt (h : DimensionBounds F) (c : ProperClass S)
     (x : S.RealizedRepresentative c.val) (A : x.realization.Auxiliary)
-    (hq : ∀ i, IsQuasiSplit (A.H.component i).G) :
+    (hq : IsQuasiSplit (A.H.component A.index).G) :
     Descent.inductionRank A.H < Descent.inductionRank S.G := by
   have hs : A.H.Smaller S.G := (A.toQuasiSplit hq).smaller h.base h.auxiliary fun hg =>
     x.realization.isEmpty_iso_of_not_isPrincipal h.principal fun hp =>

@@ -18,7 +18,9 @@ the actual quasisplit auxiliary group of each proper term. It applies
 `QuasiSplitAuxiliary.smaller` and uses the rank of `Geometric.Descent.Induction`
 (cf. *A stable trace formula II*, p. 15). The rank is twice the derived
 dimension of a selected component plus one for a non-quasisplit group.
-Thus an equal-dimensional move is allowed only from a non-quasisplit group
+The designated quasisplit component witnesses quasisplitness of the
+auxiliary K-group, and `QuasiSplitAuxiliary.smaller` compares dimensions
+on all components. Thus an equal-dimensional move is allowed only from a non-quasisplit group
 to a quasisplit one. This comparison concerns the recursion in (7.11) and
 uses no local or global stabilization theorem.
 

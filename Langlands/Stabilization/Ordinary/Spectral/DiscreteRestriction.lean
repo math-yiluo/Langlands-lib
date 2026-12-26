@@ -35,14 +35,17 @@ def source : Coordinates T.source S.G where
   label v := (S.G.localization v).index
   loc v := (S.G.localization v).component
 
-/-- The target has one local label. Its component is the localization of
-any global auxiliary component, since the global index is a subsingleton. -/
-def target : Coordinates T.target T.aux.H where
-  label _ _ := ()
-  loc v i := by
-    have hi : i = T.aux.index := T.aux.subsingleton_index.elim _ _
-    subst i
-    exact (T.aux.H.localization v).component T.aux.index
+/-- Coordinates at just one global component and its localizations. -/
+structure Target (B : PlaceTests F) (G : GlobalKGroup F) where
+  index : G.Index
+  label : ∀ v, (B v).I
+  loc : ∀ v, ComponentLocalization (G.component index) ((B v).C (label v))
+
+/-- The only target label at each place corresponds to the designated component. -/
+def target : Target T.target T.aux.H where
+  index := T.aux.index
+  label _ := ()
+  loc v := (T.aux.H.localization v).component T.aux.index
 
 variable (C : Coordinates B G) (i : G.Index) (x : AdelicGroupPoints F (G.component i).G)
 
@@ -117,5 +120,62 @@ theorem unique (r : B.At V →ₗ[ℂ] L.Tests)
   exact funext fun j => Subtype.ext (funext (hr f j))
 
 end Fits
+namespace Target
+
+variable (U : Target B G) (x : AdelicGroupPoints F (G.component U.index).G)
+
+def joint : B.infinite.Test →ₗ[ℂ] ℂ where
+  toFun f := (f (fun v => U.label (.inl v))).val (fun v => (U.loc (.inl v)).atPlace x)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+def block : ∀ b : Block F, B.Local b →ₗ[ℂ] ℂ
+  | none => U.joint x
+  | some p => (B (.inr p)).eval (U.label (.inr p)) ((U.loc (.inr p)).atPlace x)
+
+variable (L : D.Level) (V : Finset (Place F))
+
+/-- Tensor evaluation restricted to the designated height domain. -/
+def restrict : B.At V →ₗ[ℂ] (localDomain (L.test U.index).V (D.component U.index).A.Z → ℂ) :=
+  LinearMap.pi fun y => productFunctional (fun b : ↥(blocks V) =>
+    U.block (ofPlaces F (G.component U.index).G (L.test U.index).V y.val) b.val)
+
+theorem restrict_tprod (f : ∀ b : ↥(blocks V), B.Local b.val)
+    (y : localDomain (L.test U.index).V (D.component U.index).A.Z) :
+    U.restrict L V (PiTensorProduct.tprod ℂ f) y = ∏ b : ↥(blocks V),
+      U.block (ofPlaces F (G.component U.index).G (L.test U.index).V y.val) b.val (f b) :=
+  productFunctional_tprod _ f
+
+structure Fits : Prop where
+  places : L.V = V
+  mem : ∀ f, U.restrict L V f ∈ (L.test U.index).space
+
+namespace Fits
+
+variable {U L V} (h : U.Fits L V)
+
+/-- The actual target test. Only the designated component enters its definition. -/
+def component (h : U.Fits L V) : B.At V →ₗ[ℂ] (L.test U.index).space :=
+  (U.restrict L V).codRestrict _ h.mem
+
+/-- Include the designated summand when a distribution is defined on the whole family. -/
+def atLevel (h : U.Fits L V) : B.At V →ₗ[ℂ] L.Tests :=
+  (LinearMap.single ℂ (fun j => ↥(L.test j).space) U.index).comp h.component
+
+theorem atLevel_index (f : B.At V) : h.atLevel f U.index = h.component f := by
+  simp [atLevel]
+
+theorem atLevel_other (f : B.At V) (j : G.Index) (hj : j ≠ U.index) : h.atLevel f j = 0 := by
+  simp [atLevel, hj]
+
+def adelic (h : U.Fits L V) : B.At V →ₗ[ℂ] AdelicDiscrete.Tests D :=
+  (AdelicDiscrete.extend L).comp h.atLevel
+
+theorem adelic_other (f : B.At V) (j : G.Index) (hj : j ≠ U.index) : h.adelic f j = 0 := by
+  change (L.test j).adelic (h.atLevel f j) = 0
+  rw [h.atLevel_other f j hj, map_zero]
+
+end Fits
+end Target
 end Coordinates
 end Langlands.Stabilization.Ordinary.Spectral.DiscreteInduction

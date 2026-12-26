@@ -41,7 +41,7 @@ structure Link (X : Site.{w} F) (c : ProperClass X.S) (Y : Site.{w} F) where
   setup : TransferSetup rep.realization X.data.ζ
   source : setup.sourceLevels = X.levels
   target : HEq setup.targetLevels Y.levels
-  quasi : ∀ i, IsQuasiSplit (setup.aux.H.component i).G
+  quasi : IsQuasiSplit (setup.aux.H.component setup.aux.index).G
   transfer : TransferData setup
   levels : Restrictions transfer Y.data
   valid : levels.Valid
@@ -60,7 +60,7 @@ theorem decrease (h : DimensionBounds F) :
 include E in
 theorem target_quasi : Y.S.G.toMultipleGroup.IsQuasiSplit := by
   rw [E.levels.group]
-  exact ⟨E.setup.aux.index, E.quasi _⟩
+  exact ⟨E.setup.aux.index, E.quasi⟩
 
 end Link
 
