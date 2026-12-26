@@ -115,6 +115,17 @@ theorem integral_scalar (w : (I₀).Ω) :
 
 theorem integral_nonzero (w : (I₀).Ω) : den.val w.val ≠ 0 := w.property.2
 
+theorem integral_chamber : RayChamber labels s s' (X₀) (I₀).Ω den :=
+  OrderedDiagonalBlocks.integral_chamber (mN := mN) (bN := bN) (mI := mI) (bI := bI) (mQ := mQ) (bQ := bQ)
+    (haar := haar) (reg := reg) (right := right) (haarI := haarI) (regI := regI) (rightI := rightI)
+    (finiteVol := finiteVol) (posVol := posVol) hG (Valuations.pointLift_commonLevi g i hi) u₁ u₂
+    r'.oppositeDecompositionModel.parabolic_rep
+    r'.leviSubgroup_isGeometricUnipotentRadical_oppositeModel
+    (split r u₁) (radical_closed r u₁) C.K C.compact (parabolic_closed r)
+    (iwasawa r C) (projection r u₁) π admissible length D e step J₀
+    (change_parabolic r t C g i hi δ δ' hδ π σ E) (change_radical r t C g i hi δ δ' hδ π σ E)
+    vol mu muI compat num den hd
+
 end Ordered
 end FlagCompact
 end Langlands.Endoscopy.CoTempered.MainDiagram.Mixed

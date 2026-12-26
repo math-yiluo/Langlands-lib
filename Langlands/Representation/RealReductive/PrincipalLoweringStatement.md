@@ -1,0 +1,7 @@
+# A lowering operator for the restricted root grading
+
+`PrincipalLowering` is a Lie algebra lemma for a minimal real parabolic pair $P$. Write $\Delta$ for its simple restricted roots. Let $D$ be in the split part orthogonal to the central split directions, with $\alpha(D)=1$ for every $\alpha\in\Delta$. Such a $D$ is furnished by `simpleRootCoordinates`, applied in reverse to the all-ones function. Choose any nonzero $X_\alpha\in\mathfrak g_\alpha$ for each simple root and put
+$$F=\sum_{\alpha\in\Delta}X_\alpha^\dagger.$$
+For real $t>0$, the assertion says that $[D,Y]=tY$ and $[F,Y]=0$ imply $Y=0$. It applies to the full ambient finite-dimensional real algebra, including the Lie algebra as a special case. It imposes no one-dimensionality assumption on restricted root spaces.
+
+This internal statement is motivated by the derivative of the adjoint orbit map $n\mapsto\operatorname{Ad}(n)F$. Its differential at the identity in direction $Y$ is $[Y,F]$, so the asserted injectivity detects each positive homogeneous direction. The argument comes from the raising and lowering relations for $\mathfrak{sl}_2$. The trace identity `traceForm_commutator_dagger` and simplicity of the roots allow the construction of a raising operator with commutator $D$. A nonzero vector of positive weight killed by the lowering operator would then give an unbounded sequence of weights. This module states the implication.

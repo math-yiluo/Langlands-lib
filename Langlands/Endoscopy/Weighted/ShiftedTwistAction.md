@@ -1,0 +1,11 @@
+# From shifted classes to the vanishing of the transferred sum
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 153–155, refines the rational classes by orbits of the covering Levi in (5) and uses a single character to cancel each face of (6) in the ramified case. This module applies that argument with a separate ambient centralizer for each twist.
+
+`TwistPresentation.ShiftedCoordinates` specifies a shifted class and finite pinned chart, a compatible integral action, and an equivariant identification of the group in the orbit refinement with the rational covering Levi. It includes a presentation of the shifted class and identifies the Lie factors in the twist presentation with the chart factors. The vectors on the pinned side are obtained by applying the inverse differential of the covering Levi identification to the actual representatives.
+
+`factor_ne` follows from the comparison in `TwistPresentation`, since each matched group factor and each character value is nonzero. The support theorem of the pinned chart now puts every pinned vector in the desired stable class. The refinement theorem separates the rational orbits and the lift in the presentation of the central shift covers the entire stable class. This proves `representatives`.
+
+`ramifiedData` uses the full first root test to construct the data of the direct cancellation criterion. There is also a route using only the neutral coroot test on the covering Levi. `ramified_of_transformation` reads the pinned point from the face embedding at every representative and identifies its factor. It applies the supplied transformation law with the changes of variables given by the compatible integral action and the normalization of the covering stabilizer measures. `ramified` obtains this law from the neutral root test when the source chamber is rational, the shifted Levi torus is unramified and the first torus fails to split over the inertia fixed field.
+
+`transferred_zero_of_shifted` sums the resulting cancellations with the weights and class labels of the twist presentations. Its hypotheses still require the twist presentations, the shifted charts, their compatibility, and the splitting and root conditions. In particular the group transfer comparison up to a scalar is an input in each presentation. The scalars need no absolute normalization for vanishing.

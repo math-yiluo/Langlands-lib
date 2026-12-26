@@ -16,4 +16,6 @@ Supply a root presentation of that pullback with Levi inclusion $l'i$ and the so
 
 `FlagCompact.Ordered.integral` thus applies [`OrderedDiagonalBlocks.integral`](OrderedDiagonalIntegral.md) to relative-root order comparisons and a diagram step. The source representation is assumed admissible and of finite length. Haar measures on the pulled-back radical and its intersection with the source radical, together with a compatible locally finite, open-positive quotient measure, remain explicit. On the resulting open domain the Weyl change and quotient measure are the specified ones and the scalar is the ratio of the supplied regular functions. The denominator must be nonzero at some parameter. Its nonvanishing on this domain follows from the definition of the domain.
 
+`integral_chamber` applies the same block theorem to the two point subgroups. It records the open convergence region containing the tails of all shifted strict rays and the separate denominator condition.
+
 The construction leaves the choice of lift, inducing equivalence, block data, measure normalization and regular functions to each particular arrow. It makes no assertion of regularity at the marked parameter.

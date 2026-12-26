@@ -1,0 +1,13 @@
+# Invariant restriction from parabolic data and compact induction
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, III.2.7, pp. 338–339, compare invariant weighted orbital integrals by the recursive definition of II.1.6, using commutation of the spectral maps in III.2.6, pp. 335–338. The last equality in III.2.7 is on distributions with strongly regular support and retains the measure lines. The convention for the extra quotient measure is in III.2.4, pp. 326–327.
+
+`InvariantRestrictionStatement` formulates this induction step. Start with the two `CompactInclusion`s for ambient and Levi spaces, and a unitary source Levi character. The maps on compact tests and invariant classes are obtained for those inclusions. The comparison applies to any pair of `InvariantInputs` with the following additional data.
+
+* `InvariantRealization` identifies the raw term at every regular Levi evaluation with `ParabolicHeights.semisimpleJ` and each proper spectral map with `LeviSpectrum.compactPhi`. The latter uses the weighted character formulas with the original orbital quotient on the intermediate Levi.
+* `InvariantComparison` gives regular points and neutral Haar factors, the chamber and Iwasawa comparison, a bijection of the proper intermediates, their compact restrictions, and `LeviPhiRestriction` data with trace separation. These include the compact spectral inversion and normalization hypotheses. The lower integral identity is assumed only for compact invariant classes at the indicated regular points.
+* The coordinate-change theorem `WeightedPadic.HeightCoordinatesStatement` is an explicit premise. `InvariantInputs` includes descent of the weighted difference and finite dependence on height components for the lower terms.
+
+The conclusion supplies the full `OrdinaryRestriction` diagram, including the almost compact comparisons. It identifies the pushforward on `regularGeom` with the dual of the Levi restriction and asserts the equality of the invariant values. It also identifies the pairings with Haar lines restored. `restrictMeasuredTest` passes to the chosen coordinates for $H$, applies compact restriction and returns to the test line of $G$. `pushRegularMeasured` makes the dual change on the Levi distributions. The compatible coordinates are fixed using the common extra Haar factor of the comparison. No independence from arbitrarily unrelated choices of Haar coordinates is claimed.
+
+This result proves an implication from the specified group, measure, spectral and induction data. It does not construct the inner extension or its representations.

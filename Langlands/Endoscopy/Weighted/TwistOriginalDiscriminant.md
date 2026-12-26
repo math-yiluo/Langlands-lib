@@ -1,0 +1,7 @@
+# Discriminant at the original group representative
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §4.4, pp. 144–146, compares a twisted group element with the logarithm of its unipotent factor. In the expansion of §5.4 the point in the Jordan chart may be a conjugate of the representative used for the original group integral.
+
+`TwistedLeviModel.actionAt` differentiates the algebraic automorphism obtained by composing the twist at the hyperspecial origin with inner conjugation by the left coordinate of the point. `discriminantAt` is the nonnegative square root of the normalized absolute value of the determinant of one minus that differential on the quotient by its fixed subspace, coerced to the complex numbers. `discriminantAt_conj` uses the equivariance of the origin chart and `sqrtDiscriminant_conj` in the rational twisted group.
+
+`JordanPointWithInclusions.at_jordan` computes the left coordinate as the product of the unipotent factor and the coordinate of the prime-to-residue-characteristic part, in that order. Multiplicativity of inner automorphisms identifies the differential with the one in the Jordan comparison. `original_discriminant` moves the original label by the conjugating element of the surviving family in the specified twisted chart. `original_lie` combines this equality with the Jordan discriminant theorem, so that the Lie factor compares to the original label before the change of variables.

@@ -1,0 +1,9 @@
+# Refinement from the explicit middle grade
+
+`StarMiddleImageStatement` gives a sufficient geometric input for the inducing-rank calculation in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, Theorem C.1.1, pp. 166–167. This is an auxiliary result about a specified filtration of the normalized Jacquet module of a normalized induction. The existence and identification of its grades are hypotheses.
+
+Fix the general linear rank of $\rho$, a segment model $Y=D.\mathrm{seg}\,\rho\,d$, a reflected general linear model $R$, and two residual irreducible labels $\tau,\theta$. The upper Levi $L$ comes from the table. `StarGeometricProjection.InducedGrades` asks for two distinct positions with grades equivalent to $Y\boxtimes\tau$ and $R\boxtimes\theta$. If there is a lower parabolic $P$ at this rank, there is a third position with grade equivalent to the image of the normalized Jacquet module of $\tau$ under `P.middleFunctor L Y`. If there is no such parabolic, only the two outside positions are needed. All remaining grades have zero carrier. The order of the positions is arbitrary.
+
+Assume that $Y$ is admissible and irreducible, $R$ is irreducible, and induction with $Y$ has finite length on the table. For all table parabolics of this rank require `TableLevi.InductionTopology`, meaning a closed parabolic, continuous Levi projection and compact left quotient. Assume admissibility of the lower Jacquet modules of $\tau$ and that the Jacquet operators count actual Jordan–Hölder multiplicities.
+
+Then the upper induction of $Y\boxtimes\tau$ is admissible, and `StarGeometricProjection.Refined` holds with the given $\theta$. It describes a composition series up to reindexing, including the repeated factors coming from the lower Jacquet and induction series. No equality or inequivalence of the two outside general linear labels is required.

@@ -78,6 +78,13 @@ theorem OrderedData.integral_apply (x : Parameters b k) (v : X.π) :
 theorem OrderedData.integral_scalar (z : (d.integral e step ha hl).Ω) :
     (d.integral e step ha hl).scalar z = d.num.val z.val / d.den.val z.val := rfl
 
+theorem OrderedData.integral_chamber :
+    RayChamber labels s t (X.series C) (d.integral e step ha hl).Ω d.den := by
+  let : Fintype (relativeWeylGroup X.r.data.i) :=
+    @Fintype.ofFinite _ (hG.finite_relativeWeylGroup X.r.data.i X.r.isCompatible.maximalSplit)
+  exact FlagCompact.Ordered.fromMass_chamber X.r Y.r C f.g f.i f.hi X.δ Y.δ f.hδ X.π Y.π f.E
+    hG ha hl d.blocks e step d.mass d.nonzero d.num d.den d.regular
+
 end Move
 
 variable (hG : IsConnectedReductive G) (labels : Fin N → Coordinate b k)
@@ -104,6 +111,10 @@ theorem representative : (d.integral e step ha hl).change.w.rep = f.g := rfl
 theorem identify (x : Parameters b k) (v : X.π) :
     (d.integral e step ha hl).change.identify x v = f.E v := rfl
 
+
+theorem chamber : RayChamber labels s t (X.series C) (d.integral e step ha hl).Ω d.data.den := by
+  let := d.faithful
+  exact d.data.integral_chamber e step ha hl
 end OrderedEdge
 
 open BlockOrders

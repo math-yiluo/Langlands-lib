@@ -1,0 +1,9 @@
+# Inertia and unramified splitting in a shifted diagram
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4(i), p. 154, passes from ramification of the first centralizer to ramification of the barred endoscopic group using the unramified centre of the barred ambient group. The test here is expressed on the chosen tori of a shifted class. `DiagramPinned.UnramifiedTorus` means that the torus splits over the fixed field of inertia in the separable closure.
+
+`torusField` is the fixed field of the kernel of the ordinary Galois action on the pinned root datum. A finite Galois splitting field of the torus has fixing subgroup in the kernel, since torus characters determine the automorphism. Thus the kernel is open and normal, the field it cuts out is finite Galois, and descent of fixed characters splits the torus over that field. An unramified torus has trivial star inertia by projection from the ordinary action. If the chosen chamber is rational, the ordinary action equals the star action. In this case trivial star inertia places `torusField` inside the inertia fixed field and gives the converse.
+
+For `B : ShiftedClass M X`, the central map of `B.D` injects the central cocharacters of `B.g` into those of `B.n` by its compatibility with the inner torus equivalence. It intertwines the two star actions. After rational scalar extension, `center_inertia` therefore proves triviality on the first of these centres if the torus of `B.n` is unramified.
+
+`ShiftedClass.PinnedChart.barredInertia_iff` applies `DiagramLieData.star_eq_one_iff` and the inertia comparison for the finite chart. Assuming the chamber of `B.m` is rational and the torus of `B.n` unramified, the finite barred action is nontrivial on inertia exactly when the torus of `B.m` fails to split over the inertia fixed field. This formulation requires a shifted class and its chart. It allows ramification of the field of the matching torus.

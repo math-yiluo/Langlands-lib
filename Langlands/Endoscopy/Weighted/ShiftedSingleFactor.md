@@ -1,0 +1,7 @@
+# Relative transfer on one shifted class
+
+The relative step of Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 154–155, compares the coefficient of a group representative with the Lie factor at a refined representative. The construction here isolates a single twist so the pinned Lie group and its chart can depend on that twist. It does not assume that the source torus of the shifted diagram is unramified.
+
+`SingleFactor` uses a matched expansion, transport of Lie orbits and of their characters, and compatibility of the geometric Lie points with a map `read` on the refined Lie space. Its unit `κ` is the multiplier at the base of the expansion times the ratio of the two Lie bases. Thus it has no argument for the ordinary class or for its refinement. `source` specializes `MatchedExpansion.compare_source` using the compatibility on the refined point.
+
+`compare` takes the restriction of the group character, neutral conjugacy, and a point identity for the indexing of the integral. The formula for `SurvivingClasses.moved_sourceFactor` needs only the group character and the inclusions of the refinements. Applying it with an empty family of faces gives the Levi coefficient before any integral is chosen. Restricting the character on the same transporter and substituting the point identity then gives the comparison with the Lie factor. The character is evaluated at the transporter whose inverse acts in `scOrbitPoint`. This result is conditional on the matched expansion and makes no assertion of absolute normalization.

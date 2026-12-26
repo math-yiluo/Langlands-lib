@@ -1,0 +1,7 @@
+# Changing chambers in the signed logarithmic pairing
+
+For the reflection calculations of Mœglin–Waldspurger I.6.3 (13) one can select a chamber separately at each reflection. `RootSigns.Exponential.Duality.change` proves the required `CupChange` for the enlarged pairing, simultaneously reversing the chosen root directions on the geometric, dual and logarithmic complexes.
+
+The two exponential identities come from `SignedExponential`. In the left evaluation the change of logarithmic point multiplies its auxiliary periods by selected root periods. The geometric cochain acquires the corresponding product of coroots. `left_product` identifies their contributions, which cancel in the quotient defining the pairing. In the right evaluation the original part of the logarithmic cochain acquires a product of coroot periods. This cancels the change in the auxiliary part of the geometric point by `right_product`.
+
+`WeylCup.InChamber` allows a boundary shift after applying the coordinate map. Given regularity of the new representative, `InChamber.cycle` transports the cycle equations by first forgetting regularity and then using the boundary law. `InChamber.reflection` pulls back reflection tests for the changed geometric and dual representatives under the indicated regularity hypotheses on the original shifts and dual cubes. `SignedAction.Words.chamber` gives such a representative for a corrected word ratio using its explicit change of boundary and the quotient of the two label systems.

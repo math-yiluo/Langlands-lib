@@ -1,0 +1,7 @@
+# Similitudes of the signed shift and their rational orbit invariant
+
+`SignedSimilitudeStatement` is an internal classification of the maximal nilpotence index locus in the signed skew matrices. Let $E/F$ be a finite extension in characteristic zero with an involutive $F$-automorphism $\sigma$, possibly the identity. Write $S$ for `signedAdjoint` in size $n+1$, $Z$ for the lower unit shift and $\theta$ for `glTwist`. The group in the orbit criterion is the full fixed group of $\theta$.
+
+Every skew $X$ with $X^{n+1}=0$ and $X^n\ne 0$ admits an invertible $P$ with $XP=PZ$ and $S(P)P=cI$ for some nonzero $\sigma$-fixed $c$. This follows from `RegularStringStatement` applied to a skew triple. The successive powers of $X$ on the resulting vector give columns whose signed Gram matrix is a scalar multiple of the original form.
+
+For any such similitude, $c^{-1}P^2$ belongs to the fixed group, so conjugation by the square is inner there. Given two invertible frames $P,Q$ of multipliers $c,d$ intertwining $X,Y$ respectively with $Z$, an element of the fixed group intertwines $X$ with $Y$ exactly when $c=\sigma(a)a d$ for some nonzero $a\in E$. Indeed, comparison of the two frames using the intertwiner gives an invertible matrix commuting with the shift. Its polynomial expression on multiplication by $Z^n$ leaves only its constant term, giving the norm factor. Conversely one can rescale $Q$ to have multiplier $c$ and compose with $P^{-1}$. This describes the equivalence relation on the multipliers that occur, without assuming that every fixed scalar occurs.

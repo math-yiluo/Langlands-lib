@@ -1,0 +1,7 @@
+# Local unipotent conjugacy classes and rational labels
+
+For the projection and elliptic domains in Arthur, *A stable trace formula I. General expansions*, §2, (2.4), (2.6) and (2.8), a single hypothesis on the components at the completions supplies several finite sets. `FiniteLocalUnipotent` assumes that the image of the unipotent points in the conjugacy classes is finite on every local component. This module derives consequences of that hypothesis. It leaves the local orbit finiteness theorem itself open.
+
+`Component.reps_cover` chooses an actual unipotent point from each class in that image. At a finite place `Component.reps_in_open` uses `unipotentOutside` on this finite list. For each representative it gives a positive power conjugate to the representative and lying in the prescribed open subgroup. These powers remain unipotent and still meet all the classes.
+
+For an arbitrary finite set of places, `representatives` chooses the local lists. `rationalLabels` uses `Descent.UnipotentIndices.finite` on each global component and takes the finite union of their images under the component inclusions. It counts only the classes attained by rational points. The same local lists yield finiteness of the elliptic unipotent domain by the unipotent orbit theorem and height correction. `rawOfLocal` applies the label result at singletons to construct the raw family from its levels, coefficients and invariant projection inputs.

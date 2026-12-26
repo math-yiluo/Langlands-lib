@@ -112,6 +112,20 @@ theorem fromMass_scalar (w : (I₀).Ω) :
 
 theorem fromMass_nonzero (w : (I₀).Ω) : den.val w.val ≠ 0 := w.property.2
 
+theorem fromMass_chamber : RayChamber labels s s' (X₀) (I₀).Ω den := by
+  let : IsHaarMeasure (c • subgroupCompactOpenHaar C.K C.compact Z₀ hZ₀) :=
+    IsHaarMeasure.smul (subgroupCompactOpenHaar C.K C.compact Z₀ hZ₀)
+      (ENNReal.coe_ne_zero.mpr hc) ENNReal.coe_ne_top
+  let := sourceSubgroupHaar_rightInvariant_of_cover C.K C.compact Z₀ hZ₀ cover₂
+  let := sourceIntersectionHaar_rightInvariant_of_cover C.K C.compact U₀ Z₀ hU₀ hZ₀ cover₁
+  let := flagVolume_positive C.K C.compact U₀ Z₀ hU₀ hZ₀ cover₁ cover₂ c hc
+  let := flagVolume_locallyFinite C.K C.compact U₀ Z₀ hU₀ hZ₀ cover₁ cover₂ c
+  exact integral_chamber r t C g i hi δ δ' hδ π σ E hG admissible length D e step
+    (flagVolume C.K C.compact U₀ Z₀ hU₀ hZ₀ cover₁ cover₂ c)
+    (c • subgroupCompactOpenHaar C.K C.compact Z₀ hZ₀)
+    (sourceIntersectionHaar C.K C.compact U₀ Z₀ hU₀ hZ₀)
+    (flagVolume_compatible C.K C.compact U₀ Z₀ hU₀ hZ₀ cover₁ cover₂ c hc) num den hd
+
 theorem fromMass_orbit (w : (I₀).Ω) : ((I₀).J w).ν (O₀) = c :=
   flagVolume_orbit C.K C.compact U₀ Z₀ hU₀ hZ₀ cover₁ cover₂ c
 

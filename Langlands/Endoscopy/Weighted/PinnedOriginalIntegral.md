@@ -1,0 +1,9 @@
+# Simultaneous integral data in the pinned unramified case
+
+In the unramified case of Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4(ii), the surviving classes can use common lower data even though the ambient centralizer depends on the twist. This construction starts from a positioned matching family, the original Borel comparison, integral models over a common unramified stage, a pinned chart for the shifted class and its factors.
+
+`Arrangements` keeps the choice of root arrangement in §4.3 separate at each ambient centralizer. Existence follows by applying `centralizerArrangement` to each centralizer Levi. `OriginalIntegrals` asks for the group formula only at the labels in the family. The original formula at each label must use the ambient torus and inner product of the corresponding arrangement. No invariance under changing that metric is asserted.
+
+`Positioned.integrals` constructs the input to `CommonTwists.Covers.Integrals.weighted_groups`. The compact and derived restrictions of the ambient character give the level data at every twist. The geometric torus description of the neutral subgroups gives conjugacy. The pinned origin supplies the exponential decomposition, and the geometric exponential theorem applies to the Jordan charts. Regularity on the covers and the standard charts come from the same alignment with the original face. For each chosen arrangement the transverse offset, heights and cells exist by `exists_coverCells`. Finally `TwistLevel.evaluation_of_original` gives the integral comparison for every normalized pair on these charts.
+
+The construction does not assert existence of the positioned matching family or of the specified transfer factors. The equality of the base scalars to one and the subsequent identification of faces are separate questions.

@@ -1,0 +1,7 @@
+# The two rank-zero symplectic factors
+
+`BinaryCoefficientsStatement` supplies `Outer.OrdinaryCoefficients` for the two targets in `BinaryExteriorStatement`. This is an elementary reduction for the residual calculation in AGIKMS, Appendix D.2, pp. 181–182. It concerns the symplectic factors of exterior transfer for a full orthogonal plane. The connected restriction in Remark D.2.2 applies separately to the intertwining relation.
+
+Each target is realized as the symplectic group of the zero space. The statement requires a nonempty multiplicity-free packet on each side. For each packet the conclusions are uniqueness of the generic occurrence and a local character expansion on the contracting tests of the chosen chart. The regular coefficient is the indicator of genericity for the matrix Whittaker datum transported by the realization.
+
+`ZeroFactorNormalization` spells out three measure conventions at the single Lie algebra point. The Fourier transform preserves the value at zero, the regular distribution evaluates there, and the Haar integral of a lifted test equals its value at zero before lifting. The latter condition allows any Haar measure on the point group with a correspondingly scaled lift. Both chart Jacobians are required to be one, as in `Matrices.Descent.LocalLifts`. These conventions concern tests alone. The character and the multiplicity of the generic occurrence are computed from the group and packet hypotheses.

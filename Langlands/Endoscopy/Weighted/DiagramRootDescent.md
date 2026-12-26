@@ -1,0 +1,7 @@
+# Descent of the quotient torus chart
+
+Let $K/F$ and $L/F$ be Galois extensions with $F\subset L\subset K$. Given a `DiagramRootChart` over $K$ for the quotient torus $S$, suppose $S$ splits over $L$. The construction `DiagramRootChart.descend` gives a chart over $L$. In particular, one can use the construction for a geometric chart and a finite Galois splitting field. This step of the transfer factor comparison follows from scalar extension for split tori and the fixed lattice property of the diagram.
+
+`extendCharacters` identifies $X^*(S_L)$ with $X^*(S_K)$ by base change followed by the canonical tower isomorphism. Its equivariance comes from `characterLattice.towerExtension_restrictNormal`. Thus automorphisms with the same restriction to $L$ give the same action on these characters. The chart duality applied to the inverse automorphisms gives equality on the projections of fixed cocharacters, by the perfect pairing of the quotient datum. `DiagramIsogeny.π_injOn_fixed` and injectivity of the fixed lattice inclusion then give equality on the entire fixed lattice.
+
+`restrictedAction` applies the action to a lift of each automorphism of $L/F$. The equality just proved implies multiplicativity and independence of the lift. The descended chart uses inverse extension on characters, this restricted action, and the original norm and period data. `descend_coord` and `descend_act` recover the geometric coordinates and action under extension and restriction.

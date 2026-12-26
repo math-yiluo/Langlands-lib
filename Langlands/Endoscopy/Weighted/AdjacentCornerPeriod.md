@@ -1,0 +1,9 @@
+# The period of a corner lift
+
+This is the pairing calculation on the negative side of the two exceptional reflections in Mœglin–Waldspurger I.6.3 (13). It uses multiplicative notation also for the logarithmic groups. `CornerAction` specifies the reflection on simple coroots and the signed correction at the single inversion. `CornerExp` records compatibility and surjectivity on the parameters used to lift a corner value.
+
+Suppose the negative dual value has highest-coroot parameter $x$, second-coroot factor $b(δk)$ and distinguished auxiliary coordinate $k$, with $k^2=1$. Choose lifts $y,w$ of $x,k$. `CornerExp.lift` forms the logarithm with base $a(y)b(y)b(dw)$ and auxiliary coordinate $w$, where $d$ lifts $δ$. `CornerAction.norm` computes the product with its reflection. The reflection interchanges and inverts the two coroots. The auxiliary correction contributes the inverse highest coroot at $dw$. Hence the base becomes $a(d(w^2))^{-1}$ and the auxiliary coordinate becomes $w^2$, with all other auxiliary coordinates trivial. `CornerExp.period` separates these as the inverse of `first` and `auxiliary`, both genuine periods because $w^2$ maps to one.
+
+For the geometric positive side, `Supported.cornerPeriod` assumes evaluation of these two periods through the first simple root and the distinguished coordinate, respectively. The two evaluations are trivial on the point slice, giving the period test.
+
+For the dual positive side, `CornerEvaluation` specifies how logarithmic point periods evaluate on the geometric simple coroots and auxiliary factor. `CornerEvaluation.kills` decomposes the negative geometric value into those factors. The two simple-root values and the distinguished coordinate of a period in the point slice are one, so the evaluation is trivial. `Supported.cornerCube` applies the fixed logarithm test using this annihilation and the stated exponential, regularity and slice action data.

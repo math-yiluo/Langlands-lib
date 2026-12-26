@@ -1,0 +1,9 @@
+# Haar-preserving symmetries of signed regular orbits
+
+`SignedSymmetryStatement` lifts conjugation by a signed similitude to the group and Lie algebra coordinates used for regular slices. Over a finite extension $E/F$ in characteristic zero, take an involutive $F$-automorphism of $E$ and the associated signed twist in size $n+1$. Assume $E$ is a topological ring. The group $H$ is a second countable locally compact topological group with a two-sided Haar measure, embedded as the full fixed group. The $F$-module $T$ embeds linearly and topologically onto the skew matrices, with the $H$-action realized by conjugation. Let $z$ correspond to the lower unit shift.
+
+For any $x\in T$ of matrix nilpotence index $n+1$, there are a continuous group automorphism $\alpha$ of $H$ and a continuous $F$-linear automorphism $A$ of $T$ given by conjugation by the same invertible matrix $P$. They intertwine the action, $Az=x$, and $\alpha$ preserves the chosen Haar measure. Their squares act by a common element $u\in H$, by conjugation on $H$ and the given action on $T$.
+
+This is a derived consequence of the full-string similitude construction. A similitude preserves both embedded spaces by conjugation, and a scalar multiple of its square is an isometry. The positive Haar scaling factor of $\alpha$ therefore has square one.
+
+Finally, suppose $y$ is a family of representatives of distinct $H$-orbits in $T$ that covers every point of $T$ whose matrix is conjugate in the ambient general linear group to one of the represented matrices. Then $A$ induces an involutive permutation of its labels. Existence of a label follows from the coverage hypothesis. Its uniqueness and the assertion about the square follow from separation and the action of $u$. This gives the permutation needed in `PrincipalSlicesStatement` for families satisfying this hypothesis.

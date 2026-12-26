@@ -1,0 +1,9 @@
+# Exponentials on one shifted class
+
+This construction extracts the geometric part of the relative comparison in Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 154–155. It uses `ShiftedClass.Projection.exists_transporter` and `ShiftedClass.shift_sub_fixed` in the setting of an individual twist. It requires no compatibility between the Lie charts of distinct twists.
+
+`ExponentialRow` specifies a projection of the shifted class, the rational identification of the ambient Levi, representatives of the ordinary Lie classes indexed by the surviving terms at the given twist, and the expression of the corresponding group points as exponential times a fixed twisted element. It assumes a geometric exponential on each of the ambient and covering groups, including the domain condition at the negative of the initial covering vector. The refinement uses the given representatives unchanged, and `presentation` reads a shifted point back through the projection.
+
+`initial_domain` transports the domain condition from a representative to the initial vector by geometric conjugation. Equivariance under Galois then descends the exponential of the initial vector to `initialPoint`. To obtain `split`, take the inverse of the exponential of the negative covering vector. This element is Galois fixed and stabilizes the vector. Functoriality of the exponential graph identifies its image in the ambient group. Subtracting the covering direction leaves a vector fixed by the full image of the covering group. The product and commutation results for `DiagramExp.residual` therefore give an ambient factorization whose second factor commutes with that image.
+
+Finally `point` applies the same transporter to the projected Lie vector and the shifted vector. The central residual factor stays fixed, so every rational exponential is the product of the transported covering component and that same residual factor.

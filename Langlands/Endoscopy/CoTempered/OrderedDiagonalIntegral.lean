@@ -10,13 +10,67 @@ open Langlands.GroupScheme Langlands.AlgebraicGeometry.PointTopology
 open Langlands.HarishChandraSchwartz Langlands.HarishChandraSchwartz.RationalSemistandard
 namespace Langlands.Endoscopy.CoTempered.MainDiagram.Mixed
 open GenericIntertwining Plancherel Aubert.General Induction Plancherel.StandardIntertwining
+open BlockOrders Filter _root_.Topology
 
-universe u
+universe u v
 set_option quotPrecheck false
 set_option synthInstance.maxHeartbeats 100000
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2200000
 set_option backward.isDefEq.respectTransparency.types false
+
+section
+variable {H : Type u} [Group H] [TopologicalSpace H] [LocallyCompactSpace H]
+  [NonarchimedeanGroup H] [T2Space H] {K : OpenSubgroup H} {b : ℕ+} {k N : ℕ}
+  {X Y : Series.{u,v,0} (Parameters b k) K} {labels : Fin N → Coordinate b k} {s t : Fin N → ℤ}
+
+/-- Every strict ray with a fixed shift eventually enters this region. -/
+def ContainsRays (labels : Fin N → Coordinate b k) (s t : Fin N → ℤ)
+    (U : Set (Parameters b k)) : Prop :=
+  ∀ x : Parameters b k, (∀ i j, Crossing s t i j →
+    ((labels j).weight x).re < ((labels i).weight x).re) →
+    ∀ y : Parameters b k, ∀ᶠ j : ℕ in atTop, j • x + y ∈ U
+
+/-- Separate the open convergence region from the scalar denominator. -/
+def RayChamber (labels : Fin N → Coordinate b k) (s t : Fin N → ℤ)
+    (X : Series.{u,v,0} (Parameters b k) K) (Ω : Set (unramifiedCharacters X.ν))
+    (d : unramifiedRegularFunctions X.ν) : Prop :=
+  ∃ U : Set (Parameters b k), IsOpen U ∧ ContainsRays labels s t U ∧
+    ∀ p, X.χ p ∈ Ω ↔ p ∈ U ∧ d.val (X.χ p) ≠ 0
+
+variable (J : X.WeylChange Y)
+  [MeasurableSpace J.w.pullback.N] [BorelSpace J.w.pullback.N]
+  [MeasurableSpace (X.D.N.subgroupOf J.w.pullback.N)]
+  [BorelSpace (X.D.N.subgroupOf J.w.pullback.N)]
+  [MeasurableSpace (QuotientSpace (U := X.D.N) J.w.pullback.N)]
+  [BorelSpace (QuotientSpace (U := X.D.N) J.w.pullback.N)]
+  (vol : Measure (QuotientSpace (U := X.D.N) J.w.pullback.N))
+  [IsLocallyFiniteMeasure vol] [vol.IsOpenPosMeasure]
+  (mu : Measure J.w.pullback.N) (muI : Measure (X.D.N.subgroupOf J.w.pullback.N))
+  [IsHaarMeasure mu] [mu.Regular] [IsMulRightInvariant mu]
+  [IsHaarMeasure muI] [muI.Regular] [IsMulRightInvariant muI]
+  (compat : QuotientIntegration.IsCompatible (X.D.N.subgroupOf J.w.pullback.N) mu muI vol)
+  (closed : IsClosed (X.D.M : Set H)) (hX : X.EntireTwists)
+  (reg : ∃ Ω : Set (unramifiedCharacters X.ν), IsOpen Ω ∧ (∃ p, X.χ p ∈ Ω) ∧
+    ContainsRays labels s t (X.χ ⁻¹' Ω) ∧
+    FullRegion X.D.split X.D.closed J.w.pullback.split J.w.pullback.closed
+      K X.compact X.closed J.closed X.iwasawa J.iwasawa X.projection J.projection
+      vol mu muI compat closed X.A X.ν X.continuous Ω)
+  (a d : unramifiedRegularFunctions X.ν) (hd : ∃ p, d.val (X.χ p) ≠ 0)
+
+private def fromRays : X.IntegralData Y := by
+  have hs := reg.choose_spec
+  have chamber := hX.meets closed hs.1 hs.2.1 d hd
+  have sub := FullRegion.restrict X.ν X.continuous hs.2.2.2 le_rfl
+    (Δ := reg.choose ∩ {z | d.val z ≠ 0}) (fun _ hz => hz.1)
+  exact Series.IntegralData.ofFull J hX chamber.choose chamber.choose_spec sub.src sub.tgt
+    vol mu muI compat closed sub.sq sub.full sub.rat a d (fun z => z.property.2)
+
+private theorem fromRays_chamber :
+    RayChamber labels s t X (fromRays J vol mu muI compat closed hX reg a d hd).Ω d :=
+  ⟨_, reg.choose_spec.1.preimage (hX.continuous closed), reg.choose_spec.2.2.1, fun _ => Iff.rfl⟩
+
+end
 
 attribute [local instance] rationalWeightsIsAffine rationalWeightsTopology
   rationalWeightsTopologicalGroup rationalWeightsT2Field rationalWeightsLocallyCompact
@@ -42,7 +96,6 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
     (hv : LeviSubgroup.IsGeometricUnipotentRadical z)
 
 variable {b : ℕ+} {k N : ℕ} (δ : Index b k → rationalCharacters M)
-universe v
 local notation "pts(" j ")" => (SubgroupFunctor.range j).rationalPoints
 variable [LocallyOfFiniteType M.X.hom]
     (d : IsSemidirectDecomposition (pts(p)) (parabolicLeviPointSubgroup p l) (pts(n ≫ p)))
@@ -86,13 +139,27 @@ variable {Y Z : Subgroup (rationalPoints G)} (eqP : Y = pts(p')) (eqU : Z = pts(
 include hG hM hu hu' hQ hv admissible length D step eqP eqU in
 private theorem orderedMeets :
     ∃ Ω : Set (unramifiedCharacters (X₀).ν), IsOpen Ω ∧ (∃ x, (X₀).χ x ∈ Ω) ∧
+      ContainsRays labels s t ((X₀).χ ⁻¹' Ω) ∧
       FullRegion d c d' c' K hK hP hP' hPK hP'K hr hr' vol mu muI compat
         (isClosed_parabolicLeviPointSubgroup r) π (X₀).ν (X₀).continuous Ω := by
   subst Y Z
-  obtain ⟨x, Ω, _, ho, hits, reg⟩ := D.region hG hM hu hu' hQ hv d c d' c' K hK hP hP'
-    hPK hP'K hr hr' vol mu muI compat π admissible length e step
-  obtain ⟨j, hj⟩ := (hits 0).exists
-  exact ⟨Ω, ho, ⟨j • x + 0, hj⟩, reg⟩
+  let := (isClosed_parabolicLeviPointSubgroup r).locallyCompactSpace
+  let h := Valuations.rational_kernel r δ
+  let B₀ := weylInducedCharacterForm r.isCompatible.splitComponent.1.isSplitSubtorus.1
+    r.isCompatible.maximalSplit.isSplitSubtorus.1 r.data.f r.data.i
+  obtain ⟨R, _, ho, full⟩ := rationalRegion r r' hG hM hu hu' hQ hv d c d' c'
+    K hK hP hP' hPK hP'K hr hr' vol mu muI compat π admissible length
+  let Ω := NormList.includeChar h ⁻¹' parabolicPointUnramifiedIntertwiningRegion r B₀ n q z R
+  have rays : ContainsRays labels s t ((X₀).χ ⁻¹' Ω) := by
+    intro x gap y
+    filter_upwards [TemperedIntegral.eventually_region r r' hM hu hQ hv B₀
+      (Valuations.onLevi r δ x) (Valuations.onLevi r δ y) (D.strict hM hu hQ hv x gap) R] with j hj
+    change Valuations.onLevi r δ (j • x + y) ∈ parabolicPointUnramifiedIntertwiningRegion r B₀ n q z R
+    rwa [Valuations.onLevi_ray]
+  obtain ⟨x,_,gap⟩ := step.gap labels e
+  obtain ⟨j,hj⟩ := (rays x gap 0).exists
+  exact ⟨Ω, ho.preimage (NormList.continuous_includeChar h), ⟨j • x + 0,hj⟩, rays,
+    FullRegion.restrict (X₀).ν (X₀).continuous full h (fun _ hz => hz)⟩
 
 end
 
@@ -116,7 +183,7 @@ variable {B : Series.{u,v,0} (Parameters b k) K}
 /-- Construct the continued integral for a diagram step directly from
 the rational point data for its source and pulled-back target. -/
 def OrderedDiagonalBlocks.integral : (X₀).IntegralData B :=
-  @Series.WeylChange.fromOpen _ _ _ _ _ _ K b k X₀ B J mN bN mI bI mQ bQ
+  @fromRays _ _ _ _ _ _ K b k N X₀ B labels s t J mN bN mI bI mQ bQ
     vol finiteVol posVol mu muI haar reg right haarI regI rightI compat
     (isClosed_parabolicLeviPointSubgroup r)
     ((Valuations.rational r δ).entireTwists src hP (isClosed_parabolicLeviPointSubgroup r)
@@ -136,5 +203,15 @@ theorem OrderedDiagonalBlocks.integral_scalar (w : (I₀).Ω) :
     (I₀).scalar w = num.val w.val / den.val w.val := rfl
 
 theorem OrderedDiagonalBlocks.integral_nonzero (w : (I₀).Ω) : den.val w.val ≠ 0 := w.property.2
+
+theorem OrderedDiagonalBlocks.integral_chamber : RayChamber labels s t (X₀) (I₀).Ω den :=
+  @fromRays_chamber _ _ _ _ _ _ K b k N X₀ B labels s t J mN bN mI bI mQ bQ
+    vol finiteVol posVol mu muI haar reg right haarI regI rightI compat
+    (isClosed_parabolicLeviPointSubgroup r)
+    ((Valuations.rational r δ).entireTwists src hP (isClosed_parabolicLeviPointSubgroup r)
+      hr hK hPK π)
+    (orderedMeets hG hM hu hu' hQ hv d c K hK hP hPK hr π admissible length D e step eqP eqU
+      J.w.pullback.split J.w.pullback.closed J.closed J.iwasawa J.projection vol mu muI compat)
+    num den hd
 
 end Langlands.Endoscopy.CoTempered.MainDiagram.Mixed

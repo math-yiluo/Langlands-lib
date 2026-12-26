@@ -12,6 +12,8 @@ assert equality of the two composites.
 
 Write $x$ for the exponents at the mark and $a$ for the wing labels in the common matrix indexing. Let $S(a),M(a),B(a)$ denote `BlockOrders.sorted`, `middle` and `bottom` at $x$. Each `OrderedEdge` includes the faithful matrix representation in the source coordinates, the root presentation after pulling back the target, the diagonal block data for its two orders, a positive compact orbit mass, and a ratio of regular functions whose denominator is nonzero somewhere on the slice. `Move.OrderedData.integral` applies [`FlagCompact.Ordered.fromMass`](OrderedFlagMass.md). In particular these inputs specify the normalization without supplying a continued operator or a region of convergence.
 
+`OrderedEdge.chamber` carries the open convergence region of `fromMass_chamber` to the ordered edge. For any strict direction it includes the tail after each fixed shift. Membership in the integral domain requires in addition that the edge denominator be nonzero.
+
 | Arrow | Orders of the source and pulled-back target | Direction test |
 | --- | --- | --- |
 | Reorder | $S(a)\to M(a)$ | `RegularStep.left` |
