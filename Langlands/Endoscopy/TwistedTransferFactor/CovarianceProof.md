@@ -1,0 +1,5 @@
+# Proof of the relative covariance tests
+
+`covariance` proves [CovarianceStatement](Covariance.md). For two matching pairs, expand the two extensions by zero at their membership proofs. The absolute factor quotient then gives the relative quotient by `IsAbsolute`. Conversely, `matchingOrbit` transports membership by rational twisted conjugation and auxiliary translation followed by geometric conjugacy. On a match, multiply the relative identity by the old absolute value. Off the locus both extensions vanish.
+
+For the raw factor use the geometric part of `matchingOrbit`, which applies to regular points even when there is no rational conjugator. On the locus `discriminantInvariance` identifies the two fourth factors as complex units. Their quotient cancels in `IsRaw`, and the support condition gives the nonzero denominator needed to clear the remaining complex quotient. Off the locus the same condition gives zero on each side and there is no relative identity to test. Finally `rational_geometric` specializes this pointwise equivalence to `RawLaw`, in both directions.

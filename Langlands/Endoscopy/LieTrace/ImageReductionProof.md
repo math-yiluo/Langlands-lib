@@ -1,0 +1,9 @@
+# From analytic hypotheses to the bounded orbital image
+
+`imageReduction` proves `ImageReductionStatement`. It implements the uniform span argument suggested by Waldspurger (1995), IV.1, IV.7 and VIII.7, remark (8), using the ambient Fourier density in `Kernel.Represents`.
+
+The proof first makes the orbital integral at each point a complex linear form. On regular orbits the integrability hypothesis justifies additivity of the integral, and on singular elements the form vanishes. Applying Fourier inversion twice shows that the fourth power of the transform is the identity, giving surjectivity. Given a compact support bound, its annihilator for the pairing character is open. Translation by an element of the annihilator leaves the integrand unchanged on the support, while it vanishes off the support. This gives a common period subgroup for all the transformed tests.
+
+Choose a normalization $N$ of the measures. The regular locus is conull for the self-dual measure by the regularity hypothesis. For a fixed regular row, joint local constancy of the kernel gives local constancy in the frequency variable. The toral normalization and the absolute half-discriminant are also locally constant there. Thus the ambient density is locally constant at every regular frequency. Its integral against a test converges absolutely and equals the orbital integral of the Fourier transform by the kernel representation. For a singular row both the density and the orbital integral vanish.
+
+The Howe hypothesis gives finite rank on each period subgroup for the bounded family of linear forms. The abstract column theorem now identifies the image with the span of the ambient densities. At a regular frequency $z$, the factor $N.a/(N.b(z)\,|D(z)|^{1/2})$ is positive and independent of the row. Multiplication by this factor and its inverse yields both span inclusions, leaving the columns of the Fourier kernel in the asserted equality.

@@ -1,0 +1,9 @@
+# Proof of the source invariant and rational comparison
+
+`sourceInvariant` proves [SourceInvariantStatement](SourceInvariant.md). In the notation of that statement, [transporter](TransporterProof.md) converts geometric conjugacy into the existence of a lift $t\pi(g)$ carrying $p$ to $q$. For every $\sigma$, Galois equivariance and rationality of $p,q$ make $\sigma(t)\pi(\sigma(g))$ another lift. Comparing these lifts supplies $a_\sigma$ in the preimage torus. Conversely a pair of coordinates in `IsInv` includes a lift, hence a geometric conjugator.
+
+For two lifts write $u$ for the point over $g'g^{-1}$. The comparison gives $D(t'\pi(u)t^{-1})=1$ and thus $b'=bD(\pi(u))$. The first coordinates satisfy $a'_\sigma=a_\sigma u^{-1}\sigma(u)$ by the injective inclusion of the preimage torus in the cover. Here one reorders terms in the commutative torus before mapping to the cover. This gives the total boundary formula.
+
+The same second-coordinate calculation for the Galois conjugate gives $D(\pi(a_\sigma))=b^{-1}\sigma(b)$. The first coordinates are locally constant by local constancy of the Galois orbit map for $g$ in the cover. After commuting the two factors in the preimage torus, the cocycle equation there follows by cancellation in the cover.
+
+Finally lift a rational conjugator $h$ and invert its decomposition. This gives an abelianization representative for $h^{-1}$. Conversely, inverting the two coordinates of any decomposition $h^{-1}=\pi(g_1)t_1$ gives a lift of $h$ and identifies the projected pair with an `IsInv` representative. This already gives local constancy and the cocycle identity for its first coordinate. Applying $\sigma$ to the decomposition of $h^{-1}$ and using rationality gives $\pi(a_\sigma)=t_1^{-1}\sigma(t_1)$ by the preimage torus square, proving the remaining equation before projection.

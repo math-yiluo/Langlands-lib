@@ -1,0 +1,9 @@
+# Iterating centered segment induction
+
+`initialPrevious` proves `InitialPreviousStatement`. It supplies the iterated restriction and preceding derivative data used in the argument of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Lemma 7.2.2(1), from the one-step hypotheses in `InitialPrevious`.
+
+`SinglePair.compose` expands a coefficient of a composite induction as a sum over intermediate constituents. If two terms contribute to the same output, the intermediate parameters agree. The two intermediate members have the same generator values, since both inherit them by restriction from that output. Separation at the intermediate parameter identifies the members. Thus at most one term contributes and its two factors are bounded by one. Parameter addition and preservation of old labels compose directly. Induction on the exponent now proves `SinglePair.power`, including the identity operator at exponent zero.
+
+For multiplicity $n+2l+1$, `SegmentPairLine.peel` removes $l$ pairs. Each removal leaves at least one copy of the block, so all generators of the enlarged parameter are already present. `PairRestriction.irreducible` then makes the given occurrence an equality with the single induced constituent. Composing these equalities gives the required power of the centered induction.
+
+At odd multiplicity take $n=0$. The full and shortened restriction formulas for the $l$ pairs, the cuspidal derivative hypothesis, the criterion and the vanishing of the full power give the comparison by `JacquetSpectrum.oddPrevious_of_restrict`. At even multiplicity take $n=1$. The first derivative at the remaining two copies is nonzero by hypothesis. Removing that last pair gives an occurrence, and the shortened power on its source has multiplicity at most one. These facts supply `EvenRestriction` and hence the requested even decomposition. When $d=2$ the shortened multiset is empty at every step.

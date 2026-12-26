@@ -1,0 +1,9 @@
+# Proof of signed nilpotent orbital convergence
+
+First work with the given group $H$, the vector $v$ and the given two-sided Haar measure. `signedOrbitModulus` gives continuity of the action and right invariance of Haar measure on the stabilizer. This closed subgroup therefore admits a compatible quotient measure by `compatibleMeasureExists`.
+
+For a topological group isomorphism and an equivariant homeomorphism of the spaces, `SignedNilConvergence.transport` identifies the stabilizers and their left quotients. The three pushed measures remain compatible by `isCompatible_map_equiv`. On a quotient representative, the orbit function of the transported test is the original function because the isomorphism respects inverses and the homeomorphism intertwines the actions. Thus integrability and the distribution formula in the matrix realization imply the formula for the original quotient.
+
+For the matrix computation, let $G$ be the signed isometry group and $Y$ the range of the Lie embedding. The group embedding induces a topological group isomorphism onto $G$ and the linear embedding induces a homeomorphism onto $Y$. The signed adjoint is a continuous linear anti-homomorphism. With the identity as Gram element, the isometry equation for this adjoint is precisely the fixed point equation. `Tempered.isometryExponential` supplies the exponential chart in the entrywise sup norm.
+
+The signed grading argument follows the unitary filtration method. Complete the nilpotent to a skew triple. `Tempered.relativeWeights` gives trace duality for the filtration and lifts in every positive degree. The integral isometries form a compact subgroup because the valuation ring is compact and the fixed group is closed. They reduce isotropic lines. Orthogonality of nonopposite weights and `Tempered.gradedCompact` give a compact quotient by the filtration stabilizer. Apply `Tempered.relativeConvergence` to the transported measures with the field trace and this grading.

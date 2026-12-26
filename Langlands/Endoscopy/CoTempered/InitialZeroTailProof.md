@@ -1,0 +1,9 @@
+# Lifting the embedding and identifying the zero suffix
+
+`initialZeroTail` proves `InitialZeroTailStatement`. First `induceRight_injective` uses flatness over the complex numbers to tensor an injection with the identity of the outer factor. Inflation and twisting preserve the linear map, and `smoothInducedMap_injective` preserves injectivity under induction. Applied to the smaller opposite embedding, this gives the map used by `lift`. The packed and joined parabolic identifications turn it into an embedding of $P$ into the opposite induction for the augmented multisegment.
+
+The optional positive insertion preserves strict positivity and the common lower endpoint zero. Adding zero singletons still preserves the endpoint. Thus `InitialSorting.reorder` gives an equivalent opposite induction ordered by increasing midpoint. The opposite of each strictly positive factor has midpoint strictly below that of the zero singletons.
+
+`suffix` proves the resulting list decomposition by induction on the enumeration: a list, ordered by midpoint, whose multiset is a multiset $m$ of entries of midpoint strictly below that of $q$ plus $n$ copies of $q$, is a list enumerating $m$ followed by $n$ copies of $q$. If the first entry differs from $q$, it lies in $m$; remove it there and apply the induction hypothesis to the rest of the list. If the first entry equals $q$, the order leaves no room for an entry of $m$, so $m$ is empty, and any permutation of the repeated list is that same list. `extract` applies this decomposition to the enumeration of the sorted parabolic. Its prefix stays ordered by the pairwise condition on the entire list.
+
+The split parabolic identification now applies to this prefix and the full suffix, even for an empty suffix. Composing the embedding with the sorting and splitting equivalences gives the embedding of `InitialOrdering.Stages`. The remaining projection follows from `InitialOrderingStatement`.

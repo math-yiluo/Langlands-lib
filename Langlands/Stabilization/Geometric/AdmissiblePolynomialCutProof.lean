@@ -160,7 +160,7 @@ end AdmissiblePolynomialCut
 
 open AdmissiblePolynomialCut in
 /-- A clopen cutoff retaining any prescribed finite admissible family. -/
-theorem admissiblePolynomialCut : AdmissiblePolynomialCutStatement := by
+theorem admissiblePolynomialCut : AdmissiblePolynomialCutStatement.{u} := by
   intro F _ _ S harch v hv C w hc hd
   obtain ⟨d, hd⟩ := hd
   have hf := finite_polynomials harch v hv hc d hd

@@ -1,0 +1,5 @@
+# Transport in a geometric norm chart
+
+`matchingOrbit` proves [MatchingOrbitStatement](MatchingOrbit.md). In the matching equations multiply each conjugator on the right by the corresponding transport element. The twisted action law gives the new equations with the same torus point. For strong regularity keep the geometric source point and its model unchanged, transporting only the target. Symmetry of geometric conjugacy gives the reverse implications.
+
+By `geometric_project` and `project_translate` from [DiscriminantProof](DiscriminantProof.md), projecting the translated auxiliary class gives the original projected class. This proves the row assertion and transports membership of regular source points. For arbitrary source points related by rational conjugation, base change gives geometric conjugacy. Transport the full regular model along the inner automorphism, using `adjointAt_conj` for the intertwining identity. Applying the same construction to the inverse conjugator proves equivalence of existence of models, which supplies the remaining condition for membership of the locus.

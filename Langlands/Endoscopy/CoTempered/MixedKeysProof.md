@@ -1,0 +1,11 @@
+# Constructing the two smaller presentations
+
+`mixedKeys` proves [`MixedKeysStatement`](MixedKeys.md) for the replacement in AGIKMS, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), §7.6, pp. 132–135. Put $k=m-2$, where $m$ is the original multiplicity at $d$. The identities of `mixedReplacement` give the new good parities, the balance of multisets and the decrease of the standard degree by
+$$
+2m_0,\qquad m_0=\left(k+1+\frac{t-d}{2}\right)\dim\rho_1 ,
+$$
+which is positive. Good parity is invariant under interchange of the two lengths. The dimension formula in `MixedKeys.Names` gives the same degree for both residual multisets, and the mixed block gives strict positivity.
+
+For the base field, first express the original determinant by numbering the original residual blocks and using the determinant formula on that family. Apply the product of the Weil determinants with their length exponents to the multiset balance. On the changed line the removed exponent is $d(k+1)+t$ and the added exponent from the shorter blocks is $(d-2)k$, including zero when $d=2$. Their difference is even since $t$ and $d$ have the same parity. Thus the two factors cancel by the square-one identity. The mixed block has even exponent $2(d-1)$, and interchanging the two lengths preserves all exponents. This proves the determinant conditions for both applications of `mixedPresentation`.
+
+Apply that construction, with half degree drop $m_0$, twice: first with the swapped residual multiset and the original GL block, then with the residual multiset and the swap of the GL block, which is self-dual of the same dimension. Each application gives a presentation with one GL index, the rank changes from the original ambient and residual groups, a residual parameter with empty bad part and degrees lowered by $2m_0$. Hence the ambient degree drops strictly and the inducing degree is that of the mixed residual multiset. Within a fixed family the degree determines the group index. This identifies the two ambient groups and the two inducing groups. The catalog swap on each inducing multiset follows termwise, and the ambient equalities follow by adding the two copies of the respective GL block. The good-parity argument was needed only on the inducing multisets.

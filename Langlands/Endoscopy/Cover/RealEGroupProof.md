@@ -1,0 +1,7 @@
+# Proof of the E-group comparison
+
+`Langlands.Endoscopy.Cover.realEGroup` proves `RealEGroupStatement`, the dual-group part of Kaletha, *Covers of reductive groups and functoriality*, arXiv:2209.14357v2, Proposition 2.9.3, pp. 43–44. The lift has the square specified by Adams and Vogan, *L-Groups, Projective Representations, and the Langlands Classification*, Definition 5.9(a).
+
+By `realRestriction_eq` the pullback of the restricted character to the lattice is exactly $t(\sigma,\sigma)$. The type is invariant because the coinvariant projection identifies every element with its conjugate. In the normalized twisted product the standard section has the required square by the multiplication formula, and it induces the given action by conjugation. Topological exactness and continuity of group operations follow from `lGroup_isSES` and `lGroupAt` for a discrete acting group.
+
+For a second E-group write $s(1)=1$ and $s(\sigma)=\delta$. The relation $s(g)i(a)=i(g\cdot a)s(g)$ follows from the conjugation axiom. The product of two section values has factor set $t$ by normalization and the prescribed square. These relations make $(a,g)\mapsto i(a)s(g)$ multiplicative. This map is continuous since $s$ has discrete domain. For an element $x$ of the second group, $x s(p(x))^{-1}$ lies in the kernel of $p$. It therefore equals $i(a(x))$ for a unique $a(x)$, continuous in $x$ since $i$ is an embedding. The inverse is $(a(x),p(x))$. The two required values on the dual torus and on the nonidentity lift force the map on every such product, giving uniqueness.

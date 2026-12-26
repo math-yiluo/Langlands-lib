@@ -1,0 +1,9 @@
+# Central action by extraction of the Levi factors
+
+`unitaryCentralScalar` reduces the action at minus one on a split central cocharacter $y$ to the signed blocks of the nonzero coordinates of $y$, using `classicalSupportedCenter`. The decomposition into initial, middle and reversed intervals locates each such index in an initial interval or its reversal. Indeed, the middle label is zero and the corresponding coordinate vanishes on the whole split centre.
+
+For the signed block through that index, evaluate the cocharacter at minus one with the given realization. The frame reads the resulting matrix as the diagonal of powers of $-1$. At corresponding initial and reversed indices the signed blocks are negatives, which give identical powers at this element. On the initial intervals, the indicator formula for a block reduces to equality with its negative cut key. Distinct blocks have distinct keys, and no such key is the negative of another. Hence the exponent on the initial intervals is one precisely on the selected interval and zero elsewhere. On the middle interval it is zero.
+
+Applying the inverse of `standardLeviEquiv` now extracts the scalar minus one in the selected factor and the identity in all other factors. This calculation on actual matrix entries determines the Levi element by the equivalence, including its action on the reversed intervals.
+
+For the given parameter of that factor the diagonal coordinates are those of the selected cocharacter, or its negative in the reversed case. `classicalTensorGenerators` therefore gives a spanning set for the general linear central character calculation on the tensor model. Applying `GLBlocks.block_action` with the full correspondence gives the required scalar on the entire inducing representation. The initial reduction then gives the assertion for $y$.

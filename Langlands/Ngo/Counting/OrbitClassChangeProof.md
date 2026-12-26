@@ -1,0 +1,9 @@
+# Proof of the change of Galois field for orbit invariants
+
+`Langlands.Ngo.Counting.orbitClassChange` proves `OrbitClassChangeStatement`. The argument uses the defining cocycle and transporter equations.
+
+First take an isomorphism of topological groups $\delta:\Gamma\to\Delta$ and an isomorphism $i:A\to D$ of abelian groups that intertwines the actions through $\delta$. A cocycle $z$ goes to $\tau\mapsto i(z(\delta^{-1}\tau))$. Equivariance proves the cocycle equation and sends a change of cochain by $a$ to a change by $i(a)$. Continuity of $\delta^{-1}$ preserves local constancy. Applying the construction to the inverse pair gives the inverse map, and pointwise multiplication proves multiplicativity on classes.
+
+For a field isomorphism $e$, use conjugation on automorphisms and the induced maps on coefficient points. Continuity in both directions follows from `Langlands.Galois.continuous_autCongr`. On the field tests the change-of-field arrow commutes with the two corresponding automorphisms. It preserves sections coming from the base. Naturality of the action thus sends a transporter with fixed endpoint to one with fixed endpoint, and preserves any specified rational endpoint. The formula for `coefficientStabilizerEquiv_val` identifies the projected stabilizer maps by associativity of composition.
+
+Apply the comparison over $K'$ to the transported point and carry the resulting cocycle back to $K$. Injectivity on the ambient group points proves the coboundary formula there. Its class maps back to the original class over $K'$, so the equality with the twist computed over $L$ follows for the same second transporter. Finally, every class has a locally constant representative and conjugation on automorphisms is surjective. The prescribed cocycle formula therefore determines the equivalence uniquely.

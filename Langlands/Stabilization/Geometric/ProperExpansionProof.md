@@ -13,11 +13,9 @@ The union over the finite set of data is finite. A nonzero weighted
 distribution on a part requires a nonzero input on its fibre, so this
 argument also bounds the support after summation.
 
-For any auxiliary test, the support assertion of `localization` for the
-auxiliary basis kills each term whose locus misses the test support. By
-`LowerDiscrete`, applied to the bounded set given by the support of that
-test, only finitely many of the remaining terms are nonzero, so the lower
-sum is finite. Linearity follows by distributing the sum over a linear
+For any auxiliary test, the support assertion of `localization` kills
+each term whose locus misses the test support. This makes the lower sum
+finite. Linearity follows by distributing the sum over a linear
 combination. Every stable index annihilates the stably null tests by the
 definition of the stable subset, hence the sum has this property.
 

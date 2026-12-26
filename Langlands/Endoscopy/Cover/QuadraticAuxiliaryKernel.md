@@ -1,0 +1,9 @@
+# The elliptic SL₂ extension inside the auxiliary L-group
+
+This is a coordinate construction for the auxiliary torus in the setting of Langlands and Shelstad, *On the definition of transfer factors*, §§2.6 and 3.5. It derives the kernel description directly from the model of `EndoscopicSL2Aux`. It needs an open subgroup $U$ of index two in a topological group $W$, so it also applies when $W$ is a relative Weil group.
+
+Write $B=(\mathbf C^\times)^2\rtimes W$, with the nonidentity coset swapping the two entries. Fix a normalized continuous cocycle $r$ for this action. For $(a,w)\in B$ put $b=a/r(w)$. The map `auxiliaryProjection` sends $(a,w)$ to $b_1 b_2$. Indeed `untwist_mul` shows that the untwisted coordinates multiply by the same semidirect product law. Swapping preserves the product, and $((z,1),1)$ maps to $z$.
+
+On the kernel one has $b=(b_1,b_1^{-1})$. The map `auxiliaryRecover` takes $(a,w)$ there to $(\operatorname{torus}(b_1)n(w),w)$, where $n$ is `weylHom`. The Weyl element conjugates the matrix torus by inversion, exactly the effect of swapping the two dual coordinates. The Weil component and the upper left entry after removing $n(w)$ recover the original point. Conversely every matrix in the extension has the indicated form and is reached by taking $a=(z,z^{-1})r(w)$ with $z$ the torus coordinate.
+
+`auxiliaryKernelHomeo` gives the resulting multiplicative homeomorphism. For continuity of the inverse, remove $n(w)$ continuously using openness of $U$, then read off $z$ and $z^{-1}$ at the opposite diagonal corners and multiply the pair by $r(w)$. Composing this inverse with the kernel inclusion gives `auxiliaryEmbedding`. The coordinate formula determines it uniquely among maps satisfying `IsAuxiliaryEmbedding`. Its image is the full kernel, closed as the preimage of $1$ under the continuous projection.

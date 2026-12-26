@@ -1,0 +1,7 @@
+# A uniform bound with varying chart labels
+
+Some charts have variables indexed by a Galois group that depends on the coefficient fields. When its size is fixed, one can still use a single field-size bound from `PolynomialJet.exists_transverse`.
+
+Fix the finite parameter type and choose finite model types for chart coordinates and equations. `PolynomialJet.reindex` renames the chart variables in both rows of the jet along an equivalence and leaves all parameters in place. `exists_transverse_equiv` obtains the bound on the model types before choosing the actual fields or chart labels. It imposes the same degree, squarefreeness and full rank hypotheses as the fixed-label theorem, with the rank test in the universe of the parameters since the model types are small.
+
+The proof transports the chart equations, open condition and branch polynomial by the same renaming and reorders the equations by a second equivalence. Total degrees do not increase. Evaluating renamed polynomials amounts to precomposing the chart point with the first equivalence, so the rank conditions transfer. Apply the fixed-label theorem and keep its parameter tuple. Given an original chart point over any test field, compose it with the inverse equivalence to evaluate the new equations. Expanding substitution and direction by `eval_substitution` and `eval_direction` gives the same values and first derivatives, proving the original transversality assertion.
