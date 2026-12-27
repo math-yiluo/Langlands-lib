@@ -1,0 +1,9 @@
+# Realizing the source vector of a torus match
+
+In the passage from the rational exponential to the shifted Lie parameter in Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.2–5.4, the exponential can be tested over a splitting field while the pinned tori are compared over an algebraic closure. The results here derive the compatibility of the two descriptions.
+
+For a tower of fields $F\subset L\subset K$ and a torus split over $L$, `extend_differential` evaluates an extended character at a rational tangent vector. The result is the image in $K$ of the differential over $L$. The proof applies `SplittingFieldLift.toralCoordinate_tower` to the vector over $L$ and composes the two coefficient maps. For rational points, projection to the original group scheme identifies the point obtained over $K$ with the extension of the point over $L$. `extend_value` combines this identity with `SplittingFieldLift.characterValue_tower` and naturality of character evaluation. In Galois extensions of $F$, `descend_point` applies this to the coordinates of a descended root chart.
+
+Given a torus match over $L$ in that chart and a realization of the original chart in the pinned source group, `mem_geometricSource` identifies the stable class of the image of the rational tangent vector. Indeed, the first coordinate map commutes with extension of scalars on both its derived and its central summand. The differential comparison and `ShiftedClass.extend_toral` therefore give the character equalities required by `DiagramTorusRealization.mem`.
+
+For a finite splitting field with the local analytic hypotheses, an algebraic closure $K$ of $F$, the specified shift data and the quasi-split hypothesis on the pinned group indexed by `b`, `realizedShift` applies `exists_finiteShift` to this membership. It chooses a barred representative, a central vector and its transport, and supplies the parameter relation for the image of the original rational vector.

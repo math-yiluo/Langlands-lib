@@ -1,0 +1,9 @@
+# The original torus pairing at the reference action
+
+The normalization comparison in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates comparing the constants obtained from the torus cochains of I.6.3, p. 160. The following reduction for the enlarged complexes is derived here. It separates the evaluation at a sign-preserving action from the preceding changes of chamber.
+
+For a signed action `P`, the homomorphism `P.j` preserves every sign. Thus each inversion product on its image is one. `includeBase` includes an original restricted complex in the enlarged complex with auxiliary coordinates one. `projectBase` forgets those coordinates. The sign calculation proves equivariance of the inclusion and identifies the restriction of a corrected fill with the image of the original cochain and point. In particular `raw_cycle` gives a cycle on restriction, even when the uncorrected pair was not a cycle on the larger group.
+
+The inclusion on the geometric side and projection on the dual side are adjoint for the period evaluations. Projection lifts to the logarithmic complex, and each auxiliary factor on an included point evaluates to one. Naturality of the logarithmic cup now proves `SignedAction.reference` for any two corrected cycles. Only surjectivity of the indicated exponential maps and the indicated compatibility of the coefficient action are needed in addition to the signed action and duality data.
+
+`ReferenceCup.raw` applies this equality to the geometric and dual words of a placed diagram with reflection blocks for the simple generators. `ReferenceCup.relative_raw` combines it with `ReferenceCup.relative` under its Weil expansion, pinning, logarithm, pairing and character hypotheses. The relative constant is the inverse of the original torus cup evaluated after restriction on the two word ratios with their original points. This calculation leaves the identification of those restricted pairings for different diagrams to a separate comparison.

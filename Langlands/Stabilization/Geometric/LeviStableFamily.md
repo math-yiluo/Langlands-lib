@@ -1,0 +1,14 @@
+# The two stable calculations for a local Levi family
+
+Arthur, *A stable trace formula III. Proof of the main theorems*, (2.7), (2.9) and p. 26, distinguishes the principal datum from the other elliptic data. `stableValue` gives the two calculations on a product. Write
+$$
+T_c(W)=\sum_{(L_v)}c((L_v))\prod_v W_v(L_v).
+$$
+
+For the principal datum use $T_{d/k}(W)$, where $W$ gives the local stable weighted values and $k$ is the kernel order on the support of $d$ in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 2, VI.4.2, pp. 678–679, Proposition (i). `stableWeight_supported` uses the support of $d$, so no division by a nonzero quantity is needed in the support argument. For this application the kernel contains the identity and has positive order.
+
+For an auxiliary datum use $T_d(W)-T_d(R)$. Here $W$ gives the transferred invariant values and $R$ gives the local entries of the expansion of the proper endoscopic sum. The two tables include their auxiliary identifications and transfer factors. `LeviTerm.auxiliary_residual` deduces this expression for an extended argument from the supplementary equations in Arthur, *A stable trace formula I. General expansions*, (6.1)–(6.4), pp. 83–85. The ordinary expansion is required on the support of just that transfer row. The local row identities give $T_d(W)$ by `match_row`. Subtract the proper sum, with the individual coefficients $\iota_{M'}(G,G')$ included. Its expansion as $T_d(R)$ is an input, in the form of VI.4.5 (2) and Proposition (i), pp. 686–687, when all extensions in that sum are proper and the stated domain and normalization conditions hold. This calculation concerns a datum represented by the specified extended row. It does not identify arbitrary auxiliary test data with that row.
+
+`stable_split` gives the common single-place formula. In the principal case an unstable place kills the proper entries there by the lower stability hypothesis. In the auxiliary case the lower comparison identifies the two tables on the proper entries. In particular they have the same base values. The weighted local factor is respectively $W_v(G_v)$ or $W_v(G_v)-R_v(G_v)$ multiplied by the coefficient of the corresponding single-place family.
+
+`stable_omitted` treats the smaller set of places in the remark on p. 26. At a distinguished place it uses `EndoscopicHeights.Descent.vanish` for a nonelliptic local datum. At other finite places the coefficient vanishes by the relative projection argument. At infinity the principal case needs the weighted comparison only at the unstable place, since elsewhere its complementary product contains the vanishing base factor. The auxiliary case uses the archimedean comparison at every infinite place. Both local comparisons and the descent expansion are explicit hypotheses.

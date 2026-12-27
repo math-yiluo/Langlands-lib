@@ -1,0 +1,9 @@
+# Changing the acting subgroup by central correction
+
+Arthur, *A stable trace formula I*, §1, pp. 18–19, (1.4), and *A stable trace formula II*, §1, pp. 11–13, (1.4) and its derivation, motivate comparing orbital distributions with specified measures under conjugacy. This module gives an internal topological group construction for that comparison. It allows one to change the image of the acting group while leaving its action by conjugation unchanged up to central factors.
+
+For topological groups $H,G$, a `CentralOrbitEmbedding` is a continuous injective homomorphism $f:H\to G$ such that for every $a\in G$ some $az$, with $z\in Z(G)$, lies in the image. The induced map $p_f:H\to G/Z(G)$ is surjective. Given $f(x)=a$, `comap` identifies $H_x$ with the inverse image under $p_f$ of the image of $G_a$ in $G/Z(G)$. Indeed $Z(G)$ lies in $G_a$ and $f$ is injective. Using the image of the actual centralizer here keeps track of the exact conjugacy equation in $G$.
+
+Assume $H$ is σ-compact and $G$ is locally compact Hausdorff. The open mapping theorem makes $p_f$ open. The induced map of left quotients `model` is a homeomorphism from $H_x\backslash H$ onto the quotient of $G/Z(G)$ by the image of $G_a$. For $f(x)=g(y)$, `change` composes the first such homeomorphism with the inverse of the second. It sends the class of $b$ to that of $c$ whenever $p_f(b)=p_g(c)$. It also intertwines right translations by these elements. The formula `change_point` identifies the two ambient orbit points since central factors cancel in conjugation.
+
+`push` maps a nonzero regular right-invariant quotient measure by this homeomorphism. Nonvanishing and regularity follow from the homeomorphism. For any target translation by $c$, choose $b$ with $p_f(b)=p_g(c)$ and use source invariance under $b$. This constructs the target measure without a choice of rescaling.

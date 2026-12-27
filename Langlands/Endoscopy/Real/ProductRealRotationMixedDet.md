@@ -1,0 +1,7 @@
+# Determinant on the mixed rectangular matrices
+
+`SignBlock.mixedAction` acts on complex functions on pairs of signed axes, with row plane in the positive block and column plane in the negative block. The two axes of plane $i$ have values $t_i$ and $t_i^{-1}$ in isotropic coordinates. `mixedAction_matrix` identifies the operator on rectangular matrices as left multiplication by the diagonal matrix of the row values and right multiplication by the inverse diagonal matrix of the column values. Thus each entry is multiplied by its row value divided by its column value.
+
+`mixedDisc` is the determinant of one minus this operator. `mixedDisc_product` uses `LinearMap.det_toMatrix'` and the determinant of a diagonal matrix to express it as the product of one minus each entry multiplier. For unitary coordinates, the four multipliers per pair of planes are the two `mixedRoot` values and their conjugates. The proof expands the two Boolean products for a single pair, then regroups the factors over all pairs. This proves `mixedDisc_eq` and, on circle coordinates, `mixedDisc_circle`. The determinant equals `mixedDenominator` times its conjugate.
+
+`mixedDisc_cross` uses the same unitary hypothesis to cancel `mixedShift` against its conjugate in `mixedDenominator_mul_shift`. Thus `deltaIV_mixedDisc` gives the norm of the mixed trace product, even on singular coordinates. The computation concerns the indicated space of maps from one block to the other. An identification with a Lie algebra quotient for an endoscopic datum would require a separate argument.

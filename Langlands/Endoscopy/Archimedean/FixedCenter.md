@@ -1,0 +1,9 @@
+# Vanishing from the fixed center
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, IV.1.4, remark on p. 433, removes Levis on whose fixed center the character is nontrivial. In IV.1.6, p. 438, the same obstruction on the ambient group reduces the Paley–Wiener theorem to the homeomorphism between zero spaces. `FixedCenterStatement` isolates both arguments with explicit data for the invariant quotient and the elliptic parameters.
+
+* For any twisted space, an essential normalizer lift for a unitary character forces the character to be trivial on central elements fixed by the lift point. Conjugation by such an element changes the lift by the phase given by the character of its inverse. This uses the essentiality condition on the lift, before any analytic realization by induction.
+* For the Archimedean orbital forms `source D M V h`, assume the source character is unitary and is nontrivial at some central rational point fixed by the twisting automorphism. This point belongs to every full twisted stabilizer. All normalized regular orbital forms vanish and the invariant test quotient `I D M V h` is a singleton.
+* `LeviSection.InducedTwist` asks that the distinguished Levi action agree on the full Levi with the action of some point of the ambient space. For any family of such sections using the restricted source character, each elliptic index type is empty. Thus for any Paley–Wiener data on those indices and any Weyl action the fixed space is zero. There is a unique continuous linear equivalence from the invariant quotient tensored with the Haar line to the fixed space sending every element to zero. This works for any topology on the tensor product.
+
+The conclusion only uses the vanishing case. In particular it does not construct a trace transform for characters trivial on the fixed center.

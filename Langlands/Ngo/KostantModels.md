@@ -1,0 +1,7 @@
+# The Kostant models on the local disc
+
+Let $F$ be a nonarchimedean local field and let $k$ be a field mapping to its valuation ring. Assume `GoodCharacteristic` for the based datum over $k$. Take a pinned orbit with Kostant data `K` and an integral parameter $a$ extending its generic parameter. The group of `K.sectionModel` is the pullback along $a$ of the regular centralizer of the section. Its generic identification with the cameral torus uses `K.torus` after the canonical comparison of pullbacks.
+
+`KostantModelsStatement` asserts `K.HasModels` for every such choice. The regular centralizer is affine over its base and smooth. Its pullback is a smooth integral model $M$. There is a smooth integral model $N$ with geometrically connected fibres and a map $N\to M$ inducing the identity on the identified generic fibres and exhibiting the relative identity component. Both models satisfy `IntegralConjugation` over every valued field extension $L/F$. If the inverse adjoint translate by $g$ of the chosen point is integral, conjugating any model integral element $j$ by $g^{-1}$ gives an integral element $g^{-1}jg$ of the ambient group, using the specified stabilizer map.
+
+This is an internal step towards the local count in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§3 and 8.2. It isolates how the regular centralizer and its neutral component supply the integral subgroups acting on the Lie integrality locus. The connectedness condition applies to the fibres of the neutral model alone.
