@@ -1,0 +1,7 @@
+# Transport of the fixed torus tests
+
+In Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.3, pp. 150–151, the inclusion of the connected fixed torus precedes the projection to the quotient torus. This module gives the change of coordinates needed to use the same tests before and after identifying the fixed torus by an inner twist. The orbit convention for `FirstPairs` comes from Waldspurger, *L’endoscopie tordue n’est pas si tordue, intégrales orbitales*, 2006 manuscript, §§3.3 and 3.6, pp. 27–28 and 33–34.
+
+`DiagramFixedLattice.reindex` precomposes the fixed inclusion with the contravariant cocharacter equivalence of a root datum isomorphism. Its range is unchanged by surjectivity. The original based action and the quotient coordinates stay fixed. No preservation of simple roots in the fixed group is needed.
+
+Surjectivity also preserves the tests for half roots and double roots. `transport` retains the original root, norm character and period relation of a restricted orbit. Every orbit arises this way by reading its equations back in the old coordinates. Consequently `firstPairs_reindex` proves equivalence of the two root and coroot pair tests, since the multipliability condition is equivalent and the dual evaluations and projected coroots are identical. Finally `range_reindex` carries any description of the fixed group's roots by a subset of the original roots across the isomorphism, using its evaluation formula on cocharacters in both inclusions.

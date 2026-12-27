@@ -1,0 +1,9 @@
+# A common maximal torus and two derived covers
+
+The comparison of normalizations in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates changing the covering group used in the pinning computation for a proper Levi. The following construction and proof are derived here.
+
+Take a morphism $f:M\to G$ over a field, choices $a,b$ of maximal tori and simply connected derived covers, and an isomorphism $i:T_M\simeq T_G$ compatible with the two inclusions and $f$. These are the data of `LeviPinningSquare` for the two choices. The application takes $M$ to be the Levi. The construction works for any such morphism.
+
+`intoPreimage` maps $M_{\rm sc}$ into the fibre product of $G_{\rm sc}$ and $M$ over $G$ using the functorial lift on derived covers and the projection to $M$. The equality after projection to $G$ also gives `torus`, a map of the respective inverse images of the maximal tori. Its composition with the projection to $T_G$ is the projection to $T_M$ followed by $i$. For any $d:T_G\to V$ this gives a map of two-term complexes with differentials induced by $i$ followed by $d$, and by $d$, respectively. The degree-one map is the identity.
+
+On cocharacters the map of covering tori is injective by projecting to $T_G$, cancelling $i$, and using injectivity of the coroot lattice map for $M$. Over an algebraic closure the smaller lattice is free. A complex character on it admits a logarithm, which extends to the larger lattice by divisibility of the additive group of complex numbers. Exponentiating proves surjectivity of restriction. `dual` uses this restriction in degree one and the identity in degree zero, with coordinatewise continuous cochains. `natural` applies naturality of the geometric evaluation pairing to this square when $V$ is a torus, for the given Weil action through Galois, coefficients and phase.

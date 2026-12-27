@@ -1,0 +1,15 @@
+# Single-place comparison for a real completion
+
+Let $T$ be a torus over a number field $F$, let $w$ be real and let $\kappa$ be a Galois-fixed point of the dual torus. Suppose `PairsAt` gives value $d$ on the image of a local class $y$ under `classEquiv` at $w$. For the standard embeddings, `TorusTransfer.real_comparison` produces a class $b$ in the cohomology of adelic points modulo the diagonal with `HasAdelicTorusValue F T b κ d`. Moreover, $(1,\operatorname{mulSingle}(w,y),b)$ belongs to `graph F T`. Thus a single adelic cocycle gives $b$, the local class $y$ at $w$, and the trivial classes at every other real place and every finite place. This is the real-place input to `TorusTransfer.assemble`.
+
+The stronger description in `real_comparison_at` works with any family of place embeddings. The definition `toPlaceEmbeddings F i` converts the family used by `PairsAt` to the two families used by `real_single`. Its finite component at $v$ is `i (.inr v)` and its infinite component at $w$ is `i (.inl w)`. The equality `toPlaceEmbeddings_standard` identifies the result on `standardEmbeddings F` with `PlaceEmbeddings.standard F` by definition.
+
+The theorem `real_comparison_at` supplies the cocycle itself and includes the other complex places among the trivial local components. The assertion of triviality concerns cohomology classes.
+
+## Proof
+
+Adjoin a square root of $-1$ to $F$ inside its algebraic closure. This gives a quadratic extension because $F$ has the real place $w$. Apply `AdelicLocalization.split_larger` to choose a finite Galois splitting field $E$ containing this extension. The chosen place of $E$ over $w$ is complex by `isComplex_realPlace_of_sq_eq_neg_one`.
+
+By `pairsAt_iff`, the local character is given in the coordinates of `dualAt`. The definition of `HasInfiniteTorusValue` supplies a cocharacter $u$ of norm zero, with a representative taking value $1$ at the identity and $u(-1)$ at the other Galois element. The map from the cocharacters over $E$ to the geometric local cocharacters is extension to the global algebraic closure followed by `chart`. The first map is bijective since $E$ splits $T$, and the second is an equivalence. Both respect the local action, the first by `towerExtension_galois` with the restriction of the decomposition homomorphism. In `lift_norm_zero`, pull $u$ back to $x$ and apply the two injective maps to the sum of the local conjugates of $x$. Equivariance identifies its image with the zero norm of $u$. By `pushFixed_apply` the value of $\kappa$ on the global geometric image of $x$ is $d$.
+
+Use `real_single` with `realFundamentalClassStatement` and $x$. This gives the adelic value, the vanishing of all other local classes and a formula for the projected cochain at $w$. By `pointEquiv_value` its nonidentity value maps to $u(-1)$. Thus the intrinsic projection equals the given representative pointwise. The lemma `local_of_intrinsic_projected` transports that representative back along the inverse equivariant point isomorphism to obtain the local component $y$. Specializing the embeddings and separating the cases $w'=w$ and $w'\ne w$ gives the claimed graph membership.

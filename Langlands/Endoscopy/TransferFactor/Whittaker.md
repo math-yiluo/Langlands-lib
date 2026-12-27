@@ -73,19 +73,21 @@ $F$-splitting, which enters through $\Delta_I$.
 
 ## Scope and what is not proved here
 
-- The Library has no Artin root numbers, so $\varepsilon_L(V,\psi)$ is the input `ε`
-  with no condition. KS 1999 p. 65 notes $\varepsilon_L(V,\psi)^2=\det V(-1)$ and
-  $\varepsilon_L(V,\psi_a)=\det V(a)\,\varepsilon_L(V,\psi)$. Neither is formalized.
+- The predicates take `ε` as an input. [WhittakerArtin](WhittakerArtin.md) gives
+  `Whittaker.epsilon` for a supplied system of local constants over a p-adic field.
+  KS 1999 p. 65 notes $\varepsilon_L(V,\psi)^2=\det V(-1)$ and
+  $\varepsilon_L(V,\psi_a)=\det V(a)\,\varepsilon_L(V,\psi)$. This module
+  does not prove these identities.
 - The predicates constrain $\Delta$ only at pairs with a strongly regular $\gamma_G$
   and admissible choices. LS set $\Delta=0$ at pairs that are not related, and that
   convention is not imposed here.
-- A function satisfying `IsWhittakerNormalized` exists if and only if $\Delta_0$ takes
+- For nonzero `ε`, a function satisfying `IsWhittakerNormalized` exists if and only if $\Delta_0$ takes
   the same value for all admissible choices at each such pair. For strongly regular
-  $\gamma_G$ this is `DeltaZeroIndependenceStatement`, which is not proved here. The
+  $\gamma_G$ on the Weil domain see `Weil.DeltaZeroIndependenceStatement`. The
   same holds for `IsWhittakerNormalizedD`, with $\Delta_{D,0}$ in place of
   $\Delta_0$.
-- Two results are not formalized: that $\Delta_\lambda$ depends only on the
-  Whittaker datum (KS 1999 p. 65), and the explicit formula
+- This module does not prove that $\Delta_\lambda$ depends only on the
+  Whittaker datum (KS 1999 p. 65), or the explicit formula
   $\Delta'_0=(\Delta_I\Delta_{III})^{-1}\Delta_{II}\Delta_{IV}$ of KS 2012 §5.5,
   which uses the hypercohomology form of $\Delta_{III}$.
 - As in [the relative transfer factor](Relative.md), only nonarchimedean $F$ and the

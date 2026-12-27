@@ -1,0 +1,9 @@
+# Factor comparison on the common shifted classes
+
+`LeviData` gives a version of the [matched comparison](CommonMatchedFactors.md) for a Levi inside a larger group. Its inputs include the [full covering square and matching](CommonLeviProjection.md), agreement of the ambient parameter with the weight on the Levi, a [source parameter](CommonSourceCharacter.md) on the Levi, an initial split, an equivariant projection, normalized origins for the extensions and the pinned adjoint formula `ReadsPinned`. The absolute formula for the given group factor is an input here.
+
+For a fixed twist, `κ` is the group multiplier at the initial exponential times the torsion point. Equivalently, it is the initial absolute factor divided by the Lie base value of the same chart. It depends on neither the row nor the refining representative.
+
+`compare_source` first expresses the source coefficient with the common scale and reciprocal component index removed. On the diagram of that point the pinned adjoint formula and `pinning_point` identify this coefficient with `mwAbsoluteAt` at the transported pinning. Apply [`compare_refinement`](OrbitComparison.md) with the geometric transporter given by the split exponential and the rational refinement used by the integral. The quotient of the two unipotent elements acts by left multiplication, and its source character is one by `SourceParameter.multiplier`. The kernel restriction is the original Lie character. The weight restricted to the lower group thus evaluates on exactly the transporter whose inverse acts on the Lie representative `J.point`.
+
+`scalar` uses the matched pinning multiplier formula to express $\kappa$ as the relative constant times the inverse target lift value and the source lift value at the initial point. The separate normalization of the relative constant and the comparison of these two lift values are still needed to deduce $\kappa=1$.

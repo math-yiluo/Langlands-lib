@@ -1,0 +1,9 @@
+# Plain labels on a global stable orbit
+
+In Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 27–28, the passage from (2.11) to (2.13) uses the character comparison (2.12) on a specific subset of the unipotent basis. This module constructs the corresponding finite sets in a resolved system and proves the comparison needed for the orbit sums.
+
+`DerivedPair` links a quasi-split setting to a setting of the same group with trivial central datum. Its matching and basis compatibility determine a bijection on the derived labels by evaluation on tests with the same derived germ. `Compares` is the coefficient assertion on this bijection. Both coefficient families come from the given solution of the simultaneous system.
+
+For a finite set of stable unipotent indices with character, `selected` intersects with the derived subset and takes the preimages in the plain basis. The embedding `index` takes these indices back to the original finite set. `range_index` proves that its image is exactly the derived subset there. `eval` compares the corresponding distributions. `support` shows that an index outside the image has zero fixed-character coefficient by the §7 derived support calculation, including when the selected set is empty.
+
+`StableBase.Term.derivedOrbit` applies this construction to the global orbit under the rational points of the component group. Membership in the resolved system identifies the descendant family with the one used by the pair. This gives `unmatched` and, assuming the comparison on the derived subset, `matched`. `StableSum.compares_of_smaller` assembles the two results over the nonzero indicators for a noncentral label. By centrality on the stable fibre and `DescendantDimensionStatement`, it invokes the comparison only at groups of strictly smaller derived dimension. No comparison on centralizers of central representatives is used.

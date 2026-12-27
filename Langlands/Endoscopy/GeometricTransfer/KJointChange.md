@@ -1,0 +1,7 @@
+# Changing the joint term on real torus complexes
+
+`Arrow.Joint` puts a geometric cycle and a continuous Weil cycle on the two complexes associated with an equivariant character map. Its `term` uses the real pairing. This provides a calculation of how the joint term in Mœglin–Waldspurger I.2.2–3 changes under a prescribed modification of the dual cycle. The comparison concerns the joint term alone, before inversion in the bifactor and multiplication by the root product.
+
+Let $S$ project the new complex to the old complex and let $T$ project it to the complex of a character presentation $P$. Take a lift $m$ of an anti-invariant character $d$. `Joint.change` takes a geometric cycle on the new complex and equips it with the pullback of the old Weil cycle divided by the pullback of the variation obtained by evaluating the lift at $-1$. The quotient is a cycle by the cocycle and differential rules, with continuity checked after evaluation on each integral form.
+
+Suppose the geometric cycle projects by $S$ to the old geometric cycle and by $T$ to the image of a transporter cocycle $c$, each up to a boundary. `Joint.relates` uses the two naturality theorems for the squares. Multiplication by the variation cancels the denominator exactly, so the comparison on the dual side uses the trivial boundary. `Joint.value_change` concludes for locally constant $c$ that the new value times the phase character of $d$ on $[c]$ equals the old value. Identifying the modified cycle with the data of a given endoscopic row is a separate condition.

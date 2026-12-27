@@ -1,0 +1,9 @@
+# Realizing the neutral subsystem of the barred cover
+
+The construction in Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.3, pp. 150–151, uses a quasi-split barred endoscopic group with a torus identification on the simply connected cover of the derived group of the barred centralizer. This module constructs the data of `DiagramNeutralSubsystem` **assuming** the general field realization assertion `DiagramPinnedFormStatement`.
+
+`DiagramNeutralAction.Form` is a pinned quasi-split realization of the based datum of the neutral subsystem with its projected star action. The lemma `form` applies the field assertion when the action is trivial on the fixer of a finite subextension. The inverse of the coweight equivalence maps the realized cocharacters to the covering lattice. `Form.coroot` computes this map on coroots. `Form.action` takes the Weyl correction recovering the ordinary action on the neutral datum and transports it through the root datum equivalence by `weyl_to_A`.
+
+`DiagramOriginalDirection.Barred.ofForm` composes the cocharacter identification with the isomorphism of the covering lattice onto the barred coroot lattice. The equality of root sets follows from the definition of `KappaRoot` and the value of the restricted dual point on a covering coroot. The root and coroot identities are the compositions of the realization and covering identities. Transport of the Weyl correction and `neutralAction_apply` give the required relation with the actual Galois action on the fixed torus.
+
+`exists_neutral` assumes the field assertion, the first root and coroot description at the given point, and the signed tests. They yield the two tests for `neutralAction`. The finite subextension comes from `neutralAction_finite`. The resulting `NeutralData` has the original dual point.
