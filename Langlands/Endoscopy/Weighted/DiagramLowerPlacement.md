@@ -1,0 +1,11 @@
+# Locating the shifted stabilizer using a regular cocharacter
+
+This internal argument for the Lie character in Waldspurger §5.4 derives the containment required by `DiagramAmbientPlacement` from the pinned cocharacter condition `ReadsLower`.
+
+Let $D$ be the shift data with Levi map $f$ from the upper group to the lower group. `DiagramShiftData.exists_regular_image` takes the positive cocharacter of the upper pinning. Its image under $f$ has nonzero pairing with every lower root. Indeed, the bijection of root indices in $D$ and the two root identities for the inner coordinates reduce each pairing to the corresponding upper root pairing. Thus the centralizer of the image cocharacter equals the lower pinned torus by `centralizer_comp_eq_range_of_isRegular`.
+
+Suppose $z$ conjugates an actual upper torus to the pinned upper torus and $f$ maps that actual torus into the image of a commutative group scheme in the lower group. `rotated_le` shows that conjugating this image by $f(z)$ puts it inside the lower pinned torus. Transport the chosen cocharacter by the inverse of the upper torus isomorphism and then by the given factorization. Naturality of conjugation identifies its conjugated image with the regular cocharacter image above. The conjugated commutative subgroup centralizes this cocharacter, giving the assertion on all test schemes.
+
+For a geometric chart $Q$ and a shifted torus placement $P$, apply this to the splitting element in $Q$ and to the factorization `P.differential` into the lower stabilizer. To supply the upper torus argument we use the orbit with trivial character and unit scalar, since the factorization needs only the stabilizer coordinates. Next, `ReadsLower` places the image of every lower pinned cocharacter in the rotated ambient diagram torus. Here one uses surjectivity of the lower coordinate isomorphism. Cocharacters generate the split pinned torus on every test scheme, so the whole lower pinned torus maps into the rotated ambient diagram torus. Cancelling the rotation proves `lower_le`.
+
+If the given embedding of the ambient diagram torus is maximal, `placedIso` identifies that torus with the geometric ambient centralizer of the placement. `placedIso_spec` gives the inclusion square for this isomorphism by `realizesInclusion`.

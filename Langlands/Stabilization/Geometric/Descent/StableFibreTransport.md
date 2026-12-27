@@ -1,0 +1,7 @@
+# Stable fibres over a common quotient
+
+In the first step for (2.9) on p. 26 of Arthur, *A stable trace formula II*, both outer sums are taken in the same central quotient. `StableTuple` keeps the global component index with the tuple at the places of $S$. An equality of these pairs induces an equivalence `identify` of the actual stable lift fibres by transport of types. `representative` transports a specified section of the quotient in the corresponding class along this equality.
+
+`StableBase.exists_same_section` lifts that rational section to the second group by surjectivity on rational points for the induced central kernel. Semisimplicity follows from semisimplicity of its projection. The resulting `liftRepresentative` has exactly the prescribed image in the quotient, including its index. Both tests defining the indicator use this same section, which gives `liftRepresentative_indicator` without any invariance argument comparing distinct rational points of a stable class.
+
+`StableSum.formula_iff` supplies the reindexing step given equality of the ambient coefficients and corresponding summands. The support is a preimage under the equivalence. Injectivity preserves finiteness of preimages and surjectivity recovers the original support as an image. Reindexing the finite-support sum proves the equivalence of the two formulas. No nonemptiness or uniqueness of the global lift is needed.

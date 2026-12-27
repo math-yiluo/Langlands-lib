@@ -1,0 +1,7 @@
+# Recovery of the equisingular integral by local constancy
+
+`EquisingularRecoveryLaws` concerns the case left unchanged by Mœglin–Waldspurger, volume 1, II.1.5, p. 194, with the first definition of II.1.2, pp. 185–186. Use the point perturbation chart with its measured neutral Levi centralizer. Assume that the ambient point centralizer factors through the Levi on the identity component, its neutral rational points coincide with the subgroup used for the perturbation quotient, and the supplied correction root set is empty.
+
+For each compact test there is a neighborhood of the identity in the parameter torus where, simultaneously for all larger Levi indices, the measured orbit densities are unchanged as functions on the quotient and the discriminant-normalized perturbed integrals equal their values at one. The modified sum agrees with the Arthur sum for every parameter. On a neighborhood of one it equals the equisingular integral with Lebesgue volume on the relative space and the same orbit measure transported along the subgroup equality. Thus the general-position limit and `modifiedValue` both recover this integral.
+
+The named inputs from `TraceFormula.Local` are `EquisingularCriterionStatement`, `EquisingularSupportStatement`, `ArthurRegularityStatement` and `ArthurRecoveryStatement`. The argument uses the single-term and identity-value clause of the last statement. It requires no integrable majorant for varying perturbations. The empty correction system is explicit because the rank-one data are supplied separately from the centralizer model.

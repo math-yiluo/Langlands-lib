@@ -1,6 +1,6 @@
 # A common boundary shift for an adjacent pair
 
-This is the pinning adjustment on the positive side of an exceptional reflection in the proof of Mœglin–Waldspurger I.6.3 (13). The calculation works on a whole tuple of adjacent pairs. It assumes the root and coroot actions, the reflection value of the uncorrected word ratio, and the action of the adjusted ratios on pinning vectors. It makes no claim that an arbitrary cycle satisfies those assumptions.
+This module derives the positive pinning adjustment used in the reflection approach to the normalization comparison of Mœglin–Waldspurger I.6.3 (13). The calculation works on a whole tuple of adjacent pairs. It assumes the root and coroot actions, the reflection value of the uncorrected word ratio, and the action of the adjusted ratios on pinning vectors. It makes no claim that an arbitrary cycle satisfies those assumptions.
 
 `roots` records the two simple-root values and `highest` is the product of their coroots. Given desired values $(z_1,z_2)$, `solve` takes a cube root $x$ of $z_1^2 z_2$ and sets $y=z_1 z_2/x$. The Cartan relations give precisely these root values on $a(x)b(y)$. Under `Action`, reflection interchanges the two coroots and inverts them. Hence the reflection coboundary is the inverse highest coroot at $z_1 z_2$.
 

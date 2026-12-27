@@ -1,0 +1,7 @@
+# Partition of the original integral orbit by covering orbits
+
+This is an internal quotient measure calculation for the passage to the covering centralizer in Waldspurger, *Le lemme fondamental pondéré tordu*, §5.4. For a map $j:H\to G$ and open units $J=j^{-1}(K)$ and $K$, consider the image of $aK$ in $T\backslash G$. `unitPieces` is the set of distinct orbits of the image of $J$ on this subset. The index uses the subsets themselves, so representatives giving the same orbit are counted once.
+
+Two such orbits which meet coincide, by multiplying with elements of $J$. If the image of the group map is normal, conjugation by an element of $K$ preserves the image of $J$. Thus each piece is a right translate of the image, under the stabilizer chart at $a$, of the orbit of $J$ in the covering quotient. When the chart is open, these form a disjoint open cover. Compactness of $K$ gives a finite subcover, and each piece is nonempty, proving finiteness of the full set of pieces.
+
+`UnitPieces.mass` assumes the product normalization `NormalizedHaar`, continuity of the covering map and right invariance of the original quotient measure. The matched quotient chart is an open embedding and pushes the covering measure to the restriction of the original measure. All the pieces therefore have the mass of the covering unit orbit. Summing gives the original orbit mass as the number of pieces times that mass. No mass-one convention on the stabilizers is needed for this step.

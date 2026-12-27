@@ -1,6 +1,6 @@
 # Exceptional reflection tests on a signed complex
 
-These are the two uses of an adjusted positive side in the exceptional reflection calculation of Mœglin–Waldspurger I.6.3 (13). They apply to a cycle satisfying `Adjacent.Supported`. The hypotheses on the opposite side are stated as annihilation conditions for periods of the cup pairing.
+For the normalization comparison of Mœglin–Waldspurger I.6.3 (13), this module derives two exceptional reflection tests using the adjusted positive side. They apply to a cycle satisfying `Adjacent.Supported`. The hypotheses on the opposite side are stated as annihilation conditions for periods of the cup pairing.
 
 `SliceAction` gives the action of the reflection on the original tori and scalar group, its unique inversion and fixed direction, and conditions on the two-root kernels. `cochain` and `point` show that on the slices in the enlarged complex the reflection only permutes auxiliary coordinates. The corrections to the action disappear because the distinguished auxiliary coordinate is one in degree zero and the distinguished root is one on the point kernel. The centralizer preserves the point slice since its elements fix the distinguished index. The differential takes the cochain slice into the point slice.
 

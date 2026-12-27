@@ -1,0 +1,9 @@
+# Isolated rational classes for the split pair and its centralizer
+
+The local intersections in Arthur, *A stable trace formula II*, §1, (1.5), give explicit levels on the centralizer of the rational quarter turn. For the identity central quotient and conjugating element $1$, `modelLevels` takes the inverse image of the split levels under `modelι ℚ`. This puts the two orbits in the setting of the central projection in Arthur, *A stable trace formula I*, §2, (2.6).
+
+* `modelShear_mem_levels` follows by mapping the shear to the integral transvection. Under the centralizer, Jordan, discriminant and descendant level statements, `modelLevels_hyperspecial` gives hyperspecial levels outside any $S$ containing `essentialPlaces ℚ`. The proof identifies the model with the scheme descendant compatibly with the two inclusions, rewrites the subgroups as inverse images, and transports hyperspecialness across this isomorphism.
+* `quarterTurn_isolated` applies the integral oriented lattice conjugacy calculation to the semisimple part. The entire element meets the split levels, and the connected centralizer has trivial local rational components. `quarterTurn_stabilizer_card` uses the corresponding global component count to give order one for the stabilizer of the rational pair.
+* `TrivialQuotient.Isolated.of_one` works over any number field with nonempty $S$. For semisimple part one, the identity represents the full centralizer, so all local rational components are trivial. Injectivity of localization at a single place detects the identity globally. Hence meeting the levels implies isolation. `modelOrbit_isolated` applies this argument to the shear with the levels above.
+
+The two isolation results use the centralizer, Hilbert 90, restricted product and Jordan hypotheses of the pair construction and the containment of the essential places. The discriminant and descendant level statements enter only in the hyperspecialness calculation.

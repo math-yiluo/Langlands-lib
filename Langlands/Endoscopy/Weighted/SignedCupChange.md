@@ -1,6 +1,6 @@
 # Changing chambers in the signed logarithmic pairing
 
-For the reflection calculations of Mœglin–Waldspurger I.6.3 (13) one can select a chamber separately at each reflection. `RootSigns.Exponential.Duality.change` proves the required `CupChange` for the enlarged pairing, simultaneously reversing the chosen root directions on the geometric, dual and logarithmic complexes.
+The reflection approach developed here for the normalization comparison of Mœglin–Waldspurger I.6.3 (13) permits a separate chamber at each reflection. `RootSigns.Exponential.Duality.change` proves the required `CupChange` for the enlarged pairing, simultaneously reversing the chosen root directions on the geometric, dual and logarithmic complexes.
 
 The two exponential identities come from `SignedExponential`. In the left evaluation the change of logarithmic point multiplies its auxiliary periods by selected root periods. The geometric cochain acquires the corresponding product of coroots. `left_product` identifies their contributions, which cancel in the quotient defining the pairing. In the right evaluation the original part of the logarithmic cochain acquires a product of coroot periods. This cancels the change in the auxiliary part of the geometric point by `right_product`.
 

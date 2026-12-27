@@ -1,6 +1,6 @@
 # Exceptional reflections for the signed cup
 
-This specializes the two exceptional tests in the reflection calculation of Mœglin–Waldspurger I.6.3 (13) to the pairing constructed by `RootSigns.Exponential.Duality.cup`. It derives the auxiliary evaluations in both tests from the formula for that cup.
+This module applies the two exceptional tests derived in `AdjacentCornerPeriod` to `RootSigns.Exponential.Duality.cup` for the normalization comparison of Mœglin–Waldspurger I.6.3 (13). It derives the auxiliary evaluations in both tests from the formula for that cup.
 
 On the left, a geometric cochain with unit auxiliary part pairs through the original evaluation. A cochain supported at a single auxiliary coordinate pairs by the inverse scalar character of the period at that coordinate, since every other factor is one. `inverseCharacter` assigns the trivial character off the period subgroup to provide a function on all logarithms. Only its restriction to periods enters the calculation. Given the two evaluation laws for simple coroots on the original complex, `cornerEvaluation` therefore supplies all three evaluations on the enlarged complex. `cube` applies the dual positive test using the product exponential and fixed logarithms of cubes.
 
