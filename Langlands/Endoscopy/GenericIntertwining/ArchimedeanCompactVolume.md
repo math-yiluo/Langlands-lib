@@ -1,0 +1,7 @@
+# Compact Weyl representatives preserve the field volume
+
+This is a change-of-chart lemma for the quotient measure calculation in the reduction of AGIKMS v3, Theorem 1.8.1, §§1.7 and 2.1–2.3. The two split charts are compared by `OppositeImages`. Assume their Weyl representatives belong to the same compact subgroup of a Hausdorff topological group and the second upper chart is an embedding. The transition on upper parameters preserves absolute value over the reals and unsigned area over the complex numbers.
+
+By `OppositeImages.weyl` at parameter one the ratio of the two Weyl representatives is a diagonal element of the second chart. Its diagonal parameter is the image of one under the real-linear transition. If its norm were less than one, conjugating the upper element at one by successive powers of this diagonal would converge to the identity. Its compact conjugacy orbit is closed, which would put the identity in the orbit of a nonidentity element. Applying this argument to the inverse as well gives `norm_one`.
+
+Real linearity now gives `real_length`. In the complex case `unsignedArea` is the absolute value of the determinant in the real basis $(1,i)$. The orientation calculation in `ArchimedeanOppositeImages` gives two possibilities for the image of $i$, namely $i$ or $-i$ times the image of one. Expanding the real determinant of two images gives the original determinant up to sign, since the squared norm of the image of one is one. This proves `complex_area` for either orientation.

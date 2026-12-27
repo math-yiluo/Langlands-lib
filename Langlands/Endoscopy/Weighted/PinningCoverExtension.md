@@ -1,0 +1,9 @@
+# Extension of the geometric pinning and projection on the dual side
+
+The comparison in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates retaining the normalization when a Levi is considered inside a larger group. This module constructs the two transports used by `RelativeCoverMap` under explicit assumptions on the covering and adjoint coordinates.
+
+`PinnedTorus.CoverExtension` starts with an equivariant map of groups over a fixed adjoint group, a map of complexes equal to the identity in degree one, and an embedding of the larger covering torus compatible with the action, the old torus and the twisted differential. `pinning` keeps the adjoint torus, origin and point. It maps the old conjugator, normalizer word, coroot product and cochain into the new groups. Applying the group homomorphism to the splitting and coordinate equations proves the required identities. The map on complexes preserves regularity and identifies the two actions on the adjoint torus.
+
+For two orbit embeddings, `relativeMap` asks that the images of the Lie splitting conjugator, normalizer word and coroot product agree. To recover the equation in the torus it applies the new torus embedding, uses the restrictions of the orbit embeddings and cancels by injectivity. This yields a comparison with shift one.
+
+`WeilTorus.CoverProjection` keeps the group containing the two Weil lifts and uses an equivariant map on the dual adjoint groups respecting the twists. The complex map is the identity in degree zero and surjective in degree one. The new adjoint torus embedding must be injective and compatible with the old one. `weil` maps the adjoint point, using surjectivity to check the adjoint action on all torus elements. Applying the homomorphism to the stabilization equation proves stabilization of the new point. The lifts and their quotient cochain are unchanged, giving `coverMap` with shift one.

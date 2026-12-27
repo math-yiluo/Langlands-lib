@@ -1,0 +1,11 @@
+# Comparing the two directions of a refined Weyl integral
+
+This reduction for AGIKMS, Appendix A.6, p. 151, uses the [compact moment comparison](ArchimedeanWallMoments.md) to compare actual unnormalized operators. Write $J,U$ for the original and refined Weyl integrals and $X,Y$ for the associated section embeddings. The refined inducing representation is assumed unitary and the original target coefficient admissible.
+
+`RefinementComparison.forward` proves $YJ=UX$ whenever the two operators realize the indicated integrals, the refined weight is integrable and the quotient projection preserves the measures with the original measure satisfying the Weyl measure law. Use the compact averages of the input and its image under $J$. For the averaging variable $k$ in the maximal compact of the original target zero Levi, the translation in `Projection.transfer` is $k^{-1}$. The two averages are given by the same Hilbert functional, so the theorem identifies the two sections.
+
+`backward` proves $XJ'=U'Y$ for the opposite integrals returned to the initial coefficient spaces. It requires a compact Weyl representative. Use the same compact group, this time with translation $w_M(k^{-1})$ in the source zero Levi. Conjugation by the representative preserves compact membership. Applying the inverse lift to this translation gives $k^{-1}$, so the two identities of the compact moment comparison exchange roles. Returning the operators preserves the underlying section values.
+
+`WeylLift.RefinementIntegralComparison` packages the quotient projection, measure law and measure preservation for a direction, with realization of the integrals and integrability of the refined weight on an accumulating set. For two continuations, `Projection.integralComparison` derives the analytic part from continuous parameter curves meeting the two interiors of convergence at one common parameter. The definition also permits a composite refined family whose integral realization has been established separately.
+
+`matches_forward` and `matches_backward` transport the identities to fixed pictures using the compatibility of both embeddings with flat transport. They supply the two [matching conditions for descent](ArchimedeanWallDescent.md) on sets that may differ between directions.

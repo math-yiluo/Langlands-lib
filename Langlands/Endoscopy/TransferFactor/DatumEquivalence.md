@@ -2,6 +2,10 @@
 
 Module `Langlands.Endoscopy.TransferFactor.DatumEquivalence`.
 
+For the Weil-domain statement, see [WeilDatumEquivalence](WeilDatumEquivalence.md).
+The proposition here uses the unsatisfiable fixed-data predicate of `RelativeStatements`;
+see the scope discussion in [WeilRelativeStatements](WeilRelativeStatements.md).
+
 This module states, for a quasi-split group $G$ over a nonarchimedean local field $F$, that the
 factor $\Delta_0=\Delta_I\Delta_{II}\Delta_{III_1}\Delta_{III_2}\Delta_{IV}$ of
 `Langlands.Endoscopy.TransferFactor.Relative` (`deltaZero`) is the same for two equivalent

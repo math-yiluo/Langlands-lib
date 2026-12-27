@@ -1,0 +1,7 @@
+# The two standard characters at the equal-length mark
+
+`MixedPairBottomStatement` treats the endpoint of [AGIKMS, §7.6, step (c)](https://arxiv.org/abs/2410.13504v3) when the initial length, terminal length and marked length coincide and the Weil labels agree. It is an internal consequence of the replacement, two-choice and standard-column statements.
+
+Use a component system on a Jacquet table with the degree formula and a bounded segment. Suppose the lower fiber reads the base of the replacement and the upper fiber comes from the one-block presentation with its two specified new positions. The upper key belongs to the family, its pairing is bijective and its labels respect block equality. The two mixed targets in the same classical family have the same degree shift `2 * ((d - 1) * rank ρ)` over their respective tempered fibers. Both standard characters agree with the positive column. The placement hypothesis is the second-derivative conclusion of `MixedTableSystemStatement`.
+
+`MixedPairBottom.Comparisons` supplies infinitesimal weights, coverage of tempered constituents, the opposite and exchange identities, preservation of tempered support, a quotient description of the shortened column, negative reciprocity on the upper packet and exclusion of tempered subrepresentations. The conclusion gives the local `MixedComponentEndpointRow.Data` at every lower occurrence in the family. In particular the split into two distinct upper constituents and the segment bound are derived.

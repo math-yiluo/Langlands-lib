@@ -1,0 +1,9 @@
+# Centrality and the smaller groups in stable descent
+
+Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 27–28, applies the unipotent comparison (2.12) to the centralizers associated with noncentral semisimple parts. This module relates the condition on a local extended index to the condition on each rational lift required by `DescendantDimensionStatement`.
+
+For rational sections on different components of a multiple group, `CentralSection.of_geometric_conjugacy` transports centrality through a frame. After extension to an algebraic closure the conjugacy relation becomes equality because one section is central. Naturality of the frame gives commutation over every further test scheme, and faithful flatness reflects membership in the scheme-theoretic centre.
+
+`CentralPart` means that one semisimple class of the geometric block has central projection. The local central quotient criterion, applied on representatives of two geometrically conjugate classes, shows that any class of the part detects this condition. The ordinary transfer row of a nonzero basis vector is nonempty and lies in its part. Hence `central_extended_iff_part` identifies centrality measured on the entire transfer row with `CentralPart`.
+
+`StableBase.central_iff` reads this condition on the projected tuple. For a rational representative of any class of the stable fibre, stable conjugacy gives geometric conjugacy after localization. If either point is central this forces equality there. Centrality is detected at one place, and the place set contains the archimedean places. Thus `Representative.central_iff` gives the equivalence with centrality of the rational image. For a noncentral index, `Term.smaller_of_noncentral` and `Term.rank_lt` deduce strict decrease of the derived dimension and of the induction rank, assuming `DescendantDimensionStatement`.

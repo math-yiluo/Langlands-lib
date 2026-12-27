@@ -1,0 +1,9 @@
+# Stable orbital sums of height restrictions
+
+The stable epsilon products of Arthur, *A stable trace formula III*, §3, pp. 39–41, are defined on the full product. To test the restriction of a representative to the central height domain, we use the regular orbital normalization of `OrbitalNormalizations` and the measure comparison in `LeviBasisRatio`.
+
+For a regular stable class \(\delta\), `RegularNormalization.hasIntegral` obtains a measured representative for every ordinary class in \(\delta\) from the common ratio. The measured families used for the full product can have different representatives. `TupleOf` specifies a tuple in a given class satisfying the central height condition. `tupleOf_exists` constructs one for every constituent of a regular stable class if the local index families cover all strongly regular points. It takes a defining lift of the class, finds its local coordinates and reassembles them to recover the original lift, so the height condition is preserved.
+
+`TupleOf.coordinate` evaluates the full orbital class at the tuple and divides by its product measure ratio. `stableRestriction` sums these functionals over each regular stable class, using an individual tuple for each constituent. The formulas require only the tuples themselves, so coverage of all strongly regular points is a sufficient way to provide them.
+
+For an epsilon representative whose restriction is in the given geometric test space, `coordinate_restrict` computes each term by the invariant basis functional. Summation proves `stableRestriction_apply`, identifying the result with `regularStableSum` on the restricted test. Thus on these representatives the result is independent of the tuple choices. `stablyNull_iff` uses the kernel theorem for regular normalization to identify stable nullity of the restriction with vanishing of the full array of these sums. This result makes no assumption that the individual normalization ratios factor into local ratios.

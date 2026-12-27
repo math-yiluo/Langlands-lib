@@ -1,0 +1,7 @@
+# Lifting the shifted orbit into the preimage of a Levi
+
+The upper group of the shifted diagram may have a lift $f$ to the simply connected cover $C$ of the derived group of $G$ whose projection belongs to the Levi $M$. For the orbit comparison one needs a projection to $M$ while retaining the torus complex of $G$. This is a variant of the [twisted torus construction](ShiftedTwistedTorus.md) for that purpose. The argument only uses a closed inclusion $m:M\to G$ and the indicated factorizations.
+
+Write $c=q\delta$ in diagrammatic order. In $C\times_G M$, `leviLift` pairs $f$ with the upper projection followed by $j$ into $M$. Likewise `leviTorus` pairs the inclusion of the preimage torus in $C$ with its projection to the ambient torus followed by $t$ into $M$. Both pairs satisfy the pullback condition, and the two projection formulas for each lift follow from the defining equations of the pullback.
+
+For `leviLift_restrict` it suffices to compare the maps to $C$, since the first projection is the base change of the closed embedding $m$. After this projection the assertion is the first pullback equation for [`intoPreimage`](ShiftedTorusSquare.md). For a pinned torus whose covering map on geometric points is induced by `leviTorus`, `Twist.leviEmbedding` therefore uses `leviLift` on geometric points and the original kernel inclusion. Equivariance follows from definition over the base field. The stabilizer equation follows by evaluating the restriction identity in the upper torus coordinates.

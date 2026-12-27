@@ -2,6 +2,11 @@
 
 Module `Langlands.Endoscopy.TransferFactor.NormalizationStatements`.
 
+For the Weil-domain comparisons, see [WeilNormalizationStatements](WeilNormalizationStatements.md).
+The propositions here use the unsatisfiable fixed-data predicate of `RelativeStatements`;
+see the scope discussion in [WeilRelativeStatements](WeilRelativeStatements.md).
+The definitions of the five terms of the factor do not use that predicate.
+
 The setting is standard endoscopy for a quasi-split group $G$ over a nonarchimedean local field
 $F$. The module states how the two variants of Kottwitz–Shelstad 2012 are expressed through the
 five terms of the Langlands–Shelstad factor
