@@ -1,0 +1,9 @@
+# Averaging the truncation of a Levi face
+
+The aim is to recover the existing measured face term from counts of translates in a family of polytopes. The incidence lemma also applies when the dimension of the polytope changes.
+
+For a finite index type $I$ and real normed space $V$, `isClosed_hull_incidence` proves that the pairs $(v,x)$ with $v:I\to V$ and $x\in\operatorname{conv}(v(I))$ form a closed set. Adjoin a variable $w$ in the compact cube $[0,1]^I$ and impose the two closed conditions $\sum_i w_i=1$ and $\sum_i w_i v_i=x$. Projection away from the cube is closed. The projected set is exactly the incidence relation, by extending the coefficients of a finite convex combination by zero and conversely using the entire index set. In a second countable Borel space, pulling back this relation along a measurable family of vertices gives `measurable_hull_incidence`.
+
+For a `HeightBlock` with heights in $a$, `faceBody` forms the convex hull in $a\cap L^\perp$ of the projected negative heights of the chambers refining $Q$. Its volume is `leviFaceWeight` by the definition of projected weight. `truncatedFace` integrates the block density in a single class against the count of translates of the parameter in this body, using `Truncation.weight`.
+
+`integral_truncatedFace` assumes measurable heights and density in that class, an s-finite class measure and integrability of the volume-weighted face term. The previous incidence lemma applies because projection is continuous, and each body is compact and hence of finite volume. For a countable group acting by measurable volume-preserving translations with a fundamental domain, `Truncation.integral_average` now gives integrability on the domain and identifies the integral there with the class integral of `faceTerm`. This identity keeps the original quotient measure and density of the block.

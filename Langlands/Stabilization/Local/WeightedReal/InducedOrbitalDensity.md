@@ -1,0 +1,11 @@
+# Induced orbital densities and height support
+
+`InducedOrbitalDensityStatement` combines the measure argument of Arthur, *The local behaviour of weighted orbital integrals* (1988), Corollary 6.2 and (6.6), printed pp. 255–256, with the change of correction factors in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, V.1.3, p. 474. This is a derived implication in real twisted coordinates.
+
+Fix real data `X`, a Levi point `p`, a character `w` and Haar measures on the ambient group and the neutral centralizer. The measure `dm` is regular and realizes the **unweighted** limit with the square root of the absolute discriminant, the common Weil quotient and trivial character. Its mass is carried by the twisted orbits through a finite family `z`. This allows several real orbits, as in the induced union of (6.6).
+
+Assume height compatibility, the listed root conditions, eventual integrability for the two kinds of regular densities, and a reduction of each Arthur face integral to finitely many `FaceChart` integrals on tests supported in each fixed compact set. For each chart require its unweighted image, at regular parameters, to be bounded on nonnegative continuous compact tests by a constant times the normalized unweighted orbit integral. The constant may depend on the chart. The threshold for the inequality may depend on the continuous test. The geometric reduction and the unweighted limit are hypotheses.
+
+For each of `arthurJ` and `weightedJ` there is a single complex density $v$ integrable on compact sets with respect to `dm`. Every smooth compact test $f$ gives an integrable product $vf$ and the value is its integral. The two densities need not agree.
+
+For any smooth twisted-conjugation invariant map $H$ to a second countable Hausdorff real manifold, $H(x)=H(D(p))$ almost everywhere for `dm`. The same density formula holds on almost compact tests for $H$, defining a continuous complex linear extension. Compact smooth cutoffs equal to one near the indicated value exist. Cutting an almost compact test by any compact smooth $b$ on the target multiplies its value by $b(H(D(p)))$. In particular all the cutoffs equal to one there give the same result. This conclusion is elementwise and concerns no larger space of geometric distributions.

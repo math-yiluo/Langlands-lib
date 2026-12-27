@@ -27,7 +27,9 @@ functions. Assume the link data for every distribution of `Δ`, the compactness 
 of the ordinary integrals at the points `δ i`, finiteness of the heights met by a compact
 set, the ordinary chamber vanishing VIII.1.8 with its denominators, regularity of the
 spectral functions of compact classes, and the separation of compact cuspidal classes by
-stable elliptic characters at `λ = 0` (MW XI, corollary 4.2(i)). At the node `G`, let the
+stable elliptic characters at `λ = 0` as used in VIII.4.2, p. 973. The criterion in
+XI.5.2(i) uses all stable tempered tests, so the reduction to elliptic tests on
+cuspidal classes needs an induction argument. At the node `G`, let the
 bottom theta of the link be the stable compact theta, followed by `j`, and the bottom
 stable form at `δ i` be the value at `δ i`; let deep shifts exist, and let the inductive
 inputs hold for inputs with zero stable image: the higher theta values vanish and the

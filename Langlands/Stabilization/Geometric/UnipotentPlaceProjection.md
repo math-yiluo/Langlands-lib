@@ -1,0 +1,9 @@
+# Orbital projection between height domains
+
+This is a derived measure comparison for restricting an orbital term from $S$ to $V\subseteq S$ in Arthur, *A stable trace formula I. General expansions*, §1, (1.4) and §2, pp. 30–34. Fix a global component. Suppose the restriction of $x$ to $V$ is conjugate in the full product there to a point $y$ of the old height subgroup. Require height correction at both sets, available when both contain all archimedean places. On the new coordinates let $K$ be compact open and meet the projected conjugacy class.
+
+`project` is ordinary restriction wherever this lies in the old height subgroup, extended by the identity elsewhere. The subgroup is closed, giving a measurable map. Normality puts the whole orbit in the first branch, and height correction places the conjugator in the old height group. `combine` reassembles the old and new coordinates continuously. Thus over any compact set of old points, the part of the orbit with new coordinates in $K$ lies in the intersection of a compact product with a closed height subgroup.
+
+`lift_conj` extends an old conjugator by the identity at the new places and multiplies it by a central element to correct its height. Its action preserves the new coordinates. Conversely, a conjugation at the new places taking the projected point into $K$ gives a conjugation in the enlarged height group, again by height correction. This proves `window_meets`.
+
+`eval_window` applies the restricted orbital measure comparison. Assuming `ConjugacyMeasureStatement` and finiteness of the enlarged orbital image on compacts, it gives a single positive scalar for the two fixed quotient measures. The enlarged test need only agree on the orbit with the pullback of the continuous old test times the indicator of the new constraint. The lemma does not supply absolute convergence of arbitrary tests.

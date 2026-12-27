@@ -97,8 +97,10 @@ The separation hypothesis is applied to `y`. Its two inputs are:
   `O.ofCompact y = φ`;
 * the vanishing of `tr ρ (O.ofCompact y) (point Λ 0)` for every `ρ`, from step 3.
 
-It gives `O.ofCompact y = 0`, hence $\varphi = 0$. This is step 5 of the source
-(MW XI, corollary 4.2(i)).
+It gives `O.ofCompact y = 0`, hence $\varphi = 0$. This is the separation
+step of VIII.4.2, p. 973. The proof takes cuspidal separation as a hypothesis.
+The criterion in XI.5.2(i), p. 1284, uses all stable tempered tests and
+requires a further induction argument to give this step for elliptic tests.
 
 ## Conclusion
 

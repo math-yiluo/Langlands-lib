@@ -35,8 +35,8 @@ follows.
    gives $S^{\tilde M}(\tilde\pi,0,X,\varphi)=0$ for all $X$, and by Fourier inversion
    $S^{\tilde M}(\tilde\pi,\varphi)=0$.
 5. A cuspidal element of $SI(\tilde M(F))\otimes\mathrm{Mes}(M(F))$ annihilated by all
-   $S^{\tilde M}(\tilde\pi,\cdot)$, $\tilde\pi$ stable elliptic, is zero (MW XI,
-   corollary 4.2(i)). So $\varphi=0$, which is Proposition VIII.2.2, and then the right
+   $S^{\tilde M}(\tilde\pi,\cdot)$, $\tilde\pi$ stable elliptic, is zero by the
+   separation assumption used in VIII.4.2, p. 973. So $\varphi=0$, which is Proposition VIII.2.2, and then the right
    hand side of (1) vanishes, which is Proposition VIII.2.5.
 
 ## Lean formulation
@@ -92,8 +92,14 @@ expansion and chamber sums of regular functions).
   `fun G' => pst.comp (θc G')` with the denominators of `Dc ρ`, for every `ρ`;
 * regularity: `tr ρ (O.ofCompact y)` is a regular function (a finite exponential sum) for
   every compact class `y`;
-* separation (MW XI, corollary 4.2(i)): a compact class whose constant terms `cst R` all
+* separation as used in VIII.4.2. A compact class whose constant terms `cst R` all
   vanish and whose values `tr ρ · (point Λ 0)` at $\tilde\lambda=0$ all vanish is zero.
+
+In the 2016 edition XI.4.2, p. 1275, treats globalization. The spectral
+criterion of XI.5.2(i), p. 1284, assumes vanishing against every stable
+tempered representation in the quasi-split inner case with trivial
+character. Its application to elliptic tests on cuspidal classes also
+requires the reduction by induction from proper Levi subgroups.
 
 **Hypotheses at the node `G`.** A linear map `j : O.almost.Q →ₗ[ℂ] Y G ⊥` with
 `θ G ⊥ = j.comp (S.stableTheta pst θc G)` (the bottom theta of the link is the stable

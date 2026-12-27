@@ -1,0 +1,9 @@
+# Fixed dual points and the real sign pairing
+
+For a real torus $T$, this module uses `Stabilization.Elliptic.RealSign.pairing` to identify the characters seen by the comparison of cycles in `KRealCycles`. The application is to the dual side of the joint pairing in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.2.2–3.
+
+The real Weil projection of `MW.Triplet` is surjective because the projection to the Galois group of $\mathbb C/\mathbb R$ is surjective and the change of algebraic closure is an equivalence. For the contragredient action on complex characters of the geometric cocharacter lattice, invariance under the real Weil group is therefore equivalent to membership in the Galois fixed subgroup.
+
+`RealCycles.tate` evaluates a fixed dual point on $H^1(\mathbb R,T)$. The sign pairing identifies this cohomology group with the complex characters of the finite component group of the fixed dual. Transposing and composing with the component map gives all complex characters of $H^1$. In particular `tate_detect` gives a fixed dual point with value $-1$ at any specified nontrivial class. Indeed a character trivial on every component is trivial, and every value on a cohomology class has square one by `KRealSigns`.
+
+`torusPairing` realizes this evaluation on cycles for the complexes $[T\to1]$ and $[1\to\widehat T]$ using `Weighted.ClassPairing`. `Projects` asks for a map on dual points killing the differential and adjoint to the inclusion of the transporter coefficients, taking the dual cycle to the specified point. The restriction identity of `Weighted.ClassPairing` gives `Projects.character`, identifying the character of that variation with the sign pairing. The projection and adjointness are hypotheses. The torus hypothesis here applies to the entire coefficient group scheme.

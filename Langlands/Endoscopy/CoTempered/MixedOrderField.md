@@ -1,0 +1,7 @@
+# Orders in the common field of a packet row
+
+`Langlands.Endoscopy.CoTempered.MixedOrderFieldStatement` is a compatibility result for the mixed induction in [AGIKMS, §7.6, pp. 132–137](https://arxiv.org/abs/2410.13504v3). It places the smaller standard module calculation in the field and Weil coordinates already used for the original packet.
+
+Assume the packet input at the ambient bound, the assigned Aubert family and cuspidal trace comparison, indexed and bounded segment labels, the tensor catalog and closure under exchange for blocks of Arthur dimension one, standard range, packet coordinates and ordinary determinants. `MixedOrderField.Lemmas` lists the catalog and support implications and the inputs of the two-order construction. Fix the row labels and a `StarPowerRow` in this field.
+
+For a chain in case (4c) of Lemma 7.2.3, one can choose mixed scalar coordinates with Weil representations equal to those of `c.blocks.weilFamily`. These coordinates give the unique segment label of the chain, the tensor traces, agreement of the block exchange and the two catalog lengths, and existence of a smaller pair. For every such pair, `MixedOrders.Results` holds in that same family. Its order construction still requires a component selection input, the diagonal group and tempered members, missing-block vanishing, commutation at the next length and the induction models with their product.
