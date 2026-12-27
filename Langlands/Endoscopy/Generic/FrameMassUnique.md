@@ -1,0 +1,5 @@
+# Uniqueness of a frame mass
+
+`FrameMassUniqueStatement` asserts that `Tempered.OrbitTerm.FrameMass` has at most one coefficient for a fixed term $T$, chart function $e$, frame function $C$ and coordinate measure $db$. The ambient group is second countable and locally compact with a Borel Haar measure. Its action on a Hausdorff space is continuous. The coordinate space is locally compact, totally disconnected and Hausdorff with a distinguished zero. The measure $db$ is finite on compact sets and positive on nonempty open sets.
+
+The definition of `FrameMass` allows the compatible stabilizer measure and neighborhood of zero to depend on the witness. The quotient measure is fixed by $T$. The result follows from the change of Haar measures in the quotient integration formula (`QuotientIntegration.IsCompatible.haar_change`) and the existence of compact open neighborhoods inside the intersection of the two domains. It allows the coefficient obtained from a discriminant calculation to be compared to the coefficient used in regular slices, provided that the term and coordinate data agree. It asserts no existence or normalization for different terms.

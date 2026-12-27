@@ -1,0 +1,7 @@
+# Continuation on the ray through the marked exponent
+
+This is an auxiliary deformation for the reordering in AGIKMS, Theorem 6.5.1 (p. 114). The point at which the original parameter is zero is a vector $m$ of mixed exponents. The parameter $z$ here runs along $z m$, with the desired point at $z=1$. Both the general linear and residual exponents move.
+
+For `leftRay` and `rightRay` the inversion test gives a strict drop in exponent at every crossing. Reversing the labels preserves that exponent. The initial region therefore contains the sufficiently large integral multiples of $m$ before removal of the scalar denominator. If the denominator is nonzero somewhere on the ray, its isolated zeros leave a punctured disk at each such multiple. The right region is transported through its source chart. The notation `LineChamber` expresses this punctured disk condition. For the two regions, the condition gives a common open part of the ray.
+
+`Series.square_on_ray` concerns two arrows with a common clearing function regular and nonzero at the mark. It moves their compact charts to the mark and tests against arbitrary algebraic duals. A square between the compact pictures on an open part of the ray gives equality of entire numerators there, after shrinking to avoid zeros. Analytic continuation gives equality at $1$, where the common denominator cancels. This argument needs neither raw convergence at the mark nor nonvanishing of the original uncancelled presentations there. The actual integral identity on the initial region is a separate input to this lemma.

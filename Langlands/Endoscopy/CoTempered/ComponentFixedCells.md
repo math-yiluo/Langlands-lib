@@ -30,8 +30,14 @@ for unused labels. These models give the required orbit filtrations by
 
 `trace_of_cover` applies `trace_of_models` with the Levi `LabelTerms`, a
 standard induction realization of the target from the assigned dual, a
-full terminal realization and the connected comparison. It gives the
-trace identity with the ambient center correction. This is an internal
-step for the single-piece comparison of AGIKMS, Appendix B, §§B.2–B.5.
+full terminal realization and the connected comparison. Take Haar measures
+$\mu$ and $\nu$ on the ambient and Levi identity subgroups, respectively.
+`LabelTerms` identifies $\nu$ with the restriction of the full Levi Haar
+measure. The transfer of tests in `trace_of_models` also requires that
+$\nu$ be right invariant.
+
+The resulting trace identity includes the ambient center correction.
+This is an internal step for the single-piece comparison of AGIKMS,
+Appendix B, §§B.2–B.5.
 The construction assumes the specified geometry, including the indexing
 of the double cosets in `Cover`.

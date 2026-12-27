@@ -48,5 +48,8 @@ conditions as soon as the assigned inducing coefficient matches. In the
 subgroup chart that condition follows from `matches_of_ind_equiv` under
 its unimodularity and full equivalence hypotheses. `geometricTerms_withLongest`
 combines the resulting model conditions with the filtration and simultaneous
-test transfer. The filtration, including identification of its fixed graded
+test transfer. It takes Haar measures on the ambient and Levi identity
+subgroups. The Levi measure must be the restriction of the full Levi Haar
+measure and must also be right invariant for the transfer of tests.
+The filtration, including identification of its fixed graded
 representations and their operators with this family, is a hypothesis.

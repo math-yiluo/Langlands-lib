@@ -39,8 +39,10 @@ with the operator on the specified source term. `CellCover.filtered`
 applies `filteredTerms_of_orbitMatches` to these models, so no filtration
 or pieces need be supplied separately.
 
-`geometricTerms_of_cells` finishes by `geometricTerms_withLongest` with
-the Haar hypotheses and the assigned target representation satisfying
-the induction chart comparison on the coefficient. This reduction
+`geometricTerms_of_cells` applies `geometricTerms_withLongest` when the
+assigned target representation satisfies the induction chart comparison
+on the coefficient. It takes Haar measures on the ambient and Levi identity
+subgroups. The Levi measure is the restriction of the full Levi Haar
+measure and is also assumed right invariant. This reduction
 leaves the group-specific geometry, the choice of extension and the
 stated representation hypotheses to the application.

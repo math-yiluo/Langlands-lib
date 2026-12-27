@@ -1,0 +1,14 @@
+# Both singleton cases on a realized row
+
+`CriticalSingletonStatement` applies the simultaneous comparison `CriticalDoubleStatement` to the two singleton alternatives of `CriticalGlobalStatement`. The original cases occur in Arthur, *The Endoscopic Classification of Representations*, §6.4, pp. 330–332, and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §7.4, pp. 201–204. For the second datum and the use of the critical place see Arthur (5.2.11)–(5.2.13), pp. 265–268, Assumption 5.4.1(c), p. 285 and (5.4.11), p. 293, and Mok (6.2.10), p. 163, Assumption 6.4.1(c), p. 178 and (6.4.21)–(6.4.22), pp. 184–185.
+
+Take an assembled row of critical degree with a presentation of its local table and a realization at $e$ of a simple family. The row is regular with one block or is a singleton symplectic double. Assume `CriticalFamilyLemmas` and the indicated doubled, labeling and family implications. The result gives a selection and a tested archimedean index. At that index, and at any other tested index in the unitary series, it gives the kernel test, a Hecke splitting and a sufficient condition for `GlobalData.Produces`.
+
+For each determinant map and compatible component identification require local forms. The hypotheses below apply on each system of component forms with the specified barred group, adjoint and roots, identities, separation and products. In both cases the family is evaluated at the linear parameter of the assembled row.
+
+* For the regular singleton the given forms belong to the plane. The critical packet at the tested index uses the operator and endoscopic factors of the local forms, satisfies the local packet equations and has compatible kernel coordinates. Supply a generic companion parameter and its forms.
+* For the singleton symplectic double the given forms belong to the companion. Supply a generic plane with its own sign system, singleton block, determinant map, plane blocks, rotations, special parity condition, critical place, kernel condition and packet realization. Its signs must be nonspecial in the unitary series.
+
+`SingletonSources` always takes the plane first. It requires the packet spectrum and relative labels there, two distinct simple data with simple twists and inner lift conditions, a rank-one block and connected centralizer on the companion, and both classical comparisons, balance and `Away` for one system of predictions. It includes the spectral bounds, covers, lifting, admissibility, symmetries, trivial central subgroups, inducing data, connected reductivity and companion action with its trace identities, finite range and place factors of the doubled comparison. Each retained datum has weight one half in the unitary series.
+
+The resulting pairs use the indicated projection on the original forms, including each requested labeling in the unitary case. Existence of the realization, the second datum and the local and spectral data remains conditional.

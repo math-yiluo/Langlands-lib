@@ -1,0 +1,9 @@
+# The covering Levi in the full group
+
+`CommonTwists.Attached.CoverMap.ambientLift` supplies the covering map needed for the shifted orbit calculation when the rational Levi $M$ is a proper subgroup of $G$. Write $R$ for the lower Levi and $R_{sc}$ for the upper group, identified by `CoverMap.e` with the inverse image of $R$ in the simply connected cover of the connected centralizer $G_η$. The desired target is $G_{sc}$. In particular, we do not assume that the image of the center of $R_{sc}$ lies in the derived group of $M$.
+
+Apply `DiagramIntegralWeylProof.exists_coverLift` to the map from $(G_η)_{sc}$ to $G$ and restrict it along the given inclusion of $R_{sc}$. The identities `CoverMap.comp` and `Attached.square` prove `ambientLift_comp`. The composite into $G$ is the projection to $R$, followed by the corrected embedding into $M$ and the Levi inclusion.
+
+`Attached.ambientPlacement` extends a torus placement in $M$ to one in $G$. For the lower torus $S$ and its centralizer $T$ in $M$, the split component of the twisted Levi shows that $T$ is maximal in $G$. The face cocharacter exhibits $R$ as a torus centralizer in $G_η$, so $S$ is maximal there. The finite order of the point gives finite order of its adjoint action. The fixed-torus centralizer theorem now represents the centralizer of $S$ in $G$ by a maximal torus. Since $S$ factors through $T$, this representative contains $T$, and maximality identifies their ranges. The inclusion $S → T$ is unchanged by this extension, so `ambientTwist` retains the same torus automorphism and adjoint coordinates.
+
+These constructions follow from the represented centralizers and the covering square in the Library. They concern the geometry used for the character comparison and make no assertion about the extension of a character of $M(F)$ to $G(F)$.

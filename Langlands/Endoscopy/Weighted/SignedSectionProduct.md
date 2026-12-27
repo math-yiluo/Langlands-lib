@@ -1,0 +1,9 @@
+# A section on disjoint sets of inversions
+
+The comparison of normalizations in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates evaluating normalizer representatives in a chamber adapted to one wall. This module derives a product rule from the signed section law. The inversions of an element are the positive representatives whose inverse images are negative.
+
+`Section.reduced` eliminates the defect when no representative changes sign twice. If the section takes value one on every element with empty inversion set, `Section.same` proves equality of its values on any two elements with equal inversion sets. Indeed their right quotient $a^{-1}b$ preserves all signs by the composition rule and surjectivity of the permutation. Then the reduced product rule applies.
+
+`SimpleLift` records a single inversion fixed as an unordered pair, together with trivial action on the coefficient group. For two distinct such indices, assume the second reflection moves the first unordered pair. `Section.triple` applies the reduced rule twice to evaluate the word $a(ba)$, as needed for the longest element in type $A_2$.
+
+`Section.factors` applies to a finite family of elements acting trivially on the coefficient group. Their inversion sets must be disjoint, with each permutation preserving the other sets. Suppose their individual representatives map to the given values of homomorphisms with pairwise commuting images. Induction over subsets constructs a product with the union of the prescribed inversions. At each insertion, disjointness and stability rule out double sign changes. The image of the new factor is the value on a single coordinate of the homomorphism from the product. At the full set, `same` identifies the result with the section value for any element having exactly these inversions, under the same triviality assumption on elements with empty inversion set.

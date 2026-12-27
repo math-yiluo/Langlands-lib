@@ -18,7 +18,11 @@ identifies the corrected operator with the original outside action.
 
 `geometricTerms_of_opposite` assumes the stable cell cover with the
 specified longest data, exact terminal data, the chart splitting on the
-target, and the indicated closedness, compact subgroup and Haar hypotheses.
+target, and the indicated closedness and compact subgroup hypotheses.
+It uses Haar measures on the ambient and Levi identity subgroups.
+As in `geometricTerms_of_cells`, the Levi measure must be right invariant
+and agree with the restriction of the full Levi Haar measure.
+
 It uses chart identifications of the original induction and of the target
 induction with its assigned source. The input identification gives the
 formula on values because the inverse conjugation is the same involution.

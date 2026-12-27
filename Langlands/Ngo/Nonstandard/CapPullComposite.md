@@ -1,0 +1,7 @@
+# Pulling sections through a composite and evaluating their germs
+
+Consider morphisms $Z\xrightarrow{c}Y\xrightarrow{g} X$ and a condensed $\overline{\mathbf Q}_\ell$-module $N$ on the pro-étale site of $X$. Given a neighbourhood $V$ and a lift $b: Z\to V$ of $gc$, `capSections.pullSection_comp` compares two ways to obtain a section on $Z$. One pulls back along $gc$, restricts along $b$ and applies the comparison $(gc)^*N\simeq c^*g^*N$. The other pulls back first along $g$, then along $c$, and restricts along the lift $(b,c)$ to $V\times_X Y$.
+
+`pullUnit_comp` proves the identity of maps into the direct image. It uses compatibility of the module comparison with the underlying abelian sheaves, the composition law for the adjunction units, and naturality of the second unit. On evaluating at $V$ the direct image comparison acts by restriction along the iterated pullback isomorphism. `overLift_comp` computes its effect on the lift by checking all three projections. Naturality of the module comparison with respect to restriction now gives the formula on sections.
+
+For $Z$ the spectrum of an algebraically closed field, `fieldGerm_eq` identifies restriction of the pulled section with the field germ by naturality of the forgetful comparison. `fieldBaseIso` evaluates the module comparison at that field. The lemma `fieldGerm_comp` computes its effect on the field germ. This is a derived calculation for transporting the stalkwise action in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.4.6–7.4.9 and Proposition 7.7.4.
