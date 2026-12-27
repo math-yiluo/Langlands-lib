@@ -1,0 +1,9 @@
+# Realizing the common chamber by absolute Weyl permutations
+
+The normalization comparison in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates the use of a common chamber for the absolute sections. This module derives its realization from regularity of the cocharacter and the Weyl actions.
+
+For a regular integral functional, `orient` chooses a Weyl element maximizing under inclusion the set of roots positive for the functional whose images are positive for the prescribed base. The argument adapts the maximization in `Langlands.LinearAlgebra.RootDatumEllipticDescent.exists_weyl_mul_mem_based`. If the transported functional is negative at a simple root, composing with its reflection preserves all the successes and gains the preimage of the negative simple root. Regularity therefore gives strict positivity at every simple root. The characterization of a positive system by a functional in `RootDatumIsogeny.isPos_iff_functional_pos` finishes the proof.
+
+`WeylAction` specifies a base for the positive system of an absolute word and the realization of Weyl permutations in its acting group. `WeylAction.chamber` proves that an absolute projection lifts the given adjacent chamber whenever the absolute functional on each root is a positive integral multiple of the evaluation of the projected direction. The proof extends regularity from the chosen positive representatives to their negatives, applies `orient` and lifts the resulting permutation.
+
+For the ambient datum and its connected centralizer the multiples are one or two. For the endoscopic datum the root map into the quotient lattice and the endoscopic direction formula give the required positive multiples. In each case the resulting `ChamberLift` keeps the specified projection, so the inversion and section formulas of `DiagramChamberProjection` apply to its original fibres.

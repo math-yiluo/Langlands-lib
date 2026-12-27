@@ -1,0 +1,7 @@
+# Comparing the group and Lie origins
+
+This internal step in the transfer calculation of Waldspurger, *Le lemme fondamental pondéré tordu*, §§5.4 and 6.3, retains the choices of origin on both sides. The ordinary origin consists of a transporter from the pinned base, transporters for the classes at the new base, and a torus class map satisfying the Tate evaluation property.
+
+For a shifted exponential position with matched transfer, ambient integrals and neutral conjugacy, the proof first obtains rational representatives in the pinned covering Levi. It applies the representative result for shifted coordinates, identifies the stable toral class with the rational part of the geometric orbit, and cancels the covering isomorphism against its inverse. `classes` then identifies the refined labels with the rational quotient at the new origin.
+
+`combined` inserts the group multiplier into the class factors, using the same geometry and the same comparison with the original group formula. The outer twist coefficient becomes one by construction. `coefficient` expresses the resulting factor as the ordinary transporter weight times the product of the group multiplier and the pinned Lie value at the chosen origin. Under the level and common reference hypotheses of `Normalization`, `normalized_iff` identifies triviality of this product with equality of the target lift and the source lift times that Lie value. `factor` uses this equality. No separate triviality of either multiplier is required.

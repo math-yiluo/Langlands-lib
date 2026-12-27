@@ -1,0 +1,9 @@
+# A dynamic parabolic for the twisted Levi
+
+`TwistedHeightData.DynamicChart` identifies one chamber of the height data with a parabolic given by a cocharacter. This is a construction for the unit integrals of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, II.1.2, pp. 185–186, and the central variation in II.4.5, pp. 304–305, and II.4.8, p. 309. The explicit comparison with a dynamic parabolic is internal to the formalization.
+
+Write $o$ for the origin of the twisted unit and $i$ for the Levi homomorphism. The cocharacter is fixed by the adjoint automorphism at $o$. A topological group isomorphism identifies the rational Levi with the dynamic Levi via $i$, and the chamber radical must equal the dynamic unipotent subgroup. The twisted inclusion is $y\mapsto i(y)o$.
+
+The inclusion intertwines both actions by the twist identity for $i$. Hence a central element fixed by the Levi twist centralizes every included point. The embedding into the ambient rational group detects continuity of the Levi twist and its inverse by restricting the ambient adjoint homeomorphism. `contraction` applies `dynamicContractionStatement` at $o$, and `factor` transports the given Iwasawa decomposition across the chamber identification.
+
+For the shift $y\mapsto b(h)y$, the adjoint map is the composite of the old adjoint map with conjugation by $i(b(h))$. Functoriality of the Lie map therefore gives `ShiftRepresentatives` with the identity change of coordinates. In characteristic zero, given `ShiftWeights` over the base field, `shiftCentralizer` gives equisingularity near the identity on the prescribed general positions. Assuming equisingularity passes along fibers of the class map, `dynamicIsolationStatement` then gives `IsolatedRadical` on the entire shifted fiber. Construction of the cocharacter, verification of the weights and the class condition are inputs.

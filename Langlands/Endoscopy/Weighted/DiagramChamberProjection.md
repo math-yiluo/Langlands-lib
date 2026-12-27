@@ -1,0 +1,7 @@
+# Pulling the adjacent chamber back to the absolute sections
+
+The normalization problem in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates comparing the changes of normalizer words. This module derives the chamber conditions on a projected absolute section from an element of the absolute action group carrying a prescribed positive system to the original one.
+
+`RootOrientation.switched` records the new sign on all roots by combining the original sign with the sign change on the selected representative. For a projection preserving the original orientations, `switched_select` cancels the original sign on both sides. Applying this identity first to a positive root and then to its preimage under the common action proves both conditions in `Projection.chamber`. Applying the sign rule to the conjugated action gives `conjugate_neg`, the precise reorientation formula for the inversions of the conjugated element.
+
+On an `AdjacentChamber` the new sign is negative exactly when the corresponding functional is nonpositive on the chosen regular cocharacter. `AbsoluteWord.ChamberLift` takes an element of the absolute action group realizing this chamber by transport of positive roots, and the projection to the common directions. `ChamberLift.chamber` verifies the section hypotheses for this element. `ChamberLift.inversions` identifies the inversions, indexed in the original chamber by transporting each root and selecting its positive representative, with the fibre of the chosen direction. This uses the single inversion established for the common chamber.

@@ -1,0 +1,9 @@
+# Lifting stable Jordan coordinates
+
+Arthur, *A stable trace formula II*, §2, pp. 25–26, applies (2.4) to the groups of the descendants in (2.9). This module implements that use of (2.4) and identifies a starting label for the upper orbit.
+
+`EllipticTransport.HasLeviExpansion` asks that the two settings be the root of a Levi trace system for the indicated central extension. It records the pullback of the central torus, character and test functions, and requires expansions, the kernel and weighted identities and extraction hypotheses throughout the system. This formulation accommodates the central torus induced on a descendant. Given `InvariantLeviTransportStatement`, the invariant identity at the root and the recursive comparison in `EllipticTransport.stable` imply equality of the individual stable coefficients. Every stable unipotent label is admissible since its part contains the identity.
+
+`StableSliceLift` relates slices at an ambient label and its transported label. It takes a common solution parameter, a transport for the descendants with the preceding expansion data, compatibility of test pullbacks for the diagonal components, and preservation of matching regular germs by the two test maps. The two family identifications say which settings of the system the slices use.
+
+For each ambient test, choose a descendant test with the same germ. The transported tests still have matching germs. Evaluation on the two descendant tests agrees by the basis map. This proves `stable` and, by surjectivity of the ambient test map, `jordan` for the transported starting coordinate. Applying the orbit reindexing theorem with the individual coefficient comparison proves `valueAt` under the Levi statement and the solution equations. The comparison concerns corresponding starting coordinates. It does not identify all orbits inside a local orbit or construct the extension data.

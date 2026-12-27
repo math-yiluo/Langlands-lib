@@ -1,0 +1,7 @@
+# Detecting a Jacquet constituent by a map into induction
+
+This is a representation-theoretic step in the repeated-block analysis of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §7.5 and Appendix C, Remark C.1.2 and Theorem C.4.4. It isolates how an embedding can witness a nonzero first derivative when the smaller representation in the inducing data is still an induction.
+
+For the chosen table Levi $L$, `TableLevi.induceTensor` is normalized induction of the exterior tensor of a linear representation $\rho$ with a smooth residual representation $\tau$, transported along the given Levi isomorphism. `StarTableEmbeddingStatement` assumes the unipotent modulus condition, finite length and admissibility of the normalized Jacquet module of $\pi$, and irreducibility and admissibility of $\rho$. The linear group is over a local field.
+
+If there is a nonzero intertwiner from $\pi$ to this induction, some residual irreducible class $b$ in the table has the following property. Every multiplicity recorded for $\rho\boxtimes\operatorname{model}(b)$ in the normalized Jacquet module of $\pi$ is strictly positive. The hypothesis allows arbitrary smooth $\tau$, and the conclusion leaves the residual class unspecified. Existence of a numerical multiplicity is supplied separately when applying this implication to a Jacquet table.

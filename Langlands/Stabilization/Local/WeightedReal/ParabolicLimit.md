@@ -1,0 +1,9 @@
+# The unweighted limit by parabolic induction
+
+`ParabolicLimitStatement` is a reduction of Arthur, *The local behaviour of weighted orbital integrals* (1988), p. 255, formula (6.6), for a real twisted space. It constructs the limiting measure from the Levi orbital measure. It leaves the orbital finiteness, Haar normalization, unipotent change of variables and scalar Jacobian limit as separate inputs.
+
+Write $O(q)=m^{-1}p\tau(m)$ on the neutral Levi centralizer quotient, with $q$ represented by $m$. The quotient measure $dq$ is compatible with the Levi Haar measure and the prescribed neutral centralizer Haar measure $dh$. Assume $O_*dq$ is finite on compact sets. Use the Levi-first ambient normalization $dg=dM\,du\,dk$ under $(m,n,k)\mapsto j(m)i(n)k$, with $i$ the radical embedding. This order places no extra modular character in the product measure.
+
+Set $s=\exp H$. The radical input at regular parameters near zero is equality of two images of $du$, up to a scalar $c(H)$ independent of $q$. The first map is twisted conjugation by $i(n)$ of $j(sO(q))z$. The second is $n\mapsto j(sO(q))i(n)z$. The scalar multiplies the image by the second map. Require that $|D^{\tilde G}(j(sp)z)|^{1/2}c(H)$ tend to $b$. This isolates the normalization which yields the Levi discriminant and modulus factors in (6.6).
+
+For $\rho=(O_*dq\times du)\times dk$ and $\psi$ from `RealParabolic.inductionPoint`, the ordinary orbit image of the fixed ambient quotient measure at regular parameters near zero is $c(H)(\psi_s)_*\rho$. The measure $b(\psi_1)_*\rho$ is regular. The ordinary quotient integrands are eventually integrable on real continuous compact tests and, with the ambient discriminant square root, converge in integral to this measure. This supplies the unweighted limit used in `InducedMeasureClassStatement`. It makes no assertion about the number of contributing rational orbits.
