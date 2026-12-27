@@ -1,0 +1,7 @@
+# Proof of the singleton specialization
+
+`criticalSingleton` uses the realization implication to select the determinant, archimedean indices and tested place. For each reading of the determinant it keeps the supplied local forms. On the separated forms the proof unpacks `SingletonSources` and specializes the simultaneous doubled comparison. The unitary implication follows from the nonspecial signs and the weights on the cover.
+
+For a regular row, separation and the packet equations give the critical realization at the tested index. The kernel coordinates give its kernel condition. The regular pattern forces multiplicity two on the unique block. The standard row implication supplies a sign in the regular sum, hence a representative reflecting this block. In the special case its determinant equation reduces to the dimension of this block being zero modulo two. The selection supplies rotations and the original realization supplies plane blocks. Apply the comparison with these forms first.
+
+For a symplectic double, apply the comparison with the supplied plane first and the original forms second. In both branches the regime and cardinality rule out the other alternatives. Project the Arthur pair directly. For Mok choose an isomorphism on the auxiliary member from the simultaneous result and apply its universal labeling clause with the prescribed isomorphism on the original member. The relevant dependent equality then gives exactly the required labeled terms.

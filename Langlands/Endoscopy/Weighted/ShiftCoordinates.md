@@ -1,6 +1,6 @@
 # Central shifts in integral coordinates
 
-The comparison in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. I, II.4.7(5)–II.4.8, pp. 308–309, uses the image of a split central parameter in the endoscopic space. See also I.3.1(9)–(10), pp. 55–56, for the action on classes. This module gives an internal coordinate calculation for that step. It takes the split tori and the map of character lattices as data.
+The comparison in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. I, II.4.7(5)–II.4.8, pp. 308–309, uses the image of a split central parameter in the endoscopic space. The map on centers comes from I.1.7(1) and its continuation on pp. 10–11, applied to the Levi. The split torus has the Levi centralizer described in I.3.1(9)–(10), pp. 55–56. This module gives an internal coordinate calculation for that step. It takes the split tori and the map of character lattices as data.
 
 `ShiftCoordinates K I` consists of a split commutative group scheme over the field $K$ with a chosen isomorphism of its character lattice with $\mathbf Z^I$. For finite $I$, a field embedding $e:F\to K$ and $a\in(F^\times)^I$, `point` gives a section over $K$. Its value under a character $\chi$ of coordinates $m$ is
 \[

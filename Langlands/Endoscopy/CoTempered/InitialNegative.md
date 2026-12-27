@@ -1,0 +1,9 @@
+# Exact negative twists for the initial Jacquet models
+
+`InitialNegativeStatement` constructs the `NegativeModels` data for the negative Jacquet calculations in the initial case. This is a derived step toward the description by duality in AGIKMS, arXiv:2410.13504v3, Lemma 7.2.2(2), printed pp. 122–124.
+
+Use the table notation of `InitialActionStatement` with point universe $g$, complex carrier universe $\max(g+1,r)$ and topological data $Y$ on a $p$-adic field. Let $c$ be a bicontinuous field automorphism and $\varphi_b$ its entrywise action followed by inverse transpose in the rank assigned to $b$. Suppose the inverse permutation $U^{-1}$ acts by the given table duality. Assume `AttachedRank` (positive ranks, correct ranks and uniqueness up to equivalence), `SegAttached` for the local field data underlying $Y$, actual counts for the original Jacquet operators, and the entry hypotheses of `InitialAction`. In particular, the two comparisons remain hypotheses for entries with a proper distinguished subgroup. On a chosen set of labels `use`, require each attached matrix representation in the assigned rank to be equivalent to its pullback by $\varphi_b$.
+
+There exists a single table $L$ with the same Levis and ranks as $J$, computing the actual counts of the transported operators $N_{b,d}=[U]^{-1} S.\mathrm{jac}_{b,d}[U]$. For `use` labels the representative at $d=1$ is the original one, with equality across the rank identification.
+
+For any table label $x$, dimension function and multiset $\xi$ of label-length pairs, take classical parabolics $C$ at the group of $x$ satisfying `J.LeviMatch`. Assume the ranks agree with the dimensions for $(b,d)\in\xi$ with $d\ge2$. There is a `NegativeModels` record using exactly $C,L$. Thus at these pairs $L$ uses the literal `segmentFactor` of a unitarizable supercuspidal at exponent $-(d-1)/2$.

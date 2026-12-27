@@ -1,0 +1,7 @@
+# A matched pinning on the preimage Levi
+
+`LeviMatching` adapts [matching on a shifted chart](ShiftedMatchedPinning.md) to a Levi $M_0$ in a larger ambient group $G$. The chart supplies the Lie orbit and transfer roots. The input includes the geometric cocharacter identification, the Weil parameter and its relation on the ambient torus, the coefficients and their compatibility with the finite invariant, and the pinning and conjugation on the preimage of $M_0$ in the full cover. The projection `leviProjection` on geometric points first goes to $M_0$ by the second pullback projection, then applies the supplied homomorphism `ad`.
+
+Given the two covering squares and closedness of the Levi embedding, `pinning` uses [the preimage orbit embedding](ShiftedLeviPreimage.md) with the original splitting, Lie character and twisted pairing. Local constancy follows from the corresponding properties of the pinning and inverse splitting cochain. The identity `projection` follows by evaluating the second projection equation for `leviLift`. It shows that the action on the projected twisted space is computed by the original upper map into $M_0$ followed by `ad`.
+
+The kernel map is unchanged. Hence `restriction` and `weight` follow from the [kernel and weight comparison](ShiftedKernelCharacter.md). The latter character is still restricted from $G$ along the composite lower inclusion. Identifying it with a separately specified character of $M_0$ requires compatibility of their values on the subgroup in question.

@@ -1,0 +1,7 @@
+# Central values of a twisted cameral evaluation
+
+`Langlands.Ngo.CentralFrameEvaluationStatement` relates the twisted evaluation to the characters of the pinned split maximal torus in a chosen frame. It applies to a Kostant pair for a split pinning in good characteristic, an identification $e$ of root data and the corresponding twists. Assume the evaluation satisfies `KostantPair.IsCameralEvaluation`.
+
+Let $T$ be an affine test scheme over the base, with a characteristic and a cameral frame for the original outer torsor. Let $y$ be a point of the descended centralizer over the characteristic. Suppose that in the chosen frame its ambient group element is the image of a torus point $t$ and this image belongs to the centre as a functor of points. For every character $m$ of this torus, evaluating $y$ at the transported weight $e(m)$ gives the unit on $T$ corresponding to $m\circ t$. The character $m$ need not extend to the ambient group.
+
+This is a derived comparison for the use of central representatives in Ngô, *Le lemme fondamental pour les algèbres de Lie*, Proposition 4.10.3, pp. 72–73, and the component calculation in §5.5, p. 98. Its inputs are the affine compatibility in `IsCameralEvaluation` and the pure tensor formula `Cameral.IsComparison.center`. Evaluation on a toral lift sends $1\otimes m(t)$ to $m(t)$. Naturality of the identification of multiplicative group points with units makes the result independent of the chosen presentation of the affine test. The statement assumes a central representative and makes no assertion that one exists.

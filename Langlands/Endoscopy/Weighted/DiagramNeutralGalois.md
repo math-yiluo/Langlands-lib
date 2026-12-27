@@ -1,0 +1,9 @@
+# The Galois action on the neutral roots of the barred cover
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.3, pp. 150–151, uses the barred endoscopic datum and a torus identification with a torus in the simply connected cover of the derived group of the barred centralizer. This module constructs the action on the corresponding neutral root datum. It uses the first and centralizer tests of `DiagramToralRestriction` at the point `Q.pair.e`.
+
+`kappa` is the restriction of the original dual point along the map on cocharacters of the barred cover followed by the inclusion into the original lattice. `kappa_coroot` computes it on each coroot. `fixedMap` transports the covering lattice into the cocharacters of the actual neutral fixed torus of the diagram. It is injective by injectivity of the covering map on cocharacters and the root datum comparison.
+
+For each Galois element, use the ordinary action on the first torus and transport the action on the fixed torus to the barred pinning. Both are Weyl corrections of the corresponding star actions. The projection and inclusion are compatible with these actions by their description through the torus of the unramified diagram. Thus `Tests.stable` applies. Lifting the barred action to the simply connected cover preserves the test on coroots, since the covering map is compatible with coroots and injective on their indices. This supplies `exists_lift`.
+
+The auxiliary `DiagramNeutralAction.ofLifts` proves the group laws for any such choices by injectivity into a representation and faithfulness of the cocharacter action. `neutralAction` applies it to the Galois representation on the fixed torus. Its based projection on the neutral roots is trivial on the fixer of a finite subextension of the separable closure by `neutralAction_finite`. Indeed, the torus lattice already has this property. Injectivity gives triviality on the cover, hence on the restricted datum and its based projection.
