@@ -1,0 +1,9 @@
+# Relative discriminant for a sign element
+
+In a finite family of planes let $J$ be the Gram matrix `axisForm` pairing each isotropic axis with the opposite axis in its plane. Multiplication on the left exchanges the rows and multiplication on the right exchanges the columns. The matrix is symmetric and satisfies $J^2=1$. The entry condition defining `splitSkew` is equivalent to $X^t J=J(-X)$, giving equality with Mathlib's `skewAdjointMatricesSubmodule` in `splitSkew_eq`.
+
+`axisDiagonal` has eigenvalues $t_i,t_i^{-1}$ in plane $i$. Their product is one, so diagonal multiplication preserves $J$ and the matrix has determinant one. `axisDiagonal_conj` expresses the action on skew endomorphisms as left multiplication by this matrix and right multiplication by the matrix for the inverse tuple.
+
+The element `signElement` acts by the assigned sign $u_i$ on both axes of each plane. It is an instance of `axisDiagonal`, so is special orthogonal. `signCentralizer` is the subspace of skew matrices commuting with this element. Entrywise, commutation says $u_i X_{ia,jb}=X_{ia,jb}u_j$. Thus entries between planes of unequal signs vanish, and this condition suffices. By `mem_blockDiagonal_iff` the centralizer is exactly `blockDiagonal`.
+
+`centralizerDisc` is the determinant of one minus the induced torus action on the skew matrices modulo this infinitesimal centralizer. Substituting the subspace equality in `det_quotientAction` proves `centralizerDisc_eq`, identifying the relative determinant with `mixedDisc`. For unitary $t$, `deltaIV_centralizerDisc` then gives the square root of its absolute value as the absolute mixed trace product by `deltaIV_mixedDisc`. This is a calculation for the complex split symmetric form. It does not identify the connected component of a group centralizer.

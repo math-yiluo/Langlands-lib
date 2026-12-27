@@ -1,0 +1,9 @@
+# Evaluation and descent at the identity parabolic
+
+This is a deduction in the local operator model for Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, §§1.6 and 1.10. It gives geometric conditions for the [identity parabolic model](WholeIsolation.md) used in [packet determination by operators](OperatorTests.md).
+
+For a parabolic with target $H\times G$, `ParabolicModel.IsIdentity` means that the parabolic subgroup is $G$, its projection to the second factor is the inclusion and its half-modulus is trivial. In `IsIdentity.evaluation` assume also that $H$ is trivial, its representation space $U$ has a specified linear isomorphism $e$ to $\mathbb C$, and the representation $\rho$ of $G$ on $V$ is smooth.
+
+Contraction $u\otimes v\mapsto e(u)v$ intertwines the twisted inducing action with the restriction of $\rho$. This follows on pure tensors from the projection and half-modulus formulas. Transport smooth induction by this equivalence and apply the equivalence for induction from the full subgroup. The resulting map sends $f$ to the contraction of $f(1)$. Its inverse gives the desired representation equivalence. Surjectivity followed by cancellation of the contraction shows that **every** value in $U\otimes V$ occurs at $1$.
+
+`Descent.wholeModel` applies this calculation to the empty product of linear groups and the empty tensor product. Given the geometric conditions and operator descent at the whole presentation, it obtains `WholeModel` at the key. For a residual generator choose a section with prescribed value at $1$. Evaluate its descent equation there. The unit law removes the normalized identity operator, leaving precisely the residual scalar formula on the prescribed vector. This argument still requires the unit and residual laws of descent.

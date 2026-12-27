@@ -1,0 +1,11 @@
+# The unitary cuspidal line from double cosets and packet identities
+
+`InitialGeometryStatement` is a derived reduction for the unitary derivatives in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §§7.2–7.3 (printed pp. 122–124 and 126–129). It concerns one label `b` and the exponent-zero operator indexed by `(b,1)`. The stable transfer hypothesis uses the comparison before restriction to a positive exponent (see also pp. 169–170).
+
+Work over the indicated nonarchimedean local field with a continuous involution, the indicated measures, an embedding of labels into unitary cuspidal data, and a bounded tower of packet tables with second countable groups. Assume the bound for every occurrence, actual Jacquet counts `N`, agreement of `N b 1` with the table, and actual induction counts for `Q.A b`. The other inputs are as follows.
+
+* `Parabolics` assumes unimodularity of the groups, the induction topology, approximation of the radical by compact subgroups, and admissibility of the Jacquet modules at this rank. For each smaller group there is a Levi with the support positions for the pinned involution on GL and the identity on the smaller group.
+* `Packets` requires that labels distinguish blocks, packet pairings are bijective and occurrences containing `(b,1)` are eligible. It supplies `InitialTableLine.Addition` (a Levi, addition of two copies, and the weighted packet induction identity along a component homomorphism) above eligible sources in range and below eligible targets containing the pair. Eligible sources in range have unitary models.
+* For every eligible occurrence with fewer than two copies, assume `InitialRecognition.Transfer`, including a GL head with the specified multiset of labels, its twisted extension, endpoint realizations and the stable transfer comparison.
+
+The conclusion is `InitialCut.Line`. It gives eligibility for the indicated occurrences, the derivative commutator with coefficient two and the full bounded family comparisons, including multiplicity bounds and pair removal. It also gives the pair packet for in-range induction from eligible discrete inputs missing the entire line. This is a conditional implication. It does not construct the support positions or establish the transfer and packet identities for a specific group.

@@ -1,0 +1,9 @@
+# A point parameter on a normalized branch
+
+`DiscSheetStatement` is a geometric input to the local comparison in `TameSheetLoop`. It isolates the orders of a modification supported at one point in the passage from the component description of Ngô, Proposition 4.10.3 (pp. 72–73), to the marked maps in §5.5 (p. 98). The formal disc calculation is a derived statement.
+
+Let $p:Z\to X$ be finite over a field $k$, and take a formal coordinate disc of $X$ with ring $O=k[[t]]$. Fix a closed point $y$ of $Z$. The loop $x$ in the restriction of units is a point parameter in the sense of `IsParameter`. Its equation generates the ideal of the reduced mark pulled back to the cover over the disc. A group $G$ acts by deck transformations $\tau$, and the stabilizer of $y$ is contained in $\langle h\rangle$.
+
+Take a finite extension $F/k((t))$ with compatible power series algebra and `Coordinates`. Let $B$ be the integral closure of $O$ in $F$, assumed local. A branch $m:\operatorname{Spec}B\to Z$ over the disc maps its closed point to $y$ and induces a monomorphism into the pullback cover. Suppose an automorphism $\theta$ of $F$ over $k((t))$ restricts to the given endomorphism $\psi$ of the $O$-algebra $B$ and that composing $m$ with $\operatorname{Spec}\psi$ translates it by $\tau(h^{-1})$.
+
+On the test $\operatorname{Spec} F$ over $X$, the conclusion gives the generic lift, the map to the punctured disc and the rotation induced by $\theta$. Rotation preserves the latter map, translates the lift by $\tau(h^{-1})$ and acts by $\theta$ on global sections under the canonical identification. The value of $x$ on the identity sheet has order one. On every sheet indexed by $g\notin\langle h\rangle$ it has order zero, written as the identity in the multiplicative copy of $\mathbb Z$. The sheet convention evaluates at $\tau(g^{-1})$ applied to the lift. Existence of the branch and the choices of automorphisms are separate geometric inputs.

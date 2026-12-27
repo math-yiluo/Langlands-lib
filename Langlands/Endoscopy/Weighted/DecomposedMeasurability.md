@@ -1,0 +1,7 @@
+# Measurability for a product of auxiliary places
+
+For a Levi block `B`, `B.MeasurableDifferences` requires measurability of every class density and of every difference of two chamber heights for the root row of `B`. For an auxiliary family this condition is imposed on the original block, all induced blocks and every additional row inside a proper Levi. We use the Borel measurable structure on the real space in the local application.
+
+`LocalLieFamily.measurableDifferences_globalBlock` starts with [measurability on the rational orbit](LocalChamberDifference.md). At a place of degree $d$, the difference of global heights is the linear projection of the difference of the two corresponding local heights multiplied by $d$. The density is unchanged. Thus the [restriction lemma](BasedFaceHeights.md) applies even when the local decomposition group is smaller than the global group. The three equalities in `DecomposedPlace.Represents` transport this result to the auxiliary family of a [local factor](DecomposedProduct.md).
+
+`LocalFactor.measurableDifferences_product` proves the condition for any finite list of these factors. In a product the densities multiply and the differences add after pullback from the factors. Induction along `Auxiliary.productList` gives the nonempty case. For the empty list the block on a point has constant density and zero heights. This argument uses no measurable choice of orbit representatives.
