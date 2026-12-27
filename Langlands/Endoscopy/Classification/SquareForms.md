@@ -1,0 +1,9 @@
+# Positive character sums and local packet unitarity
+
+`SquareFormsStatement` gives three criteria for unitarizability over a local test group with a regular, right invariant Haar measure. The order on complex numbers here means that a nonnegative scalar is real and nonnegative.
+
+* For a finite family of irreducible admissible smooth representations, positivity of the sum of their characters on every Hecke square $f^* * f$ is equivalent to unitarizability of every member. Repetitions are allowed.
+* Suppose the designated open subgroup has index one or two. Given a smooth unitary character $\chi$ equal to $-1$ off that subgroup, `identitySquare` sends $f$ to $a+\chi a$, where $a=f^* * f$. This is supported on the subgroup. `PositiveSquares` requires nonnegative values on these tests for every such character. For the sum of the characters of a finite family of irreducible admissible classes, the condition is equivalent to unitarizability of each class.
+* At a key of positive standard degree, `PositiveSquares` for `PacketTable.arthurTrace` is equivalent to `UnitaryMembers`, including all marked occurrences. The full group in the even orthogonal case has component index two. The local normalization divides the character sum by this index.
+
+The motivation is the positivity of the discrete terms isolated in Arthur, *The Endoscopic Classification of Representations*, §7.4, especially (7.4.14)–(7.4.16), and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4, especially (8.4.8)–(8.4.10). The criterion is a local deduction using `PositiveTraceForms`, `CornerFormGluing`, and twisting by the component character as in `IdentityUnitaryProof`. It allows one to test positivity before constructing a finite character expansion for the selected global coefficients. It supplies no global comparison or spectral expansion.

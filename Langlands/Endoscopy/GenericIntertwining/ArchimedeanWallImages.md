@@ -1,0 +1,13 @@
+# The two root images of a split wall chart
+
+For the split rank-one reduction of AGIKMS v3, Theorem 1.8.1, §§2.1–2.3 and §2.6, one needs to compare compact diagonal actions coming from different charts. [ArchimedeanOppositeImages](ArchimedeanOppositeImages.md) reduces this to comparing the two opposite root images. Here those images are identified in terms of the split wall geometry.
+
+`RootImages` records a homomorphism's upper and lower unipotent ranges and requires its upper parametrization to be a topological embedding. `RootImages.map` transports these data through an ambient group automorphism which is an embedding.
+
+Take a parabolic pair $P$ and a minimal pair $Q$ in its zero Levi. Suppose a `SplitRadical` chart $\iota$ parametrizes the full nilradical subgroup of $Q$, and $w$ is an inner Weyl lift with representative $\iota(w_0)$ for the standard $\mathrm{SL}_2$ Weyl matrix $w_0$. We work in the ambient group via the zero Levi inclusion.
+
+* `ambient_reverse` identifies the reverse space of the ambient lift with the Lie nilradical of $Q$. Indeed the refined Lie nilradical is the sum of the inner and outer ones. The inverse adjoint of the representative takes the inner summand to the opposite inner nilradical by `maps_nilradical`. Cartan transport includes this in the opposite refined nilradical. The outer summand is preserved by the Levi action, so lies in the forward space. Disjointness of the forward and reverse spaces gives equality.
+* `ambient_reverse_inverse` proves the same equality for the inverse lift. In the minimal split chart the unique positive root changes sign under the lift and hence also under its inverse. This gives the required opposite nilradical identity on root spaces.
+* `upper_range` identifies the upper image with the exponential set of the inner nilradical via its exponential homeomorphism. The two group exponentials agree on the inner subspace by their images in the same ambient algebra. The upper embedding follows from the coordinate homeomorphism and the two subgroup inclusions. In `images` the matrix relation $w_0L(x)=U(-x)w_0$ gives the lower range by conjugation with $w_0^{-1}$.
+
+Finally suppose the ambient lift is the ratio from $a$ to $b$ at a single crossing $\alpha$. `RootImages.crossing` conjugates the chart back by $a^{-1}$. For the lower range, the extra conjugation by the inverse ratio makes the combined conjugating element $b^{-1}$. The two identities of [ArchimedeanRayExponential](ArchimedeanRayExponential.md) therefore give the exponential sets on $\alpha$ and $-\alpha$, independently of the adjacent chambers used to realize them.

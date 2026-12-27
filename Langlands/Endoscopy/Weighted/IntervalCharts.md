@@ -1,0 +1,25 @@
+# The stable comparison from ordinary Levi intervals
+
+`OrbitalShifts.compare_intervals` connects the ordinary deformation on Levi intervals to the comparison of stable distributions. The motivation is Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, II.1.5, pp. 194–196, II.1.7, pp. 199–203 and II.4.4–8, pp. 303–309. The interface between the interval calculation and translation on raw tests is internal.
+
+## The inputs at one ordinary group
+
+`IntervalChart` takes an ordinary form, an orbital space with a map to class labels, a dimension bound and a finite ambient set of characters. It fixes the test chart, twisted space, homomorphism from the split torus and action on labels. An invariant cut in a based datum supplies the Levi interval and integral coordinates. The size `Nat.card D.I` of the root index must be at most the given dimension. The characters in these coordinates must lie in the given ambient set.
+
+The ordinary row has the specified form at the top. Its generators are exactly the range of the chosen point measures. Induction agrees with the specified constant term rows. The data include the target orbital spaces, topologies on the regular indices, locally compact totally disconnected Hausdorff target label spaces and unit norm of the source and target orbital characters. A family of orbital translations realizes the given point pullback on raw tests.
+
+For every source point measure and upper endpoint $H$, `original` requires `RootList.Normalized` on the interval from the bottom to $H$. It gives the unit integral realizations of the shifted terms and identifies the unshifted scalar with `limUnder` of the signed sum. For every $\bot<L\le H$, `induced` supplies a basis for the second center, constant terms and translation in stages, and `Stages.IntervalTests`. These include the centralizer root calculation at $H$, generic orbital pairs, slices on the second center and a point detection test. The points used for detection satisfy `Normalized` on the interval from $L$ to $H$, as specified in `IntervalDescent.md`. Convergence and the constant term conclusion are derived in the interval argument.
+
+## Changing the translation indices
+
+Suppose a motion realizes the prescribed chart, point shifts and label action. The motion includes the topological twisted action with open orbit maps, locally constant compactly supported tests, continuous parameter map and joint continuity on labels. Chart injectivity identifies its raw test pullback with that of the given family. Surjectivity onto the orbital quotient and duality then identify the two actions on distributions. This suffices to reuse `original`.
+
+`Stages.changeTranslation` rewrites the law for translating a constant term by equality on raw tests. The second-center translation and the constant terms between intermediate groups are unchanged. Thus the set of points used in detection is unchanged, and `Stages.IntervalTests.changeTranslation` reuses all the same interval tests. For locally compact totally disconnected Hausdorff source labels, `IntervalChart.descent` now applies `InductionRows.descent_of_intervals` and identifies the top form. This gives `ChartDescent` for the cut's own characters.
+
+## Application and scope
+
+The field is nonarchimedean local of characteristic zero with residue characteristic greater than five. The argument takes `LeviSeparationStatement` and `TwistedRootRestrictionStatement` as explicit inputs. The selected `InducedRegular` member supplies the exponential bound used with the dimension bounds at every node. The scalar identity on the ambient strongly regular rows is required for the whole family.
+
+At the selected member one needs `InducedClasses` and `OrbitalShifts` as in `OrbitalShifts.md`, including the compatible diagrams, Haar and measure transport data, geometric center action, lifted class sections, equisingular slices, restricted characters and bound on the full absolute root index. The two Levi point spaces have topologies and the target Levi is a locally compact second countable topological group with Borel measurable structure. The source Levi inherits local compactness and second countability as a closed centralizer.
+
+Use `LabelSpace.translations` on the ordinary chart and `ClassOrbits.translations` on every auxiliary chart. The interval data refer respectively to the source quotient action and the auxiliary central motions on their own labels. `ClassLift.of_intervals` applies the preceding calculation on each auxiliary chart. The subset conditions permit `compare_subsets` to combine the resulting ordinary estimates. For each stable distribution of finite orbital support the transpose of the given Levi transfer has finite orbital support, and the endoscopic sum at the given root and coefficients equals the ordinary evaluation on that transfer. This is conditional on the geometric and interval inputs. The module does not construct those inputs for all unramified data or prove nonstandard transfer.

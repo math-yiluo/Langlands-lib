@@ -1,0 +1,11 @@
+# Returning across a wall at the inverse representative
+
+This is the reverse integral calculation for the chamber reduction of AGIKMS v3, §§2.1–2.3, with the pinning convention of §2.6 and the same-Levi presentation in Appendix A.6. It constructs an operator with an inverse **representative**. Invertibility of an intertwining operator is a separate issue.
+
+Suppose that the original representative \(e\) presents the step from \(Q\) to \(R\) with Weyl target \(B=eRe^{-1}\). The source and target functionals are \(\Omega,\Lambda\), and the tests on the common-Levi model are \(u=\Omega\) and \(v=\Lambda\circ L(e)\). `LeviParabolic.directLift` views the return from \(R\) to \(Q\) as a lift with representative one. `direct_realizes` verifies its integral formula on the original quotient, including the canonical transport of the target action.
+
+`WallChart.returning` undoes the translation of the source by \(e\) using `Conjugator.untranslate`. Its source is induced on \(B\) from the transported representation. The representative is exactly \(e^{-1}\). The target test is pulled through the identification of the twice transported action and the action for the identity representative. `return_realizes` proves the integral formula when the quotient measure maps to the common-Levi one under the homeomorphism that preserves representatives of the quotient classes.
+
+On \(L(e)g\) the source evaluates to \(v(g)\) and the target after the return operator evaluates to \(u(J_{Q\mid R}g)\). The two translations cancel, and surjectivity gives `return_iff` for any scalar. Thus the backward comparison uses the same tests in the reverse order.
+
+The forward scale is the inverse of the Weyl constant on the list of newly crossed fields. `wallScale_opposite` applies the inverse-character identity for each extension lambda factor from `LambdaPowersProof`, then handles the split and unitary root formulas and multiplies along the list. The Weyl constant for the conjugate character equals the forward scale, so its inverse in (S1′) supplies the reciprocal scale. The assertion that a particular inverse representative realizes the required rank-one calculation still requires the respective integral comparison.

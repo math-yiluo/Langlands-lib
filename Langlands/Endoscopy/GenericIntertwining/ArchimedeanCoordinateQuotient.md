@@ -1,0 +1,11 @@
+# Quotient measures in inversion coordinates
+
+For a lift $w:P\to Q$ the integration space is the left quotient of $N_Q$ by $N_Q\cap wN_Pw^{-1}$. Its Borel structure is the quotient measurable structure. Indeed, the projection is continuous and the inverse of `complementHomeomorph` supplies a continuous section, giving both implications of `measurableSet_domain_iff`.
+
+For a real basis $A$ of the inversion space $V$ and $r\ge0$, `WeylLift.coordinateQuotient` uses the map $X\mapsto[\exp X]$ on $V$. By `coordinateQuotient_eq_map` the measure on the coefficient space is $r^{\dim V}$ times Lebesgue measure. `RootBases.quotient_eq_coordinateQuotient` identifies the common-source construction with this one in the transported inversion basis.
+
+For $r\ne0$, the exponential sends this coordinate measure to Haar measure on $N_Q\cap w\bar N_P w^{-1}$, whose projection gives exactly the stated measure. `coordinateQuotient_eq_complement` and `coordinateQuotient_laws` apply the exponential and Jacobian results of `ArchimedeanReverseChart`. The resulting measure is nonzero, σ-finite and finite on compact sets. It is invariant under right translations, and the pushforward by Levi conjugation at split parameter $X$ multiplies it by $\exp(\rho_P(w.\mathrm{split}\,X)-\rho_Q(X))$. For empty inversions all classes coincide, the inversion space has dimension zero and the unit parallelepiped is the whole space, giving mass one.
+
+These constructions extend the common-source measure of `ArchimedeanRootMeasures` to arbitrary bases. For a map linear in exponential coordinates, `WeylLift.map_coordinateQuotient` gives its measurability via the exponential homeomorphisms and computes the pushforward by `CoordinateHaar.map_measure`. For a length-additive pair and a product datum including the lift discrepancy, `Product.map_coordinateQuotient` uses `Product.map_chart_expDomain` from `ArchimedeanExponentialProduct`. This reduces the nonlinear product chart with opposite representatives to the linear inversion sum. The resulting factor is the inverse absolute determinant of that sum from the product basis to the specified target basis. A signed permutation gives `Product.measurePreserving_coordinateQuotient`.
+
+The basis and scale are inputs. The comparison applies also when a different normalization is used on a wall or transported through a lift.

@@ -1,0 +1,9 @@
+# Ambient coordinates from the unramified diagram transporter
+
+For the Lie character in Waldspurger §5.4 the shifted stabilizer and its ambient torus must be read in compatible coordinates. This module derives that compatibility from the torus transporter of the unramified diagram. It uses a given geometric chart, shift and torus placement.
+
+Over the separable closure, identify the cocharacter lattice of the ambient chart torus `W` with that of the source torus `J.pair.S`. The map goes back along `Q.V.ident`, applies the reference coordinates and then undoes the diagram isomorphism `J.pair.c`. Both tori split. Applying [`DiagramUnramifiedSplittingProof.exists_iso_of_cocharacterEquiv`](DiagramUnramifiedSplittingProof.md) to the induced $\mathbb Z$-linear equivalence lifts it to an isomorphism of tori. The equation `U.second_eq` and the square `J.torus.square` identify the lower pinned cocharacters under that isomorphism with those given by `U.target` in the original group.
+
+`exists_reading` uses the witness `u` of `IsDiagramTorusTransport` at `z`. Compose the resulting maximal torus embedding with conjugation by `z * u`, then with the inverse of `Q.rotation D i`. Maximality is preserved under these isomorphisms. In `ReadsLower` the rotation cancels and the transport equation gives the required map `D.inner` on cocharacters.
+
+`transportedCoordinates` takes a common finite Galois splitting field for the geometric chart. Splitting of `W` persists over the separable closure, so `exists_reading` applies. The regular cocharacter argument of `DiagramLowerPlacement` then supplies `placedIso` and its inclusion equation. Applying `ambientCoordinates` yields the ambient coordinates for the specified placement in that same finite chart. The construction assumes the transporter and does not assert existence of a contributing twist.

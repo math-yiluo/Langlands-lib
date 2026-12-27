@@ -1,0 +1,13 @@
+# Action laws from the extensions on the Levi
+
+The normalized self-intertwiner is the composite of an unpaired operator with an extension on the inducing representation. `ResidualExtension` specifies the latter at the trivial Weyl element. At a residual component $b$, it acts by the value of the residual pairing at $b$ for each occurrence above the inducing class. `ResidualExtension.laws` combines this normalization with the unit, naturality and composition of the unpaired operators and multiplicativity of the extensions. Evaluating the composite at each section value gives the residual-generator condition in `ActionLaws`.
+
+## No linear factors
+
+`ResidualExtension.empty` requires only the residual extension normalization and the normalized unit. Every signed permutation on the empty set is the identity, independently of how the residual occurrences have been placed. Choosing an occurrence above a given class reduces multiplication of extensions to the character law. In particular the extension at zero is the identity. Its intertwining relation implies that the Weyl translate of the inducing representation agrees pointwise with the original. Thus the identity linear map intertwines the once and twice translated representations. Inflating this map supplies operators on translates. Naturality follows from normalization at the unit, and composition from the triviality of the Weyl group. This argument uses no character relation at the target parameter.
+
+## The product comparison
+
+`ProductTests` requires signed lifts with involutive actions on the occurring linear factors, the countability data and product trace identities in `LeviFactors`, and natural, composable operators on translates. `ProductTests.laws` also assumes the normalized unit, the second endoscopic character relation on the residual packet and constancy of its pairing on occurrences of the same class. For each such occurrence, `leviSignedTrace` gives the scalar comparison for every Weyl element and component and the multiplicative law. At the trivial Weyl element `ScalarAt.one_apply` gives exactly `ResidualExtension`. Surjectivity onto the support supplies the multiplicative law for each class. These deductions leave the analytic product identities and unpaired operator hypotheses explicit.
+
+This is a derived criterion for the paired action of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.10, pp. 29–32 and §6.2. Using the product comparison only when the presentation has positive length keeps the residual character input at strictly smaller degree.
