@@ -1,0 +1,7 @@
+# Transport of specializing intertwiners
+
+The point operator for an elliptic triple in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, IV.1.2, p. 429, uses both transport and a change of parabolic as in Waldspurger, *La formule des traces locale tordue*, §2.8, p. 41. `Induction.TransportLimitStatement` is a derived comparison for these two operations. It uses the projective criterion for change of parabolic in `InductionLimit`.
+
+Consider parabolics $P,P'$ with one Levi and parabolics $Q,Q'$ with one Levi, possibly different from the first. All four inducing data have unitary zero-Levi actions and imaginary split exponents. Assume transport data and positively normalized unitary transports $U$ from the $P$ induction to the $Q$ induction and $V$ from the $P'$ induction to the $Q'$ induction for a common automorphism $\theta$ and character $\omega$. Assume that $\theta$ sends the source Levi into the target Levi and the two source nilradical subgroups into their respective target nilradical subgroups.
+
+If $J$ from the $P$ induction to the $P'$ induction satisfies `IsLimitIntertwiner`, then $VJU^{-1}$ from the $Q$ induction to the $Q'$ induction also satisfies it. This includes ordinary intertwining at the given exponents and strong specialization of unitary intertwiners in the compact picture along every simultaneous imaginary line. The conclusion concerns preservation of the criterion. It does not choose the phase of a normalized change of parabolic.

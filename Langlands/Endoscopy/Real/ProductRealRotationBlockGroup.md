@@ -1,0 +1,9 @@
+# Standard coordinates for an orthogonal block
+
+A `BlockModel` for a family of planes indexed by $I$ is a group with homomorphisms to the real Weil group and to the square matrices on the axes. Over each $w$, the matrix map must give precisely the isometries with determinant $\operatorname{realMark}((-1)^{|I|})(w)$, each with a unique preimage over $w$.
+
+`orthogonalBlock` realizes this description on the semidirect product of `EvenOrthogonal.dual m` with the real Weil group under the action through $\chi$. The inputs are an ordering $E:\operatorname{Half}(m)\simeq I$ and $\chi(j)=(-1)^{m+1}$. In particular this includes a single plane. For the empty family `emptyBlock` takes the Weil group itself with its identity projection and the unique empty matrix at every element.
+
+The coordinates `blockCoordinates` use `torusPairs` in the chosen order. Applying the exchange matrix to one argument in the dot product recovers the bilinear pairing. Hence every isometry acts in these coordinates by a matrix preserving `axisForm`. Its determinant agrees with the original determinant by conjugation. For the converse, a matrix in the fibre is invertible by its prescribed determinant. Transporting it through the coordinates recovers a unique full isometry. The decomposition `EvenOrthogonal.assemble_bijective` recovers the special isometry and a component sign. This sign must be $\chi(w)$ by `EvenOrthogonal.det_assemble`, since every element of the complex subgroup is a square and the value of $\chi$ at $j$ was specified. Taking the recovered special isometry together with $w$ proves existence and uniqueness in the semidirect product.
+
+Finally, `BlockModel.parameter` lifts a normalized `weilAction` to a homomorphic section of the projection. The group law follows from uniqueness over the prescribed coordinate, and the matrix of the section is continuous by `continuous_weilAction`.

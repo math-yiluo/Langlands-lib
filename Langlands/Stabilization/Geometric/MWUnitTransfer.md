@@ -61,6 +61,16 @@ the lower expansions on every smaller-group test of
 entry outside the image of \(\sigma\) it requires `UnitLift` for \(t\)
 and zero.
 
+At \(W=V\) the added product is empty. The old matches still require
+compatibility of the chosen test and the lower maps with transfer.
+They may depend on the MW stable class. A whole geometric part can
+contain several such classes, so isolating the prescribed evaluations
+on those parts remains an input.
+For a strict enlargement, the tensor calculation concerns transfer
+only. The invariant and lower expansions are separate hypotheses.
+An identification across levels has to account for the weighted Levi
+terms of MW VI.2.3(9), p. 627.
+
 The conclusion is the existence of an `OrdinaryRestriction` for the
 same inputs. In particular the extended lifted transfers match \(t\)
 and every endoscopic basis value on \(t\) in the auxiliary image of

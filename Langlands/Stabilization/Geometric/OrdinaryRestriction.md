@@ -13,11 +13,21 @@ consequence of the two expansions under explicit identifications.
 Fix an inner occurrence \(i\) of the MW system \(S\) over \(V\), a stable
 semisimple class \(O\), and an ordinary test class \(f\). In the ordinary
 case \(A\), let \(t\) be the test and let \(P\) be a finite set of
-semisimple parts. In the application \(A\) is at an enlarged set \(W\),
-\(t\) extends \(f\) by units, and \(P\) collects the contributing parts
-above \(O\). The algebraic identity requires only the following input
-equalities and transfer laws, so the statement allows arbitrary \(A,t,P\)
-satisfying them.
+semisimple parts. The identity allows arbitrary \(A,t,P\) satisfying
+the hypotheses below. Even at \(V\) itself, obtaining these data for
+one MW stable class is a localization problem. The geometric conjugacy
+of lifts used by `Part` can group several MW stable classes together.
+MW VI.5.1, pp. 692–693, imposes an additional condition on the
+transporter. The test \(t\) and the lower linear maps may depend on
+\(O\). One must supply the evaluation and matching identities below,
+including compatibility of this localization with transfer. There is
+no requirement that \(t\) represent \(f\) in a test quotient or that
+the full parts in \(P\) have union \(O\).
+
+For \(W\supsetneq V\), extending a test
+by units alone does not justify the invariant or lower expansion here.
+MW VI.2.3(8)–(9), p. 627, and the remark on p. 629 require a sum over
+Levis with weighted orbital integrals on the added places.
 
 * The invariant distribution at \(O\) on \(f\) is the sum over \(P\)
   of the ordinary invariant blocks on \(t\). This is the invariant
@@ -50,7 +60,7 @@ hypothesis of the statement. The conclusion is
 \]
 For a quasi-split ordinary group, assume `OrbitalLevis.PartComparison` on
 each part of \(P\). Two such restrictions to the same \(A,P\) then agree
-whenever the two enlarged tests have stably null difference. The two
+whenever the two ordinary tests have stably null difference. The two
 sets of auxiliary identifications may differ. The result does not supply
 the invariant expansion, the smaller-group expansions or local transfer
 at exceptional places.

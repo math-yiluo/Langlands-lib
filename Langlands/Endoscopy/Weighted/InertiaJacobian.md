@@ -13,8 +13,9 @@ For a finite index type, `InertiaFibre.jacobian_bound` proves
 $$
   1\leq \nu(\det(df)_{x_i})+\nu(y_i)
 $$
-for each $i$. This is an internal lemma for studying simple discriminant
-orders in the local comparison of Halleck-Dubé, Lemmas 16.17 and 16.22.
+for each $i$. This internal bound is used in `PositiveToralFibre` for
+order one of the inducing discriminant, as in Halleck-Dubé, Lemma 16.20,
+(16.4.1), pp. 158–159.
 It adapts the polynomial induction of `JacobianTrace` to inertia acting on a
 finite set of points.
 

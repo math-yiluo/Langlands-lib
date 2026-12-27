@@ -1,0 +1,7 @@
+# Boundedness of rational points under geometric conjugation
+
+In the change of summation over bounded stable classes in Arthur, *A stable trace formula II*, §2, p. 27, boundedness has to survive stable conjugation. `BoundedOutside.geometric` proves this for any two geometrically conjugate rational points of a connected reductive group. `StableConjugate.bounded_iff` applies it in both directions. Boundedness means membership in some compact subgroup separately at every place outside $S$.
+
+Fix a geometric conjugating element. Conjugation commutes with all integer powers. For each coordinate of the second point, `ConjugateCoordinates.exists_regular` produces a regular function over the ground field giving the same value on the corresponding power of the first point. Localizing the equality gives `powers` simultaneously for every integer and every place.
+
+Choose a finite family of generators of the coordinate algebra. Over the completion their evaluations embed the point space as a closed subspace of a finite product. The corresponding functions on the first point carry a compact subgroup containing it to a compact set in that product. The inverse image under the closed embedding is compact and contains every integer power of the second point. Thus the closure of its cyclic subgroup is a compact subgroup containing it. The argument works even when the conjugation is not rational over the completion.

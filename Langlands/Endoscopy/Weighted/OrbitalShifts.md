@@ -1,0 +1,23 @@
+# Central translations and the comparison on stable distributions
+
+`OrbitalShifts.compare` is a conditional form of the passage in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, II.4.4–8, pp. 303–309. Suppose the two scalar sums agree on the ambient strongly regular rows of every member of a family of `InducedRegular` data. Fix one member with `InducedClasses`. Given the point realizations below and the ordinary integral calculations on their charts, every stable distribution $\delta$ with finite orbital support has transfer with finite orbital support and satisfies
+$$
+ r^{\mathcal E}(\delta)=r({}^tT\delta).
+$$
+The endoscopic side uses `distributionTower` with the induced elliptic coefficients at the root. The ordinary side uses the transpose of the original Levi test transfer. Both evaluations retain the test and Haar coordinates of this member of the family.
+
+## Independence of the choice of representatives
+
+For an ordinary space, `ChartDescent` requires `UnitDescent` for one family of orbital translations whose test maps pull back along $x\mapsto Z(t)x$ in the specified chart. This includes the ordinary weighted descent, flat data, unit orbit calculations and generator conditions of `UnitExtension`. It does not require an identity of the two distributions being compared.
+
+`ChartDescent.apply` shows that every family inducing this pullback satisfies the same descent condition. Injectivity of the chart identifies the two translated tests. Surjectivity of the quotient map gives equality of the maps on the test quotient, hence equality of their transposes. The only dependence of `UnitDescent` on the family is through these transposes.
+
+At each auxiliary node, `AuxiliaryRows.ClassLift` gives the realization by rational orbital integrals with trivial twist character, a central motion on a stable quotient and a `ClassSection` describing the coefficients of the lifted class. For a stable translation with the prescribed class action and unit factors, `ClassLift.motion` uses `ClassOrbits.unitMotion` and the independence just proved. This gives the near-identity translation of rows, commutation with each fixed central translation on tests and the ordinary calculation on the auxiliary chart.
+
+## Matching the two centers
+
+`OrbitalShifts` specifies the two character lists and the integral matrix $D$ of the map between split tori. It requires `RestrictedCharacters`, the bound `Fintype.card restricted.B ≤ P.dim` on the full index set of absolute roots, and `CentralTorusShifts` on the geometric class data. The two Levi point realizations use Haar measures, preserve their test charts and transport subgroup measures and scales at conjugate representatives. The ordinary labels are a quotient as in `RationalMotion`. The twisted point actions in `LabelSpace` and each `CentralMotion` satisfy `TwistedSpace.IsTopological`, including openness of the left and right orbit maps. The target Levi is locally compact and second countable, as are the groups of the auxiliary rational realizations. On the stable side `CentralMotion.Presentation` enumerates the regular points with the rational classes in each geometric fiber. A `DiagramAtlas` is compatible with the source shift $Z(t)$ and the target shift $M.z(\operatorname{torusMap}(D)(t))$. The data also include the auxiliary rows with their lifts and the equisingular slice hypotheses `LeviSlices.UnitData` for the original and centrally translated auxiliary classes.
+
+`unitShifts` uses the closed centralizer description of the source Levi to obtain local compactness and second countability from the ambient group. It applies `LabelSpace.translations` on the ordinary side, retaining the factor $\omega(g)$ of the conjugator, and `CentralMotion.translations` on the stable side. The torus map is continuous coordinatewise. Atlas compatibility gives invariance of matching diagrams and preservation of the full Levi-regular rows under this paired shift. The ambient strongly regular rows enter the scalar identity and density hypotheses. They need not be preserved by translation. The action on stable labels is continuous for each parameter and tends to the original label at one. The auxiliary lifts use this same action.
+
+`compare` applies `unitExtension` to the resulting `UnitShifts`. It requires a nonarchimedean local field of characteristic zero with residue characteristic greater than five, and retains the exponential bound in `InducedRegular`. The ordinary chart calculations, equisingular slice data, geometric shifts, diagram and measure realizations are hypotheses. The argument does not construct them for all unramified data or supply nonstandard transfer.

@@ -1,0 +1,11 @@
+# Intrinsic local heights and the bounds on global Levi components
+
+In the products of Arthur, *A stable trace formula III. Proof of the main theorems*, §3, pp. 39–40, (3.10)–(3.12′), a special factor at a finite place is a function on the local Levi. Its estimates must work on every global component inducing the given local one. This module compares the two ways of computing its heights.
+
+`Component.padicChart` uses the logarithmic height on the rational characters of the local group itself, with zero origin. For a local point \(x\) of the component over a global index \(i\), `GlobalKGroup.factorHeight_eq` identifies the height used in the product bounds with the image of this intrinsic height by the inverse localization isomorphism. It evaluates the character restriction identity `localHeight_restrict` on each rational character.
+
+`heightEquiv` is the linear equivalence on height spaces induced by a group isomorphism. `ac_eq_of_height_equiv` shows that relabeling heights by a bijection preserves the almost compact space, since the point cuts agree and the level requirement does not depend on heights. Thus `factorHeightChart_ac` identifies the almost compact spaces for the local and base changed models on the same functions.
+
+For a global Levi embedding, `ambientIso` identifies the ambient local component with the base change of the global ambient component, accounting for the equality of the two component indices in the localization square. `ambientIso_height` follows by composing the maps on character duals around this square. The height computations are functorial for arbitrary group schemes. Only the elementary composition and identity lemmas of `SL2ParabolicTrace` are used here.
+
+`bounds_of_local` assumes local almost compactness and a compact set of ambient local heights meeting a central translate of every support point, with the translate still in the support. It deduces `FiniteSupportBounds` on the given global component. The first bound follows from compactness of the support on the corresponding height slice. For the second, the image of the local compact set under the ambient height comparison is compact by finite dimensionality, and the same central translates work. This proof applies for each global index without choosing a preferred global lift of a local component.

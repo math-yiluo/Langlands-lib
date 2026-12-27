@@ -1,0 +1,9 @@
+# From integral charts to the barred quotient measures
+
+This conditional comparison for the transfer in Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.4 and 6.3, explains how to use finite stabilizer counts in the measured descent. `LieSumData.VertexChart` combines `StandardChart` with a map of real height spaces preserving the volume and matching the parabolic vertex ranges up to translation. It makes no reference to the orbit quotient measures.
+
+Given standard stabilizer measures on both sides, `VertexChart.coordinates` obtains the Hausdorff and countability conditions on the target from the topological group isomorphism. Both ambient measures give the indicated unit mass one, so the group isomorphism carries one Haar measure to the other. This transports right invariance, allowing `StandardChart.coordinates` to construct the quotient map and prove measure preservation even with a rational correction to the representative.
+
+For a shifted exponential position, `BarredFaces.IntegralCharts` requires equality of the finite indices of the original and refined charts. On each nonzero face it requires the standard normalization of the barred Lie row and integral vertex charts for every system of covering heights. `IntegralCharts.measured` invokes `ClassChart.NormalizedAt.standard_iff` for the face measures, and obtains right invariance from reductivity of the cell Levi. This yields the measured coordinates for any quotient measures with the prescribed product normalization.
+
+`integral_groups` then regroups the transferred contribution by the barred rows. It retains the face and transfer hypotheses of `barred_groups`, including the inverse ordinary parameter and the comparison at each chosen origin. The finite indices, standard barred normalization and integral charts remain explicit inputs.

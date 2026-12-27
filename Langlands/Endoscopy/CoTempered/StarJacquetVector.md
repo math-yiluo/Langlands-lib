@@ -1,0 +1,7 @@
+# Jacquet coefficients of a finite-length representation
+
+Let $X$ be an admissible finite-length smooth representation at a group $H$ of a packet table. `StarConstituents X v` means that the finitely supported natural vector $v$ records the Jordan–Hölder multiplicities of $X$ in the $H$-fiber and is zero on all other fibers.
+
+`StarJacquetVectorStatement` says that $v$ is nonzero whenever $X$ is nontrivial. Suppose the table operators $J_{\rho,d}$ compute the indicated Jacquet multiplicities on irreducibles (`TableJacquetData.Actual`). For any residual group $H'$ and irreducible $b$ there, the coefficient of $J_{\rho,d}v$ at $(H',b)$ is zero when the table has no corresponding Levi. When there is such a Levi and its unipotent radical is a limit of compact subgroups, the coefficient is the multiplicity of the specified tensor of the GL representation `D.seg ρ d` and $b$ in the Jacquet module of $X$.
+
+This is an internal exactness step for passing from the Jacquet module of an induction to its constituent vector in the derivative arguments of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, §7.5, pp. 131–132 and Appendix C, Theorem C.1.1 and Remark C.1.2, pp. 166–167, and Theorem C.4.4(1), pp. 175–176. It assumes the irreducible coefficients and does not compute the Jacquet module of an induction.
