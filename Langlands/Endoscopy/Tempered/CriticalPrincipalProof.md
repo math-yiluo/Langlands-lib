@@ -1,0 +1,7 @@
+# Comparing the principal contribution on a common level
+
+The proof of `criticalPrincipal` first isolates a self-matching datum. Put this datum alone in a system indexed by `Unit`, active everywhere with coefficient one. Orbital matching is equality of stable evaluations. Stability of the first expansion and its total formula then prove the total identity for this system. The lifts and transfer at each level come from the self datum, and the spherical convolution condition follows from the eigenform condition.
+
+Apply `HeckeSumStatement` to this one-term system. It gives an expansion of the same residual distribution and a class identity for arbitrary regrouping. By the uniqueness clause of `HeckeDescentStatement`, this expansion and the separately given residual expansion agree on the level of the input test. The grouping property on both sides now identifies the singleton term with the desired regrouped coefficients.
+
+At the quasisplit site `HeckeConnectedStatement` gives stabilization since the premise for a nonquasisplit site is vacuous. The active set includes the principal class by its definition and the principal data give the unit coefficient. Apply the sum implication to the full system for existence of simultaneous level matches. For any matching family, its principal entry satisfies the self-matching hypothesis of the first argument. This proves the coefficient identity for that entry.

@@ -1,0 +1,7 @@
+# Matching an orbit factor to ordinary labels
+
+This is an internal reindexing step for the ordinary Lie sums in Waldspurger, *Le lemme fondamental pondéré tordu*, §§5.4 and 6.3. It uses the ordinary kernel calculation and the comparison of cocharacter coinvariants in `OrdinaryIndex`.
+
+`torusIndex` maps the relative invariant of a class transporter to the cocharacter coinvariants. A `GeometricLattice` gives a rational Lie element at the base of the orbit factor, its representing maximal torus, agreement of the two centralizer identifications, quasi-splitness and geometric coroots in the indicated lattice coordinates. After substituting the base and the centralizer identification, the kernel description is `GeometricLie.isOrdinaryIndex` with `GeometricLie.ordinaryKernel`.
+
+`Labels` describes a second family with its ordinary index, the same image of the Galois action in lattice coordinates, and its character on lifts in the coroot lattice. Equality of the action images gives identical relations between lifts in the two coinvariant groups. The two kernel descriptions now give a bijection preserving all lifts. To compare the weights, choose one coroot lift for each class and evaluate the inverse dual parameter on it. The first evaluation is the transporter's positive class evaluated on that inverse parameter. The second follows from the supplied ordinary label evaluation. The argument also applies after changing the origin of the orbit factor.

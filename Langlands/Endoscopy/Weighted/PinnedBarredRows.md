@@ -1,0 +1,9 @@
+# Regrouping the transfer by barred Lie rows
+
+This is a conditional comparison for the transferred side of the regular reduction in Waldspurger, *Le lemme fondamental pondéré tordu*, §§5.4 and 6.3. It concerns the main family in `CompactRegular.Descends`. The ordinary auxiliary expansions and the two Lie identities are separate issues.
+
+Each surviving twist has its own exponential position, matched transfer and covering centralizer. `BarredFaces` compares its arrangement with the common compact Lie data by an isometry carrying the four spaces used in each determinant. It specifies the common reference normalization, ordinary origins, geometric centralizer lattices, and ordinary labels for the inverse dual parameter. At every face with nonzero determinant it requires the source lift times the pinned Lie value at that origin to equal the target lift.
+
+`classes` composes the bijection from refined representatives to rational classes with the bijection from common coroot lifts. `factor` evaluates the ordinary character by such a lift and uses the equality of lifts to cancel the product of the group multiplier and the pinned value. `Measured` requires geometric coordinates on each nonzero face for all normalized choices of measures. These include the comparison of unit lattices, compatible quotient maps preserving measures, and parabolic vertices up to translation with their real volume maps.
+
+`identifies` uses the isometry for the determinant equality and the preceding comparisons for the class factors and integrals. The presentation `combined` already carries the group multiplier inside the class factors. `barred_groups` applies the twist expansion and regrouping theorem to these identifications, keeping the normalization by the number of surviving twists in the original group calculation.
