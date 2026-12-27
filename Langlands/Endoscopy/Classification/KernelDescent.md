@@ -1,0 +1,9 @@
+# Descent through the component quotient by testing the kernel
+
+Fix a presentation of a local parameter. `ActionLaws` packages the unit law for normalized intertwiners, existence of natural and composable translates, multiplicativity of the extensions and the prescribed residual scalar law. These are the fields of `Descent` apart from triviality on the kernel of `componentHom`.
+
+`KernelTraces` compares the normalized sums `Operators.value` for a word mapping to the neutral component class and a word representing the unit in the normalizer. The only tests required are normalized indicators of compact open subgroups inside the given algebraic identity component.
+
+`ActionLaws.descent` deduces `Descent` from these two inputs. For each residual class `kernelAction` restricts the homomorphism `Operators.action` to the finite kernel. It commutes with the ambient group since the paired map is a composite of intertwiners. Surjectivity of `Presentation.word` gives representatives both for a kernel element and for the unit. `trace_word` writes their values as sums of twisted distributions with the common inverse component index, which is nonzero. After cancellation, `CompactDetection.trivial_of_indicators` shows triviality on every residual occurrence. Each class in the support has such an occurrence. The proof allows repeated labels and uses no splitting of the induced representations.
+
+This criterion is an internal consequence of the normalized operator calculus and compact open detection. The normalizer, shift convention and normalized distribution are those used for Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §§1.7 and 1.10, especially pp. 30–32. The criterion does not establish the analytic laws or the comparison of traces.

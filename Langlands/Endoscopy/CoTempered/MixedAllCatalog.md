@@ -1,0 +1,9 @@
+# Twisted catalog entries in the mixed comparison
+
+In AGIKMS, *Local intertwining relations and co-tempered A-packets*, §7.6, case (c), the smaller parameter has two copies of the inserted GL block and a residual part containing the distinguished block. For the endoscopic comparison one needs to control the two ordered factors separately. `AllCatalogStatement` is a derived criterion for the `Side` predicate of `MixedAllCharts` at either factor. It applies to any component label of the smaller parameter, with target label given by `T.move`.
+
+`TwistAt` asks that the twist on a side be realized on all its blocks by a single continuous conjugate-self-dual character of the Weil group with relatively compact image. Equality is imposed on Arthur classes with their dimensions. `Input` also requires transfer towards GL and the two charts with the source Levi properties of `Charted` for an enumeration, with multiplicities, of the actual twisted blocks. The two sides may use different characters. Each implication needs only the input on its own side and equality of the corresponding group indices.
+
+The field models and tensor catalog identify the Arthur dimensions on the smaller parameter. The two inserted blocks have Arthur dimension one. The residual part contributes just one occurrence of dimension two and all its other occurrences have dimension one. Restricting to a side and twisting preserve the upper bound of one on the sum of the Arthur dimensions minus one per occurrence. Thus the listed family can be treated as tempered or with a single mixed block. Good type before twisting and the common character on the side give common parity after twisting. The sum of the representation dimensions is fixed by the packet table. These are the remaining properties in `Side`.
+
+The criterion assumes the catalog realizations and charts. It does not assert co-temperedness of the mixed parameter or establish the transfer identities.

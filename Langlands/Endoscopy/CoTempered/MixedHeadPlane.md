@@ -1,0 +1,13 @@
+# The mixed family at a split plane
+
+`Langlands.Endoscopy.CoTempered.MixedHeadPlaneStatement` is a derived step in the implementation of [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, §7.6, pp. 132–137](https://arxiv.org/abs/2410.13504v3). In the smaller mixed parameter one may have to pass from degree zero to a split plane. The inner induction then uses a specified weight on the identity component. The formal comparison at this endpoint is internal to the packet construction.
+
+Fix the smaller pair `P`, inner keys `b`, diagonal presentation and the two rows of the comparison. Use the Jacquet table, scope `Ω`, full positive induction `I`, selection data `D` and Weil family `R` on these rows.
+
+* `MixedHead.ApplicationLemmas` contains the order and extension statements, their prerequisite lemmas, and the implications `MixedAllRows.Applications` for realizing scalar comparisons.
+* `MixedHead.Marked` requires the refined induction model `StarRefinedAt` on a compatible marked summand. The compatibility hypotheses include the first Jacquet product, the same residual data, the actual paired map and the mixed block in the Weil coordinates of `R`. In good type it also requires the ambient Jacquet product `FamilySecond` if the distinguished block is on a different line or is shorter than the bottom length.
+* `MixedHead.Auxiliary` requires the geometric data for selection, negative induction models and first product on every preparation, the images of a dual splitting and the existence inputs for realized counts, the marked data, and the ambient Jacquet data `Outer`. In good type it uses a scalar comparison source whose comparisons preserve the marked generators and implement the prescribed duality. It imposes no Jacquet extension on this source.
+
+Assume these inputs, case (4c), `d = t = 2`, `MixedOrders.Results P R` and the plane conditions `B`. Assume `L.PacketInput c.key.G` as in Hypothesis 6.1.1 (p. 103). This requires the packet pairing, ECR1, ECR2 and A-LIR for every tempered parameter of the original group and every Arthur parameter of every group of strictly smaller standard degree. The component temperedness input `B.temp` is separate. For a weight on the split plane, assume the reordering with that binary induction and the bottom segment models for the enlarged chain with the same line, lengths and multiplicity.
+
+Then `B.ComponentRows weight` holds. For every realized pair of counts there is a component row with that exact weight, a Weil family and a component application on the row with the plane models prescribed by `B`. The comparison source, refined induction geometry and product models are hypotheses of this implication.

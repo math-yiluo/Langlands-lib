@@ -1,0 +1,13 @@
+# Selecting an order for the mixed family
+
+`Langlands.Endoscopy.CoTempered.MixedHeadOrdersStatement` is an internal consequence of the mixed packet and Jacquet calculations for [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, §7.6, pp. 132–137](https://arxiv.org/abs/2410.13504v3). In case (4c) one needs a smaller inducing member on which to compare the standard modules. The same selection calculation applies when the inner parameter has an ordinary presentation and when the last induction is to a split plane.
+
+Fix coordinates for the original packet, a smaller pair `P`, a diagonal presentation `p` and the two inner keys `x,z`. Fix the comparison data `D` for these rows, a Jacquet table, a family of tempered occurrences `Ω`, an induction operator `I` and a Weil family `R` for the original blocks.
+
+* `MixedHead.OrderLemmas` collects the statements for the standard character comparisons, restriction of the Jacquet table and matching of dual splittings.
+* `MixedHead.Geometry` requires the changes of rank, temperedness at the ambient diagonal key, the series of tempered presentations, the table hypotheses and the bounded segment data. In addition it requires that the full operator `I` commute with the Jacquet operator for the chain line at length `t + 2`. The higher identities in the segment itself only go up to `t`.
+* Assume the standard range and binary temperedness. Assume `L.PacketInput c.key.G` as in Hypothesis 6.1.1 (p. 103). This requires the packet pairing, ECR1, ECR2 and A-LIR for every tempered parameter of the original group and every Arthur parameter of every group of strictly smaller standard degree. Separately assume component temperedness input through the original degree. Assume the implications `MixedOrders.Results P R` and the negative induction models and Jacquet product of `MixedOrders.Models` for the selected occurrences of every preparation of `D` over `Ω`.
+
+The conclusion gives a `MixedHead.Ordered` object. It retains a preparation `Y`, temperedness of all members of the residual diagonal packet and a `ComponentOrder` on the exact projected input `Y.result.input`. The selected occurrence data form a subsingleton. The order includes the product for that occurrence and uses `R` for the Weil representations. Uniqueness concerns the selection only.
+
+For every pair of counts with realized original-side induction at `P.p` and the specified images on a splitting at `P.q`, the conclusion also gives `MixedHead.Linked` for `D`. Its inverse on the ambient fiber works for any subsequent comparison inducing the prescribed duality. This assertion leaves the construction of the ambient comparison and of the induction models as separate inputs.

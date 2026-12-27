@@ -1,0 +1,9 @@
+# The fixed reference scalar on the representatives of the integral
+
+This is a conditional reduction of the passage from (5) to (6) in Waldspurger §5.4, pp. 154–155. The comparison of normalizations in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates using one fixed reference pairing. The argument using the original normalizer words is derived here.
+
+For a `MatchedFamily`, `WordAlignment` supplies the Lie root and pinning transports, membership of the two extension base points in the specified cosets, and the placed word data on one surviving twist with comparison to a fixed reference. `normalization` derives equality of relative constants from `WordData.compare`. The coset conditions and transport of the Lie base give `scalar`, identifying the multiplier with the relative constant of the fixed reference. In particular, `pointwise` has the same multiplier for every orbit index and every transporter in the refinement.
+
+With `UnramifiedData` on the reference, the Frobenius test gives `scalar_one`. For a face $L$, `normalized` first identifies the point read from the integral with the image of $a^{-1}\cdot\operatorname{pr}(X)$, where $a$ is `scOrbitTransporter` for this class. It then identifies the group factor times the ambient character with the Lie factor at that very point. The two claims use `ClassDescent.points` and the reading map of the matched family.
+
+For finite index sets and the integral expansion, `refined_term` substitutes this unit multiplier in the sum over faces and refined classes, retaining the component index on the group side. `groups` uses the induced comparison and alignments for all surviving twists to group the transfer into the resulting Lie rows. Construction of the matched family, the individual alignments, the reference data and the integral expansion is outside this reduction.

@@ -1,0 +1,9 @@
+# Transport of orbital measures by local lifts
+
+Arthur, *A stable trace formula II*, §1, pp. 11–13, (1.4) and its derivation, uses the action of centralizer components on unipotent terms. The lift normalization in *A stable trace formula I*, §1, pp. 18–19, (1.4), calls for tracking the orbital measure as well as the representative. The following internal construction realizes this transport on a local descendant.
+
+Let $S$ be a finite set of places of the number field containing **all archimedean places**. For a tuple of components over $S$ write $P$ for its product of local point groups and $U$ for the central height subgroup. Given a continuous automorphism $\sigma$ of $P$, `heightEmbedding` restricts $\sigma$ to an embedding of $U$ in $P$ in the algebraic sense. Every coset of $Z(P)$ meets its image. Indeed, given $a\in P$, the archimedean hypothesis lets `GlobalCentralTorus.heightCorrection` correct $\sigma^{-1}(a)$ by a central factor into $U$. Its image differs from $a$ by another central factor.
+
+Let $\sigma$ be `liftAut` for the chosen local lift. The test data supply the archimedean hypothesis. The image of the unipotent base point is again unipotent at every place, so `unipotentPoint` gives `liftPoint` in $U$. The source point under `heightEmbedding` for $\sigma$ and `liftPoint` under the ordinary inclusion agree in $P$. Applying `CentralOrbitEmbedding.push` to this equality gives `liftMeasure`. The change of variables is a homeomorphism preserving the specified measures by construction. The point formula for that homeomorphism gives the required compatibility with the lift action through `pointsEquiv`, yielding `LocalDescendant.liftTransport`.
+
+Only the individual base point has to return to the height subgroup under $\sigma$. This argument makes no choice of a basis ratio for the transported measure.

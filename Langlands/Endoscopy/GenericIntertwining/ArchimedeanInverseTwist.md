@@ -1,0 +1,13 @@
+# Moving split axes through an inverse involution
+
+AGIKMS v3, Theorem 1.8.1(2), p. 27, compares a Weyl transform with a twist on the target Levi. This module derives the geometry used when making the comparison on the spectral arguments of the factors in §1.7. The formulation works for a twist of the form $g\mapsto s(g)^{-1}$, including inverse transpose with a change of form when the adjoint operation is an algebra involution.
+
+`ParabolicPair.InverseTwist` concerns a group automorphism $\tau$, a real linear anti-involution $s$ of the ambient algebra, and a linear equivalence $\theta$ from the split part of $S$ to that of $T$. It requires the displayed formula for $\tau$ in the given linear realization, $\theta X=-s(X)$ on the split part, and positivity of each positive source root on the inverse image of the chosen target regular element.
+
+The group formula implies that $s$ preserves the Lie algebra. In fact $s(\exp(tX))=\exp(ts(X))$ is realized by the inverse of the twist of the element realizing $\exp(tX)$. Since $s$ reverses products, the commutator with $X$ becomes the commutator with $-s(X)$, so $s$ maps a root space bijectively onto the space for the root composed with $\theta^{-1}$. This proves `root_iff` and `multiplicity`. Applying positivity also to the negatives of negative roots proves `positive_iff`. Reindexing the sum over a ray gives `raySum`, including all proportional roots.
+
+To check the trace form, compose $s$ with the Cartan involution of the ambient algebra that fixes the split vectors. This composition is multiplicative. It conjugates left multiplication by $XY$ to left multiplication by $(\theta X)(\theta Y)$, since the two signs cancel. The trace of the conjugated linear map is unchanged. This gives `trace` and hence `traceDual`.
+
+For a label $j$ with target $T$, put $A=j.\mathrm{lift}.\mathrm{split}$, which maps target split vectors back to the source. Transport a direction $\alpha$ first by $\theta$ and then by $A$, normalizing on each regular element as in [ArchimedeanRayTransport](ArchimedeanRayTransport.md). Call the result $\delta$. For trace axes normalized by the weighted root sums of [ArchimedeanRaySum](ArchimedeanRaySum.md), `NormalizedAxes.twist` proves
+$$ A^{-1}(D.\mathrm{axis}(\delta))=\theta(D.\mathrm{axis}(\alpha)). $$
+Indeed $A\theta(D.\mathrm{axis}(\alpha))$ has the right trace-dual line and the right value on the target ray sum transported back to the source. Uniqueness on that line proves the equality. `stable_of_inverseTwist` now applies `stable_of_twist` using the parameter identity and transport of graded $L$-functions. These last two hypotheses must still be verified for the inducing representation.

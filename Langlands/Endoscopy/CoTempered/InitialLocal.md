@@ -1,0 +1,13 @@
+# Local comparisons on a common Jacquet table
+
+`InitialLocalStatement` is a derived reduction of the local hypotheses in the initial case of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §§7.2–7.3, printed pp. 122–124 and 126–129. The occurrence tests use the transfer setup of §C.3 (pp. 169–170) at positive exponent and at zero. The computation at zero uses the transfer diagram before restriction to positive exponent.
+
+The data consist of a packet table with second countable groups, two systems `D`, `J` of Jacquet models with actual counts `T.jac`, `N`, a bounded induction tower `Q` for `J`, and the stated local fields, involution, measures, unitary cuspidal labels and Aubert models. The Levi maps and rank functions agree. The exponent-zero GL models agree up to heterogeneous equality at every label selected by `use`. The result assumes admissibility on the table, the rank and attachment conditions for `D` with local field data `X`, the action of the permutation `U` by the specified duality, separation on each family, existence of standard presentations, and the bounded pair data `InitialBounded.Segment` at present lengths at least two.
+
+The remaining hypotheses have distinct scopes.
+
+* At discrete occurrences `InitialLocal.Parabolic` supplies the matching maximal parabolics, the nonnegative exponent bound, good-parity support, the detection condition `InitialFixed.First` off the full even orthogonal case and the conditional `InitialFixed.Full` in that case.
+* At reduced occurrences one has the positive-exponent transfer data `MixedAbsent.Row` for `D`. At multiplicity at most one, the singleton transfer `InitialRecognition.Transfer` uses `J` for the GL model and `T.jac` for the operator. This is required at eligible occurrences of a used line and at discrete occurrences for labels appearing there at any length.
+* For each used label one has actual induction counts, `InitialGeometry.Parabolics` and `InitialGeometry.Packets`. For each label selected by `isolated`, `InitialColumn.Geometry` is required on induction from eligible discrete occurrences missing that entire line when the induction lies in range.
+
+The result supplies `InitialDirect.LocalInputs`, including discrete fixedness and absent-block transfer. For each used label, it also gives equality of the two exponent-zero operators, `InitialCut.Line`, and, when the label is isolated, `InitialMovement` for the retained induction. The two predicates on labels are arbitrary. The theorem leaves the transport of general Jacquet operators under Aubert duality and the reconstruction of standard modules separate.

@@ -1,0 +1,9 @@
+# The real root volume from the element at parameter one
+
+`Wall.UnitCoordinate w b n` says the inversion basis $b$ consists of a single vector and that its exponential in the opposite representatives equals $n$ in the ambient group. This provides a way to compare the basis volume for the unnormalized integral of AGIKMS, Appendix A.6, p. 151, with the real coordinates of `Wall.RootMap`.
+
+Let $f$ be a continuous homomorphism from the additive reals to a nilradical subgroup. The logarithm $g$ of $f$ in the nilradical exponential homeomorphism satisfies $g(nx)=n g(x)$ for natural $n$. Indeed, the exponential of $n$ times a vector is the $n$th power of its exponential by the one-parameter law. Inversion gives $g(-x)=-g(x)$. Thus $g(m)=m g(1)$ for integers $m$, and clearing the positive denominator gives $g(q)=q g(1)$ for every rational $q$. Continuity and density imply the formula on the real line. `radical_line` exponentiates it.
+
+`UnitCoordinate.volume_map` applies this result to a one-parameter subgroup in the target radical whose value at one satisfies `UnitCoordinate`. Its quotient class at $x$ is the exponential quotient coordinate `expDomain` of $x$ times the unique basis vector. The volume on a real product with one index is identified with Lebesgue measure by evaluation at that index. Hence the additive Haar measure defined by the basis is the pushforward of Lebesgue measure along this line, and the quotient measures agree.
+
+`RootMap.measured_rootVolume` applies this argument in both directions at real scale one, to $x\mapsto ι(L(x))$ and $x\mapsto ι(U(-x))$. The two required basis equalities concern $ι(L(1))$ and $ι(U(-1))$ respectively. Continuity and the additive law follow from the two unipotent matrix formulas. The conclusion is `RootMap.Measured` for the two specified `RootBases.rootVolume` measures.
