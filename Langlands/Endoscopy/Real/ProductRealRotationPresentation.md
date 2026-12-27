@@ -1,0 +1,9 @@
+# Conjugators for a fixed oriented exponent
+
+`Presentation hn hf φ e` records a conjugator $g$ from the real section $\varphi$ to the elliptic composition for the exponent $e$, together with the isomorphism $E$ which transports all plane signs back by $g$. Here `hn` identifies the dimension and `hf` specifies an elliptic lift. For an oriented spectrum with injective absolute weights `Presentation.nonempty` follows from `parameter_signs`. Equality in the L-group is checked using the Weil coordinate and the standard matrix.
+
+The dual centralizer is finite and commutative via $E$. If $g'$ realizes the same conjugacy, then $g^{-1}g'$ centralizes the section. Commuting that element with $E(t)$ proves that transport by $g'$ also gives $E(t)$ for every plane sign $t$. Thus `unique_signs` proves equality of the isomorphisms for any two presentations of the same exponent with the same lift. It makes no comparison between distinct exponents.
+
+For any $y$ in the dual centralizer, `factorization` uses the two sign blocks of $E^{-1}(y)$. The image of their fibre product over the Weil group commutes with $gyg^{-1}$, and their sections for the two restrictions of the corrected weights combine into the conjugate of $\varphi$. This follows by `blockEmbedding_parameter` and `extension_commutes`.
+
+`projection_nonempty` combines `orthogonalBlockQuotient` with the kernel identification of `evenComparison` to produce a `RealPacketProjection` for every finite ordinal decomposition. This construction uses no surjectivity hypothesis on the determinant onto both signs. Finally, for an oriented spectrum of a discrete matching sum, `exists_presentation` obtains distinct absolute weights from `OrientedSpectrum.signed`. Admissibility and the real Weil case of `orthogonalBlockExistence` then turn finiteness of the dual centralizer into an orthogonal decomposition carrying such a projection.

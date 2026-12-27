@@ -1,0 +1,9 @@
+# Extension of twisted trace evaluations from a real parameter slice
+
+`CompactTransfer.SliceExtensionStatement` gives a criterion for the separate extension in `CompactTransfer.SliceLevel.extend`. It is motivated by Delorme–Mezo, *A twisted invariant Paley–Wiener theorem for real reductive groups*, §§8.1 and 8.3, especially the use of Lemma 9 before the character expansion. The application is the matching step toward realization by tests with bounded compact types in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, IV.3.4 (2), p. 461.
+
+Fix a block, a slice and a test. `SliceChart` gives coordinates on the entire parameter set in which the slice is a complex subspace $D$ stable under taking real parts. It specifies a finite reflection action $W$ with an orbit kernel, a subgroup $H$ preserving $D$ and a polynomial lifting hypothesis as in `PW.ReflectionAction.LiftsPolynomials`. The scalar space of the block must contain the pullbacks of all $W$-invariant Paley–Wiener functions of positive radius.
+
+Suppose the trace evaluation on $D$ is entire with the estimates `PW.IsSliceOn` of radius $t\geq 0$. For each $h\in H$ the closure in $D$ of the set of points where the two twisted representations at $x$ and $h x$ are similar must contain the imaginary axis of $D$. Here `SliceBlock.SimilarAt` uses a bounded invertible intertwiner for all twisted operators at once. No continuity in the choice of intertwiner is required.
+
+Then at each $s>t$ there exists a $W$-invariant scalar Paley–Wiener extension of radius $s$ whose pullback belongs to the block space and agrees with the evaluation everywhere on the slice. The criterion leaves the representation-theoretic construction of the charts, the estimates and the intertwiners as hypotheses. Each slice may use different data.

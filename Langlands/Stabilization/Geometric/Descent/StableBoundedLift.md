@@ -1,0 +1,14 @@
+# Bounded lifts from levels on the descendant
+
+Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 26–28, compares the stable expansions with and without central character in the proof of (2.9). In passing between the expansions one must find a rational lift bounded outside $S$. This module proves a sufficient criterion using the groups attached to the class in the stable sum.
+
+Let $q:G\to Q$ be a global central extension, with induced torus kernel $Z$. Fix a component and an $F$-rational semisimple point $s$ on it, and write $x=q(s)$. A `GlobalDescendant` identifies a component of $H$ with the preimage of $Q_x=\operatorname{Cent}_Q(x)^\circ$. Its projection to $Q_x$ is again a quotient by $Z$. A `GlobalDescendant.LevelPair` at $S$ supplies subgroups $K_v$ on that component of $H$, hyperspecial at finite places outside $S$, whose actual images in $Q_x$ are also hyperspecial there. At almost all places $K_v$ must contain the specified integral subgroup of $H$. Existence of these levels is a hypothesis.
+
+`eventually_stableBoundedLift` proves that for all sufficiently large finite $S$ containing the archimedean places, simultaneously for all these components, points, descendants and level pairs, if the derived group of the component of $G$ is simply connected and the stable indicator of $x$ is nonzero, there is a rational $y$ on the same component with $q(y)=x$ and $y$ bounded outside $S$. In particular the bound on $S$ is chosen before $s$ and $H$. The conclusion concerns a lift of the section itself. It does not prescribe its stable class upstairs.
+
+## Proof
+
+1. The semisimple centralizer theorem gives connected reductivity of the full centralizer of $s$. Thus $s$ belongs to its neutral centralizer. The neutral preimage identity of `rationalComponentRatio` places $x$ in $Q_x(F)$. This yields a section $d$ above $x$ in the inclusion $Q_x\hookrightarrow Q$. Testing commutation after this monomorphism proves that $d$ is central on all test schemes.
+2. Nonvanishing of the stable indicator implies boundedness of $x$. The inverse image of a compact subgroup under the closed embedding on completion points is compact. Hence $d$ is bounded outside $S$. Locally a central bounded element lies in every maximal compact subgroup. In particular $d$ belongs to the images of $K_v$ there.
+3. `GlobalDescendant.boundedLift` takes any rational lift of $d$ in $H$ and uses the identity adelic conjugator. Almost everywhere integrality and triviality of the outside class obstruction permit a rational central correction by `CentralQuotient.exists_boundedLift`. The resulting bounded point maps into $G$ by the descendant inclusion. The projection square gives the required image $x$.
+4. The induced torus class number theorem and `eventually_trivialOutsideClasses` give the uniform threshold in step 3 because every descendant uses the same $Z$.
