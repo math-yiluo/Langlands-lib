@@ -7,7 +7,7 @@ permutation of roots. The two center ranks of `Z` give the ordinary and
 fixed shifts in `LocalGroup.ExtensionData`.
 
 This is an internal comparison for the component character argument in
-AGIKMS, §4.2 and Appendix B, especially §§B.4–B.5. It allows the indices
+AGIKMS, §4.4 and Appendix B, especially §§B.4–B.5. It allows the indices
 in the local packet models of `Classification.LocalIndexTwoAubert` to
 differ from those of the terminal family, even in universe level or order.
 

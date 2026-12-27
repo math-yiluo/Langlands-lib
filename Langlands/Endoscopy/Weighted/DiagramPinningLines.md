@@ -1,0 +1,9 @@
+# The two columns of simple pinning lines
+
+The comparison of normalizations in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates tracking pinning vectors under changes of chamber. This module derives the coordinate calculation for a multipliable restricted root. It uses the hypothesis that the twist preserves the simple roots of the absolute based datum.
+
+For a choice of ordered pairs over the highest lifts, `positions` uses coverage and injectivity of the legs to enumerate all lifts of the primitive root, once each. Reading the two columns gives a multiplicative equivalence `columns`. Its inverse uses the Boolean component of the inverse enumeration, so the order in one pair can be chosen independently of the other pairs.
+
+Given additive parametrizations of the root lines, `vectorSum` sums the corresponding vectors with the specified nonzero coefficients. On columns read from a function on absolute roots, `vectorSum_tuple` identifies the result with the usual sum over the fibre. If these parametrizations are independent, subtraction of two equal sums gives equality of all coefficients. For a torus cover and either order of the lattices satisfying `InDatum`, assume the embedded torus acts on each line with the indicated root through the projection. Distributing over the sum proves `InDatum.vectorSum_smul` at every tuple, in particular at the identity as required by `InDatum.pinnedVector`.
+
+`onColumns` conjugates pullback along any permutation of the fibre followed by a multiplicative scalar automorphism through the column equivalence. It fixes the constant pair for a fixed scalar. Under the corresponding action on individual lines, `vectorSum_transport` reindexes the sum to prove transport of the whole family. The line actions and independence are inputs to these calculations.

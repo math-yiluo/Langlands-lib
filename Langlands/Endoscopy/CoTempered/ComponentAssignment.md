@@ -1,6 +1,6 @@
 # Detecting the assigned extension on a terminal summand
 
-The outer trace prescription in AGIKMS, arXiv:2410.13504v3, §4.2,
+The outer trace prescription in AGIKMS, arXiv:2410.13504v3, §4.4,
 distinguishes extensions that have the same restriction. This module gives
 an internal criterion for using that prescription in the single-piece
 situation of Proposition B.3.2(2a). Write \(K\) for the identity component,
@@ -36,7 +36,7 @@ Twisting that target leaves the restriction unchanged. If the raw trace
 has sign \((-1)^d\), `OuterFormula.of_degree` uses
 \((-1)^r=\chi(\epsilon)(-1)^d\). In degree zero and rank one,
 `OuterFormula.rank_one` gives the determinant correction illustrated
-by the split orthogonal plane in §4.2. It allows a determinant self-twist.
+by the split orthogonal plane in Example 4.4.1. It allows a determinant self-twist.
 
 ## Comparing the whole induction
 

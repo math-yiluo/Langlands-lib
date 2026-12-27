@@ -1,0 +1,11 @@
+# Measured local orbits and regular epsilon coordinates
+
+The evaluation of the products in Arthur, *A stable trace formula III*, §3, pp. 39–40, involves orbital values of almost compact representatives. This construction takes actual quotient measures as input and proves the comparison on the central height domain for the corresponding local orbital indices.
+
+An element of `FinitePlaceOrbit` specifies a point of a local component, a measure on its centralizer quotient and convergence on Schwartz–Bruhat tests. For a height chart \(D\), `integrable_ac` proves convergence on \(D\)-almost compact tests. Indeed, every conjugate of \(y\) has height \(D(y)\). Cutting the test to this single height gives a compact test with exactly the same function on the centralizer quotient.
+
+`LeviMeasuredPlaces` uses unitary central data, Haar frames, an indexed family of `FactorOrbit` at each infinite place, and indexed `FinitePlaceOrbit` families on the individual components at the finite places. Its `places` construction uses `orbitChart` on the finite factors. Each `argument` recovers the component, point and quotient measure from a test index. At infinity `local_value` follows from the definition of the Hecke orbital functional. At a finite place it follows by projection to the chosen component, the slice convergence result, and `orbitChart_almost`.
+
+For a tuple \(q\) of these indices, suppose the tuple of points belongs to the central height domain. The local identities give `row` with all local comparison units equal to one. If the set of places contains the infinite places, `integral` proves convergence and identifies the raw orbital integral of the restricted function with the regular coordinate at \(q\), for every function in the epsilon representative space. The proof applies `LeviEpsilon.OrbitalRow.integral` and the identity of the regular distribution transformation on representatives.
+
+If the restriction belongs to the global test space and the product measure represents a basis class \(c\) with ratio \(a\), `invariant` gives \(a\,I(c,f|_{M_V^Z})=\operatorname{regular}(f)(q)\). The index families can be chosen independently of a global basis. The construction makes no assertion that they exhaust a prescribed set of regular classes, or that the global ratio is one.

@@ -1,0 +1,7 @@
+# Assembly of the regular comparison
+
+`criticalRegular` uses the realization to choose `T` and the spectral specialization to choose a fibre model, a surjective member map and a tested index. At each allowed index it keeps the splitting from the realization. For any prescribed determinant and component coordinates, take the local forms from the remaining premise. Separation identifies the four auxiliary factors of `X` with those of the supplied critical place. Its two local packet equations now give `Realizes`.
+
+Apply `FamilyCofinalStatement` to the model with the individual place factors. `FamilyHeckeStatement` carries the probes to the model selected by the spectral specialization. The resulting isolation and interpolation, together with the rotations of the regular row, give a ready expansion and the trace sum. `CriticalBalanceStatement` combines that sum with the twisted balance. `EllipticFamiliesStatement` uses the ordinary comparison and the predictions away from the selected datum to construct pairs at the applicable weights.
+
+`CriticalWeightsStatement` gives the positive Arthur coefficient and, under the unitary outer group condition, the precise Mok coefficient and elliptic subset for the supplied labels. `CriticalLabelsStatement` bounds the number of doubled constituents in the Arthur case. Project the pairs to the required equalities of terms and labelled terms. The lower bound on the number of constituents excludes the singleton, and regularity excludes the other two regimes.

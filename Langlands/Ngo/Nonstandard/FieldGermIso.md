@@ -1,0 +1,7 @@
+# Transport of germs across isomorphic geometric points
+
+Let $t$ and $s$ be points of $B$ over algebraically closed fields $K$ and $L$, respectively. Suppose an isomorphism $a:\operatorname{Spec} L\to\operatorname{Spec} K$ satisfies $t a=s$. For condensed $\overline{\mathbf Q}_\ell$-modules on the pro-étale site of $B$, `fieldTransportIso` compares the two fibre functors. If $b$ lifts $t$ into a neighbourhood $V$, `fieldTransport_germ` identifies the image of the germ at $b$ of any section on $V$ with its germ at $b a$.
+
+The proof first expresses the germ as a module section. The natural comparison between abelian global sections and evaluation on the terminal object gives `fieldGerm_section`. Pullback of the representing section along $a$ agrees with restriction of the underlying abelian section by `sectionOverΓ_resOver`. By `germ_resOver` that restriction computes the germ at $b a$. To show naturality in the module, write an arbitrary fibre element as a section and commute the pullback of a module morphism through the inverse comparison for composite pullbacks. This proves `fieldTransport_map`, so the linear equivalences assemble into the stated natural isomorphism.
+
+This calculation supplies a change of geometric point for the stalks used in the support argument of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §7.7, proof of Proposition 7.7.4. The comparison in the pro-étale model is derived here.

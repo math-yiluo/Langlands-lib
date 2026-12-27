@@ -1,0 +1,7 @@
+# Regrouping the coordinates of a split component
+
+Let $S$ and $T$ be parabolic pairs for one real reductive group with $\mathfrak a_S\subseteq\mathfrak a_T$. Given `B : RootBases T`, `B.coarsen h` gives bases for $S$. At weight $\beta$ we use precisely the vectors whose original weights restrict to $\beta$. This includes the fibre over zero. It requires only the inclusion of the split parts, so it applies in particular to a standard parabolic and a minimal one.
+
+This construction is derived from the weight decomposition used by `ArchimedeanRootBases`. Each vector satisfies the restricted weight equation. The vectors are independent by restriction of `RootBases.independent`. For spanning, write $U$ for their span and $V$ for the sum of the other coarse weight spaces. The fine weight spaces lie in $U$ or $V$, so `parabolicRootSpaceSpan` implies that $U+V$ contains the Lie algebra. The coarse weight space for $\beta$ contains $U$ and is disjoint from $V$ by `iSupIndep_rootSpace`, hence equals $U$.
+
+The basis is reindexed by a finite ordinal. `range_coarsen_basis` and `range_vector_coarsen` show that this introduces no changes to the vectors. A nonzero restricted weight comes from a nonzero weight, so the differential of Cartan still pairs opposite vectors when it did so before restriction. `mem_coarsen_inversionBasis` characterizes the resulting inversion basis by membership among the original vectors transported by the target lift.

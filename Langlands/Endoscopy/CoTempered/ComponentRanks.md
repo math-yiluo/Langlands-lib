@@ -1,6 +1,6 @@
 # Split center signs for induction and the assigned dual
 
-AGIKMS (arXiv:2410.13504v3), §4.2 uses the absolute split rank of a
+AGIKMS (arXiv:2410.13504v3), §4.4 uses the absolute split rank of a
 supporting Levi for the sign of the assigned dual and the fixed split
 rank for the terms of the outer virtual character. This module derives the
 correction between those conventions and the signed terminal model of

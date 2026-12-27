@@ -38,7 +38,7 @@ admissibility data for the two complexes. It uses the support rank,
 `outside_assigned` equates the Levi terminal twisted trace with the
 assigned character multiplied by the Levi correction. It extracts this
 sign by comparing the terminal Euler identity with the outer virtual sum
-of §4.2. This proves the coefficient identity needed by
+of §4.4. This proves the coefficient identity needed by
 `ComponentEuler.trace_of_expansion`. Folded cancellation supplies the
 orientation of \(p\). `CenterRanks.normalize` combines it with the Levi
 correction, leaving only the ambient center correction, including when

@@ -8,7 +8,7 @@ restriction type. In particular, neither irreducibility of the terminal
 realization nor a connected intertwiner to the dual is an input.
 
 This argument combines the two rank conventions of AGIKMS
-(arXiv:2410.13504v3), §4.2 with the signed terminal realization from
+(arXiv:2410.13504v3), §4.4 with the signed terminal realization from
 Appendix B. It is an internal deduction for the given
 `LocalGroup.AubertModels`.
 

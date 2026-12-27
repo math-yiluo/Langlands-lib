@@ -1,0 +1,15 @@
+# Extracting a coefficient from the stable central period
+
+This module gives a conditional comparison of (2.10) and the integral in (2.11) of Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 26–28. It uses `CharacterReduction` for the central projection, and `StableSum.PlainOrbits.Test` for the functions associated with a fixed ambient stable label $e$ and its stable fibre. All coefficients come from the same resolved system. The two ambient families are its families for trivial central datum and for the specified character.
+
+## Partition on the extended basis
+
+`CharacterReduction.Partition` records the pointwise grouping still needed from the expansion at trivial central datum. For each translate $z$, a finite set covers the support of the **full extended** residual terms of the test $f_z$. Place each label either in a class $d$ of the proposed stable fibre or in a remainder. The active classes are drawn from a finite set independent of $z$. Each assigned subsum multiplied by the character must agree with the corresponding row of the orbit test. Outside the active set the rows vanish. These are hypotheses on the grouping before integration. In particular they require the identification of the weights and class contributions in (2.11).
+
+`Partition.group` uses `geometricExpansion` with the entire extended basis as the covering set, restricts to the given finite support and sums by the fibres of this assignment. It obtains the character-weighted residual form as the remainder plus the sum of the rows. `Partition.Cancels` says that the quotient period of the remainder equals the sum of the target residual terms other than $e$. This holds for an isolating test when the remainder vanishes and the other terms are zero. `cancels_of_isolated` proves this case.
+
+## Coefficient comparison
+
+For an admissible projected test with admissible translated lifts, `Partition.extract` applies the quasi-split period formula (2.7) from `PeriodTransfers.stable`. Its hypotheses include the coefficient system inputs, induction hypothesis, coverage of the proper transfers and invariant periods. On the target side the support theorem for the resolved solution permits separation of $e$ from the sum on the extended basis. Subtracting the period of the remainder leaves the quotient integral of the rows equal to $b^G_{\rm ell}(e)$ times the test value at $e$.
+
+If the derived group is simply connected and that test value is nonzero, `Partition.plain` uses uniqueness of the integral and the orbit period computation to identify the coefficient with the outer sum with trivial-datum unipotent coefficients. It also proves finite support. Finally `Partition.quotientFormula` uses `PlainOrbits.Compares` to replace those coefficients on matched labels and insert zeros off their images. This gives `StableSum.QuotientFormula` with the arithmetic quotient normalization. The construction of the tests, their grouping, the unipotent comparison and the general remainder cancellation are separate inputs. No stability of the entire ambient residual form is used.

@@ -1,7 +1,7 @@
 # Induction in stages on a fixed orbit grade
 
 This is an internal reduction for the component comparison in the setting of
-AGIKMS §4.2 and Appendix B, especially Proposition B.3.2(2a). It uses the
+AGIKMS §4.4 and Appendix B, especially Proposition B.3.2(2a). It uses the
 criterion `Support.Matches` from `ComponentFixed`.
 
 Write $P=MU$ for the parabolic of a stable face in the connected group $H$,

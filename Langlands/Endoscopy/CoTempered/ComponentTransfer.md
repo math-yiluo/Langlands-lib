@@ -3,7 +3,7 @@
 This is an internal calculation for the single-piece case of AGIKMS,
 Appendix B, Proposition B.3.2(2a). The problem is to use one test on
 the outside of the full Levi for both the stable terms of the terminal
-complex (§§B.4–B.5) and the assigned inducing representation (§4.2).
+complex (§§B.4–B.5) and the assigned inducing representation (§4.4).
 
 ## Normalized induction
 

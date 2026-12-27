@@ -1,0 +1,9 @@
+# The central fibre in stable descent
+
+Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 25–28, treats the terms with central semisimple part at the end of the proof of (2.9) and obtains (2.14). This module evaluates the two sums in the presence of a bounded rational central representative. Its `StableBase.CentralOrigin` consists of a central section in the specified quotient component, bounded outside $S$, which is semisimple and matches the local stable tuple at all places of $S$.
+
+The set of places contains an archimedean place. Any matching rational section is therefore geometrically conjugate to the central section by `StableLiftAt.geometric`. Every geometric point commutes with the central section by its scheme-theoretic centrality. Injectivity of passage to geometric points gives equality already over the number field. In particular the stable fibre is inhabited and subsingleton, without a simply connected derived group assumption on the quotient.
+
+Centrality implies ellipticity and the section is bounded, so the indicator is one. The arithmetic ratio is one by `QuotientChoices.ratio_central`. The full centralizer is connected, hence the rational points of its component scheme form the trivial group. The normalized orbit sum is consequently the coefficient at the chosen unipotent coordinate. `quotientFormula_iff` reduces the stable formula to equality of this coefficient with the ambient coefficient, including the finite support requirement.
+
+The global orbit has only one element. Any finite selection of labels without central character mapping injectively to it is subsingleton. Given one such label, `plain_eq` shows that the entire sum before the unipotent comparison is its coefficient with trivial central datum. This calculation does not require equality on the matched labels. Existence of a matched label and the coefficient identifications under translation and projection are separate questions.

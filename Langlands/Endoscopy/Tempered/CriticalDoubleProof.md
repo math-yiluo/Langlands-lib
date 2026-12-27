@@ -1,0 +1,7 @@
+# The plane and companion in the same pair
+
+`criticalDouble` first applies the family trace result to obtain surjectivity at both members. It chooses the ordinary model with the factor data. Cofinality gives a companion model on the actual summands. The Hecke result transfers the resulting probes to every companion model, in particular to the one giving a bounded presentation by the companion trace result. On that presentation the packet, kernel, isolation and interpolation conditions give a ready expansion for the augmented side.
+
+The plane block calculation supplies finite scalars. The singleton regular pattern gives multiplicity two. The barred weights on the two members are respectively one eighth and minus one eighth. The plane has two components and a unique elliptic component. The companion has a single component with full elliptic set. Combining the trace sum and twisted balance gives the family identities. The doubled family result now supplies the Arthur pair and the conditional unitary construction.
+
+In the unitary case the single index orders the double plane, and the determinant calculation gives one isomorphism with the required elliptic subset. Two isomorphisms into a group of order two agree, since distinct images of a nonidentity element would give three distinct elements together with the identity. The second label group is a quotient of signs on an empty index set, so it and the companion component group are trivial. This gives existence and the asserted simultaneous comparison for all labels.

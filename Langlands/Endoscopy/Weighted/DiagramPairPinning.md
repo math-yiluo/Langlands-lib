@@ -1,0 +1,9 @@
+# Pinning transport at a multipliable wall
+
+The normalization comparison in Mœglin–Waldspurger I.6.3 (13), p. 164, motivates comparing two normalizer sections in a common chamber. This module derives a transport calculation from actions on absolute root lines.
+
+For an adjacent chamber, `AdjacentChamber.keeps` shows that an element commuting with the wall reflection and preserving the chosen sign there fixes the restricted root as a linear form. Commutation fixes the index of the unordered pair. The chamber change preserves its representative, so the sign in the original coordinates is positive as well. `WallPairs.torusTwist` uses preservation of root sums by the twist or its inverse to obtain the corresponding column permutation for a based twist.
+
+`PairPinning` records a pullback permutation of absolute roots compatible with restriction and torus evaluation, independent additive line parametrizations with their weights, and the action of the outer chamber normalizer on those lines that return to the fibre. It also records the inner vector, its invariance under the inner normalizer for elements fixing the restricted root, its image under the change of embedding, and the action of the twisted point fixing this image.
+
+`coefficients` derives the scalar equations from the fixed sum by independence. `perm` restricts the absolute permutation to the fibre, cancelling pullback by the inverse action for the converse membership implication. With the hypothesis that the twist preserves the absolute simple roots, `vector` constructs the pinned vector in either order of the lattices satisfying `InDatum`. For a scalar fixed by the given commuting element, `transport` reindexes the outer sum by `perm`, uses the inner invariance and invokes the changed section's torus action to recover the root transport law. The existence of the two normalizer actions with the stated line properties is separate from this calculation.

@@ -51,6 +51,6 @@ signs together equal \((-1)^{|p|+d}\operatorname{orientationSign}(a,p)\).
 Cancelling the ambient degree sign gives the asserted scalar.
 
 This is an internal deduction motivated by AGIKMS (arXiv:2410.13504v3),
-§4.2 and Appendix B, especially Theorem B.2.3(5), Proposition B.3.2(2a),
+§4.4 and Appendix B, especially Theorem B.2.3(5), Proposition B.3.2(2a),
 the remark following Corollary B.3.3 and the terminal complex in §§B.4–B.5.
 The calculation is conditional on the stated data for the two complexes.

@@ -1,0 +1,11 @@
+# Normalization for a single complex root
+
+The result concerns a split complex root and the standard additive character in the smooth same-Levi normalization problem of AGIKMS Appendix A.6. It uses the density computation for a single graded complex character, the quotient comparison and the smooth specialization theorem.
+
+`Wall.ComplexRootData` specifies a positive grade $n$, a complex character of zero radial exponent and the identification of the spectrum with its singleton graded spectrum. It requires a compatible $SL_2(\mathbb C)$ homomorphism with diagonal direction $2nH$ and identity Weyl representative. In each direction the chosen inversion basis must match a real orthonormal basis of the complex root coordinate under exponentiation. The compact diagonal must lie in the inducing subgroup and act by the specified character. Evaluating this action at $e^{it}$ gives the integer weight used in the compact orbit calculation.
+
+Suppose the inducing representation is irreducible and unitary, $H$ is trace dual to the wall root and the inversion set is nonempty and contained in the root line. `ComplexRootData.tests` constructs the two smooth continuations from the representation and quotient measures. The one-wall refinements and the dilation of the negative upper coordinate give both half-sum evaluations as two. The measured complex charts then give the common-line product tests. In each quotient measure the scale is $\sqrt 2$ per real coordinate, giving twice Lebesgue measure in the plane.
+
+`ComplexRootData.normalize` also requires identity representatives for the chamber labels and Cartan pairing of the root bases. The wall vector is nonzero since its pairing is the root functional and the inversion set contains a nonzero multiple of that functional. The measured adjoint comparison and common-line specialization in `RootBases.normalize_of_tests` now give `HasNormalization`.
+
+`RootSpectrum.ComplexRoots` asks for the same geometric and character data at each oriented adjacency. Given trace axes and an irreducible unitary representation, `ComplexRoots.wallTests` applies the preceding result to the transported representations, obtaining `WallTests` for the entire system. The existence of compatible root data and the identification of the inducing character with the singleton spectrum are separate hypotheses.

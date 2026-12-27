@@ -1,0 +1,9 @@
+# A finite torus match for the common representatives
+
+In the comparison from (5) to (6) in Waldspurger §5.4 the Lie factor and the integral must use the same representatives. `CommonTwists.ToralShift` binds the toral parameters of a finite match to the chosen vector of `CommonTwists`. This is an internal construction from the parameter, common representatives and geometric chart results.
+
+Suppose that the source Lie vector of the exponential product belongs to the stable class of the finite match and that the barred derived group is quasi-split. In `exists_toralShift`, the finite match gives a rational barred representative and a central term. Uniqueness in `DiagramMatchingParameter` identifies the stable class and the central term with the two components of the given parameter. Apply the projection from `CommonRepresentatives` to the chosen lower vector. The inner class comparison puts the projection in the required upper stable class. We retain the central translation from this projection, so shifting the projected vector gives the original lower vector. If the source toral points agree, `toralShift` obtains the needed stable membership from the geometric conjugation in the exponential product.
+
+The two readings `finiteShift` and `shift` use this same upper vector, central translation and barred data. `shifted_eq` holds by definitional equality after forming `refined`. Consequently a geometric chart at this upper vector gives a pinned `chart` for the common refinement at any simultaneous splitting stage. For each surviving twist and given torus placement, `coordinates` uses the second torus transport equation in `CommonTwists.transport` for the corrected lower Levi inclusion. No further choice of a representative enters this step.
+
+The finite torus match, geometric chart, splitting hypotheses and placement remain inputs. The construction does not identify Weil parameters or determine the absolute scalar.
