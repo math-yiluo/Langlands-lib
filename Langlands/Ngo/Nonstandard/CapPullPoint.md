@@ -1,0 +1,7 @@
+# Fibre comparison for cap operators at a geometric lift
+
+Let $g:Y\to X$ and choose geometric points $\bar y$ and $\bar x$ over $y$ and $x$ given by algebraic closures of the residue fields. Suppose an isomorphism $a$ from the spectrum of the first closure to the spectrum of the second satisfies $\bar x a=g\bar y$. For condensed $\overline{\mathbf Q}_\ell$-modules on $X$, `capSections.pointIso` gives a natural linear isomorphism between evaluation at $\bar x$ and evaluation at $\bar y$ after pullback by $g$.
+
+For a pro-étale neighbourhood $V$ and a lift $b$ of $\bar x$ to $V$, use the lift $(b a,\bar y)$ to $V\times_X Y$. `pointIso_pullsGerms` proves that the comparison carries the germ at $b$ of any section on $V$ to the germ of its pullback at this single lift. In particular the lift is independent of the section and of the module. This is the uniformity required by `capSections.PullsGerms` for comparing tensor products.
+
+The proof passes to evaluation over the two algebraically closed fields. It checks that forgetting scalars in those coordinates agrees with the underlying abelian comparison in `condensedQbarGerm`. In these coordinates `fieldTransport_germ` replaces $b$ by $b a$, and `fieldGerm_comp` identifies the result with the germ at the lift into the pullback. This is a derived comparison for the local action used in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.4.6–7.4.9 and Proposition 7.7.4.

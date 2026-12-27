@@ -1,0 +1,11 @@
+# Heights of geometrically conjugate arguments in a finite row
+
+In the passage to stable orbital functions in Arthur, *A stable trace formula III*, §3, pp. 39–40, the local stable sums must be compatible with the cuts used to bound representatives. This module verifies that compatibility at finite places using the geometry of the supports.
+
+`GlobalKGroup.finite_index_subsingleton` follows from the localization axioms. Start with a global component and replace its localization at one finite place by any prescribed local component. Surjectivity on all component families lifts the modified tuple. The infinite coordinates did not change, so injectivity on the set of infinite places forces the lift to equal the original component. This proves uniqueness of the finite component.
+
+`MultipleGroup.GeometricallyConjugate.character` deals with two points of a common component. The frame identity on the diagonal follows from the composition law and injectivity. Thus the points are conjugate after extension to the algebraic closure. Evaluation by a rational character takes this conjugacy into a commutative group, giving equality. The map from the spectrum of the algebraic closure is faithfully flat and an epimorphism, so the equality of character values descends. Applying the exponential formula for the local height to every rational character proves `height_eq` for nonarchimedean local fields.
+
+`LeviMeasuredPlaces.StableSupport` requires the arguments in the support of each row to be geometrically conjugate modulo the local central torus. It is the placewise relation used in `GlobalCentralTorus.StableRelated`. The coefficients are unrestricted. After identifying the finite components, `stable_respectsHeights` applies `height_eq` to one point and a central translate of another. The multiplication formula for the height then gives precisely the central shift of heights needed in `LeviRowCuts`.
+
+Consequently `rowCompact_iff` characterizes the ordinary preimage bound at a finite place by finite height support of the nonzero rows modulo the centre. `rowProjected_iff` characterizes the exceptional preimage bound by compact support of the projected heights of those rows, again modulo the centre. These criteria use supports and values of the rows themselves, without choosing ordinary lifts.

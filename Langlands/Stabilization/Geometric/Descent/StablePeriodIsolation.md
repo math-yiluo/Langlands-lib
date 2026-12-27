@@ -1,0 +1,11 @@
+# Isolating an extended residual term for the central period
+
+Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 27–28, compares coefficients of the test functions in (2.10) and (2.13). This module gives a test selection lemma for that step. It adapts the finite dual separation argument of `OrbitalSeparationProof` to the elliptic range, to a prescribed class of available tests and to the support of the residual coefficients of Part I, §7.
+
+`residualTests C e` asks for evaluation one at the extended label $e$ and vanishing of the product of coefficient and evaluation at every other extended label. The chosen coefficient may itself be zero.
+
+* In the chosen part, the other nonzero residual coordinates form a finite set. Their basis distributions span a finite dimensional subspace of the algebraic dual. Linear independence puts the chosen functional outside its double annihilator. A test annihilating that subspace can therefore be scaled to evaluate to one at the chosen functional.
+* Ordinary local variation provides a bounded support window before any finite list of coordinates is prescribed. Only finitely many parts carrying nonzero residual coordinates can meet that window. Take the nonzero coordinates in each such part, adjoin the selected label, and request the union of their finite ordinary transfer supports. The basis expansion proves the required evaluations in the window. Localization excludes a new nonzero term from any part outside it.
+* `CharacterReduction.isolate` uses the local finiteness of the resolved system and variation on admissible tests. `isolate_away` uses variation in the class of liftable tests away from the centre. The failure of centrality supplies an ordinary noncentral index in the same part by the transfer support description.
+
+Given a geometric complement in the period expansion, `cancels_of_residualTests` uses noncentral descent and the comparison on the other orbits. Each of the remaining grouped periods is zero because its projected residual term vanishes. The translated integrands need not vanish pointwise. This deduction requires the geometric partition and complement for the chosen test. The existence of such a grouping does not follow from local variation alone.
