@@ -1,0 +1,9 @@
+# Charts for the specialization in the induction lemma
+
+Mœglin–Waldspurger, volume 1, II.1.7, pp. 201–203, first let a fine parameter approach a general element of the inducing split component, then let that element approach the identity. These definitions describe the input for this order of limits in `InducedDescent`.
+
+For a finite list $S$ of integral characters, `generalParameters` consists of those $b$ with $|\alpha(b)-\alpha(b)^{-1}|_F\ne0$ for each $\alpha\in S$. In particular both signs are excluded. An empty list gives the whole split torus.
+
+`InductionInterval.RootComparison` records the hypotheses of `InductionCorrectionLaws` for a source point and one point of the inducing Levi at two fixed parameters. It requires a complete realization of the interval by Levi flats, the root-line and projection conditions for the centralizer coefficients, and agreement of characters with nonzero restriction. The two chart identities are for the individual corrections before taking the determinant sum. The fine identity holds along the source directions near the chosen parameter. The coarse identity is at the chosen general parameter.
+
+`InductionInterval.SpecializationCharts` requires a finite point expansion of the distribution induced by the normalized constant term. A common torus maps continuously and multiplicatively to the source and the inducing parameter tori. There is a finite list $S$ of nonzero characters on the common torus including pullbacks of all the inducing wall characters. Each inducing chart has an identification of its Levi indices with the interval below the inducing component. Assume `RootComparison` for each inducing point and `OrdinaryComparison` for each test and intermediate Levi, sufficiently near one in general position. These neighborhoods can depend on the indicated inputs. The comparison does not include the determinant sum limit or a simultaneous ordinary test.

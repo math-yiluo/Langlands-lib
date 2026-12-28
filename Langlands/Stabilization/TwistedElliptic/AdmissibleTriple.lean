@@ -44,6 +44,8 @@ structure Inputs : Prop where
   preCharacter : PreCharacterStatement.{u}
   space : EndoscopicSpaceStatement.{u}
   restriction : EndoscopicRestrictionStatement.{u}
+  enlargement : ConnectedEnlargementStatement.{u}
+  measure : SpecialMeasureStatement.{u}
 
 variable (U V : AdmissibleTriple D)
 
@@ -99,12 +101,21 @@ theorem exists_with_torus (hG : IsConnectedReductive G) (H : Inputs.{u})
   · rw [hu]; exact hp
   · rw [hu]; exact he
 
+set_option maxHeartbeats 1500000 in
+/-- Choose a representative in an elliptic torus and carry the character with it. -/
 theorem exists_of_pair (hG : IsConnectedReductive G) (H : Inputs.{u})
     (P : AdmissiblePair D) (hP : P.base.Elliptic) :
     ∃ U : AdmissibleTriple D, P.Equivalent U.pair := by
-  obtain ⟨T,ht,hq⟩ := ((H.torus L).2.2 hG D P.base).1 hP
-  obtain ⟨U,h,_⟩ := exists_with_torus hG H P hP T ht hq
-  exact ⟨U,1,h⟩
+  obtain ⟨T,r,y,ht,hi,hr⟩ := ((H.torus L).2.2 hG D P.base).1 hP
+  have hs : D.IsSpecialPoint r := by
+    obtain ⟨_,B,_,hb,_,hs,_⟩ := hi.2
+    exact ⟨B,hb,hs⟩
+  obtain ⟨Y,rfl⟩ := SpecialData.exists_of_special hG H.enlargement H.measure r hs
+  obtain ⟨ν,hν⟩ := P.base.carries_exists hG H.pairs Y y hi P.character
+  have hp : P.Carries (Y.pair ν) y := hν
+  have hy := (AdmissiblePair.elliptic_iff hG H.pairs (show P.Equivalent (Y.pair ν) from ⟨y,hp⟩)).mp hP
+  obtain ⟨U,hu,_⟩ := exists_with_torus hG H (Y.pair ν) hy T ht hr
+  exact ⟨U,y * 1,AdmissiblePair.carries_mul hG H.pairs hp hu⟩
 
 /-- The same geometric conjugator carries the point with its character and the torus.
 The torus convention uses conjugation on the left, while the pair uses it on the right. -/

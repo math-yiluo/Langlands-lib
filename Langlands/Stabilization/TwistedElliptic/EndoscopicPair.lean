@@ -213,7 +213,9 @@ structure EndoscopicPair (L : QuasiSplitChart F) where
 
 abbrev EndoscopicPair.Elliptic (E : EndoscopicPair L) : Prop := E.torus.Elliptic
 
-/-- Existence and geometric properties of the torus models in IV.3. -/
+/-- Existence and geometric properties of the torus models in IV.3.
+An elliptic special class has a representative in an elliptic admissible torus.
+Toral descent applies at the given point whenever it is in the chosen torus. -/
 def EndoscopicPairStatement : Prop :=
   ∀ {F : Type u} [Field F] [NumberField F] (L : QuasiSplitChart F),
     (∀ (T : CommGroupScheme (Spec (CommRingCat.of F))) (t : T.toGrp ⟶ L.group),
@@ -222,7 +224,8 @@ def EndoscopicPairStatement : Prop :=
     (∀ Y : EndoscopicTorus L, Y.Geometric) ∧
     ∀ {G : GroupScheme (Spec (CommRingCat.of F))} (_hG : IsConnectedReductive G)
       {θ : G ≅ G} (D : TwistedInnerForm θ L) (X : SpecialData D),
-      (X.Elliptic → ∃ Y : EndoscopicTorus L, Y.Elliptic ∧ X.point ∈ Y.incl.range) ∧
+      (X.Elliptic → ∃ (Y : EndoscopicTorus L) (r y : Geom L.group),
+        Y.Elliptic ∧ D.Identifies X.point r y ∧ r ∈ Y.incl.range) ∧
       ∀ (Y : EndoscopicTorus L) (x : Y.Points), Y.incl x = X.point → Y.ToralDescent D x
 
 theorem EndoscopicTorus.rational_of_special (ht : EndoscopicPairStatement.{u})

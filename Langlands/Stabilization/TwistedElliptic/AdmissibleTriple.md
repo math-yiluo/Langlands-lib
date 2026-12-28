@@ -6,7 +6,30 @@ An `AdmissibleTriple` records an elliptic `AdmissiblePair`, an `EllipticEndoscop
 
 ## From pairs to triples
 
-`Inputs` lists the earlier statements used in the construction. First choose a containing elliptic torus. For any such torus, `exists_with_torus` adapts the resolution at the same point by `EndoscopicRestrictionStatement`. It uses the identity conjugator and `SpecialPairsStatement` to transport the character to this resolution. The proof of `extend_aligned` restricts the character, constructs the endoscopic presentation by `EllipticEndoscopy.exists_of_pair`, and obtains the rational conorm by `EndoscopicTorus.rational_of_special`. Thus `exists_of_pair` produces a triple in the given pair class, conditional on `Inputs`.
+Under `Inputs`, `exists_of_pair` starts with an elliptic pair $P$ at
+$q$. The elliptic existence clause of `EndoscopicPairStatement` gives
+an elliptic torus containing a representative $r$ and a witness
+`D.Identifies q r y`, so $r=y^{-1}q\theta^*(y)$. The example in
+`EndoscopicPair` explains why $q$ itself need not lie in such a torus.
+The second special $L$-pair in this witness gives `D.IsSpecialPoint r`.
+For the connected reductive ambient group, `SpecialData.exists_of_special`
+uses `ConnectedEnlargementStatement` for the stable model, resolution
+and enlargement at $r$, and `SpecialMeasureStatement` for a volume
+with Tamagawa normalization. These are the `enlargement` and `measure`
+fields of `Inputs`.
+
+With these choices, `SpecialData.carries_exists` uses `SpecialPairsStatement`
+to transport the character along the comparison for $y$. The resulting
+`Carries` witness gives pair equivalence and hence ellipticity at $r$
+by `AdmissiblePair.elliptic_iff`. For this transported pair,
+`exists_with_torus` adapts the resolution at $r$ by
+`EndoscopicRestrictionStatement`, carrying the character along the
+identity conjugator. The proof of `extend_aligned` restricts the
+character, constructs the endoscopic presentation by
+`EllipticEndoscopy.exists_of_pair`, and obtains the rational conorm by
+`EndoscopicTorus.rational_of_special`. Finally `AdmissiblePair.carries_mul`
+composes the comparisons in the order $y\cdot 1$, including their
+character identities. Thus the triple has underlying pair equivalent to $P$.
 
 ## Comparing conorms
 

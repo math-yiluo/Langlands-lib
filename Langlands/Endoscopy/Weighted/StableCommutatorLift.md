@@ -1,0 +1,7 @@
+# A fixed lift of the commutator of a stable conjugacy
+
+`TorusAbelianization.stableCommutatorLift` is a variant of `toralCommutatorLift` for the central twisting equation on the endoscopic group. Work over an algebraically closed extension with the derived cover and maximal torus of an `AlgebraicFundamentalGroup.Choice`. Suppose the centralizer of $b$ is carried into that torus by conjugation by $k$, each $b^{-1}\sigma(b)$ is central, and $gbg^{-1}b^{-1}$ is Galois fixed. The result is a Galois-fixed point of the prescribed cover mapping to this commutator.
+
+Choose lifts $x,y$ of $g,b$ up to central factors. Central factors do not affect the commutator. The proof uses an elementary criterion twice. If $y^{-1}v$ is central then the commutators of $(u,v)$ and $(x,y)$ agree exactly when $x^{-1}u$ commutes with $y$. Apply this first to the projections of the lifts and their Galois translates. The projections of $x^{-1}\sigma(x)$ and $y$ both centralize $b$. Conjugate by a lift of $k$ up to the centre. The two elements then lie in the full torus preimage, which is commutative, so the original elements commute upstairs.
+
+The projection of $y^{-1}\sigma(y)$ is central on points. As in the centre argument of `Endoscopy.Rigid.Reductive.CoverProjection`, density applied to inner conjugation and the identity gives scheme centrality. The derived cover lemma `central_of_projection` gives centrality upstairs. Applying the criterion to the lifts themselves proves that their commutator is fixed.

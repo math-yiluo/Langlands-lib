@@ -1,0 +1,9 @@
+# Translated pinned action and toral regularity
+
+This step concerns the geometric centralizer and the regularity test of Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.2–5.3, pp. 148–151. The signed orbit values follow the convention of *L’endoscopie tordue n’est pas si tordue, intégrales orbitales*, 2006 manuscript, §3.3, pp. 27–28, and §3.8, p. 36.
+
+`DiagramOriginalPinning.Lift` identifies a pinned automorphism with the geometric base change of the corrected automorphism of the original group and requires the specified cocharacter action. `translate` composes that action with inner conjugation by the image of a reference torus point. `ToralRegular` asks at every lift of a torus representative of the target that the fixed tangent subspace lie in the original torus Lie algebra.
+
+`fixedMap` maps the connected fixed torus through the diagram and into the pinning torus. Its cocharacter map is the previously constructed fixed inclusion. Under `ToralRegular` this torus has no nonzero weight with a nonzero fixed vector at any such lift. Indeed a witness would lift to the Lie algebra of the pinning torus and give a root in a commutative group.
+
+`Lift.support` applies `DiagramTwistedSupportStatement` and transports the norm equation and character value by the pinning chart in both directions. `Lift.signed` additionally assumes that the root range of the second centralizer is the fixed tangent support at the torsion coordinate. It obtains the centralizer formula there. A forbidden signed evaluation at a representative of the target would pull back, by surjectivity of the quotient on geometric points, to an active root at a lift with empty support. This proves the exclusion. The support statement, the comparison at the torsion coordinate and toral regularity are explicit hypotheses.
