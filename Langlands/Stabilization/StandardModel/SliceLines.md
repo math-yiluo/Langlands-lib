@@ -1,0 +1,5 @@
+# Joint eigenspaces on a regular slice
+
+A label $(a,l)$ of `SliceSpectrum` refers to the intersection of the tangent weight space of $a$ with the $l$-eigenspace of conjugation by $s^{-1}$. The proof of `joint_eq` makes the correspondence of `SliceSpectrum.weight` an equality of subspaces. When $a(z)=l$, this intersection is exactly the $a$-weight space for the connected centralizer of $sz$, by the tangent criterion of `CentralizerReductive`.
+
+For any occurring label and finite-order $s$, the eigenvalue $l$ has finite order. Choose a coordinate where the nonzero weight $a$ has nonzero exponent. A root of $l$ for this exponent has finite order, and putting it in that coordinate gives a torsion solution $z$. The translate $sz$ is torsion since $s$ commutes with the slice torus. Its connected centralizer is reductive, with the same maximal torus by `SliceNormalizer.maximal`. Under the two scheme comparison hypotheses, `MatrixRootLine.line` yields dimension one and the opposite weight there. Returning to labels gives $(-a,l^{-1})$.

@@ -1,0 +1,19 @@
+# The ordered cone test and joint traces on strong rotations
+
+Consider an even orthogonal chamber $C$ in degree $2(m+1)$. Read its weights in `chamberOrder`, taking the $m$ ordinary planes first and the distinguished plane last. `Chamber.descending` is the list $w$ on the ordinary planes. It is strictly decreasing by `chamberOrder_lt_iff` and strict increase of the chamber weights. Every entry exceeds the weight on the distinguished plane, so is positive. The whole list in this order equals `stableWeight w` precisely when its last weight is zero.
+
+`C.ConeReference hn ρ J` requires this zero and membership of `whittakerCovector m` in the asymptotic cone of the real special orthogonal orbit of `EllipticFrame.differential ρ J w`, with the weights cast to real numbers. Here $J$ complexifies a real chart of signs $z'$ and form parameter $d$. Assume $m>0$, $\rho^2=d$ and $\bar\rho=-\rho$ for even $m$, $\bar\rho=\rho$ for odd $m$. By `EllipticClifford.orbitFrame`, `ConeReference.frame` gives the ordered weight identity, $z'=\texttt{alternating}\ m$, and a common orbit frame for that differential.
+
+## The row selected by the cone
+
+Fix a model chart with signs $z$. For an oriented class $X$, `Frame.HasConeChart` asks for a cone reference on the ordered signs read by `supportSigns hn z X`. Assume a cone reference $J$ as above. By `supportPairingAt_one`, a trivial row for the pairing based at $z'$ has exactly these reference signs, so $J$ gives the desired witness. Conversely, any witness has the same alternating signs by the cone theorem. This proves `supportPairingAt_one_iff_cone`. Under the hypotheses of `supportPairingAt_unique` there is thus exactly one oriented class passing this test. Uniqueness concerns the class, with no uniqueness claim for its chart.
+
+## Determination of the coefficients
+
+Let $u$ be the plane signs of the dual centralizer element in the ordered presentation. For each assignment $v$ of the same signature as $u$, choose any permutation $p_v$ carrying the chamber signs of $u$ to those of $v$. `IsRotationInvariant.ordinarySum` sums the joint trace on the two blocks at the permuted torus point over these assignments. Its coefficient at $v$ is the ordinary pairing evaluated at $v$ times the two inherited block denominators divided by the ambient denominator, computed in the assigned order. The joint trace includes the simultaneous reflection of the two blocks with the conventions of `SignBlock.jointTrace`.
+
+At a nonzero ambient denominator `jointSum_eq` allows the chosen permutations. Since the cone forces alternation, `assignmentFactor_eq_ordinaryFactor` applies term by term. Thus `jointSum_eq_ordinarySum` also gives independence from these permutations.
+
+`Frame.supportPairingAt_ordinary_iff` uses the hypotheses of the comparison in `ProductRealRotationOrigin`. They include connected real points, a compact Cartan with preconnected subgroup, a positive system, independent frame forms, Haar measure on the norm-one group, matching discrete data, an oriented exponent, a rotation model, an ordered presentation, a packet projection and both restricted trace models. Assume that the complex chart of the model is stably related to $J$. The character with arbitrary complex coefficients equals the ambient numerator sign times the ordinary sum at every lift of every strong rotation with the specified invariant from $J$ exactly when those coefficients are the corresponding column of `supportPairingAt`. The proof substitutes the equality of the two sums in `supportPairingAt_iff` in both directions. The lifts still use the model chart.
+
+These are consequences of the geometric cone and rotation comparisons. They neither provide a cone witness from the parameter nor identify the chart test with Whittaker genericity of a representation.

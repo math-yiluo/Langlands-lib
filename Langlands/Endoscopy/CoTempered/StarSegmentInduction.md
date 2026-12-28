@@ -1,0 +1,7 @@
+# Residual induction on a Jacquet block
+
+Let $m$ be the rank extracted by a Jacquet functor and let $S$ have GL rank $n$. In the middle term of the segment calculation these ranks can differ. Keep the outside $\mathrm{GL}_m$ factor fixed and induce by $S$ in the residual group. This is the purpose of `TableLevi.segmentFunctor`. It uses the product of the whole outside group with the residual parabolic $N.P$. Its coefficient at $(z,p)$ is read in the order $(y,(z,h))$ where $(y,h)$ are the Levi coordinates of $p$. The half modulus comes from $N$.
+
+`StarSegmentInductionStatement` assumes the lower and residual parabolics are recorded in the Jacquet table, the residual induction topology, the compact subgroup limit for the lower radical, admissibility of the lower Jacquet module, and an actual Jacquet action on the table. If the grade is equivalent to this functor applied to the lower Jacquet module, it satisfies `TableJacquetData.SegmentImage`. The conclusion supplies some lower and residual parabolics and an exact functor witnessing the image description. This witness preserves zero morphisms, is exact on short exact sequences of intertwiners and has the stipulated tensor action on the indicated simple subquotients. The conclusion does not specify which functor witnesses these properties.
+
+This is a derived step toward the segment calculation in AGIKMS, §7.5, pp. 131–132, and the derivative comparisons in Appendix C, Theorem C.4.4(1), pp. 175–176. The identification of the geometric grade is a separate hypothesis.

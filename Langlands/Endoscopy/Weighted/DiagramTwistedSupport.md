@@ -1,0 +1,7 @@
+# Signed support of a translated pinned automorphism
+
+This is the geometric signed root calculation used for the connected centralizer in Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.2–5.3, pp. 148–151. The restricted root types and the norm values are those of Waldspurger, *L’endoscopie tordue n’est pas si tordue, intégrales orbitales*, 2006 manuscript, §3.3, pp. 27–28, and §3.8, p. 36.
+
+`DiagramTwistedSupportStatement` works over an algebraically closed field of characteristic zero. It takes a split pinning of an affine group, a pinned automorphism and a based root datum automorphism whose inverse coweight equivalence is the forward action on cocharacters. The map from a split torus to the pinned torus identifies its cocharacters injectively with exactly the invariant lattice. For each point of the pinned torus, first apply the pinned automorphism and then conjugate by the image of the point.
+
+The assertion describes the nonzero weights with a nonzero fixed tangent vector for this composite, as integral forms on the given split torus. Restrict each original root and retain it if its orbit norm character takes the prescribed value at the point. The norm character is defined by summing over one minimal period on cocharacters. The prescribed value is minus one when the restriction is twice another restricted root, and one otherwise. The assertion is an equality of sets, so no multiplicity of a weight is specified. It concerns the entire ambient root system. No centralizer root datum or matching hypothesis is required.

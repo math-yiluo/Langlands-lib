@@ -1,0 +1,5 @@
+# Determinant and fixed rank of a finite-order lattice map
+
+This is the integral sign calculation for the regular Weyl terms. If $M^k=1$ for $k>0$ and $M-1$ is nonsingular, average the standard form without dividing by $k$. The Gram matrix $J=\sum_{i=0}^{k-1}(M^i)^t M^i$ is positive definite since $M$ is injective, and $M^t J M=J$ by cyclic reindexing. Taking determinants in $(M-1)^t J M=J(1-M)$ and cancelling the two nonzero determinants gives $\det M=(-1)^d$, where $d$ is the rank.
+
+For a finite-order endomorphism $f$ of a finite free lattice $V$, put $W=\ker(f-1)$. The quotient is free because it identifies with the image of $f-1$. It has no nonzero fixed vectors under the induced action. Indeed, if $fx-x$ is fixed then $f^i x=x+i(fx-x)$, and setting $i=k$ gives $fx=x$ by torsion freeness. `LinearMap.det_eq_det_mul_det` separates the determinant on $W$, which is one, from the quotient determinant. Applying the regular calculation to the quotient and using rank additivity gives $\det(f)(-1)^{\mathrm{rank}(V)}=(-1)^{\mathrm{rank}(W)}$.

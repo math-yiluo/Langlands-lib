@@ -1,0 +1,7 @@
+# Choosing a basis of unit volume at a split wall
+
+This is a measure calculation for the split archimedean reduction of AGIKMS v3, §1.7 and Theorem 1.8.1. For a singleton real or complex spectrum, `WallSpectrum.unitDilation` is respectively $1/q$ or $1/\sqrt q$ when $q>0$. The definition has a fallback at zero. `SplitWall.positive` excludes zero for nonzero invariant quotient measures finite on compact sets, using `quotientScale_spec` with the ambient measure of the split integral.
+
+In `SplitWall.dilate_unit` the old measure is the root volume for a nonzero basis scale $r$. Assume the wall and target representatives are compact and the inverse target label transports the inversion space to the specified ray. Apply `SplitRadical.real_scale` or `complex_scale` in the target chart. The original real length multiplied by $c$ is $qr$, and the original unsigned area multiplied by $2c$ is $qr^2$. Multiplying the basis vectors by the indicated positive unit divides either quantity by $q$. `SplitRadical.dilate_mem` identifies the resulting parameters as witnesses for the new basis, and scalar multiplication by a unit preserves distinctness in the complex case.
+
+`RealizedAt.dilate_unit` applies this argument to the negative ray at a crossing. The conclusion is a `VectorVolume` condition for the changed basis. In particular this calculation does not imply that the original basis already gives unit volume or that analytic tests for it carry over to another measure.

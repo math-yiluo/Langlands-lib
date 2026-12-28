@@ -1,0 +1,8 @@
+# Auxiliary component pairings on equal restricted characters
+
+`AuxiliaryPairingsStatement` concerns the auxiliary factors in Arthur, *The Endoscopic Classification of Representations*, §7.4, (7.4.11)–(7.4.14), and Mok, *Endoscopic classification of representations of quasi-split unitary groups*, §8.4, (8.4.5)–(8.4.8). The sources select auxiliary characters after the shift by the Arthur element. This derived statement addresses a feature of using full orthogonal packet tables with tests supported on the identity subgroup. Different full characters can have the same restriction.
+
+* At a key with injective packet labels and [determinant action](GeneralStep.md), two occurrences whose character distributions agree on all supported tests have equal pairings on [the component subgroup](LateGlobalization.md). This is the image of the determinant kernel for the symplectic and even orthogonal kinds and the entire quotient otherwise. In the even orthogonal case equality on the entire quotient is not claimed.
+* For a `PacketTable.Globalization` write `Tuples` for the dependent product of the auxiliary occurrence types and `Tests` for the product of the supported local test spaces. `Rows` requires the same two local hypotheses at every auxiliary key. If two tuples `Agree`, meaning their [restricted distributions](SquareSelection.md) agree coordinate by coordinate, then their `auxiliaryPairing` functions on the global component subgroup coincide.
+
+The global assertion uses the dimension equalities in the globalization data. It requires no distinguished-packet multiplicity bound, no assertion that all the restricted characters are distinct and no unitarity. It leaves the construction of the arithmetic data and the restricted trace comparison separate.
