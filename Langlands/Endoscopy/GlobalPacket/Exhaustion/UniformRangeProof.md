@@ -1,0 +1,5 @@
+# A single span of elementary output vectors
+
+`uniformRange` proves `UniformRangeStatement`. Apply `range_expansion` once at each displayed place to the given finite-dimensional subspace $M_i$. The resulting basis vectors are independent of the operator. Let $K$ be the span of the elementary vectors obtained by choosing one such basis vector at each displayed place and using the reference vectors elsewhere. This span is finite-dimensional because the set of simultaneous choices is finite.
+
+On a generator, a zero factor makes the entire operator zero by `productTrace`. Otherwise the outside factors are reference projections. The local expansions have the fixed output vectors chosen above, and `UnitaryFactors.Product.eq_sum_rankOne` expresses the global operator as a sum of rank one maps with outputs in $K$. Thus the range bound holds for every generator. Linearity extends it to their span. For each input vector the inverse image of $K$ under evaluation of the continuous operator family is closed, which extends the bound to the closure.

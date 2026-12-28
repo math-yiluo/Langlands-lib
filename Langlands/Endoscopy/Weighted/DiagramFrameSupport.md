@@ -1,0 +1,9 @@
+# Hyperspecial support in a compact matching frame
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 152–153, (1), passes from a rational ambient conjugate meeting the unit to a rational Levi conjugate of the prime-to-\(p\) part meeting the Levi unit. The statement here applies to a match with a `DiagramFrame.Logarithm` in any rational frame. `DiagramFrame.exists_logarithm` gives such data under the bound on the endoscopic group. The ambient realization and good position of the Levi are recorded by `DiagramLeviModel` and `AmbientUnitPosition`.
+
+`leviResidual` removes the rational exponential factor inside the original Levi. `geometric_leviResidual` identifies its geometric point with the residual point in the frame. For `ambient_jordan`, the Levi chart transports the product and commutation identities to the ambient space. `LeviRealization.ambient_torsion` transfers finite order of the geometric coordinate to prime-to-\(p\) order in the ambient realization. The local exponential theorem on the Levi and continuity of the inclusion give topological unipotence of the other factor.
+
+`support` extracts the prime-to-\(p\) part in the ambient unit after conjugation. The Levi projection theorem uses the Iwasawa decomposition and the integral projection in `AmbientUnitPosition` to produce a conjugator in the rational Levi itself. Its conjugate belongs to the twisted coset of the intersection of the ambient compact subgroup with the Levi.
+
+`independent` compares two frames of the same point by uniqueness of the ambient twisted Jordan decomposition. Injectivity of the Levi embeddings identifies both rational factors. Uniqueness of the rational logarithm identifies the two Lie vectors in the Levi. These comparisons use the bound on the Levi and require no integral representative for the endoscopic torsion class.

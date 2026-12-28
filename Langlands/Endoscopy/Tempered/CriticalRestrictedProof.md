@@ -1,0 +1,5 @@
+# Proof of the restricted comparison and its finite application
+
+`criticalRestricted` first combines the given Hecke and cofinality results with the kernel, realization, weight, place, balance and elliptic results in `CriticalFamilyLemmas`. It then builds `CriticalComparisonLemmas` using the regular, simultaneous doubled, singleton and exceptional constructions, together with their labeling, spectral, expansion and product results.
+
+`criticalProduction` applies these implications to the supplied rows. `criticalGlobal` uses the component identifications and restricted products to obtain the two products on the simultaneous test. `criticalStep` specializes the degree and lower hypotheses, reads the components and applies the pair implications to obtain the restricted field. Finally `criticalFinite` applies `criticalOrigin`, weak globalization, the standard row and packet signs, and `finiteWeak` to that field in the original local system. The same index, word, measures and matching tests occur in the resulting finite-place assertion.

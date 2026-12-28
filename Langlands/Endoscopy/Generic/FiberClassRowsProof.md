@@ -1,0 +1,9 @@
+# Recovering the Lie row from a twisted class system
+
+`fiberClassRows` proves `FiberClassRowsStatement` at its full universe generality. It takes the intersection $U$ of the neighborhood $W$ from `fiberRows`, used for transfer data indexed by `Unit` with universe levels zero, and the source of the smaller chart of `fiberChart`, on which that statement gives the transporter comparison. Enumerate the finite subtype of indices whose twisted classes meet $\iota(e(U))$.
+
+For each such index pick a point $v$ witnessing the intersection. Completeness of the class system gives the norm condition there, so the assumed separable annihilator applies. Push the centralizer measure forward by conjugation and the quotient measure by left translation. `isCompatible_map_twistedConj` transports the Weil identity, while `twistedOrbitalIntegral_map_conj` preserves the integral of every test. Put these two measures at $\iota(e(v))$ in a transfer datum with one representative, retaining the factor at the original representative. `fiberRows` applied to this singleton gives the desired measured term. This construction works separately at each index and needs no prescribed relation between the measures attached to different elements by the original datum.
+
+By the transporter comparison a second point of $U$ lies in the term's $H$-orbit exactly when its image is twisted conjugate to the corresponding original representative. The two clauses of `IsClassSystem` give existence and uniqueness of a row index over each point satisfying the norm condition, and the converse follows by completeness.
+
+For an omitted class, a nonzero orbit integrand would, by the support clause of `TwistedFibers`, give a conjugate of $\iota(j)$ with $j$ in the support of the transported test. Then $e^{-1}(j)$ is in the support of the original test and hence in $U$, contradicting omission. Summing along the injection gives the equality for the full matching sum.

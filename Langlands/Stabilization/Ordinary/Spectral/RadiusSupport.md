@@ -1,0 +1,11 @@
+# Uniform finite support between two fixed tests
+
+This is a consequence of the semi-finiteness conditions in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, II, X.5.3, pp. 1207–1208, for separation on a bounded set of the radii in Arthur, *A stable trace formula I*, §3, (3.5), pp. 39–40.
+
+Fix two adelic tests $h,k$. `between h k` consists of $h*k$ and every $h*(g*k)$ for arbitrary adelic test $g$, with convolution in the ordinary group coordinate. For a semi-finite family $a$ and real $R$, `finite_between` shows that only finitely many irreducibles with $a_i\ne 0$ and $r(\nu_i)\le R$ have a nonzero twisted character on **any** of these tests. The finite set is uniform in the middle test.
+
+* The integrated operator of $h$ is nonzero whenever the character of such a product is nonzero. Using `HeckeShellTypes.model` on the left translates of $h$ gives a common infinite compact type. The required finite dimension follows from the right finiteness of $x\mapsto h(x^{-1})$. An integrated vector in the image of $h$ gives a nonzero intertwiner by `relation_integrated`.
+* `adelicTestTypes` supplies full compact types independent of $g$, so `adelicTypeLevel` gives one outside level and hence spherical labels. Intersect the finite left invariance group of $h$ and right invariance group of $k$ and choose a compact open subgroup inside. Its inverse image in the displayed finite subgroup is compact by the closed embedding and the finite projection formula. On the products the two invariances follow by Haar translation on the left and directly on the right.
+* The pair finiteness condition now applies with these infinite types, finite level and bound $\max(1,R)$. For each of the resulting finitely many infinitesimal characters, finiteness at the full compact types bounds the remaining constituents.
+
+`finite_expansion` gives the trace at every $t\le R$ on these products as a finite sum of characters weighted by `project`. The same formula holds for any finite enlargement of the supporting set. The proof sums the infinitesimal projections of each coefficient separately and uses the uniform support to truncate each inner sum. No separating multiplier is required.

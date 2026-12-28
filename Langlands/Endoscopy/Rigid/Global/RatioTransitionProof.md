@@ -1,0 +1,11 @@
+# Transition of the finite cup
+
+`ratioTransition` proves `RatioTransitionStatement`, the geometric part of the finite-level comparison in Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §3.3. It uses the coordinates and correction lemma of `TransitionPairing`. Let $a,A$ be the small and large ratio cocycles and write $P$ for `pushRatios`. The base field and the system of lifts of places are fixed. The extension, the set of places and the exponent may all grow at once. The hypothesis is $a=(dt)P(A)$ after inflation. Write $N$ and $mN$ for the smaller and larger exponents.
+
+Use the same reference place at both levels. On rows of place ratios the coordinate transition is the row of the $m$-th power of $P$, by `fiberProd_eq` applied at the two places in the ratio. Take $N$-th roots $u$ of $t$. Divide the small contraction `beta` by the transition of the large one and by the row of $u$. The differential of this quotient is the small `raw` cup divided by the transitioned large `raw` cup, times the row of
+$$w=\frac{\sqrt[N]{a}}{P(\sqrt[mN]{A})^m\,du}.$$
+Here the roots of $a,A$ are precisely the choices in `RatioCocycle.lift`. The hypothesis gives $w^N=1$ without requiring any compatibility of the choices.
+
+Both raw cups are torsion at their respective levels. Transition takes the larger torsion to the smaller torsion by the change of exponent. Hence the differential computed above is killed by $N$. Apply `CupTransition.correct` to replace the quotient of contractions by a locally constant $N$-torsion cochain $b$ with the same differential. Evaluating the identity for $db$ on characters, the row of $w$ contributes one by `pairing_row`. The other two factors evaluate to the small cup and the inverse of the transition of the large cup by `pairing_raw` and `pairing_push`. In other words, if $c,C$ denote the small and large finite cups and $b_0$ is `point` applied to $b$, then
+$$c(\sigma,\tau)b_0(\sigma\tau)=b_0(\sigma)\,(\sigma b_0(\tau))\,\operatorname{transition}(C(\sigma,\tau)).$$
+This is the defining relation of `levelCocycleSetoid`, giving the desired equality in `LevelH2`. The argument assumes the displayed comparison of ratio cocycles and does not require an arithmetic origin for them.

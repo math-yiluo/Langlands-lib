@@ -1,0 +1,9 @@
+# Restricted product coefficients determine the trace
+
+`productTrace` proves `ProductTraceStatement`. The argument is an internal calculation for the elementary tensors of `UnitaryFactors.Product`.
+
+Equality of all elementary matrix coefficients implies equality of operators. For an elementary input, extend the equality in the first variable to the linear span by induction and use density to identify the output vectors. Then extend the equality to the span of the inputs by linearity and to the whole space by continuity. Consequently a zero factor forces the operator to vanish, since the finite set computing each coefficient can be required to contain that factor.
+
+For a finite rank local operator $L_i$, `range_expansion` takes an orthonormal basis $u_{ij}$ of any fixed finite-dimensional space containing its range and puts $v_{ij}=L_i^*u_{ij}$. Expanding in the basis gives $L_i=\sum_j u_{ij}\langle v_{ij},-\rangle$. A rank one map $u\langle v,-\rangle$ factors through $\mathbb C$, so finite compression yields trace class and trace $\langle v,u\rangle$. Additivity gives the trace of the local expansion.
+
+In `eq_sum_rankOne`, for each simultaneous choice of indices on $T$, use `assemble` to form the two families of basis and adjoint vectors, using the reference vectors outside $T$. The sum of their rank one maps has the same elementary coefficients as the given operator. Indeed, enlarge $T$ to a set computing a coefficient and containing both input supports. The extra places contribute the common factors $\langle x_i,e_i\rangle\langle e_i,y_i\rangle$ by the projection hypothesis. On $T$, distribute the product of the local sums. The elementary pairing identity now gives the coefficients of the asserted expansion. Apply the finite trace calculation to this global expansion and distribute the product of the local traces in the same way. This argument allows zero-dimensional ranges and an empty set $T$.
