@@ -1,0 +1,7 @@
+# Ordinary centralization of endoscopic root and coroot pairs
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.2–5.3, pp. 148–151, uses the connected endoscopic centralizer at the torsion point. The orbit formulas in the quotient torus are from *L’endoscopie tordue n’est pas si tordue, intégrales orbitales*, 2006 manuscript, §§3.3, 3.6, pp. 27–28, 33–34.
+
+`DiagramFixedLattice.endoscopicPairs` uses the first orbit formula at the identity with the projected coroot, doubled when the dual norm is nontrivial. This set describes the desired ambient pairs in quotient coordinates. `first_cut` separates the dual condition from evaluation at the point. On a doubled norm character evaluation is the square of the norm value, which equals one precisely at the two signs. On a single norm the value must be one. Thus `firstPairs_iff_cut` identifies the first pair condition with taking the subset of ambient pairs whose characters take value one. The identification of the ambient pairs with an actual endoscopic root datum is separate.
+
+`DiagramEndoscopicCut.fixed_range` computes the tangent image of a neutral fixed group using the open immersion into the full fixed subgroup. For inner conjugation by a torus point, the full fixed subgroup is the point centralizer. Hence `Ngo.DualCentralizer.root_support` gives the character condition on a common maximal torus. In `inner_pairs` the finite Weyl image comparison identifies the corresponding coroot in each direction, giving equality of sets of pairs for actual root data.

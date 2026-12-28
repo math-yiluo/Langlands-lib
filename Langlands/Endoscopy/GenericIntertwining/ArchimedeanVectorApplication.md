@@ -1,0 +1,7 @@
+# Whittaker comparison using individual root vectors
+
+This is a conditional split archimedean application of the gallery calculation for AGIKMS v3, Theorem 1.8.1, with the multiplier of §1.7 expressed over the reals. `RootSpectrum.UnitVectors` asks for the length or area witnesses of `RootBases.VectorVolume` with $d=1$ on just the negative rays of the crossings from the base label. For split walls with nonzero basis scale this is equivalent to every crossed quotient scale being one. The converse pertains to those individual scales. A product of scales can be one without every scale being one.
+
+Assume a `SplitPresentation`, cuspidal Jacquet existence, the inducing datum, `LeviSymmetry` and the ground-field trace compatibility `RealTrace`. `UnitVectors.comparison` gives `IntegralComparison` for the label measure and ground-field multiplier. By `RealTrace.groundProduct_eq` the induction factors cancel the Langlands constants, leaving the pinned multiplier with unit constants. The vector criterion supplies the matching quotient scales required by `comparison_of_symmetry`.
+
+For a family normalized by that integral and for given entire Jacquet families, `whittaker` and `exceptional` apply the corresponding symmetry lemmas. The ordinary equation has source at the base label. The second uses the functional at the translated parameter of the equal-chamber label $\varepsilon$ and its carrying map, as required in the determinant-minus-one branch. The hypotheses include the analytic tests in the presentation and the explicit volume witnesses.

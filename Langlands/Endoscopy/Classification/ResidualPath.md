@@ -1,0 +1,9 @@
+# Determinant actions along a chain of residual packets
+
+For the full even orthogonal group, the comparison of a positive-length presentation can require determinant partners in the residual packet. This module localizes the [smaller-degree argument](WordPartners.md) for Remark 1.6.2 and §1.10 of [AGIKMS, arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3). It is an internal reduction with an arbitrary predicate `chart` recording the hypotheses for the comparison on classes.
+
+A `ResidualPath` follows one positive-length presentation at each step. Its next key is the actual residual key. Each step records regularity of Haar measure and the chart for that presentation. The path ends at degree zero or at a key of positive degree with regular Haar measure and the [finite character equations](CharacterLevels.md). `of_steps` constructs such a path by degree induction if a designated set of keys contains the starting key and at each positive degree admits the terminal test or a suitable presentation whose residual belongs to the set. Other choices of presentation need not stay in the set.
+
+`lift` takes a determinant action at the residual key to one at the current key. It assumes the distributional and scalar intertwining relations and constancy of the pairing on fibers at the current key. In the even orthogonal case it uses the reflection comparison on classes and the dimension identity under conjugate duality to obtain signed pairs. Their generator tests, via the distributional relation, give generator vanishing. The criterion with repeated labels gives the action.
+
+`evenAction` iterates `lift` below a degree bound. It uses the trivial endpoint at zero and the finite character criterion at a positive terminal key. The three smaller packet properties are assumed below the bound. The comparisons are conditional on the supplied charts, and only the charts along the path enter the proof. No intertwining relation at the bounding degree is used.

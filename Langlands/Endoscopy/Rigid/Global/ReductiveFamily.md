@@ -1,0 +1,9 @@
+# Reductive duality and localization
+
+Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §3.8, Theorem 3.8.1 (pp. 57–58), extends the duality for tori to connected reductive groups. `ReductiveFamily E` is the type of families of bijections from the global norm subgroup `ReductivePlusTor` to the quotient `H1sc` by simply connected twists. Both objects depend on a pair $Z\to G$ with its quotient and covering data.
+
+* `Natural` compares the map on fundamental groups with change of coefficients on each representative of the quotient. `push` transports the lattice map through the two bijections. `push_mk` proves that under naturality it sends each representative to its prescribed image. Surjectivity of `H1sc.mk` makes this prescription determining. Applying naturality to the zero endomorphism and a representative of the image of zero proves `apply_zero`.
+* `ExtendsTorus` tests all morphisms from torus pairs. An admissible tower identifies the torus torsion subgroup with the norm subgroup used in the reductive construction.
+* `Localizes` compares the two paths around the left square at every place, for every compatible choice of maximal tori and every localizing map into a canonical system of local gerbes. Given such a map and the square, injectivity of the local bijection proves independence of the maximal tori in lattice localization.
+
+The local maps use the existence and uniqueness results for Kaletha, *Rigid inner forms of real and p-adic groups*, Theorem 4.11, applied to `localTorusFamily` with the actual local invariant. `localReductiveEquiv` specializes them to completed pairs. The local zero calculation uses `PairingKernel.iota_zero`. The existence of a global family with these properties is a separate mathematical assertion.

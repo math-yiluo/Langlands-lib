@@ -1,0 +1,9 @@
+# Separating a projected stable row
+
+This local lemma is derived for the comparison of (2.11) with the fixed-central-character expansion in James Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 26–28. It strengthens residual isolation so that one can work before proving (2.9) for the other projected rows.
+
+`projectedTests C e E` requires value one at the extended label `e`, vanishing of all other fixed-character residual summands and vanishing of the test evaluations at the other indices in `E`. The last condition is independent of the coefficients of the projected expansion. `E` need not include the target. In particular the normalization at the target works even if its residual coefficient is zero.
+
+`projectedTests_meet` assumes local finiteness of the nonzero residual parts, discreteness of `E` on bounded sets and interpolation of finitely many ordinary evaluations within a specified test class with a common support bound. On the target part, a test with nonzero target evaluation has support meeting the part. Discreteness therefore bounds the indices there by a finite set. Adjoin the residual support on that part. Linear independence and the double annihilator identity for a finite-dimensional subspace of the algebraic dual give a normalized test separating the target from this union. Use the support bound for interpolation of this test to collect all relevant indices on all parts. The finite transfer rows convert the required equalities into conditions on ordinary evaluations. Localization kills every remaining term outside the bound.
+
+`CharacterReduction.isolate_projected` applies the argument with admissible tests using elliptic local variation. `isolate_projected_away` uses variation away from the centre at an admissible noncentral label, giving a test with an admissible translated lift. Both obtain residual local finiteness from the resolved system. Discreteness of the additional set is an explicit hypothesis.
