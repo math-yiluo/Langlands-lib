@@ -1,0 +1,16 @@
+# The general step across one standard degree
+
+`LocalSystem.MixedDegree` is an internal sufficient condition for the general field of `Claims.Steps` for the component claims of a fixed p-adic local system. It combines `ComponentSystem`, `ResidualStage` and `MixedGenerators` using the induction order of `StagedInduction`. The standard degree is fixed across all families, including nonsplit indices and all the extensions in the system.
+
+The inputs are the restricted, tempered, co-tempered, preparation and bridge steps at that degree, the ordinary and twisted induction trace statements, and data at each parameter outside the two pure ranges. For such a parameter one can use strict lower-degree conclusions and these earlier assertions at its own index to supply `TowerStrings` together with either of the following.
+
+* `ResidualRoute` uses a proper induction with no new good places. It includes assignment of the scalar marking, a principal contraction, operator and word inputs, residual determinant support and a conditional ordered comparison.
+* `TraceRoute` uses an assigned isolation at distinct good blocks or a marked positive presentation. It includes an independent principal comparison and conditional tests on generators.
+
+The ordered part of each alternative can use principal character identities up to the present degree. No division into the alternatives is asserted to be unique.
+
+For any index of this degree, `componentBoundary` obtains the two induction hypotheses and the proper Levi inputs from lower conclusions and the first two steps. This supplies the co-tempered step and bridge. `MixedDegree.separate` then derives a principal relation and a conditional mixed output. The tensor catalogue in the strings gives dimension invariance under conjugate duality. In the first case `residual_stage` applies. In the second, the prescribed function gives the principal relation, and the generator comparison, once available, gives normalized tests. A positive presentation is available whenever the blocks fail the distinct good condition. `selected_of_strings` and `selected_relations` supply the remaining comparisons, and lower-degree unitarity with the strings gives positive forms for the induced representations. `NormalizedTests.positive` transfers unitarity to packet members in the positive case.
+
+`MixedDegree.first` uses only the first projection for the mixed parameters and the earlier assertions for all others, including at other indices of the same degree. This discharges the condition in `output`. The result `MixedOutput` includes both character relations and the distributional intertwining relation, the even action, constancy on fibres and the scalar assertion. Normalized induction and unitarity are obtained outside the distinct good case. `allParameters` combines the pure and mixed results for any index of this degree.
+
+`steps_of_mixedDegree` fills the general field from these data at each degree. It accepts the late, unitarity and final comparison steps separately. The proof of the general field uses none of those three steps at the present degree. This reduction does not produce the comparison data, isolation, assignments or parabolic trace statements in its hypotheses.

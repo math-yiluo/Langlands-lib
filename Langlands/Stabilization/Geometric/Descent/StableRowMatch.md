@@ -1,0 +1,13 @@
+# Matching a plain stable term with a period entry
+
+This is an intermediate calculation in the grouping of (1.9) for trivial central data in James Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 26–28. It precedes comparison (2.12) with coefficients carrying a character. Both unipotent coefficients here belong to plain descendant models.
+
+`Placement` selects a contributing stable lift of an admissible stable elliptic label, with the global component and projected local tuple matching the given base. It requires the projected outer class to be the chosen row and selects a label in its plain orbit. The geometric class in `entry` is then determined by the rational lift, using `PlainLift.inner` for the bounded lift in the test data.
+
+`Placement.Match` compares the two quasi-split descendant models. It supplies an isomorphism of their indicated group components, an elliptic transport of the two plain settings in the simultaneous system, identification of the two families with the settings at the solution, equality of their invariant forms on admissible tests, and correspondence of the unipotent indices. The test hypothesis supplies a test with the descended stable germ whose transport evaluates at the selected orbit label to the prescribed translated value after multiplication by the central character.
+
+* `coefficient` applies the stable coefficient theorem for elliptic transport. The unipotent index is admissible since its semisimple part is the identity. Proper transfers and the comparison of invariant forms thus give the equality of the plain unipotent coefficients.
+* `evaluation` uses Jordan decomposition, the matching germ and compatibility of endoscopic distributions with basis transport to identify the test factors.
+* `arithmetic` uses isomorphism invariance of the Tamagawa factor on the ambient component and the descendants, composing the two descendant identifications with the supplied isomorphism. Both indicators are one on these branches. `QuotientComparison.weight` uses the two arithmetic sequences and character restriction to give the quotient normalization before multiplying by the coefficient.
+
+`weighted` combines these calculations with the plain stable descent formula at the selected label, under `PlainStableRows.Valid` and simple connectedness of the derived group. `MatchedRow.group` sums the resulting equality for a finite set of labels whose placements are injective and cover the support of the translated entries. These matching, coverage and arithmetic hypotheses still have to be verified for any application. The conclusion is one row of the translated expansion.

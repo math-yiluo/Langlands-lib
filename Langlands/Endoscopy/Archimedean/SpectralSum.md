@@ -1,0 +1,9 @@
+# Spectral sums in the invariant Paley–Wiener space
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, IV.3.4, p. 461, describes the finite Paley–Wiener space as a direct sum by ambient spectral type and the smooth space as its completion. `PW.SpectralSumStatement` treats the direct sum, convergence and density aspects of this description in the product of Levi spaces. It makes no assertion of completeness.
+
+Let $P_a$ be Paley–Wiener data for each Levi index $a$ and let $\mu_a$ assign an ambient spectral type in $X$ to each of its coordinates. Use `PW.Levi.fixed` for the subspace fixed by a continuous linear Weyl action, assuming `PreservesTypes` for every group element. This assumption means that each transformed scalar evaluation is a finite combination of evaluations of the same type. `SupportedBy` requires every scalar value at a type outside the specified set to vanish.
+
+For each finite $s\subset X$, a fixed family is supported in $s$ if and only if it is the sum of a unique collection of fixed families indexed by $x\in s$, each supported in $\{x\}$. The statement includes the empty set and permits absent types.
+
+For convergence suppose that in each Levi and for each real $R$, only finitely many types occur among indices of size at most $R$. This follows, for example, if the size function has finite sublevels. The projections of any fixed family onto single types then sum to the family in the topology induced from the product of the Paley–Wiener spaces. `HasSum` here uses the net over all finite subsets of $X$. Families supported on finitely many types are dense in the fixed subspace. The finiteness assumption is used to retain every bounded coordinate in a finite cut while controlling the remaining tail by one higher degree of rapid decay.

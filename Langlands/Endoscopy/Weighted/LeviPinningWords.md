@@ -1,0 +1,9 @@
+# Rank one products on a covering Levi
+
+This construction supplies the geometric restriction of a pinning for the normalization comparison motivated by Mœglin–Waldspurger I.6.3 (13), p. 164. It uses the derived inclusion into the preimage Levi and the preimage property of the maximal tori.
+
+`PinnedTorus.RankOneWords` describes the coroot and Springer products in the coordinates of the chosen torus. Each factor is the image of a diagonal or a reflection in $\mathrm{SL}_2(K)$ under a specified rank one homomorphism. In characteristic zero, perfectness puts the two products in the commutator subgroup. For a covering restriction whose group map contains that subgroup in its image, `restricted` lifts each entire homomorphism and uses injectivity to verify the same ordered lists and coefficients for the smaller pinning.
+
+For the geometric construction suppose the Levi is a closed subgroup representing the centralizer of a morphism from a split torus. `derived_of_split` replaces the morphism by its dominant split torus image with the same centralizer. Thus the canonical map into the covering Levi identifies the derived subgroup. In particular it is injective on points and its image contains the commutator subgroup.
+
+`LeviPinningSquare.restriction` uses a common maximal torus, the given large torus embedding, rank one words over the point field, and a conjugator in the image of the Levi cover. The square of torus embeddings on points follows from `torus_commutes`, and `torus_preimage` supplies the reverse containment. Injectivity of the covering map and the small torus embedding implies injectivity of the map of degree-zero torus coordinates. Local constancy descends along that injection. These facts give a `CoverRestriction`, so the smaller pinning and its splitting cochain are determined by the data on the preimage Levi.

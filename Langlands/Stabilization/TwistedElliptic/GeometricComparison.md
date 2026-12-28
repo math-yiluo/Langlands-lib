@@ -1,0 +1,9 @@
+# Comparing geometric morphisms through finite kernels
+
+`GeometricEvaluation.Represents` records that two functions on points, one over the algebraic closure and one over the geometric adeles, come from a single morphism over the algebraic closure. `GeometricAdelicEvaluation` supplies the evaluation laws. In particular, composing, multiplying, inverting or dividing represented pairs gives another represented pair. The conjugate of a group homomorphism represents the functions obtained by translating the input by $\sigma^{-1}$ and the output by $\sigma$.
+
+The central step is `pointed_cancel`. Suppose $a,b$ are morphisms from a connected reductive group to another group, agree at the unit, and have equal composites with a homomorphism $q$ of finite kernel. The map $ab^{-1}$ factors through the scheme kernel of $q$ by `kernelPointsEquiv`. Its value at the unit is the identity. The result `finiteTargetOverHom_eq_one` makes this map constant because the source is smooth, connected and affine. Hence $a=b$.
+
+For `Represents.cancel`, geometric point equality after composing with $q$ gives equality of the composite morphisms by `GeometricEvaluation.ext`. The equality at the unit transfers through the rational point comparison. Applying `pointed_cancel` before evaluating gives equality of both pairs of functions. This order avoids any need for injectivity on adelic points. `Represents.wide_eq` handles the case in which the original functions already agree on geometric points.
+
+For the two maps of tori used in the endoscopic comparison, finiteness follows from `kernel_isFinite_of_cocharacter_injective_algClosed`. The map $r$ is injective on cocharacters by `EndoscopicTorus.r_injective`. For $i$ followed by $j$, combine `LatticeTorus.injective` with `EndoscopicTorus.j_comp_injective`.

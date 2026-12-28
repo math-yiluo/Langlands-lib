@@ -1,0 +1,11 @@
+# Descent from proper traces on the component quotient
+
+The comparison here uses the word operators and Arthur shift of [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, §1.10](https://arxiv.org/abs/2410.13504v3). It gives a sufficient condition for the [construction from lifted traces](ProperTracePacket.md). It is derived from the [kernel trace criterion](KernelDescent.md) and the decomposition of [finitely generated admissible unitarizable representations](FiniteConstituents.md).
+
+For a positive presentation $p$, `ProperTraces` takes the operator action laws and, in the full even orthogonal case, signed reflection pairs. The trace hypothesis gives a function $H$ of a class in the full component quotient and a test. For each word $w$ of component $c$ its normalized trace must be $H([c],f)$ on tests $f$ allowed at $c+s_\psi$. There is no constraint here on the value of $H$ on other tests. `shiftedValues` expresses this convention in endoscopic coordinates as $F(s,f)=H([s+s_\psi],f)$.
+
+Signed pairs include vanishing of the determinant on the central relation in the even orthogonal case. Hence an identity-component test is allowed at the shift of a kernel word. The trace on that test equals $H(0,f)$ for every kernel word. Applying this twice to compact open indicators gives the kernel tests needed to deduce descent from the action laws.
+
+With finite constituent lists and splittings, `lifted` supplies `LiftedTraces` at $F$. Lift the class $[s+s_\psi]$ to a word. In the even orthogonal case the determinant on the quotient shows that the shifted word and $s$ specify the same allowed component. Thus the trace hypothesis applies. This uses surjectivity on the quotient and allows the chosen representative to differ from $s$ after the shift.
+
+In `of_finite`, finite generation over the complex group algebra and unitarizability of every induced representation at $p$ give the constituent lists using admissibility of the operator model. The proof chooses lists on the residual support, extends them off the support by empty lists, and lifts their finite index types to the occurrence universe. The hypotheses on the operators, the quotient trace comparison and these properties of the inductions remain explicit. No identity presentation or proposed target packet equality is needed.
