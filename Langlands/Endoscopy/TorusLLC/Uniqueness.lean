@@ -121,7 +121,7 @@ theorem normalized_induced_eq (hr : IsWeilReciprocity ρ r) (hL : IsNormalizedTo
   rw [toTorusLaw_induced ρ L hL.1 r hL.2, toTorusLaw_induced ρ M hM.1 r hM.2]
 
 /-- Restriction of continuous complex characters of rational points along a torus morphism. -/
-def restrictCharacter (T P : CommGroupScheme (Spec (CommRingCat.of F)))
+def restrictRationalCharacter (T P : CommGroupScheme (Spec (CommRingCat.of F)))
     (hT : IsTorus T.toGrp) (hP : IsTorus P.toGrp) (i : T.toGrp ⟶ P.toGrp) :
     {ψ : rationalPoints P.toGrp →* ℂˣ // PointContinuous hP.isConnectedReductive_of_fieldSplitting ψ} →
     {χ : rationalPoints T.toGrp →* ℂˣ // PointContinuous hT.isConnectedReductive_of_fieldSplitting χ} :=
@@ -138,7 +138,7 @@ omit [CharZero F] in
 theorem restrictCharacter_surjective [ValuativeRel F] [IsNonarchimedeanLocalField F]
     (T P : CommGroupScheme (Spec (CommRingCat.of F)))
     (hT : IsTorus T.toGrp) (hP : IsTorus P.toGrp) (i : T.toGrp ⟶ P.toGrp)
-    (hi : IsClosedSubgroup i) : Function.Surjective (restrictCharacter T P hT hP i) := by
+    (hi : IsClosedSubgroup i) : Function.Surjective (restrictRationalCharacter T P hT hP i) := by
   intro χ
   obtain ⟨ψ, hc, he⟩ := extend_subtorus_character T P hT hP i hi χ.val χ.property
   exact ⟨⟨ψ, hc⟩, Subtype.ext he⟩
@@ -149,7 +149,7 @@ theorem normalized_eq_of_restriction (hr : IsWeilReciprocity ρ r)
     (hL : IsNormalizedTorusLLC ρ r L) (hM : IsNormalizedTorusLLC ρ r M)
     (hres : ∀ (T : CommGroupScheme (Spec (CommRingCat.of F))) (hT : IsTorus T.toGrp),
       ∃ (P : CommGroupScheme (Spec (CommRingCat.of F))) (hP : IsInducedTorus P)
-        (i : T.toGrp ⟶ P.toGrp), Function.Surjective (restrictCharacter T P hT hP.isTorus i)) :
+        (i : T.toGrp ⟶ P.toGrp), Function.Surjective (restrictRationalCharacter T P hT hP.isTorus i)) :
     L = M := by
   funext T hT
   obtain ⟨P, hP, i, hi⟩ := hres T hT

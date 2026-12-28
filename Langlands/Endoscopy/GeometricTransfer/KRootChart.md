@@ -1,0 +1,9 @@
+# Local inversion from the relative elliptic factor
+
+This module derives a chart for the argument of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.13, pp. 104–105, with the relative factor of I.2.2, pp. 32–33. It combines the angular root comparison of `KRootTerms` with the varying implicit term of `KRelativeFlow`.
+
+`Branch.ratio` is the quotient of the moving and reference root products times the inverse pairing. For parameters in the first universe, `relative_factor` identifies this expression with `RealCycles.Relative.factor` when the reference roots are taken at a regular vector. `Branch.Expansion` assumes nonzero root values, the coordinate identifications for the two signs, target regularity, avoidance of the source walls and the relative formula for the branch factor up to a fixed nonzero scalar $c$. These hypotheses concern a given branch and a supplied arc of cycles. The result does not establish their existence for every endoscopic datum.
+
+`Expansion.chart` replaces the auxiliary smooth entry of the branch by the pairing times $c^{-1}\Delta_{II}(\mathrm{ref})$. Wall avoidance implies regularity of all the moving root values near zero. Each target sign squares to one there, since any nonconstant sign in the table has a nonzero argument. Inverting the relative formula and using `inverse_product` gives the exact product of inverse root terms times the new entry. Smoothness of this entry follows from `Arc.smooth` with no separate regularity assumption on the implicit factor.
+
+`Expansion.summand` gives smooth extension of the signed inverse summand when the signed target function extends. `Expansion.bound` gives boundedness of the inverse factor along any eventually regular curve tending to the origin. Both conclusions concern the original branch factor.

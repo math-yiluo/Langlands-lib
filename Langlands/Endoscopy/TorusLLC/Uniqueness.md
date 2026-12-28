@@ -26,7 +26,7 @@ comparison `toTorusLaw_assign_symm`.
 
 ## Reduction to restriction of characters
 
-`restrictCharacter` pulls back continuous complex characters on rational
+`restrictRationalCharacter` pulls back continuous complex characters on rational
 points by a morphism of tori. Its continuity assertion for the pullback uses
 `continuous_rationalPointMap` in the affine rational point topology.
 

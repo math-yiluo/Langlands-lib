@@ -1,0 +1,7 @@
+# Change of coefficients for canonical framed classes
+
+For an algebra map $f:A\to A'$, `familyHom` is the map of the two families over the geometric curve induced by $\operatorname{Spec} A'\to\operatorname{Spec} A$. The square of family disc maps commutes by `familyMap_naturality`. The two projections of this square express compatibility of constant series with coefficient change and compatibility of the disc with its structure map.
+
+Suppose a framed torsor and an equivariant comparison witness a local reduction of a kernel pair over $A$. The construction `alongMap` pulls the comparison to the disc over $A'$. The pullback comparisons identify the two ways of reaching this disc from the original family. Composing these identifications and the change of group in reindexing gives a map to the restricted torsor of the reindexed pair. `hom_ext_fst_fst` tests the resulting group homomorphism after projection through both pullbacks.
+
+`alongMap_fst` computes the composite to the original torsor. This and the compatibility of the puncture with coefficient change show that the transported frame still maps to the unit (`alongMap_frame`). Starting with `isDiscReduction_restrict` and applying `rel_discFramed_of_along` from [KernelGluingLocalMaps](KernelGluingLocalMaps.md) identifies the transported class with the canonical class over $A'$. This proves `mapGrassmannian_discFramed` whenever the punctured isomorphism conditions hold on both tests. Finally `picardKernel_map_mk` identifies the map of kernel classes on a representative with reindexing by `familyHom`.

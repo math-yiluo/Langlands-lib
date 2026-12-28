@@ -1,0 +1,9 @@
+# Central representatives on one tame sheet
+
+`TameSheetCentreStatement` isolates the calculation of central characters on a sheet used in the comparison of modification classes with Picard components. It is a derived step toward the formulas of Ngô, *Le lemme fondamental pour les algèbres de Lie*, Proposition 4.10.3, pp. 72–73 and §5.5, p. 98.
+
+Fix a parameter over an algebraically closed field $k$ and a formal disc at a point of the specified support. Assume the specialized group is smooth and affine, the outer cover is finite étale, the regular torus chart has `HasDiscCentre`, and the map to the power of the group of restricted units is a chart map in the chosen cocharacter basis. Take a field $F$ over $k((t))$ with compatible $k[[t]]$-algebra structure. The test $\operatorname{Spec}F$ must map into the regular locus, with a chosen lift through the scheme over the split cover and a map to the punctured disc inducing the specified map to the disc.
+
+For any Weyl element and $k((t))$-automorphism of $F$, there is a family of sections of the group over the disc indexed by characters $X/Q\to k^\times$, where $Q$ is the root lattice. The composite with reduction to rational components is surjective. Applying `loopCharacter` to each section loop gives the underlying character of its `tameCentre` value for that Weyl element and automorphism. No generator or ramification condition is needed for this assertion.
+
+The outer lift extends because the connected component selected by the field point in the pulled-back finite étale cover is a copy of the strictly henselian disc. Thus the disc chart formula applies. The chart map determines the character by its values on the dual basis, and constants pull back to constant power series in the splitting field. The neutral component condition in `HasTameSheet` is separate.

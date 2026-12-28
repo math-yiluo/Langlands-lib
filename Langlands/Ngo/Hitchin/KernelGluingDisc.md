@@ -1,0 +1,7 @@
+# Comparing family discs with loop discs
+
+The family gluing theorem uses coefficients $\kappa(p)\otimes_\Omega A$ at a closed point $p$. In the local Picard functor the coefficients are $A$. This module compares both discs, their punctures, and the maps to the curve for a mark $p$ of an $\Omega$-point `x`.
+
+The algebra structure `markScalars` on $\kappa(p)$ has structure map inverse to the residue field isomorphism in [KernelGluingCoordinate](KernelGluingCoordinate.md). The map $a\mapsto 1\otimes a$ is therefore bijective. The proof identifies it with the inverse of the tensor product isomorphism obtained by replacing $\kappa(p)$ by $\Omega$ and using the left unit isomorphism. This gives `coeffEquiv` in the direction from $A$ to the coefficients at the mark.
+
+Applying the coefficient equivalence to power series and Laurent series and taking spectra gives `wholeIso` and `puncturedIso`. Compatibility with the inclusion of power series in Laurent series yields `puncture_comm`. For `discMap_eq` it suffices to check the two projections of the family over $\operatorname{Spec} A$. The projection to the test scheme uses the inclusion of constants (`toTest_eq`). The projection to the curve uses `coordinateMap_snd` and the coefficient identity `structure_eq`. Thus the family disc map for `coordinate` factors through `wholeIso` followed by the given `FormalDisc.familyMap`. This lets the gluing comparison use the actual restriction map in `IsDiscReduction`.

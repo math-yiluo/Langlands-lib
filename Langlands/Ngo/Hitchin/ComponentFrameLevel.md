@@ -1,0 +1,11 @@
+# Picard models and the affine rank at a marked component
+
+`ComponentFrameLevelStatement` is a derived comparison for the regular centralizer in the setting of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§4.8.2–4.9.3, pp. 68–70. It makes explicit the change of affine rank when adding a framing, for use with the pointed space of §5.6. The framing comparison is an additional consequence of the geometry of the marking group.
+
+Take the twisted data with a regular cameral evaluation, a smooth affine twisted group, a geometric point of the generically regular base and a split component through a lift over a regular point. Fix a basis for the cocharacter lattice. The stabilizer's fixed torus is assumed finite and formally unramified as in §4.8.4.
+
+* `ComponentFrame.RegularFrameModels` concerns every regular mark. The group at the mark is smooth of relative dimension the rank of the character lattice. The single generic premise `UnframedPicardPremise` gives both a representative of the sheaf of isomorphism classes and a rigidified representative. For any pair of such models the forgetful map has the stated framing geometry. The rank comparison preserves the abelian rank and adds the dimension of the marking group to the affine rank. These claims use no disc comparison.
+* For any deck-compatible evaluation on the fibre and smooth affine presentation of the unit restriction on the component, take the fixed map with the displayed product coordinates. Under `CameralPicardDiscs` and `HasPicardDiscProduct` on that map, the dimension of the stack kernel is the geometric cameral defect.
+* With those hypotheses, `UnframedPicardPremise` and `NeutralNormPropernessPremise`, the conclusion `ComponentFrame.RegularFrameLevel` identifies every numerical level with the affine rank of the unframed Picard group. At every regular mark it supplies a framed model detecting all the same levels with the shift above. Affine rank is given by the Chevalley decomposition of the identity component.
+
+The comparison combines the marked normalization and fixed torus description with the regular framing rank formula. The named geometric premises separate representability, the product of local kernels and properness of the neutral Picard group of the normalized comparison group.

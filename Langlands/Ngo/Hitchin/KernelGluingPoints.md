@@ -1,0 +1,7 @@
+# Marked points on the geometric curve
+
+The gluing argument in [PicardDiscAffineProof](PicardDiscAffineProof.md) uses a finite set of closed points of the geometric curve. The hypotheses in [PicardDiscAffine](PicardDiscAffine.md) give a finite set of morphisms instead. This module explains why these yield the required open complement.
+
+Let $X$ be locally of finite type over $k$ and $t$ a point of the base with values in an algebraically closed field $\Omega$. Write $Y=X_\Omega$. The map `toPoint` takes a section of $Y\to\operatorname{Spec}\Omega$ to its composite with the projection to $X$, viewed over $k$. The pullback property shows that marking this point recovers the section (`mark_toPoint`). Local finite type is preserved by base change. The correspondence between sections and closed points over an algebraically closed field therefore shows that every mark is closed (`isClosed_mark`) and that different $\Omega$-points have different marks (`mark_injective`).
+
+Suppose the points of a finite set $S$ are exactly those whose marks lie outside an open $V$. For `exists_mark_of_not_mem`, first take a closed point of $Y\setminus V$. Its section gives an element of $S$ by `toPoint` and the hypothesis. The union of the marks in $S$ is closed because it is a finite union of closed singletons. Since $Y$ is Jacobson, the closed points of the closed complement are dense in it. Thus **every** point of the complement is a mark in $S$. This last step allows an inclusion of opens to be proved from the hypothesis on rational points.

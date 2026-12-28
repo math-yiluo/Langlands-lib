@@ -1,0 +1,9 @@
+# Lie sections in tangent coordinates
+
+`Langlands.Ngo.lieSectionCoordinates` proves `LieSectionCoordinatesStatement`, an internal comparison for the integral Lie test in Ngô §8.2. The coefficient test $\operatorname{Spec} R$ and the identity test have canonically isomorphic structure maps. Precomposition with that isomorphism takes `lieSectionEquiv V x` to `vectorPoints G R x` followed by the chart of `relativeVectorAffine`. Naturality of the section action, equivariance of the chart and the affine point formula for `vectorActions` give the adjoint formula.
+
+The chart also recovers the underlying dual-number point. On changing coefficients from $R$ to $K$, `vectorPoints_naturality` and naturality on the infinitesimal test identify the restricted section with the coefficient change of the tangent vector. Here the isomorphism from the restricted identity test to the coefficient test has identity underlying map. Its infinitesimal map is therefore the identity on both factors.
+
+For the integral model, take a section of the relative Lie scheme of its generic fibre by the pullback adjunction and the inverse of the base change comparison. Write this section in tangent coordinates. Projecting along the first pullback projection gives the restricted dual-number point just calculated, by `IsRelativeVectorBaseChange` and `affineBaseChangeEquiv_left`. Thus the tangent coordinate is the inverse image under `kernelBaseChangeLinearEquiv`. The isomorphism from the generic fibre to the given group acts by `lieKernelLinearEquiv`, as one sees after precomposing with the isomorphism `affineThickeningMap`. These are exactly the two steps in `genericLieEquiv` following coefficient change in `lieMap`.
+
+Taking ranges yields the membership equivalence. Surjectivity of the integral chart provides a vector for every integral section, and injectivity of the generic chart identifies its image.

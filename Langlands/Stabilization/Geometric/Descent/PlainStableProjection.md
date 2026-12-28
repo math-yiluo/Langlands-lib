@@ -1,0 +1,13 @@
+# Projecting bounded stable lifts
+
+This module supplies the two indices that occur when grouping the terms of (1.9) for the trivial central datum in the period argument for (2.9). The source is James Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 26–28. The tuple transport and the index comparison are intermediate results derived from central quotient geometry.
+
+A stable transporter projects by the stable translation criterion with the identity translation. `StableLiftAt.project` applies this at each place and transports both tuples to the components of the quotient. Compatibility of the rational diagonal with quotient maps gives the first transport. The second uses equality of the projected local tuples, so changing an upstairs tuple by local kernel points is allowed.
+
+For a stable base `B`, `B.PlainLift` consists of an elliptic semisimple rational point bounded outside the specified set, together with the existence of a matching local tuple with the same projection as the one in `B`. `PlainStableRows.project` constructs such a lift from a contributing plain label given equality of the global component indices and of the projected tuples. Its output retains the equality of the rational points with their component indices.
+
+The outer index is the stable class of the rational image. The representative given by the original lift has indicator one by the ellipticity comparison through the central quotient and preservation of boundedness. For any selected representative of the same class and any bounded lift of that representative, `lies_over` proves stable conjugacy of the two images. Thus `inner` belongs to the actual fibre of bounded geometric classes in the period, with the original upstairs geometric class as its value.
+
+`outer_eq_iff` assumes simply connected derived group and hyperspecial levels outside the given set. Equality of the outer indices gives stable conjugacy of the images. Boundedness makes a central translation witnessing it a unit. Conversely, a central unit leaves the image unchanged. Semisimplicity lifts through the quotient, so the two geometrically conjugate upstairs points have connected centralizers. To compare their projected stable classes, lift an arbitrary rational point of the quotient and test its membership by central translations. For either starting point the test becomes geometric conjugacy to a translate of this lift, and transitivity of geometric conjugacy identifies the tests.
+
+The construction does not identify the indicator at an arbitrary second representative or compare descendant coefficients. These are separate requirements in assembling the period.

@@ -1,0 +1,7 @@
+# Integral points over the maximal unramified extension
+
+Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §3.9, p. 62, fixes a model over the S-integers to interpret $G(O_{F_v^u})$ inside $G(\overline{F_v})$. The construction makes sense for any `IntegralModel`. Reductivity of the model is a further hypothesis in the ramification result.
+
+For a subgroup $D$ of the Galois group of a field extension $L/K$ and a domain $R$ with fraction field $K$, `fixedIntegers` is the intersection of the integral closure of $R$ in $L$ with the fixed field of $D$. `fixedIntegralPoints` maps model points of this subalgebra to model points over $L$ and transports the image to the generic group by `modelPointEquiv`. Each element of $D$ fixes that image. Indeed its composite with the algebra inclusion equals the inclusion, and the model equivalence commutes with change of coefficients.
+
+At a finite place $v$ outside $S$, `placeInertia` is the kernel of the residue action on the algebraic closure of the adic completion. Its fixed field is the maximal unramified extension. `unramifiedPoints` specializes the construction to this subgroup and the completed model obtained from the single S-integer model via `IntegralModelCompletions.model`. The base domain is the ring of integers of the completion. `unramifiedPoints_fixed` gives the triviality of inertia on these integral points.

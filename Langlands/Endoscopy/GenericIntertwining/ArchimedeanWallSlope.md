@@ -1,0 +1,11 @@
+# Affine growth under refinement
+
+For comparing the integrals in AGIKMS, Appendix A.6, p. 151, one needs a common region of convergence even if the parameters of the inner parabolics are held fixed. This internal argument uses the inversion cones of `ArchimedeanSimultaneous` and the decomposition of refined positive roots in `ArchimedeanRefinementCone`.
+
+`w.PositiveSlope p` means that for every inversion $\alpha$ of the lift $w$, with trace dual $H_\alpha$, there are $a>0$ real and $b$ complex such that $p(z)(H_\alpha)=az+b$ for all $z$. The constants may depend on the inversion. `PositiveSlope.eventually` takes a common real bound over this finite set. Thus for each translated inversion cone, all parameters with sufficiently large real part lie in the cone.
+
+* `PositiveSlope.wall` starts with a positive root and a curve that evaluates to $z$ on its trace dual. If every inversion is in the real span of that root, positivity on the regular element makes every proportionality factor strictly positive. Trace duality respects this scaling.
+* `PositiveSlope.reverse` transports $p(-z)$ by $w$. An inversion of the inverse lift pulls back to the negative of an inversion of $w$. Its trace dual acquires the same sign, so the new affine coordinate has the same slope and opposite constant term.
+* `PositiveSlope.refinement` fixes any inner exponent $x$ and uses the parameter of induction in stages. It assumes identical representatives for the two lifts and that the inverse adjoint action carries the target inner regular element to the source inner regular element.
+
+For the last step, `split_refinement_outer` proves compatibility on outer split spaces using the adjoint formula for the split map. If $\alpha$ is a refined inversion, both $\alpha$ and the negative of its transport are positive at their respective endpoints. If its outer restriction vanished, the opposite endpoint would also have zero outer restriction. Both inner restrictions would then have to be positive on their inner regular elements, contrary to their compatibility. Hence both outer restrictions are positive roots at their own endpoints, proving `refinement_inversion`. The outer component of the refined trace dual is the trace dual for that inversion by `refinement_traceDual`. The inner component contributes only the constant $x(X)$, preserving the slope.

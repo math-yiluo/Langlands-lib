@@ -1,0 +1,9 @@
+# Identity-supported factors of a symmetrized square
+
+The auxiliary test argument can use convolution squares formed entirely on the identity subgroup. `IdentityFactorsStatement` gives the local reduction and the finite product version. It is an internal harmonic analysis lemma for the supported product tests motivated by the auxiliary choices in Arthur, *The Endoscopic Classification of Representations*, §7.4, (7.4.7)–(7.4.16), and Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv:1206.0882v5, §8.4, (8.4.1)–(8.4.10). The two-square calculation is independent of the spectral identities there.
+
+Let $H$ be a `LocalGroup` with right invariant Haar measure in addition to its Haar axioms. Write $Q(f)=f^* * f$ for convolution using this measure, where $f^*(x)=\overline{f(x^{-1})}$. `SupportedSquare` requires an identity-supported Schwartz–Bruhat factor $f$ with the given test equal to $Q(f)$. The functions are extended by zero and the integral still uses the measure on the full group.
+
+An `IsIdentitySquare` test has the form $Q(f)+χ Q(f)$ for a full test $f$ and a locally constant unitary character $χ$ with open kernel and value $-1$ off the identity subgroup. Such a test is the sum of two `SupportedSquare` tests. This covers the case where the identity subgroup is the whole group, including characters other than the trivial one.
+
+For a finite collection of such groups, let $T$ take tuples of identity-supported tests to an additive monoid and be additive in each coordinate in the sense of `LocalGroup.AdditiveProduct`. If every tuple of `SupportedSquare` tests maps into a specified additive submonoid, the same holds for every tuple of `IsIdentitySquare` tests. For example one can take the submonoid of adelic sums of squares. Proving membership for the supported factors and constructing a global test map are separate issues.
