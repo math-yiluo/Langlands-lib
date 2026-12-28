@@ -1,0 +1,7 @@
+# Moving a negative segment through the shorter inductions
+
+`MixedShortExchangeStatement` isolates the reordering used for the even multiplicity case in [AGIKMS, Theorem C.4.4(2), pp. 175–176 and §7.6, step (c), p. 132](https://arxiv.org/abs/2410.13504v3). Here $Y$ denotes the fixed linear representation of rank $m$, and $I$ the operator of the shorter centered segment of rank $n$. In the application the ranks are $(d-1)\dim ρ$ and $(d-2)\dim ρ$, respectively.
+
+The local hypothesis `Step` allows $n=0$ with the identity operator. Otherwise, for every listed Levi $Q$ of rank $m$, one must exhibit two inductions by the same linear representation of rank $n$, one over the source group of $Q$ and one over its target group. Each realizes $I$ on all irreducible classes there. A listed Levi between their output groups completes the square. The two paths around the square give isomorphic representations on every smooth input. This one-step interchange is a hypothesis.
+
+Assume the tower properties, reflection of zero by $I$ and `MixedShortInductionStatement`. Suppose the $l$-th power of $I$ takes the class of $b$ to the singleton $τ$. Fix listed inductions by $Y$ from their respective groups via $Q$ and $Q'$. There is a sequence `Run` of $l$ shorter inductions between the target groups of $Q$ and $Q'$, with all the `Laws` of `MixedShortInduction`, carrying the induction of $b$ by $Y$ to a representation isomorphic to the induction of $τ$ by $Y$.

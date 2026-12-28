@@ -1,0 +1,7 @@
+# The ordinary adjoint cocycle of a geometric inner isomorphism
+
+Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §4.3 (pp. 64–65), starts with the ordinary adjoint class attached to a class of inner twists. `IsGeometricInner` expresses the inner condition for a fixed representative $\psi$ over $K$ by asking that every $\psi^{-1}\sigma(\psi)$ act on $G(K)$ by conjugation. The conjugators may be chosen individually.
+
+`TwistDiscrepancy.mul` composes two such formulas, giving the conjugator $x_\sigma\sigma(x_\tau)$ for $\sigma\tau$. For $K$ algebraically closed, a connected reductive source with adjoint quotient $p$ and separated target, `TwistDiscrepancy.adjoint_eq` proves equality of the images of any two conjugators. It first transfers both conjugation formulas to every test over $\operatorname{Spec}K$ and cancels the isomorphism there. Their ratio then belongs to the scheme-theoretic center, which is the kernel of $p$. Conversely, `TwistDiscrepancy.of_adjoint_eq` uses that kernel description at the identity test to recover the pointwise conjugation formula.
+
+`IsGeometricInner.adjointCocycle` takes the adjoint images of chosen conjugators and verifies the crossed homomorphism equation using these facts. `adjointCocycle_eq_iff` characterizes its values independently of the choice. This construction gives the algebraic cocycle equation over a general algebraically closed extension. Local constancy is a separate issue.

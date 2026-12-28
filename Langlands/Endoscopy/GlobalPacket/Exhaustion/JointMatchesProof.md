@@ -1,0 +1,7 @@
+# Matching at one level for each generator
+
+`jointMatches` proves `JointMatchesStatement`. A single member of the nonempty family supplies restricted models for every occurrence action. Transport their isometry identities along the action equalities. Apply `SymmetricAlgebraStatement` and retain the simultaneous product and adjoint identities.
+
+For the spanning set, use `JointSpanStatement` to keep just the original parameters and the elements of the closed spans whose joint infinite trace table vanishes. Fix a representative of such a generator. The level partition gives coverage at the chosen label and radius. The counted discrete spectrum gives trace class for the selected operator. `Selected.splitAt_of_ordinary` combines these facts with the ordinary comparison, the level radius identity and the supplied expansions to split the weighted distribution at the representative's level.
+
+Now `WeightedProducts.generators` uses the split, the selected rank bound and admissibility to obtain a matching lift and local values. These values realize both the joint infinite table and the specified finite values. Apply `PacketValuesStatement` to exactly this realization, obtaining the product trace and the vanishing for occurrences with a missing distinguished factor. The assumed equality of underlying tests, uniqueness and trivial pairing outside the displayed set complete the witnesses for `OccurrenceModel.Matches`.

@@ -1,115 +1,123 @@
 import Langlands.Stabilization.TwistedElliptic.SpecialBracketReduction
 import Langlands.Stabilization.TwistedElliptic.LiftedConjugationProof
 import Langlands.Stabilization.TwistedElliptic.FactorsCycle
-import Langlands.Stabilization.TwistedElliptic.AdelicPairTori
+import Langlands.Stabilization.TwistedElliptic.TransporterClassConcrete
 import Langlands.Stabilization.TwistedElliptic.EnlargementCoverKernel
 import Langlands.Stabilization.TwistedElliptic.EnlargementCoverPoints
 import Langlands.Stabilization.TwistedElliptic.WideCoverTorusProof
 import Langlands.Stabilization.TwistedElliptic.CriterionGalois
-import Langlands.GroupScheme.Derived.CenterReduction
-import Langlands.GroupScheme.Rational.SplitTorus
 
-/-! # The structural laws for inner abelianization -/
+/-! # Structural laws for inner abelianization -/
 
 open CategoryTheory AlgebraicGeometry
-open scoped CategoryTheory.MonObj NumberField NumberField.AdeleRing
-
-universe u
+open scoped CategoryTheory.MonObj
 
 namespace Langlands.Stabilization.TwistedElliptic
 
-open GroupScheme Global Adelic
+open GroupScheme Adelic
 
-variable {F : Type u} [Field F] [NumberField F]
-  {H : GroupScheme (Spec (CommRingCat.of F))}
-  {L : QuasiSplitChart F} {q : Geom L.group} {M : StableModel L q}
+universe u
 
-private theorem diagonal_center {c : Geom H} (hc : IsCentralPoint c) :
-    diagonal H c ∈ (center H).carrier _ :=
-  (center H).comp_mem _ hc
+variable {F : Type u} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
+  {θ : G ≅ G} {L : QuasiSplitChart F} {q : Geom L.group} {M : StableModel L q}
 
 namespace TorusResolution
 
 variable (R : TorusResolution M.i)
 
-private theorem innerAction :
+/-- Specialize the connected subgroup action to the whole quasi-split group. -/
+theorem ambientConj_action :
     LiftedConjugation.IsAction (R.πG ≫ R.dG) (center L.group) ⊤ := by
-  have A := liftedConjugation.1 (𝟙 L.group) R.dG R.πG
-    (IsClosedSubgroup.of_iso (Iso.refl _)) R.coverG
-  have he : (wideMap (𝟙 L.group)).range = ⊤ := by
-    apply top_unique
-    intro x _
-    exact ⟨x, by rw [wideMap, affinePointsTarget_apply, Grp.id_hom_hom, Category.comp_id]⟩
-  rwa [Category.comp_id, SubgroupFunctor.range_id, SubgroupFunctor.centralizer_top, he] at A
+  have hi : IsClosedSubgroup (𝟙 L.group) := by
+    change IsClosedImmersion (𝟙 L.group.X.left)
+    infer_instance
+  have h := liftedConjugation.1 (𝟙 L.group) R.dG R.πG hi R.coverG
+  have hc : (SubgroupFunctor.range (𝟙 L.group)).centralizer = center L.group := by
+    apply le_antisymm
+    · intro U z hz
+      exact mem_center.mpr fun V p g => hz V p g ⟨g, Category.comp_id g⟩
+    · intro U z hz V p g _
+      exact mem_center.mp hz V p g
+  have ht : (wideMap (𝟙 L.group)).range = ⊤ :=
+    top_unique fun x _ => ⟨x, Category.comp_id x⟩
+  rw [Category.comp_id, hc, ht] at h
+  exact h
 
-private theorem fixes_center (h : WidePoints L.group) (c : Geom R.CG)
-    (hc : IsCentralPoint c) : R.AmbientConj h (diagonal R.CG c) (diagonal R.CG c) := by
-  obtain ⟨_, U, p, k, hf, hs, hl, hk, _⟩ :=
-    (R.innerAction.1 h (Subgroup.mem_top _) (diagonal R.CG c)).exists
-  refine ⟨U, p, k, hf, hs, hl, hk, ?_⟩
-  rw [← (mem_center.mp (diagonal_center hc) U p k).eq, mul_inv_cancel_right]
-
-private theorem fixes_ambient_torus (s : WidePoints R.T.toGrp) (v : WidePoints R.Tsc.toGrp) :
+/-- The ambiguity of a lifted torus point is central, so its projection
+lies in the maximal torus. Its lift therefore lies in the covering torus. -/
+theorem ambientConj_torus (s : WidePoints R.T.toGrp) (v : WidePoints R.Tsc.toGrp) :
     R.AmbientConj (wideMap R.t s) (wideMap R.tsc v) (wideMap R.tsc v) := by
-  refine R.innerAction.fixes_torus ?_ (fun _ _ hz V p a => hz V p
-    (a ≫ (R.tsc ≫ R.πG ≫ R.dG).hom.hom)) _ (Subgroup.mem_top _) ?_ v
-  · have : Mono R.dG.hom.hom := R.coverG.isDerivedSubgroup.isRepresentedBy.1
-    have hπ := R.coverG.isSimplyConnectedCover
-    rw [← Category.assoc R.tsc R.πG R.dG, SubgroupFunctor.comap_comp R.πG R.dG,
-      torusCentralizer_comp_comap_of_mono, hπ.isCentralIsogeny.torusCentralizer_comap R.maxTsc.1]
-    exact maximalTorusCentralizer F _ hπ.isSimplyConnected.isSemisimple.isConnectedReductive
-      _ _ R.maxTsc
-  · rw [← R.r_spec]
-    intro V p a
-    have e : Commute (p ≫ s) (a ≫ R.r.hom.hom) := mul_comm _ _
-    rw [wideMap, affinePointsTarget_apply, Grp.comp_hom_hom, ← Category.assoc,
-      ← Category.assoc, commute_iff_eq, ← MonObj.mul_comp, ← MonObj.mul_comp, e.eq]
+  obtain ⟨_, U, p, k, hf, hs, hl, hk, _⟩ :=
+    (R.ambientConj_action.1 (wideMap R.t s) (Subgroup.mem_top _) (wideMap R.tsc v)).exists
+  refine ⟨U, p, k, hf, hs, hl, hk, ?_⟩
+  have h₁ : (p ≫ wideMap R.t s) * (k ≫ (R.πG ≫ R.dG).hom.hom)⁻¹ ∈
+      (SubgroupFunctor.range R.t).carrier U := by
+    rw [R.centralizes]
+    exact TransporterConcrete.center_mem_centralizer _ hk
+  have h₂ : p ≫ wideMap R.t s ∈ (SubgroupFunctor.range R.t).carrier U :=
+    SubgroupFunctor.mem_range.mpr ⟨p ≫ s, Category.assoc p s R.t.hom.hom⟩
+  have hm : k ∈ (SubgroupFunctor.range R.tsc).carrier U := by
+    rw [R.preimage]
+    change k ≫ (R.πG ≫ R.dG).hom.hom ∈ (SubgroupFunctor.range R.t).carrier U
+    simpa only [inv_mul_cancel_left, inv_inv] using
+      ((SubgroupFunctor.range R.t).carrier U).inv_mem
+        (((SubgroupFunctor.range R.t).carrier U).mul_mem (inv_mem h₂) h₁)
+  obtain ⟨l, rfl⟩ := SubgroupFunctor.mem_range.mp hm
+  rw [wideMap, affinePointsTarget_apply, ← Category.assoc, TransporterConcrete.toral_conj]
 
-private theorem reflect_center (c : Geom R.CG)
+/-- A geometric point of the simply connected cover with central image
+is central on the cover. -/
+theorem isCentralPoint_of_cover {c : Geom R.CG}
     (hc : IsCentralPoint (GaloisH1.onPoints (R.πG ≫ R.dG) c)) : IsCentralPoint c := by
+  have hi := R.coverG.isSimplyConnectedCover
   have : Mono R.dG.hom.hom := R.coverG.isDerivedSubgroup.isRepresentedBy.1
-  have hπ := R.coverG.isSimplyConnectedCover
   apply mem_center.mpr
-  intro V p y
-  have he := Enlargement.commute_lift_of_semisimple hπ.isSimplyConnected.isSemisimple
-    hπ.isCentralIsogeny (𝟙 R.CG) R.dG c (fun T f _ => mem_center.mp hc T f _) V p y
-  simpa only [Grp.id_hom_hom, Category.comp_id] using he
+  intro V f y
+  have h := Enlargement.commute_lift_of_semisimple hi.isSimplyConnected.isSemisimple
+    hi.isCentralIsogeny (𝟙 R.CG) R.dG c (fun T p _ => mem_center.mp hc T p _) V f y
+  simpa only [Grp.id_hom_hom, Category.comp_id] using h
 
-private theorem lift_mod_center (x : Geom L.group) :
-    ∃ X, IsCentralPoint (x * (GaloisH1.onPoints (R.πG ≫ R.dG) X)⁻¹) := by
-  obtain ⟨X, z, hz, hx⟩ := geometricCoverFactorization R x
-  refine ⟨X, ?_⟩
-  change x = GaloisH1.onPoints (R.πG ≫ R.dG) X * z at hx
-  rw [hx, ← (commute_of_mem_center hz _).eq, mul_inv_cancel_right]
-  exact hz
+/-- The inner-form laws are consequences of conjugation through the
+cover, the two cover factorizations and descent for the group chart. -/
+theorem innerLaws (hG : IsConnectedReductive G) (D : TwistedInnerForm θ L) :
+    R.InnerLaws D := by
+  obtain ⟨hex, hmul, hcomp, hcover, hgal⟩ := R.ambientConj_action
+  refine ⟨fun h a => (hex h (Subgroup.mem_top _) a).exists,
+    fun h a _ _ e e' => (hex h (Subgroup.mem_top _) a).unique e e',
+    fun h => hmul h (Subgroup.mem_top _),
+    fun h h' => hcomp h (Subgroup.mem_top _) h' (Subgroup.mem_top _), hcover,
+    fun σ h => hgal σ h (Subgroup.mem_top _), ?_, ?_, R.ambientConj_torus,
+    ?_, ?_, ?_, fun _ => R.isCentralPoint_of_cover, ?_,
+    wideCoverTorus R.dG R.πG R.t R.coverG R.maxT, ?_⟩
+  · intro h c hc
+    obtain ⟨_, U, p, k, hf, hs, hl, hk, _⟩ := (hex h (Subgroup.mem_top _) (diagonal R.CG c)).exists
+    refine ⟨U, p, k, hf, hs, hl, hk, ?_⟩
+    have hz : diagonal R.CG c ∈ (center R.CG).carrier _ := (center R.CG).comp_mem _ hc
+    rw [← (mem_center.mp hz U p k).eq, mul_inv_cancel_right]
+  · intro h a y hy
+    exact LiftedConjugation.project hy (fun _ _ hz _ => commute_of_mem_center hz _)
+  · intro c hc Y
+    exact commute_of_mem_center ((center R.CG).comp_mem _ hc) Y
+  · intro c hc Y
+    exact commute_of_mem_center ((center L.group).comp_mem _ hc) Y
+  · intro σ c hc
+    exact (center L.group).comp_mem
+      ((algSpec (CommRingCat.of F)).map (CommAlgCat.ofHom σ.toAlgHom).op) hc
+  · intro x
+    obtain ⟨X, z, hz, hx⟩ := geometricCoverFactorization R x
+    change x = GaloisH1.onPoints (R.πG ≫ R.dG) X * z at hx
+    refine ⟨X, ?_⟩
+    rw [hx, (commute_of_mem_center hz _).symm.eq, mul_inv_cancel_right]
+    exact hz
+  · intro g σ
+    rw [TwistedInnerForm.linearPart, TwistedInnerForm.phiAdelic_eq, mul_inv_cancel_right,
+      D.psiAdelic_action_extend hG, mul_assoc _ (D.psiAdelic _) _, mul_inv_cancel_left]
 
 end TorusResolution
 
-/-- Lifted conjugation, factorizations and descent for the ambient group of a special point. -/
+/-- The inner-form laws hold in particular at a special point. -/
 theorem innerLaws : InnerLawsStatement.{u} := by
   intro F _ _ G hG θ L D q M R _
-  have A := R.innerAction
-  refine {
-    exists_conj := fun h a => (A.1 h (Subgroup.mem_top _) a).exists
-    unique_conj := fun h a _ _ => (A.1 h (Subgroup.mem_top _) a).unique
-    mul_conj := fun h => A.2.1 h (Subgroup.mem_top _)
-    comp_conj := fun h h' => A.2.2.1 h (Subgroup.mem_top _) h' (Subgroup.mem_top _)
-    conj_cover := A.2.2.2.1
-    galois_conj := fun σ h => A.2.2.2.2 σ h (Subgroup.mem_top _)
-    central_conj := R.fixes_center
-    proj_conj := ?_
-    torus_conj := R.fixes_ambient_torus
-    diag_central_C := fun _ hc => commute_of_mem_center (diagonal_center hc)
-    diag_central_L := fun _ hc => commute_of_mem_center (diagonal_center hc)
-    smul_central := fun _ _ hc => (center L.group).comp_mem _ hc
-    kernel_central := R.reflect_center
-    lift_central := R.lift_mod_center
-    factor := wideCoverTorus R.dG R.πG R.t R.coverG R.maxT
-    descent := ?_ }
-  · intro h a y hy
-    exact LiftedConjugation.project hy (fun _ _ hz _ => commute_of_mem_center hz _)
-  · intro g σ
-    rw [TwistedInnerForm.linearPart, D.phiAdelic_eq, mul_inv_cancel_right,
-      D.psiAdelic_action_extend hG, ← mul_assoc, mul_inv_cancel_left]
+  exact R.innerLaws hG D
 
 end Langlands.Stabilization.TwistedElliptic

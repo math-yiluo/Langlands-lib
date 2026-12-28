@@ -1,0 +1,9 @@
+# Evaluating periods on the two legs of an adjacent pair
+
+The logarithmic pairing used in the normalization comparison motivated by Mœglin–Waldspurger I.6.3 (13), p. 164, evaluates periods as characters in opposite degrees. Here the geometric torus has root datum $Q$ and the logarithmic and complex dual tori have the flipped datum. The result gives the simultaneous evaluations for the exceptional reflection calculations from the evaluations on absolute generators.
+
+For a scalar map with scalar homomorphism $w$, `rootPeriod` takes a degree-one period to a member of $\ker w$ by evaluating a root. `corootPeriod` goes from $\ker w$ to degree-zero periods using a coroot. Membership follows from the two scalar map laws. `Periods` requires the left and right evaluations on individual absolute generators to use a common scalar pairing $\chi$.
+
+`tupleCharacter` multiplies the characters $\chi(t_k)$ on their respective coordinates. It is defined for arbitrary tuples by using the trivial character in a coordinate outside $\ker w$. The proof of `tupleCharacter_apply` shows the product formula on tuples of periods. `tupleCharacter_one` computes the character of the identity tuple. No multiplicativity in an unrestricted first variable is asserted.
+
+`left_tuple` maps a product of geometric coroots through the left evaluation. `right_tuple` first expresses the logarithmic period as a product inside the kernel, then maps that product through the right evaluation. Applying the first formula to each leg gives `Periods.first` and `Periods.second` with the same tuple character. For `Periods.corner`, compatibility of the scalar exponential with the tuple lift sends a lifted scalar period to the identity in every component. The second product formula then gives the required character of the geometric root tuple.

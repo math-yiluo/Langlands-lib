@@ -57,7 +57,7 @@ private theorem exists_regular [IsAffineHom G.X.hom] (p : SplitPinning G)
         exact e.coroot_eq i
     rw [e.cocharacter_comp, he]
 
-private theorem conjugated_range {H K : GroupScheme S} {i : H ⟶ G} {j : K ⟶ G}
+theorem conjugated_range {H K : GroupScheme S} {i : H ⟶ G} {j : K ⟶ G}
     (θ : G ≅ G) (q x : rationalPoints G) (a : H ≅ K)
     (hx : i ≫ (G.innerIso x).hom = a.hom ≫ j)
     (hi : SubgroupFunctor.range (i ≫ θ.hom) = SubgroupFunctor.range i)
@@ -72,7 +72,7 @@ private theorem conjugated_range {H K : GroupScheme S} {i : H ⟶ G} {j : K ⟶ 
   refine h.trans ?_
   rw [SubgroupFunctor.basePoint_smul_range, hx, SubgroupFunctor.range_iso_comp]
 
-private theorem pair_centralizes [IsAlgClosed k] (hG : IsConnectedReductive G)
+theorem pair_centralizes [IsAlgClosed k] (hG : IsConnectedReductive G)
     {B : GroupScheme S} {T : CommGroupScheme S} {i : B ⟶ G} {j : T.toGrp ⟶ G}
     (h : IsBorelPair i j) (x y : rationalPoints G)
     (hb : y • SubgroupFunctor.range i = x • SubgroupFunctor.range i)
@@ -92,7 +92,7 @@ private theorem pair_centralizes [IsAlgClosed k] (hG : IsConnectedReductive G)
       ht, inv_smul_smul]
   · rw [← SubgroupFunctor.basePoint_smul_range, mul_smul, hb, inv_smul_smul]
 
-private theorem fixed_implies_neutral [CharZero k]
+theorem fixed_implies_neutral [CharZero k]
     (hG : IsConnectedReductive G) (θ : G ≅ G) (q : rationalPoints G)
     (χ : (Gm S).toGrp ⟶ G) (hχ : χ ≫ (adjointAt θ q).hom = χ)
     (z : rationalPoints (Gm S).toGrp) :
@@ -137,7 +137,7 @@ private theorem inner_fixed (θ : G ≅ G) (q x : rationalPoints G)
   exact h'
 
 set_option maxHeartbeats 600000 in
-private theorem mem_preserved_torus [IsAlgClosed k] [CharZero k]
+theorem mem_preserved_torus [IsAlgClosed k] [CharZero k]
     [IsAffineHom G.X.hom] (p : SplitPinning G) (e : p.Iso p)
     (q : rationalPoints G) {B : GroupScheme S} {T : CommGroupScheme S}
     {i : B ⟶ G} {j : T.toGrp ⟶ G} (h : IsBorelPair i j)

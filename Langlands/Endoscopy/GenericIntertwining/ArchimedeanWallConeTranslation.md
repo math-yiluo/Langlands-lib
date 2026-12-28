@@ -1,0 +1,7 @@
+# Integral pairs for two labels of one chamber
+
+For products of the unnormalized operators of AGIKMS, Appendix A.6, p. 151, different labels for the same chamber must be allowed at intermediate steps. This internal construction handles them even if the compact lifts differ. `ConePair.retarget` identifies the transported endpoint with a specified equal coefficient and parameter curve.
+
+`ConePair.translation` assumes that both lifts carry the chambers, that the representative is compact and that the integration measures are probability measures. On each singleton quotient the mass-one integral is translation, so it realizes the integral at every parameter. In the compact picture `inPicture_left` makes translation constant in the curve variable. Hence all tested coefficients are meromorphic and everywhere continuous. Composing the translations in either order cancels the representative with its inverse on section values, proving the reciprocal density identity for the constant function one.
+
+For `ConePair.same` take two compact labels with the same positive directions, fixed root bases and nonzero scale. The ratios in both orders have empty inversion sets. The quotient measures therefore have mass one and satisfy the measure law, which gives the carrying conditions. Apply `translation` and then identify the target using `ratio_act` and `ratio_parameter`. This works for arbitrary coefficient and exponent curve on the reference Levi.

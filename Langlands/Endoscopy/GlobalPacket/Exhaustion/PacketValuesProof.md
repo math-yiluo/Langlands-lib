@@ -1,0 +1,7 @@
+# Extending the values of packet characters
+
+`packetValues` proves `PacketValuesStatement`. Fix a restricted occurrence. Its integrated action, pulled back to the test family, has a fixed finite-dimensional range bound. Thus `traceOnImage` gives a continuous linear functional equal to the operator trace. Continuous linear functionals agreeing on the generators agree on their span by linearity and on the closure by continuity.
+
+If the occurrence is unramified off the displayed set, compare this functional with evaluation of the joint trace table at its infinite tuple multiplied by the fixed product of the finite values. On a generator, `PureFactorsStatement` gives the elementary coefficient formula for the integrated operator. `ProductTraceStatement` now gives its trace as a product. Splitting that product into infinite and finite places gives the asserted functional equality by the local hypotheses. On the closed span one may therefore use any local values giving the same joint table and the prescribed finite values, and combine the two products again.
+
+If the occurrence is ramified at an omitted place, the local operator at that place is zero on each generator. The same elementary coefficient and product trace results force the integrated operator to be zero there. Its trace agrees with the zero functional on the generators and hence on the closed span. In both cases the equality of test actions identifies these traces with the traces for the given occurrence model.

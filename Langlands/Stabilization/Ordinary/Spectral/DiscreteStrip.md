@@ -1,0 +1,14 @@
+# A common strip from ordinary discrete estimates
+
+Arthur, *A stable trace formula III*, §4, Lemma 4.1 (pp. 44–45) bounds the real parts of infinitesimal characters on the discrete distributions of all multiplier translates of a fixed test. The proof there passes from tempered to unitary characters and uses transfer. This module gives a conditional route through **grouped ordinary discrete evaluations**. It allows cancellation within a label before estimating the support.
+
+`Parameters.DiscreteStrip size i r x` means that at every nonnegative radius the ordinary, residual and endoscopic slices at $x$ vanish at each label of size greater than $r$. In the quasisplit case the residual is the stable distribution. `DiscreteStrip.lifted` gives the same bound on every test obtained through `Lifted` at all these radii, since each of the three slices transforms by a scalar.
+
+`discreteStrip_of_trace` assumes a bound for each original test on the ordinary slices and that pushing a bounded set of labels through any fixed link gives a bounded image. Induct on the rank. For each active proper class take the strip for a representative of the transfer and push its bound to the parent. Above this bound all residual slices in the relevant fibre vanish, so their sum is zero by `residualSlice_fibre`. The shifted radius remains nonnegative. Take an upper bound over the finitely many active classes and its maximum with the ordinary bound. Outside it both the ordinary and the proper terms vanish. The subtraction and the two cases in the definition of the endoscopic distribution give the remaining conclusions.
+
+`discreteStrip_of_estimates` takes as size the operator norm of the real part of a representative of each Hermitian orbit. It uses the pushforward condition above along with the following hypotheses.
+
+* Each component has `FiniteProfiles` at each nonnegative radius. The ordinary support at one radius is then contained in the finite set `visibleLabels`.
+* At every site and original test, there is a family of transformed tests realizing the Fourier–Laplace scalars on the ordinary terms (`Realizes`), with `PointwiseEstimate` on the transformed **ordinary discrete** evaluations. The strip and exponential rate can depend on the site and original test. The cost may also depend on the positive radius.
+
+The ordinary `HasSum` formula on the transformed test and `Realizes.slice_eq` give `FiniteExpansion`. Its strip theorem (`ExpansionStrip`) yields the input to the induction, including radius zero. The resulting width works for all recursively lifted tests, irrespective of their scalar values. Establishing the profile, transfer, realization and growth hypotheses for automorphic groups is separate. In particular the proof uses no estimate for a full invariant distribution in place of the discrete one.

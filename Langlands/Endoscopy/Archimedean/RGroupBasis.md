@@ -1,0 +1,11 @@
+# A basis of the commutant from the ordinary R-group
+
+`Induction.RGroupBasisStatement` states the analytic input from ordinary R-group theory used to interpret the ellipticity condition of Mœglin–Waldspurger, IV.1.2, p. 429. It assumes `DiscreteParabolicChangeStatement`. The real reductive group satisfies `IsConnectedRealPoints` (algebraic connectedness, allowing disconnected real points) and `IsInnerType`. The inducing data are a parabolic pair $P$ with full Levi $M$, an irreducible unitary discrete series $\sigma$ of $M$ and its imaginary split exponent $\nu$.
+
+For each coset in the Weyl stabilizer of $\sigma$, take the set of unitary self-intertwiners specified by `IsWeylOperator`. These use conjugation transport and a unitary change of parabolic with strong specialization along imaginary lines. `operatorClasses` is the range of this assignment, so identical circles occur just once. The assertion is that the bounded commutant of normalized induction has a complex vector space basis indexed by this range. For each index the basis element must act pointwise as a member of that very circle.
+
+## Origin of the formulation
+
+Waldspurger, *La formule des traces locale tordue*, §1.11, pp. 24–25, defines $r_P$ and the central circle extension $\mathcal R^G(\sigma)$ of the ordinary R-group. The central circle acts by its defining character. In (2) the distinct irreducible $G$-representations $\pi_\rho$ occur with multiplicity spaces $\rho$, running through all irreducibles of the extension with this central character. Hence the commutant is the product of the algebras $\operatorname{End}_{\mathbb C}(\rho)$. This is the split semisimple decomposition of the twisted group algebra of the finite R-group for that central character. Choosing a lift of each group element gives the usual basis of that algebra, acting by the corresponding $r_P$ operators. Scalar ambiguity in the lifts changes the basis vectors by phases. The kernel used in forming the extension identifies precisely the cosets giving the same operator circle.
+
+The Lean statement expresses this consequence in the Hilbert model. Applying (2) in this model also requires identifying the normalized intertwiners with the specializing changes of parabolic up to phase. This file states the basis result without proving that comparison or the decomposition.

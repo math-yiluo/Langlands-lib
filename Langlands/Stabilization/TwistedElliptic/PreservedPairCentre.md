@@ -24,3 +24,9 @@ morphisms. After conjugating back, `genericCentralizer` identifies the
 cocharacter centralizer with the centralizer of the pinned torus, which
 is the torus itself by `maximalTorusCentralizer`. Transporting forward
 proves the required membership and hence commutation.
+
+The lemmas `conjugated_range` and `pair_centralizes` compare the actions
+on a transported pair. The lemma `fixed_implies_neutral` places the
+values of a fixed cocharacter in the identity component, and
+`mem_preserved_torus` gives the torus membership just proved. These four
+lemmas also apply to the fixed torus argument in `SpecialCentreProof`.

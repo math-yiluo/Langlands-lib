@@ -1,0 +1,7 @@
+# The residual induction of a specified pair summand
+
+`MixedPairResidualStatement` is an internal step toward identifying the residual representation in [AGIKMS, §7.6, step (c), pp. 132–133](https://arxiv.org/abs/2410.13504v3). Removing an endpoint from the two-copy member requires retaining the member from which the pair was induced.
+
+Fix a compatible packet presentation inserting two copies of $(ρ,d)$, with its label data and actual induction multiplicities. Let $j$ be an occurrence in its residual packet and $s$ an irreducible class occurring in the full induced column of $j$. The column need not be a singleton. The input also specifies the endpoint Levi $P$ with residual group $H$, a second Levi $Q$ of $H$ over the group of the residual packet, and a linear representation $Y$ on the second linear factor. Assume a `MixedEndpointStages.Projection` to the endpoint and $Y$ on the common refinement, compactness of the quotient for $Q$, irreducibility of the endpoint, the support geometry at its rank and the actual Jacquet operators.
+
+Under `StarPairMultiplicityStatement`, `MixedEndpointStagesStatement` and `MixedNegativeStatement`, the endpoint Levi from the group of $s$ to $H$ exists in the table. If the selected Jacquet column of $s$ is the singleton $q$ on $H$, its model admits a nonzero map into the normalized induction along $Q$ of $Y$ and the model of the label of **that same** $j$. In the application $Y$ is the remaining negative segment. The statement leaves its choice and the construction of the linear projection explicit.
