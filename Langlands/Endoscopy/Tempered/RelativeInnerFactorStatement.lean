@@ -35,8 +35,8 @@ def ChartRows.InnerComparison {F K : Type} [Field F] [ValuativeRel F] [Topologic
       (rationalCoeffEquiv F G g) (rationalCoeffEquiv F G g')
       (pointImage d.target.a.hom P.p) (pointImage d'.target.a.hom P'.p) c.sT c'.sT) : ℂ)
 
-/-- Relative Lie values can be evaluated on the group using the actual
-choice function for the relative inner factor. -/
+/-- In a context carrying roots and coroots compatibly, relative Lie values
+can be evaluated on the group using the choice function for the relative inner factor. -/
 def RelativeInnerFactorStatement : Prop :=
   RelativeValueUniqueStatement.{0} →
   ∀ {F K : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
@@ -45,7 +45,7 @@ def RelativeInnerFactorStatement : Prop :=
     [IsAffineHom G.X.hom] [IsAffineHom S.X.hom] [IsAffineHom H.X.hom]
     [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType S.X.hom] [LocallyOfFiniteType H.X.hom]
     (C : OrdinaryContext K G S H), IsConnectedReductive G → IsConnectedReductive S →
-    IsConnectedReductive H → ∀ {y y' : Space H} {x x' : Space G}
+    IsConnectedReductive H → C.CarriesRoots → ∀ {y y' : Space H} {x x' : Space G}
       {d : C.Diagram y x} {d' : C.Diagram y' x'}
       {h h' : rationalPoints H} {g g' : rationalPoints G}
       (P : ChartRows.FactorPoints d h g) (P' : ChartRows.FactorPoints d' h' g') (v : ℂ),

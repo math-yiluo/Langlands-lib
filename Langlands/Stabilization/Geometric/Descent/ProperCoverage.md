@@ -1,0 +1,11 @@
+# Coverage of the class sum by auxiliary orbits
+
+In the change of indices leading to (6.2) in James Arthur, *A stable trace formula II. Global descent formulas*, §6, pp. 73–74, the geometric question of covering the classes can be separated from the component action on a unipotent coordinate. This module derives a criterion for `ProperRow.Covers` from the stable Jordan fibres of `ProperOrbit`.
+
+Use the models, chosen class representatives and matches of `ProperMatching`. A target is relevant if its descendant label is stable elliptic and the transfer factor of its auxiliary Jordan pair at the ordinary coordinate is nonzero. `Attachment` asks that every relevant target produce a lower elliptic pair with an admissible stable auxiliary label and that its global class occur as a contributing lift of the row of that pair. These conditions concern the pair and global semisimple class, prior to selecting a member of the unipotent orbit.
+
+`exists_row` obtains the row from a lower elliptic admissible pair with nonzero transfer. The image exists, and the support of the transfer vector, embedded by the first projection of its index, forces it into the part of the given ordinary label. Uniqueness follows from the auxiliary image map. Since the global class determines the lift in any one row, `Attachment.unique` now recovers a unique row and lift for each relevant target.
+
+`mem_regroup_iff` tests membership in the regrouped image on just this lift. Under `Attachment` and `Match.Actions` at every lift, `covers_iff` shows that coverage is equivalent to `OrbitCondition`. For each transported base coordinate, every relevant label in its local orbit must belong to its global orbit. The forward direction uses uniqueness of the lift and the identification of the transported range with the global orbit. Conversely the recovered pair puts a target in the local orbit. The orbit condition gives a global orbit entry, which maps to the target.
+
+With `Attachment` and connected full centralizers at all the chosen presentations, `covers_of_connected` proves coverage directly, without an additional action comparison. Each pair then has a unique coordinate, and the image of the chosen source coordinate supplies it. The criterion for disconnected centralizers leaves the orbit condition explicit and makes no claim that it always holds.

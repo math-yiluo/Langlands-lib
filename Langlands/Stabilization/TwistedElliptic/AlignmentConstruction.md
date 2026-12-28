@@ -1,0 +1,7 @@
+# A resolution on a prescribed ambient torus
+
+`SpecialData.resolutionAlignment_of_toralCentralizer` constructs an aligned torus resolution from a maximal torus $S_{\rm sc}$ in the simply connected derived cover of the identity component of the stable model. Its hypothesis identifies the centralizer of the image of $S_{\rm sc}$ in the stable group with the full fixed subgroup $T^\theta$ of the prescribed torus.
+
+The construction adapts `StableModel.torusResolution_nonempty` to a specified ambient resolution. Use the special datum's cover on the stable side and the given endoscopic torus's cover on the ambient side. `derivedCoverLift` lifts the inclusion of the connected stable group. By `range_comp_le_toralCentralizer`, the image of $S_{\rm sc}$ lies in its toral centralizer, which lies in $T$ by the hypothesis and `T.toral`. The defining pullback property of $T_{\rm sc}$ therefore gives the map $f:S_{\rm sc}\to T_{\rm sc}$.
+
+Keep the maps $r:T_{\rm sc}\to T$ and $v:T\to V$ of the ambient resolution. The centralizer equality transfers both the ambient centralizer description and the fppf quotient property. The covering square shows on every test scheme that the composite through $f$ and $r$ lands in the kernel of $v$. This supplies the complex relation. The two resolutions now share the ambient cover, $T$, $T_{\rm sc}$ and $V$, so the identity isomorphisms satisfy the five alignment equations.

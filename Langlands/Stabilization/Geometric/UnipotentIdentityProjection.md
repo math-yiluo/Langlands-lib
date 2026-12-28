@@ -1,0 +1,8 @@
+# Projection to the original identity part
+
+Arthur's product coordinates in *A stable trace formula I*, §7 (7.3)–(7.4) and §10, pp. 139–140, separate the original and added places. For the unipotent comparison we need to know which original semisimple part occurs. This module derives that information for the extended endoscopic basis under `OrdinaryProducts`. It also uses `Coverage` when the product factors are not already given.
+
+* `OrdinaryProducts.original_part` compares an extended product with any ordinary product in its part. Apply the ordinary product hypothesis to the latter basis index. Injectivity of the ordinary product forces agreement of original indices, hence of the original parts.
+* For `original_identity` take the pure rational orbit of the identity in a component. `unipotentFactorization` supplies an ordinary product for this orbit whose original index is unipotent. The orbital pairing identifies the indexed product with the given orbit. Uniqueness of the identity part allows the preceding comparison to be applied.
+* `Coverage.decompose` combines this result with the extended factorization from `UnipotentIdentityFactors`. `Coverage.projectIdentity` embeds the entire enlarged identity fibre into pairs consisting of an original identity index and an added index. `projectIdentity_spec` recovers the starting index by multiplication. This is an embedding, with no claim that every such pair gives an enlarged unipotent index.
+* `OrdinaryProducts.index_identity` applies the calculation to each of the two forms of `SourceIndex` using their stored factorizations. The argument does not require a nonzero global coefficient, ellipticity of the transfer image, or an orbital realization of the extended distribution.

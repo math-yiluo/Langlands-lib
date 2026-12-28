@@ -1,0 +1,9 @@
+# Opposite geometric pieces of the full tempered twist
+
+This internal argument for the sorted row in AGIKMS, Theorem 6.5.1 (p. 114), uses the represented geometric lemma and the displacement calculation of `LanglandsTripletOppositePieceSeparation`. The inducing module can have a reducible tempered part. This occurs when the zero-exponent term contains a second tempered member.
+
+`Support.atIdentity` identifies the geometric piece attached to any representative of the identity class with the entire inducing representation. Given finiteness of the double cosets, the rational orbit ordering supplies a Bruhat refinement. `pqSupportGraded` identifies the piece with the quotient of successive support images, then with the quotient defined by the closure and boundary of the orbit. At the identity the latter is the inducing module. This works for the representative used in the actual filtration.
+
+`Support.away` treats any other double coset. For a normalized exponent-tempered module twisted by an unramified character in the open restricted coroot chamber, the real part of every exponent of the geometric piece differs from the inducing parameter. Indeed the intersection Jacquet module is admissible by arbitrary parabolic Jacquet admissibility. The offset of the exponent from the transported parameter is in the opposite cone. Its negative and the nonzero displacement of the unramified parameter belong to the original cone. Their sum cannot vanish. Equality of norms at every point of the split component would give equal normalized real parts, contradicting this sum.
+
+The conclusion tests every generalized eigencharacter against any character of the prescribed real part. It requires the root presentation, reflection data, real chamber condition and temperedness. It does not assert those hypotheses for a given packet.

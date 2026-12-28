@@ -24,8 +24,9 @@ def KernelRows.RelativeAt {F K : Type} [Field F] [ValuativeRel F] [TopologicalSp
 open KernelRows
 
 /-- The relative value relation is unchanged by independent square dilations
-of its two pairs. Independence of all diagram choices then implies homogeneity
-of the chosen absolute kernel on the geometric rows. -/
+of its two pairs. In a context carrying roots and coroots compatibly, independence
+of all diagram choices then implies homogeneity of the chosen absolute kernel
+on the geometric rows. -/
 def RelativeDilationStatement : Prop :=
   ∀ {F K : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] [CharZero F] [Field K] [CharZero K]
@@ -37,6 +38,7 @@ def RelativeDilationStatement : Prop :=
       RelativeAt C (a ^ 2 • y) (a ^ 2 • x) (b ^ 2 • y') (b ^ 2 • x') v ↔
         RelativeAt C y x y' x' v) ∧
     (RelativeValueUniqueStatement.{0} → IsConnectedReductive G → IsConnectedReductive S →
-      IsConnectedReductive H → ∀ D : OrdinaryData G H, OrdinaryGeometry C D → Homogeneous D)
+      IsConnectedReductive H → C.CarriesRoots →
+      ∀ D : OrdinaryData G H, OrdinaryGeometry C D → Homogeneous D)
 
 end Langlands.Endoscopy.Tempered

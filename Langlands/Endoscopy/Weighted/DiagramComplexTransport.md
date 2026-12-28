@@ -1,0 +1,7 @@
+# Equivariant comparison of the three torus complexes
+
+This is a derived step towards comparing reference scalars for the normalization problem of Mœglin–Waldspurger I.6.3 (13), p. 164. It concerns the torus complexes and period evaluation alone.
+
+Given a lattice correspondence as in `DiagramLatticeTransport`, `LatticeMap.Actions` requires matching twists, a common permutation and scalar action in absolute coordinates, and unrestricted regularity on the target. The source has simple weight coordinates and a cover. `Actions.map` makes the maps on the simply connected and adjoint terms into a map of complexes. For the differential, test on source coroots and then on all target roots. The two exponents agree by preservation of the Cartan pairings and compatibility of the twists. Equivariance follows on the same generators in degree zero and by separating with roots in degree one.
+
+`PeriodChart.Alignment` uses the same lattice correspondence on the geometric side and its dual in reverse on the logarithmic and complex sides. It requires the three actions just described, the indicated simple weight coordinates, and a cover of the second complex torus in addition to the covers in the charts. The constructed maps satisfy the six coordinate identities in `PeriodChart.Transport`. Thus `Alignment.adjoint` gives adjointness for the two logarithmic cup products by the period computation in `DiagramPeriodTransport`.

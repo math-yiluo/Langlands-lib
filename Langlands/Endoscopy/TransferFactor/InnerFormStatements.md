@@ -1,5 +1,9 @@
 # Statements on the relative transfer factor of an inner form
 
+For the Weil-domain versions, see [WeilInnerFormStatements](WeilInnerFormStatements.md).
+The propositions here use the unsatisfiable fixed-data predicate of `RelativeStatements`;
+see the scope discussion in [WeilRelativeStatements](WeilRelativeStatements.md).
+
 `Langlands.Endoscopy.TransferFactor.InnerFormStatements` states results of
 Langlands–Shelstad, *On the definition of transfer factors* (1987), for the
 [relative factor of an inner form](InnerForm.md). Here $G'$ is an inner form of the

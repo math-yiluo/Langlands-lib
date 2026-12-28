@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.LieTrace.OrdinaryGeometry
+import Langlands.Endoscopy.LieKernel.OrdinaryRoots
 
 /-! # Independence of the ordinary relative Lie algebra transfer factor -/
 
@@ -10,8 +10,8 @@ open scoped _root_.CategoryTheory.MonObj GroupScheme.Lie.FieldLie Weighted.Ratio
 
 universe u
 
-/-- Relative values for the same two pairs agree, even when the diagrams
-and all the witnessing auxiliary data vary within a fixed ordinary context. -/
+/-- In an ordinary context carrying roots and coroots compatibly, relative values
+for the same two pairs agree even when diagrams and auxiliary data vary. -/
 def RelativeValueUniqueStatement : Prop :=
   ∀ {F K : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] [CharZero F] [Field K] [CharZero K]
@@ -19,7 +19,8 @@ def RelativeValueUniqueStatement : Prop :=
     [IsAffineHom G.X.hom] [IsAffineHom S.X.hom] [IsAffineHom H.X.hom]
     [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType S.X.hom] [LocallyOfFiniteType H.X.hom],
     IsConnectedReductive G → IsConnectedReductive S → IsConnectedReductive H →
-    ∀ (C : OrdinaryContext K G S H) (y : Space H) (x : Space G) (y' : Space H) (x' : Space G)
+    ∀ C : OrdinaryContext K G S H, C.CarriesRoots →
+    ∀ (y : Space H) (x : Space G) (y' : Space H) (x' : Space G)
       (d e : C.Diagram y x) (d' e' : C.Diagram y' x') (v w : ℂ),
       OrdinaryContext.RelativeValue d d' v → OrdinaryContext.RelativeValue e e' w → v = w
 

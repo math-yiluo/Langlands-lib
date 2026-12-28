@@ -1,0 +1,9 @@
+# The two stable fibers of an ordered ordinary row
+
+`Langlands.Endoscopy.Tempered.OrderedStableFibersStatement` is a step in transporting the orbital comparisons used with the local character expansion in AGIKMS, Appendix D.4, pp. 188–189. It combines [stable neighborhoods](StableNeighborhoodStatement.md) with the [ordered index](FactorDilationStatement.md) on the Lie algebra side.
+
+Let \(F\) be a nonarchimedean local field of characteristic zero and \(K\) an algebraic closure. Use affine group schemes \(G,H,L,R\) locally of finite type over \(F\), with \(H,L,R\) connected reductive. Suppose the differentials of \(p:H\to L\) and \(q:H\to R\) together give the continuous linear equivalence \(e:\mathfrak h\to\mathfrak l\times\mathfrak r\). The ordinary data \(D\) for \(G,H\) satisfy `OrdinaryFinite K D` and every row parameter is regular in \(\mathfrak h\). Use kernels on \(L,R\) with a common additive character and compact-normalized centralizer measures.
+
+Both projections of every ordinary row are regular. The two kernels converge and the representatives in `factorLeft` and `factorRight` are regular. For any two exponential charts around zero, every sufficiently small \(y\) in the row locus admits an index in `FactorIndex K D e` with parameter \(y\). For every exponential \(h\) of \(y\), the two [fiber comparisons](PacketNeighborhoodsStatement.md) hold at that index for all stable group rows at \(p(h)\) and \(q(h)\) carrying the same label.
+
+`ChartRows.NormalizedClasses` requires distinct representatives up to rational conjugacy and centralizer measures giving the largest compact open subgroups volume one. `ChartRows.StableGroupRow` also requires that the conjugates cover exactly the stated stable class and the weights be the group discriminant factors. These conditions are imposed separately in the two groups. The index includes independent choices of representatives, even when the two groups coincide.

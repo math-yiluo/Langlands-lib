@@ -1,0 +1,11 @@
+# Nonzero unit values and matching of normalized tests
+
+This is a consequence of the product coordinates and unit evaluations of Arthur, *A stable trace formula I*, §§8 and 10, pp. 104–105, 108–109 and 139–140, in the setting of the extended transfer coordinates of *A stable trace formula II*, §2, pp. 18–22. It concerns one proper datum continued from the original set of places. All results compare transfer images before multiplying by global coefficients.
+
+`Indexed.normalizeAt` scales a test by the reciprocal of the value of the selected extended orbital distribution. `normalizeAt_apply` asserts normalization only for a nonzero value. `RealizedTransfer.Match.smul` scales a pair of matching tests by one common scalar. The proof scales the finite lifts using the linear graph of transfer and scales the error in the stable kernel.
+
+`RealizedTransfer.Level.Realizes.restrict_nonzero` applies `unit_entry` at the original factor of an enlarged image. When this factor has identity part and its added ambient unit is nonzero, it must be the original transfer image, and the added auxiliary unit has the same value. `extend_nonzero` starts from an original identity image with nonzero auxiliary unit. `of_absent` excludes a missing enlarged image. Given factorization for present images, comparing the entry at the original image identifies the first coordinate and the scalar.
+
+`unit_image_iff` combines the two implications for any prescribed nonzero value. It uses toral compatibility on both levels, unipotence of the two auxiliary indices, and decomposition of the ambient identity part with unipotent first coordinate as supplied by `Coverage.decompose` in `UnipotentIdentityProjection`. Uniqueness follows from injectivity of extended products. `match_normalized` needs only the factored enlarged image with identity first coordinate and nonzero ambient unit. It uses equality of the two scalars and the linearity argument to normalize both sides of `match_tensor`.
+
+These comparisons use the realized maps and units, local transfer hypotheses, preservation of stable nullity on the fixed unit, the original transfer and the two basis matching laws, Weyl constancy and local variation at the original places. They give no identification of images from two zero unit values.

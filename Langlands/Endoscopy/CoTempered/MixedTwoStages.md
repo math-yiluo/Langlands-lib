@@ -1,0 +1,9 @@
+# Grouping two linear factors in normalized induction
+
+`MixedTwoStagesStatement` is a transitivity lemma for the reordering of the interior and negative segments in [AGIKMS, Theorem C.4.4(2), pp. 175–176](https://arxiv.org/abs/2410.13504v3), used for §7.6, step (c). It separates the calculation on the classical group from the question of when two general linear products can be interchanged.
+
+Let $P,Q$ be consecutive table parabolics with linear ranks $n,m$, and $L$ a table parabolic with the same outer and final groups. A `Block` specifies a subgroup $J$ of the linear group for $L$, a homomorphism to $\mathrm{GL}_n\times\mathrm{GL}_m$, and a character. Its `product` of $X,Y$ is smooth induction from $J$ of the pulled back external tensor, twisted by that character. For the intended parabolic this character is the positive half modulus. The definition allows arbitrary characters subject to the compatibility below.
+
+A `Chart` requires continuity of the outer projections, compact quotients for $Q$ and $J$, and a common refinement. This subgroup is the inverse image of $\mathrm{GL}_n\times Q$ in $P$ and of $J$ times the full residual group in $L$. The outer half characters must descend to smooth characters on the corresponding Levi coordinates. On the refinement the ordered linear coordinates agree, the residual coordinates agree, and the product of the two characters along one path equals the product along the other.
+
+Under these hypotheses, for every smooth residual representation $\tau$, the iterated normalized induction of $X$ over the induction of $Y$ over $\tau$ is equivalent to the induction along $L$ of the linear product over $\tau$. No irreducibility or packet membership is needed. Existence of the chart for any particular tower and interchange on the linear group are separate issues.

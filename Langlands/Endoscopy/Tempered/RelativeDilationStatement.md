@@ -15,8 +15,11 @@ discriminants, which enter the orbital integrals separately.
 In particular this includes pairs for which there is no diagram. It does
 not require a choice of absolute transfer factor.
 
-The second assertion assumes `LieKernel.RelativeValueUniqueStatement` and
-connected reductivity of \(G,S,H\). If the ordinary kernel data \(D\)
+The second assertion assumes `LieKernel.RelativeValueUniqueStatement`,
+connected reductivity of \(G,S,H\) and
+[`C.CarriesRoots`](../LieKernel/OrdinaryRoots.md). The root and coroot
+condition allows uniqueness to be applied to the given context \(C\).
+If the ordinary kernel data \(D\)
 satisfy `OrdinaryGeometry` for the given context, then `KernelRows.Homogeneous`
 holds. In other words, the rows are closed under square dilation and for
 every row \(y\) and every \(x\),

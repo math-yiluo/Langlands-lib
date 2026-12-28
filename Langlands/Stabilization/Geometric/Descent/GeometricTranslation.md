@@ -1,0 +1,9 @@
+# Geometric central translations and the order of the component group
+
+This is an auxiliary finiteness argument for the global semisimple classes in Arthur, *A stable trace formula II. Global descent formulas*, §6, pp. 73–75, (6.2). It concerns the possible splitting into stable classes of a geometric class. It uses the neutral preimage calculation for central quotients from the component comparison in §2.
+
+Let $q:G\to Q$ have induced central torus kernel $i:Z\to G$ with the assumptions in `CentralQuotient`. For rational lifts $y,x$, `geometricTranslations i y x` consists of $z\in Z(\bar F)$ with $y$ geometrically conjugate to $i(z)x$. Given geometric conjugacy after projection, `geometricTranslations_nonempty` lifts a conjugator and uses the kernel on geometric points to find such a multiplier. Multiplication by a central element preserves geometric conjugacy.
+
+In characteristic zero let $n$ be `geometricComponentOrder` at $q(x)$, the cardinality of the geometric points of its centralizer component scheme. Base change to the algebraic closure gives finiteness and hence $n\ne 0$. In `comm_pow_componentOrder` take $g$ with $g^{-1}xgx^{-1}$ in the geometric torus. Then $q(g)$ belongs to the full centralizer and $q(g^n)$ lies in the identity component. The preimage assertion of `rationalComponentRatio` puts $g^n$ in the neutral centralizer of $x$. Centrality makes the commutator at $g^n$ the $n$th power of that at $g$. This proves that the latter power is trivial and shows that each geometric multiplier stabilizing the class of $x$ has order dividing $n$.
+
+Finally `geometric_translation_pow` compares the multipliers $z$ and $\sigma(z)$ between two rational lifts. Their ratio stabilizes the geometric class of $x$. Thus $z^n$ is Galois fixed and descends to $Z(F)$. The argument allows disconnected full centralizers. It gives rationality of the power, leaving boundedness and finiteness modulo units for separate arguments.

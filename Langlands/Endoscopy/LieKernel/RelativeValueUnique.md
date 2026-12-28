@@ -2,6 +2,8 @@
 
 Fix a characteristic-zero nonarchimedean local field, its algebraic closure, connected reductive groups $G,G^*,H$ and an [ordinary context](../LieTrace/OrdinaryGeometry.md) for them. This keeps the endoscopic datum, splittings, inner twist and its cochain fixed. Take two pairs $(Y,X),(Y',X')$ of rational Lie algebra elements, each admitting a diagram through $G^*$.
 
+Assume [`OrdinaryContext.CarriesRoots`](OrdinaryRoots.md). For every root of $H$ the pinned cocharacter isomorphism must carry its coroot to a coroot of $G^*$ and pull the corresponding root of $G^*$ back to the given root of $H$. This makes the reflections agree on the entire cocharacter lattice, including its central directions. The lemma `OrdinaryContext.HasPinnedDualGroups.carriesRoots` gives this compatibility for [pinned dual realizations](../LieTrace/OrdinaryDualGroups.md).
+
 `RelativeValueUniqueStatement` asserts that any two values of `OrdinaryContext.RelativeValue` for this ordered pair of pairs coincide. Both diagrams may vary independently, including the representatives in the quasi-split Lie algebra, the torus identifications and the lifts to the simply connected cover. Each evaluation also has its own auxiliary choices in the splitting and relative invariant pairings.
 
 More precisely, the relative value is

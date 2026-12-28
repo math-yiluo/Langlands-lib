@@ -1,0 +1,7 @@
+# From split component exponents to the selected filtration
+
+This is an internal step in the Jacquet multiplicity argument for the standard module of AGIKMS, Theorem 6.5.1 (p. 114). `Support.of_glued` takes a functorial filtration as in the geometric lemma, one distinguished piece of the required shape, and a norm separation test on generalized eigencharacters of the other pieces. It produces `SeparatedJacquetPieces` in the actual subgroup coordinates, with an element and two scalars for every simple factor outside the distinguished piece.
+
+`inLevi` pulls back the evaluated filtration by the group isomorphism and transports it by the Jacquet chart. `onGrade` and `pieceChart` record the resulting equivalences on graded quotients. The unrestricted selection of all indices retains the distinguished piece exactly once, including when some other pieces are zero.
+
+The whole Jacquet module is assumed admissible and of finite length. Additivity of length supplies a composition series of each other grade. Admissibility passes twice to graded quotients by compact open cofinality. For a simple factor, `grade_exponent` restricts its Schur character to the specified central group. A nonzero eigenvector gives a generalized eigencharacter. Admissibility lifts this character through the upper step's quotient, and the inclusion takes it into the entire grade. Thus the test on geometric pieces gives the required unequal norms on the actual simple factors. This argument requires neither a splitting of the support filtration nor semisimplicity of the other pieces.

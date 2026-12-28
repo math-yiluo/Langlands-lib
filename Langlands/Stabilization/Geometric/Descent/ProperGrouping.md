@@ -1,0 +1,13 @@
+# Finite regrouping in the proper sum
+
+James Arthur, *A stable trace formula II. Global descent formulas*, §6, pp. 73–74, passes from an expansion indexed by stable auxiliary labels to the sum (6.2) indexed by semisimple classes and unipotent labels. Here `classSum` is the sum over the global classes occurring in `ProperMatching`, using the whole stable unipotent basis of one descendant model for each class. The comparison retains a separate term for possible missing labels.
+
+Fix an ordinary coordinate in a case of a resolved simultaneous system. Use a `ProperRow.Model` at every row and `Matches` to the chosen presentation of each class. Assume that the set of keys, consisting of endoscopic representative, base component and global stable class, is finite. The set of stable unipotent labels can be infinite. `finite_totalTerm` combines the finite coefficient supports of the chosen models over this finite key set. The injection `regroup` then gives `finite_entries`, a bound on the support of individual terms before any summation over an orbit.
+
+`sum_range` first sums over the image of the injection. A finitely supported function on dependent pairs has finitely supported sums on the first index, since the first projection of the support contains their support. Its sum equals the iterated sum by summability and the dependent sum formula. Applying this twice and using termwise equality recovers the ordering by row, contributing lift and distinct global orbit label.
+
+For the comparison with `properCoordinate`, the additional hypotheses are the stable reduction, invariant Levi transport and descendant dimension statements, the p. 15 induction hypothesis on the specified cases, and `Normalized` and `Reduction` of `ProperDescent` at every row with a fixed source choice. The latter supply the auxiliary weight normalization and the data for the two branches of the stable reduction. Splitting the finite support into the image of `regroup` and its complement and invoking `ProperRow.expansion` gives
+
+$$\mathrm{properCoordinate}+\mathrm{unmatched}=\mathrm{classSum}.$$
+
+Consequently `regroup_iff` characterizes the equality with the full class sum by vanishing of the complementary sum. `grouped` proves this equality under `Covers`, which requires a preimage only for stable elliptic descendant labels with nonzero transfer. Indeed every nonzero class term has both properties by `Model.support_classTerm`. The argument leaves finiteness of the key set and the geometric coverage or cancellation condition explicit. It does not equate the local component orbit with the global one.

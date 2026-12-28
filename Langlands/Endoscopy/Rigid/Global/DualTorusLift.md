@@ -1,0 +1,7 @@
+# A common lift and the two central factors on character lattices
+
+This is the lattice calculation underlying Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §4.2. The intended data are the cocharacter lattice $Y$ of a maximal torus, its coroot lattice $R$, and the map $p:Y\to A$ to the cocharacter lattice of the corresponding adjoint torus. The calculation only requires $Y$ torsion-free and $p$ injective on $R$.
+
+`FreePart` is $(Y/R)/(Y/R)_{\mathrm{tor}}$. The map `joint` from $Y$ to $A\times\mathrm{FreePart}$ is injective. Indeed, a kernel element has a nonzero multiple in $R$, where its image under $p$ forces that multiple to be zero. Torsion-freeness gives the claim. By divisibility of $\mathbb C^\times$ a character extends across this injection. Restricting the extension to the two summands gives `exists_product`.
+
+`Above` prescribes the restriction of a character $t$ of $A$ to $p(R)$ by the given character $s$ of $Y$. `exists_above` supplies such a lift. For **any** fixed lift $t$ and each multiplier $u$ trivial on $R$, `adjustment_factors` applies the product construction to $y=us/(t\circ p)$. Its factors are a character $c$ of $A$ trivial on $p(R)$ and a character $b$ of the free part. In the adjoint torus application these are the central lift $\dot y'$ and connected part $y''$. `adjusted_image` checks that the pair $(tc,b)$ maps to $us$. Only the multiplier and factors need vary with the place.

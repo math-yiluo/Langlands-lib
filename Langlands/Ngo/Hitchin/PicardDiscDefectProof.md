@@ -30,8 +30,8 @@ underlying isomorphism of schemes over $\Omega$.
   (`Langlands.GroupScheme.ProductProperties`), smooth morphisms being stable under
   composition and base change and containing the identities (a local instance of
   `MorphismProperty.ContainsIdentities`). Smoothness transfers along $e'^{-1}$ by
-  `MorphismProperty.prop_of_iso` for the property `MorphismProperty.overObj` of
-  objects over $\Omega$.
+  `ObjectProperty.prop_of_iso` applied to `MorphismProperty.overObj Smooth`,
+  the property of being smooth over $\Omega$.
 - The isomorphism $e$ itself gives the last clause.
 
 ## The theorem
