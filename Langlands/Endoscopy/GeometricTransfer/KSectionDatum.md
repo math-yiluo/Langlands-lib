@@ -1,0 +1,7 @@
+# Endoscopic data determined by a splitting and a twisted element
+
+`MatrixSection.datum` constructs a `Data.EndoscopicDatum` in the sense of Mœglin–Waldspurger I.1.5. Its input consists of a twisted element $s$, a continuous homomorphic splitting $w\mapsto(c(w),w)$ in the ambient L-group, a central cocycle $b$ in the prescribed class, and the section equation $s c(w)=b(w)c(w)s$. The constructor also requires semisimplicity of $s$.
+
+Let $Z$ be the centralizer of $s$ inside the ambient dual group, and $H$ its identity component. `kernel` takes the image of the identity component subgroup of $Z$ under inclusion. The section equation and centrality of $b(w)$ give preservation of $Z$ by conjugation by $c(w)$. This conjugation is continuous and fixes the identity, so it preserves $H$ as well. Consequently the pairs $(g,w)$ with $g c(w)^{-1}\in H$ form a subgroup. They lie in the ambient L-group, contain the section, and have kernel exactly $H$.
+
+For relative closedness, write the identity component in $Z$ as the intersection of $Z$ with an ambient closed set $V$, using the subtype topology. On the ambient L-group the continuous map $(g,w)\mapsto g c(w)^{-1}$ already takes values in the dual group. Membership in the new subgroup therefore reduces to the closed commutation equation with $s$ and membership in $V$. Finally, writing $g=h c(w)$ with $h\in H$, commutation of $h$ with both $s$ and $b(w)$ gives the conjugation equation on the entire new subgroup.

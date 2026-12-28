@@ -1,0 +1,11 @@
+# Stable classes and auxiliary Jordan labels in the proper sum
+
+For the passage to (6.2) in James Arthur, *A stable trace formula II. Global descent formulas*, §6, pp. 73–74, this module identifies the individual terms attached to one global semisimple lift. The ambient coefficient case, ordinary label, resolved system and proper auxiliary model are those of `ProperDescent`.
+
+`ProperRow.factor` applies the auxiliary image map and the ordinary transfer coordinate to a stable auxiliary pair. It gives zero when the image is absent. On the fibre used by `properRows` it is the original transfer factor. The pair determines the entire proper row because the image map determines the target index.
+
+For a lift with nonzero indicator, `Model.globalClass` records the proper representative index, the component of its base group, and the actual set of rational points stably conjugate to the global representative in that component. `globalClass_spec` verifies the description of the set, ellipticity and boundedness outside the given places. For a fixed auxiliary model this class determines the lift by subtype injectivity.
+
+`Model.jordan` adjoins the semisimple part to any stable unipotent label in the descendant basis using the orbit correspondence of `StableJordanIndex`. `Model.pair` transports the result to the original auxiliary basis along the equality of labels in the model. On the global component orbit in the row, the transported distribution is the same stable ambient form. Independence in the auxiliary basis gives `jordan_eq` and hence `pair_eq`. This uses the inclusion of the global orbit in the local one. It does not require that these orbits coincide.
+
+`Model.classTerm` is the expression of (6.2) on the full stable unipotent basis, with the arithmetic factors of `ProperDescent` and the transfer of the resulting pair. On the row orbit it agrees with the previous summand. The coefficient support in the single identity part bounds its support, which is therefore finite. A nonzero term has a stable elliptic descendant label by the resolved system and has nonzero transfer. This module treats a single lift, leaving comparisons across different auxiliary rows to the regrouping argument.

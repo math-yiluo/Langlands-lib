@@ -419,4 +419,9 @@ theorem geometricAssemblyGood : GeometricAssemblyGoodStatement.{i,x,y,r,u} := by
         (gF * y * gF⁻¹)) (S.smul_point _ h)).trans e
     · exact (S.characterValue_torusGalois _ _ h).symm.trans (congrArg Units.val (c χ))
 
+/-- The unrestricted split model also suffices for the assembly, since it supplies
+the model in every case covered by the good-characteristic hypothesis. -/
+theorem geometricAssembly : GeometricAssemblyStatement.{i,x,y,r,u} :=
+  geometricAssembly_of_good geometricAssemblyGood
+
 end Langlands.Endoscopy.Weighted.Facet

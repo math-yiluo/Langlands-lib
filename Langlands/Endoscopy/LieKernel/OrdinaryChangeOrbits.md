@@ -1,0 +1,7 @@
+# Transporting the orbit sets in the ordinary comparison
+
+`move_representatives` sends a list of rational orbit representatives along an equivariant linear equivalence when membership in the new set corresponds exactly to membership in the old one. Surjectivity gives coverage and injectivity gives separation, with the same indexing set. The inverse equivalence is again equivariant.
+
+For a connected reductive group over the local field, `stable_map` shows that stable conjugacy survives such a map. This is the two-point calculation corresponding to `ChangeAdjoint.adjoint_fixed_map`. Write a geometric conjugacy in finite Lie coordinates. The density result `ChangeAdjoint.reduced_dense` permits use of `ChangeAdjoint.affineMatrix_comm` to commute the scalar extension of the linear map with that geometric adjoint matrix. Thus the same geometric element conjugates the two new points. Applying the result to the inverse proves `stable_map_iff`.
+
+`imageAt_change` separately moves a rational image from H to S assuming the kernel change statement and the two compatibilities. Take the change on S from that statement. Uniqueness identifies the Cartan maps from the two compatibilities, and `cartan_intertwine` identifies the new target vector. Lift the changed H vector to the old torus and move both charts using this coordinate and its image. The admissible torus isomorphism is unchanged. This construction needs no point in the inner form over the given row.

@@ -1,0 +1,9 @@
+# Rational centralizer divisors in the full and restricted family
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 152–154, divides the number of surviving twists by the component index at a rational matching point. `PinnedLevi.GeometricTarget.CompactFamily.count` gives the formula at any rational point of the original diagram locus, allowing an empty restricted fibre. It uses the Lie representatives in the original Levi from `DiagramFrameFamily`.
+
+For a point \(\delta\), `allFibre` consists of pairs whose product is rationally conjugate to \(\delta\). `fibre` imposes survival of their twist. Coverage and the same-twist property make `twistIndex` independent of the pair chosen above \(\delta\). Thus the restricted fibre is nonempty exactly when this twist survives. If the fibre is empty, `discarded` rules out every ambient conjugate meeting the unit by applying the support implication to a pair in the full fibre.
+
+`index_at` computes \(m=[Z_M(\delta)(F):M_\delta(F)]\) at the original point via `diagramIndex`. The rational Levi chart identifies its full centralizer with the pullback of the geometric one. The row's neutral test gives the pullback of its geometric torus part. A rational conjugator to a product transports that part to the intersection of the product centralizer with the transported neutral group by `geometricTwistCentralizer_pair`. Conjugation commutes with taking rational points. Injectivity of the chart and the rational embedding therefore identifies the two relative indices.
+
+Finally, conjugacy transitivity gives bijections on both fibres with the corresponding fibres at the chosen product. The full cardinality times \(m\) is the rational component index of its twist, which is positive. Hence \(m\ne0\). When the twist survives, the restricted cardinality times \(m\) equals the number \(h\) of surviving double classes. This proves both exact divisibility and the formula \(h/m\).

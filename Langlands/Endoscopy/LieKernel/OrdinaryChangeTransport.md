@@ -1,0 +1,7 @@
+# Transport of ordinary diagrams
+
+`LieTrace.OrdinaryContext.Diagram.transport` applies `RegularChart.move` to the three charts of an ordinary diagram. Its inputs are regular new points in the three groups, coordinates on the source tori in G and H, and equalities exhibiting the prescribed point in S as the image of both coordinates. The two coordinates obtained on the target torus agree by injectivity of its Lie inclusion. The new diagram keeps the two torus isomorphisms and the lift for the inner twist.
+
+The supporting lemmas use injectivity of the differential of the chart inclusion and the definition of `RegularChart.Induces`. The induced Cartan map is unique because a source vector has a unique torus coordinate. It carries the distinguished point to the target point when the coordinates correspond. For a moved Cartan vector and its specified image, the same definition supplies the required torus coordinates.
+
+`Diagram.relativeValue_transport` assumes that every first factor choice has a replacement with the same character and splitting value multiplied by a fixed unit `q`. In a witness of `RelativeValue`, replace only this choice. The tori, maps and lifts appearing in the relative cocycle are unchanged, so the old cocycle and the rest of the duality data still work. The formula for the relative value then multiplies by `q` with the second diagram fixed. This is a direct consequence of the witness description in `LieTrace.OrdinaryGeometry`.

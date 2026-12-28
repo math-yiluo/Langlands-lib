@@ -115,6 +115,17 @@ the Galois conjugate. The main theorem applies them with `c = galoisConjAut S.G 
 Instantiating `autLie_mul` directly at the Galois conjugate exceeds the kernel's
 deterministic time limit, and this formulation avoids it.
 
+## Assembly from the unrestricted split model
+
+The corollary `Facet.geometricAssembly` proves `Facet.GeometricAssemblyStatement`
+from `Langlands.Endoscopy.Weighted.FacetGeometricPieces`. Its first premise,
+`SplitModelStatement`, supplies a split chart for every normalized chart without
+any restriction on the residue characteristic. In particular it supplies one
+under the hypotheses of `SplitModelGoodStatement`. The proof applies
+`geometricAssembly_of_good` from `Langlands.Endoscopy.Weighted.FacetSplitSubsystem`
+to `geometricAssemblyGood`. This changes only the first premise. The conclusion
+still assumes good residue characteristic.
+
 ## Dependencies
 
 The proof imports `FacetSplitSubsystem` (the statement and the pieces),

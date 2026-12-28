@@ -1,0 +1,11 @@
+# Transport of normalized tests at the actual positions
+
+In the geometric rearrangement of Arthur, *A stable trace formula I*, §7 (7.3)–(7.4) and §10 pp. 139–140, the label at a position must be compared with the reference label using the same change of presentation as for its tests. This construction implements that identification for the separated test factors of §8 pp. 104–105 and 108–109.
+
+`OrbitPositions.Blocks` fixes one reference product position for each class, a single multiplicity copy in the orbit count, and changes of stable identity blocks to each product and flag position. It assumes preservation of visibility for the product changes. Stable labels within each block may have arbitrary multiplicity. `selection` applies `selectBlocks` with the visible subset at the reference. The detection implication in `reference` then holds by definition.
+
+`product_label` computes the stable label on the actual product index by going through the position parameters and the selected fibre. Restriction to visible indices leaves that label unchanged. `flagMatching_label` computes the distinguished label both for proper endoscopic groups and in the quasi-split ambient branch. Using this in the full flag fibre proves `flag_label` even for indices discarded by the selection.
+
+`Change.pull` pulls a set of tests at an actual source label back to the reference test space. It uses the label equality to identify the two target test spaces and allows a change by a stably null test. The transported test and any such representative give compatible evaluations by `mem_pull`.
+
+For each reference index `common` intersects the source tests with the pullbacks of the required normalized lift sets. The product conditions apply on the visible subset. The flag conditions also apply at discarded indices with nonvanishing added stable integral. `lifts` chooses a test in each intersection and uses the preceding label computations to obtain all the comparisons. `columns` includes the given spanning set in the tests of `Reference.columns`. It requires nonempty intersections for some matched choices on each test of that set, the conditions outside the classified positions, and the stated test and transfer laws. It does not assert that all intersections are nonempty for arbitrary systems of positions.

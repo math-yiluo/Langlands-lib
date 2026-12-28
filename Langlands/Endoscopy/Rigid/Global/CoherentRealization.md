@@ -1,0 +1,9 @@
+# Realizing coherent twists on the simply connected derived cover
+
+For a cover diagram `B`, a connected reductive target and a geometric inner isomorphism $\psi$, `B.Family` specializes the coherent construction of Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §4.3 (pp. 64–65). It uses the actual central kernel of the projection from the simply connected cover to the adjoint group. The ordinary adjoint cocycle is computed from $\psi$.
+
+`nonempty_family` applies the lifting result to this projection. Its source is smooth and affine by semisimplicity, and `CoverCenters` supplies the finite central kernel and exactness on geometric points. The hypotheses are finite-coefficient transgression surjectivity, an admissible tower and canonical global and local classes. Given also the canonical class theorem, `canonicalFamily` chooses a family on the selected gerbes. This is a choice of lift and localizing maps. The name refers to the gerbes and implies no uniqueness of the lift.
+
+`localTwist` uses the square of centers to give the local rigid inner twist with the derived center as rigidifying subgroup. `localTwist_iso` and `localTwist_cocycle` identify its two components with the completed isomorphism and the push of the localization of the single global lift.
+
+For the identity isomorphism, `trivialFamily` uses the unit cocycle without a lifting theorem. Its adjoint image is correct by the discrepancy criterion. `trivialFamily_sc` proves that the simply connected localization is the unit for every localizing map. The pullback equivalence and its inverse cancel on each test for the identity isomorphism, and the coefficient homomorphism takes the unit to the unit. Thus `localTwist_trivialFamily` gives equality to the standard local trivial rigid inner twist. This is the twist specialization needed before comparing Whittaker normalizations.

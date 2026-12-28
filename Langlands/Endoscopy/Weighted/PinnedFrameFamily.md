@@ -1,0 +1,9 @@
+# Matching families at rational points of a compact pinned row
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.1 and §5.4, pp. 147–148 and 152–154, separates the noncompact and empty cases and then works with a diagram and the rational matching products. `PinnedLevi.GeometricTarget.frame_cases` makes this separation on the pinned coefficient row. It needs the Levi pinning, row tests and root norm bounds. The construction in the compact branch takes place in the original Levi before comparison with any barred root data.
+
+`family_at` starts with a Jordan decomposition of the endoscopic target and a rational diagram at the specified point in the specified frame. The row gives commutative centralizers through the regular fibre test. The two group bounds give the frame logarithm and the geometric Lie parameter. Choose the double class and Lie representatives, then use the ambient position of the pinned Levi and the original row model to realize their products. These data form `CompactFamily`.
+
+`frame_cases` invokes the noncompact exclusion or the empty matching calculation when applicable. Otherwise a single point of the diagram locus gives the regular fibre and hence the endoscopic Jordan decomposition. Removing the exponential produces a rational diagram for its torsion part. The same decomposition works in every joining frame.
+
+`product` has values in the original diagram locus. `product_row` and `product_label` compare it with the rational chart and the original class representatives. The family covers the locus up to rational conjugacy and has finitely many pairs. `support_of_conjugate` moves a unit hit to a product by composing conjugators and applies `support`. If no twist survives, every representative misses the ambient unit. The off-unit kernel property then kills each integral and hence the transferred sum.
