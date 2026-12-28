@@ -1,0 +1,11 @@
+# Comparing operator words after removing GL pairs
+
+Fix a proper induction with ambient key $x$, residual key $y$ and matrix chart $C$. The hypothesis `Comparison` of `ResidualComparison` includes the condition that the induction adds no good places. The comparison here concerns **all** self-dual presentations at $x$, including ones unrelated to the GL factors of the fixed induction.
+
+`WordReduction` asks for each word of each positive-length presentation at $x$ to be compared with a word at $y$. The component of the lower word must have the same class after padding as the original component. Their operator traces must agree on `OverlapTest` after applying the residual test map to the input of the lower word. The lower word is fixed before the test is chosen. No condition on the two lists of GL factors enters this definition. It is a sufficient condition for reduction, and verifying the trace comparison in any particular change of parabolic order is a separate problem.
+
+`Comparison.positive` uses the local intertwining relation at $y$. Injectivity of the map on component quotients, the padding identity for the Arthur shift and the absence of new good places identify the lower packet value with `residualValue`. For the extension to all supported tests, take the kernel of the difference of `wordDistribution` and the composite of `occurrenceForm` with the residual test map. This kernel contains the overlap tests by the preceding calculation. The generated reference chart at the projected representative puts every supported test in their span.
+
+`Comparison.words` also assumes the two induction trace formulas, the second endoscopic character relation at $y$, a splitting into irreducibles with its scalar marking assigned at $x$, and identity geometry and action laws for empty presentations. `EmptyGeometry.value` and `Comparison.assigned` give the empty case. The transfer and finite sum theorems of `ResidualComparison` then yield both fields of `WordComparisons`.
+
+If every block fixed by conjugate duality occurs at most once in the full multiset, `wordReduction_of_count` supplies `WordReduction` unconditionally. Indeed, the decomposition of the multiset for a positive presentation contains the first GL block and its conjugate dual, which coincide. This argument allows repeated non-self-dual blocks.

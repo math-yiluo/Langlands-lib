@@ -1,0 +1,11 @@
+# Central stable descent from bounded parts
+
+This is a reduction of the central case of (2.9) in James Arthur, *A stable trace formula II. Global descent formulas*, §2, pp. 25–28. It works with the arithmetic Tamagawa factors of (1.7) for the covering group and its descendant.
+
+`StableSum.CentralData` assumes preservation of bounded parts by the proper auxiliary transfers in the resolved system and realization of bounded central parts by bounded rational central points. It also specifies central transfers with their invariant forms and, on each nonzero-indicator branch, a presentation by central translation with matching stable germs and equality of the transported invariant forms. The inputs make no choice of a branch or of its coefficient value.
+
+`central_origin` first uses the support recursion `boundedParts` for a label in the stable elliptic set. Given centrality, `origin_of_bounded` realizes the class of the chosen block. Projecting the rational centre point preserves centrality, boundedness and semisimplicity. Equality of the localized component classes gives equality of the component indices since the set of places contains the infinite places. Conjugacy in the product then gives stable conjugacy at each place, producing the required member of the stable fibre.
+
+For any bounded central origin the stable fibre is a singleton with indicator one. In the quotient the Tamagawa ratio is one. For the covering group `absolute_weight` uses that the actual inclusion of the neutral centralizer of a central point is an isomorphism. Its pullback projection is an isomorphism too. Isomorphism invariance and nonvanishing of the arithmetic Tamagawa factor give weight one. Consequently `absolute_iff` identifies the two formulas without using arithmetic exact sequences.
+
+At an admissible central stable elliptic label, `CentralData.formula` selects the branch given by the origin, applies the central translation calculation of `quotientFormula_central` and transfers it to the covering normalization. This argument uses no assumption of simple connectivity of the derived group or comparison of unipotent coefficients across central characters. Bounded realization and the indicated transfer and transport data remain hypotheses.

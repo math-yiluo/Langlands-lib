@@ -1,0 +1,9 @@
+# Smooth variation of the real torus complex pairing
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.2.2, p. 32 and I.4.13, p. 104, use smoothness of the inverse implicit factor along an exponential family. This module derives the smoothness calculation for the real torus complex pairing of `KArrowPairing`.
+
+`PointFlow` is a homomorphism $b$ from a real normed vector group to points of the second torus, continuous in each character coordinate, with $(1,b(u))$ a geometric cycle for every $u$. The first cochain stays fixed when a base cycle is multiplied by this family. For any fixed dual cycle $y$, `PointFlow.translate` expresses the resulting pairing as its value at the base cycle times $\exp(L(u))$ for a continuous real-linear form $L$ with values in $\mathbb C$. `smooth` and `smooth_inverse` give smoothness in both orientations. The construction assumes the given variation has this form and does not construct an endoscopic diagram.
+
+For a single point cycle $(1,b)$ take the logarithm of the first coordinate to be zero. Its integral difference vanishes, and the second integral form $t$ is invariant. By the Weil cocycle equation, the square of the contribution at $j$ is evaluation at $-1$ on $t$. Squaring once more kills that sign. The remaining factor is the square of the contraction with $b$, since the polar lift squares to $b$. This proves `point_fourth`.
+
+Apply this calculation at $u/4$ and use bilinearity twice. The pairing at $u$ equals the contraction with $b(u/2)$. This is a continuous character by its finite product formula. `character_log` lifts a continuous character through the complex exponential covering with initial value zero. For each translation of the vector group, subtracting the translated initial value produces another normalized lift of the same character. Uniqueness gives additivity, hence real linearity. Multiplication by the fixed base contribution and inversion preserve smoothness.

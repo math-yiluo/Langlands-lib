@@ -1,0 +1,11 @@
+# Split Whittaker comparison with a constructed measure
+
+This is a conditional archimedean reduction for AGIKMS v3, §1.7, Theorem 1.8.1 and §§2.1–2.3. It combines the simultaneous basis construction with transfer of regular extensions. The ambient product tests can be stated in the original Cartan paired bases $B$ with parameter $r\ne0$.
+
+`SplitCharts.presentation` converts split models at the oriented walls to a `SplitPresentation` with the relative scales determined by the vector criterion. It also uses irreducibility, unitarity, a nonzero continuous functional, minimality, the ambient wall tests, generic cells and compatibility under translation at equal chambers. The trace axes follow from the split models. The argument below also applies directly to any `SplitPresentation` with these data.
+
+`unitMeasure` is the quotient measure from `unitBases` at the given target label. `unitNormalization` constructs regular extensions from the original tests and changes each quotient measure using `RootBases.changeBases`. `unitSystem` inserts the shifted epsilon factors with unit constants. `unitByIntegral` identifies its family from the base label with the pinned normalization for `unitMeasure`.
+
+For `unitComparison`, apply `SplitCharts.walls` in the new bases and use `SplitWalls.comparisons` with the transferred extensions. With cuspidal Jacquet existence, the wall equations compose along the gallery at an imaginary parameter. `SplitCharts.scale_one` removes every quotient scale from the base and `StableAt.splitWeight_one` cancels the spectral corrections. Uniqueness of the continued normalized integral gives comparison for every family with the specified measure and multiplier.
+
+For the restriction of a full Levi representation, `unitGroundIntegral` rewrites the multiplier using `RealTrace` on the crossed roots. Given the inducing datum and `LeviSymmetry`, `unitGroundComparison` uses the resulting stability. `unitWhittaker` gives the literal functional equation for any specified entire Jacquet families on the two cells. `unitExceptional` takes the source family at the additional label in the base chamber and pulls it back by left translation along its carrying lift. The construction neither proves the analytic and geometric hypotheses for every classical group nor identifies `unitMeasure` with a separately prescribed measure.

@@ -1,0 +1,7 @@
+# Relative measures along a gallery
+
+For two systems of root bases $B,C$ and root parameters $r,s$, `RelativeVolume` at labels $i,j$ means that the quotient measure from $C,s$ for the ratio lift equals $d$ times that from $B,r$. This is a geometric lemma for the measure comparison in the archimedean gallery reduction of AGIKMS v3, §1.7 and §§2.1–2.3. It follows from the exponential product chart and the factorization of the transported root bases.
+
+`same` gives scalar one at equal chambers. The inversion set is empty and both probability measures live on a singleton. For nonzero parameters and a length-additive triple, `comp` proves multiplication of the two relative scalars. It chooses a single product of the ratio lifts with identity Levi factor. For each system, `sum_preserving` gives the additive measure identity and `measurePreserving_expDomain` transfers it to the same quotient chart. Pushing forward the rescaled product measure then gives the claimed identity. `move` composes with the equal-chamber identities at both ends.
+
+`gallery` assumes that the relative volume at a wall is given by a function of its oriented direction for one pair of labels representing the two chambers. It suffices to assume this on a set of directions containing the crossings of the desired pair. Compact label induction uses `move` for each wall and the disjoint union of crossed directions in a length-additive product. The resulting scalar is the product over the crossed directions. No regularity or normalization of operators is used.

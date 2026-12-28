@@ -1,0 +1,9 @@
+# Support grades of a segment induction
+
+Fix a local field, a table with an actual Jacquet action, a line $\rho$ of rank $m$, and a smooth GL representation $S$ of degree $n=m l$. Assume the ordinary coinvariants of $S$ vanish for every standard two-block radical of shape $(n-k,k)$ with $0<k<n$ and $m\nmid k$.
+
+`TableJacquetData.SegmentPositions` gives the geometric and linear input for each residual label $b$. It chooses the inducing parabolic $L$ of rank $n$, the Jacquet parabolic $P$ of rank $m$, their table entries, sigma compactness of the ambient group, induction topology and compact subgroup limits for both radicals, and an ordered double coset decomposition. Two distinct positions satisfy `TableLevi.SegmentSide`. Each has endpoint orbit data, a normalized GL Jacquet tensor with the prescribed extracted factor, residual transport, and a constituent vector for the remaining induced representation. The residual inducing parabolics have induction topology.
+
+If there is no lower rank-$m$ Levi entry, all other positions must satisfy `TableLevi.SegmentCut`. This requires the intersection to be preserved by the target Levi projection and some conjugated GL radical of the indicated nondivisible shape to be carried into the target radical. The other alternative supplies one further position with exchange data, both lower Levi entries, a compact subgroup limit for the lower Jacquet radical, admissibility of the lower Jacquet module and induction topology for the residual induction. The remaining positions must satisfy the same cut condition.
+
+`StarSegmentSupportStatement` deduces `SegmentFiltration` with these endpoint vectors and, in the exchange case, an exact image of the lower Jacquet module. This is a derived step for the segment computation used in AGIKMS, §7.5, pp. 131–132 and Appendix C, Theorem C.4.4(1), pp. 175–176. The existence of these positions and the linear vanishing calculation are hypotheses.

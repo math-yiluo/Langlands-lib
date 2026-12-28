@@ -1,0 +1,7 @@
+# Real places and evaluation of a cocharacter
+
+The local coordinates of a cocharacter over a splitting field are obtained by extending to the global algebraic closure and applying `chart` for the chosen embedding. `chart_extension_galois` combines equivariance of these two maps. Its sum over the local group transports the vanishing norm back to the splitting field by injectivity. `atEmbedding_point` uses `pointEquiv_value` to identify evaluation in the adelic projection with evaluation of the local cocharacter on the same unit.
+
+At a real place the definition of `HasInfiniteTorusValue` supplies a norm-zero cocharacter, the pairing value on it, and a representative equal to its evaluation at $-1$ on the nonidentity element. To apply `real_single`, choose a Galois splitting field containing a square root of $-1$. The chosen place above the real place is then complex, since the image of this square root cannot be real.
+
+`real_realization` lifts the local cocharacter to this field using the two bijections defining its local coordinates. The real fundamental class formula and the zero norm allow `real_single` to construct an adelic cocycle. `infinite_component` compares its projection with the given representative by the point equivalence, including the identity element. All other relevant components are trivial. Changing the embeddings in the graph preserves these classes. Finally `pushFixed_apply` identifies evaluation of the global dual element on the lifted cocharacter with the specified local value.

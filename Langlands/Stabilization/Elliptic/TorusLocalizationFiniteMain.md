@@ -1,0 +1,7 @@
+# Realization at a single finite place
+
+`finite_representative` starts from the cup product relation `HasTorusValue`. Choose a local torus class map and lift the image of the local class from the torsion coinvariants to a cocharacter $\lambda$. The class map identifies the specified cup value with evaluation of the fixed dual character on $\lambda$. Its inverse formula `Rigid.IsTorusClassMap.tateNakayama` gives a cocycle representing the original class and equal to the Tate–Nakayama cochain for any fundamental cocycle at a level fixing the lattice.
+
+`finite_realization` takes a finite Galois splitting field and applies this description at its completion determined by the given embedding. The arithmetic fundamental cocycle gives a fundamental cocycle at `completedLevel` by `kalethaCocycle_isFundamental`. The subgroup fixes the lattice by `completedLevel_fixes`. Lift $\lambda$ through the chart and extension of cocharacters. The torsion condition gives the zero norm by `finite_norm_zero`.
+
+`finite_single` now constructs an adelic cocycle with trivial components away from the chosen place. At that place `finiteFormula_tateNakayama` identifies its projection with the local representative in the geometric point model. `component_of_pointEquiv` converts this identity to equality of local classes. Embedding independence places the result in the adelic graph. Evaluation on the lifted cocharacter gives the required adelic value because the transported dual element evaluates on $\lambda$ by `pushFixed_apply`.
