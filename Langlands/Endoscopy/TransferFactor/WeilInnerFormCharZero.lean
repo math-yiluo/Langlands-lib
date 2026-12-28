@@ -1,0 +1,126 @@
+import Langlands.Endoscopy.TransferFactor.WeilRelativeStatements
+import Langlands.Endoscopy.TransferFactor.InnerFormStatements
+
+/-! # Relative transfer for inner forms in characteristic zero
+
+The local statements below use the Weil domain and the quotient of §3.4.
+They concern existing relative values for arbitrary admissible choices.
+-/
+
+noncomputable section
+
+set_option backward.isDefEq.respectTransparency false
+
+open CategoryTheory AlgebraicGeometry Langlands.GroupScheme
+open Langlands.Endoscopy.LocalDuality Langlands.Endoscopy.Data Langlands.Endoscopy.Parameter
+open scoped CategoryTheory.MonObj
+
+namespace Langlands.Endoscopy.TransferFactor.Weil
+
+universe u
+
+/-- Langlands–Shelstad, Theorem 3.7.A, for an inner form in characteristic zero, for strongly regular `γ_G, γ̄_G ∈ G'(F)`,
+the relative factor `Δ(γ_H, γ_G; γ̄_H, γ̄_G)` does not depend on the admissible embeddings, the
+`a`-data, the χ-data, the torus `U` with its maps, or the cochain `u` realizing the inner twist
+`ψ`. -/
+def InnerFormRelativeFactorIndependenceCharZeroStatement : Prop :=
+  ∀ (F K : Type u) [Field F] [CharZero F] [Field K] [Algebra F K]
+    [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [IsSepClosure F K]
+    (W : Type u) [Group W] [TopologicalSpace W] (L : TwistedMatrixLGroup W)
+    (aL : W → ComplexGL L.n) (D : EndoscopicDatum L aL) (q : W →* (K ≃ₐ[F] K))
+    (G G' H : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom]
+    [IsAffineHom G'.X.hom] [IsAffineHom H.X.hom]
+    [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType H.X.hom]
+    (a₀ : AlgebraicFundamentalGroup.Choice F G) [IsAffineHom a₀.cover.X.hom]
+    [LocallyOfFiniteType a₀.cover.X.hom] (dsc : GaloisPinningData F K a₀.cover)
+    (dG : GaloisPinningData F K G) (dH : GaloisPinningData F K H)
+    (ℓ : cocharacterLattice dH.toSplitPinning.torus →+
+      cocharacterLattice dG.toSplitPinning.torus)
+    (pair : TorusPairingFamily F K W) (art : Subgroup W → W → Kˣ)
+    (jH : PinnedDualTorus dH →* ComplexGL L.n) (s₀ sH : W → ComplexGL L.n)
+    (v : AbsoluteValue F ℝ)
+    (ψ : affinePoints G' (CommAlgCat.of F K) ≃* affinePoints G (CommAlgCat.of F K))
+    (u u' : (K ≃ₐ[F] K) → affinePoints a₀.cover (CommAlgCat.of F K)),
+    Weil.IsQuasiSplitTransferData D q a₀ dsc dG dH ℓ pair art jH s₀ sH →
+    IsBaseChangePointIso F K ψ →
+    ∀ (γH γH' : affinePoints H (CommAlgCat.of F F))
+      (γG γG' : affinePoints G' (CommAlgCat.of F F)) (r r' : ℂ),
+      IsStronglyRegularPoint F K γG → IsStronglyRegularPoint F K γG' →
+      IsInnerFormRelativeFactorValue D q a₀ dsc dG dH ℓ pair art jH s₀ sH v ψ u
+        γH γG γH' γG' r →
+      IsInnerFormRelativeFactorValue D q a₀ dsc dG dH ℓ pair art jH s₀ sH v ψ u'
+        γH γG γH' γG' r' →
+      r = r'
+
+/-- Langlands–Shelstad, Lemma 4.1.A, for an inner form in characteristic zero, for strongly regular
+`γ_G¹, γ_G², γ_G³ ∈ G'(F)`,
+`Δ(γ_H¹, γ_G¹; γ_H², γ_G²) Δ(γ_H², γ_G²; γ_H³, γ_G³) = Δ(γ_H¹, γ_G¹; γ_H³, γ_G³)`. -/
+def InnerFormRelativeFactorTransitivityCharZeroStatement : Prop :=
+  ∀ (F K : Type u) [Field F] [CharZero F] [Field K] [Algebra F K]
+    [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [IsSepClosure F K]
+    (W : Type u) [Group W] [TopologicalSpace W] (L : TwistedMatrixLGroup W)
+    (aL : W → ComplexGL L.n) (D : EndoscopicDatum L aL) (q : W →* (K ≃ₐ[F] K))
+    (G G' H : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom]
+    [IsAffineHom G'.X.hom] [IsAffineHom H.X.hom]
+    [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType H.X.hom]
+    (a₀ : AlgebraicFundamentalGroup.Choice F G) [IsAffineHom a₀.cover.X.hom]
+    [LocallyOfFiniteType a₀.cover.X.hom] (dsc : GaloisPinningData F K a₀.cover)
+    (dG : GaloisPinningData F K G) (dH : GaloisPinningData F K H)
+    (ℓ : cocharacterLattice dH.toSplitPinning.torus →+
+      cocharacterLattice dG.toSplitPinning.torus)
+    (pair : TorusPairingFamily F K W) (art : Subgroup W → W → Kˣ)
+    (jH : PinnedDualTorus dH →* ComplexGL L.n) (s₀ sH : W → ComplexGL L.n)
+    (v : AbsoluteValue F ℝ)
+    (ψ : affinePoints G' (CommAlgCat.of F K) ≃* affinePoints G (CommAlgCat.of F K))
+    (u : (K ≃ₐ[F] K) → affinePoints a₀.cover (CommAlgCat.of F K)),
+    Weil.IsQuasiSplitTransferData D q a₀ dsc dG dH ℓ pair art jH s₀ sH →
+    IsBaseChangePointIso F K ψ →
+    ∀ (γH₁ γH₂ γH₃ : affinePoints H (CommAlgCat.of F F))
+      (γG₁ γG₂ γG₃ : affinePoints G' (CommAlgCat.of F F)) (r₁₂ r₂₃ r₁₃ : ℂ),
+      IsStronglyRegularPoint F K γG₁ → IsStronglyRegularPoint F K γG₂ →
+      IsStronglyRegularPoint F K γG₃ →
+      IsInnerFormRelativeFactorValue D q a₀ dsc dG dH ℓ pair art jH s₀ sH v ψ u
+        γH₁ γG₁ γH₂ γG₂ r₁₂ →
+      IsInnerFormRelativeFactorValue D q a₀ dsc dG dH ℓ pair art jH s₀ sH v ψ u
+        γH₂ γG₂ γH₃ γG₃ r₂₃ →
+      IsInnerFormRelativeFactorValue D q a₀ dsc dG dH ℓ pair art jH s₀ sH v ψ u
+        γH₁ γG₁ γH₃ γG₃ r₁₃ →
+      r₁₂ * r₂₃ = r₁₃
+
+/-- Langlands–Shelstad, Lemma 4.1.C, in characteristic zero for ordinary local endoscopic data
+as in §1.2(iv)(a). For strongly regular
+`γ_G, γ̄_G ∈ G'(F)`, the relative factor `Δ(γ_H, γ_G; γ̄_H, γ̄_G)` is unchanged when `γ_H` is
+replaced by a stable conjugate (conjugate under `H(K)`) and `γ_G` by a `G'(F)`-conjugate. -/
+def InnerFormRelativeFactorConjugacyCharZeroStatement : Prop :=
+  ∀ (F K : Type u) [Field F] [CharZero F] [Field K] [Algebra F K]
+    [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [IsSepClosure F K]
+    (W : Type u) [Group W] [TopologicalSpace W] (L : Generic.MatrixLGroup W)
+    (D : StandardEndoscopicDatum L) (q : W →* (K ≃ₐ[F] K))
+    (G G' H : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom]
+    [IsAffineHom G'.X.hom] [IsAffineHom H.X.hom]
+    [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType H.X.hom]
+    (a₀ : AlgebraicFundamentalGroup.Choice F G) [IsAffineHom a₀.cover.X.hom]
+    [LocallyOfFiniteType a₀.cover.X.hom] (dsc : GaloisPinningData F K a₀.cover)
+    (dG : GaloisPinningData F K G) (dH : GaloisPinningData F K H)
+    (ℓ : cocharacterLattice dH.toSplitPinning.torus →+
+      cocharacterLattice dG.toSplitPinning.torus)
+    (pair : TorusPairingFamily F K W) (art : Subgroup W → W → Kˣ)
+    (jH : PinnedDualTorus dH →* ComplexGL L.n) (s₀ sH : W → ComplexGL L.n)
+    (v : AbsoluteValue F ℝ)
+    (ψ : affinePoints G' (CommAlgCat.of F K) ≃* affinePoints G (CommAlgCat.of F K))
+    (u : (K ≃ₐ[F] K) → affinePoints a₀.cover (CommAlgCat.of F K)),
+    Weil.IsQuasiSplitTransferData D q a₀ dsc dG dH ℓ pair art jH s₀ sH →
+    IsBaseChangePointIso F K ψ →
+    ∀ (γH γH₁ γH' : affinePoints H (CommAlgCat.of F F))
+      (γG γG₁ γG' : affinePoints G' (CommAlgCat.of F F)) (r r₁ : ℂ),
+      IsStronglyRegularPoint F K γG → IsStronglyRegularPoint F K γG' →
+      (∃ h : affinePoints H (CommAlgCat.of F K),
+        GaloisPoint.extend F K H γH₁ = h * GaloisPoint.extend F K H γH * h⁻¹) →
+      (∃ g : affinePoints G' (CommAlgCat.of F F), γG₁ = g * γG * g⁻¹) →
+      IsInnerFormRelativeFactorValue D q a₀ dsc dG dH ℓ pair art jH s₀ sH v ψ u
+        γH γG γH' γG' r →
+      IsInnerFormRelativeFactorValue D q a₀ dsc dG dH ℓ pair art jH s₀ sH v ψ u
+        γH₁ γG₁ γH' γG' r₁ →
+      r = r₁
+
+end Langlands.Endoscopy.TransferFactor.Weil

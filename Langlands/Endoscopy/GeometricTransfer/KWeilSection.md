@@ -1,0 +1,7 @@
+# Extending a torus normalizer representative over the real Weil group
+
+The comparison of lifts in Mœglin–Waldspurger I.2.2–3, especially the expression for $t_T(w)$ on p. 31, motivates the following internal construction for the real case. It supplies a homomorphic lift when one has a torus and an odd normalizer representative. This lemma does not require a choice of pinning or identify its lift with a specific pinned formula.
+
+Let $M$ be a free abelian character group with involution $\tau$, $T=\operatorname{Hom}(M,\mathbf C^\times)$ and $u:T\to G$ a homomorphism into a group with continuous multiplication. Assume $u$ preserves continuity of families parametrized by $\mathbf C^\times$ that are continuous on each character. Suppose $j_0$ acts through $x\mapsto x\circ\tau$ on the image of $T$ and $j_0^2=u(d)$ with $d\circ\tau=d$. Then `Characters.extend_normalizer` produces a continuous homomorphism $c:W_{\mathbf R}\to G$ with $c(\mathbf C^\times)\subseteq u(T)$ and $c(j)j_0^{-1}\in u(T)$.
+
+In `Characters.invariant_square` lift the phase of $d$ to a real homomorphism $f$ in turns. The difference $l=f-f\circ\tau$ is integral and anti-invariant. The polar square root $t$ defined by $f$ satisfies $t=(t\circ\tau)(-1)^l$. Thus $v=t^{-1}$ satisfies $v(v\circ\tau)d=(-1)^l$. Set $c(j)=u(v)j_0$ and $c(z)=u((z/|z|)^l)$. The former squares to $c(-1)$ and conjugates $c(z)$ to $c(\bar z)$ by anti-invariance. `WeilGenerators.hom` verifies multiplicativity in the four parity cases. Continuity follows in the product coordinates on the real Weil group.

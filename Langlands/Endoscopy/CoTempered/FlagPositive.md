@@ -1,0 +1,7 @@
+# Jacquet separation in the actual inducing coordinates
+
+For the standard row in AGIKMS, Theorem 6.5.1 (p. 114), `Support.Positive` specifies a represented opposite pair for literal point subgroups. It supplies a root presentation and reflection data, a normalized exponent-tempered representation and a strictly positive unramified twist, and an equivalence between this twist in subgroup coordinates and the full inducing module.
+
+`Positive.separated` concerns the actual composite of normalized induction with opposite Jacquet restriction on the given semidirect decompositions. It assumes that the selected member is irreducible, that it embeds in the full inducing module and that the latter is either this member or its sum with a distinct irreducible. These are the inducing hypotheses obtained for a sorted model from the residual splitting and length calculation.
+
+The proof uses the full inducing equivalence twice. First `exponent` untwists the inclusion to identify the selected split component character and its real part. Independently `comparison` applies induction and Jacquet restriction to the full inducing equivalence. `geometric` now constructs both filtration layers in the actual subgroup using the represented geometric lemma. There is no separate assumption about the character, the induced Jacquet chart or its composition factors. Constructing the positive chart and verifying the inducing hypotheses for a particular packet are separate questions.

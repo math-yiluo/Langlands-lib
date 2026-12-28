@@ -1,0 +1,11 @@
+# Descent from reflection relations
+
+This internal calculation uses the signed permutation model of `NormalizerGroup` and the paired operators of `MultiplicativeActionProof`. Its purpose is to verify the kernel field of `Descent` by identities on explicitly specified generators.
+
+`Presentation.signedLift` lifts a full representative $s$ to the normalizer. The residual coordinate is the class of the restriction of $s$ to the retained places. At a good GL position the flip is the sum modulo two of the entries on its two new places. All other flips vanish, and the permutation is the identity. This converts addition to multiplication, kills the central all-ones vector, and sends a padded vector to the corresponding residual element. The composite with the component map sends each coordinate generator to its class. Expansion of $s$ in coordinate generators proves `componentHom_signedLift` for all $s$.
+
+For any monoid homomorphism $\rho$ on the normalizer, `ReflectionRelations` asks that unsigned permutations and bad reflections act trivially, equal GL types give equal reflections under $\rho$, and a good reflection of a retained type acts by the corresponding residual generator. `reflectionRelations_iff` says these four conditions are equivalent to killing the kernel of the component map.
+
+For sufficiency, the relations ensure that the lifted generators at any two places of equal type agree after applying $\rho$. The representatives whose lifts are killed by $\rho$ form a submodule over $\mathbb F_2$. It contains the sums of equal-type generators as well as the all-ones vector. Using generation of the finite normalizer by residual elements, unsigned permutations and reflections, every normalizer element has a representative whose lift agrees with it under $\rho$ and whose class is its component. When that class vanishes the representative belongs to the submodule just described. Conversely, killing the kernel forces equal images for elements with equal components, which gives the identities by the explicit component formulas.
+
+`ActionLaws.descent_of_reflections` applies the criterion to each paired action on an induced representation. The action laws and the generator identities for these operators are hypotheses. No trace comparison or choice of irreducible splittings is required for this descent.

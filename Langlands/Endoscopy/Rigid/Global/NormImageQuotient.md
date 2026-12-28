@@ -1,0 +1,9 @@
+# The degree-one cokernel as a quotient of the norm-one image
+
+This is an auxiliary construction for the degree-one comparison in Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §3.5, Lemma 3.5.3. Fix a level $i$, a finite Galois splitting field $E$ in the algebraic closure, and the relation and permutation lattices $X\subset Y$ at this level. The group `normImage` consists of the maps $X\to C_E^1$ to norm-one idèle classes with equivariant lifts to idèles.
+
+For $f$ in this group, `normLift` chooses a lift $p$. Define `normC` by sending $f$ to the class `ideleC` of $p$ in the cokernel of the finite-level degree-one comparison. If two lifts have the same class map, the class map of their ratio is trivial. It extends to the trivial map on $Y$, so `ideleC_eq_one_iff` gives equality in the cokernel. This proves independence of the lift and multiplicativity. The norm-one representative theorem `exists_normOne_ideleC` gives surjectivity.
+
+By the same extension criterion the kernel consists of restrictions from equivariant homomorphisms on $Y$ with values in $C_E$. Every such extension of a norm-one map takes values in $C_E^1$ by `normOne_of_extension`. The group of norm-one equivariant homomorphisms on $Y$ is compact by Tychonoff's theorem, since the homomorphism and equivariance equations are closed conditions on the product of the compact norm-one class groups. Restriction to $X$ is continuous. The image is compact in the Hausdorff product $C_E^X$, so pulling it back to `normImage` gives a closed kernel.
+
+`exists_coker_topology` transfers the topology of the quotient by this closed kernel across the first isomorphism theorem. The source `normImage` is compact by `isCompact_normImage`. The resulting topology on the cokernel is compact and Hausdorff, makes it a topological group and makes `normC` continuous. This argument concerns one level and one splitting field at a time.

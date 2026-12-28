@@ -1,0 +1,12 @@
+# Abelian Tate coordinates from the radical
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §7.1.4 (pp. 111–112), uses the Chevalley sequence of the neutral geometric fibre. The affine Tate space is the radical of the polarizing form, and the quotient is the Tate space of the abelian variety. The polarization there may be étale local. The calculation here takes a specified pairing on the scheme where it is applied. It does not construct that pairing or descend it.
+
+Fix a prime $\ell$, a coefficient module $T$ on $X$, a pairing $\omega$ and $x\in X$. `IsRadicalProjection` says that a linear map $q:T_x\to V$ is surjective and has kernel equal to the left radical of a geometric fibre form of $\omega$. The quotient by that radical and its `ULift` both lie in `Type (u + 1)`. The quotient map followed by the canonical linear equivalence to this `ULift` satisfies this condition by the kernel and surjectivity properties of the quotient map (`IsRadicalProjection.mkQ`).
+
+`RealizesNeutralPairing P ω x` asks for an identity component $G$ of a commutative group scheme $P$ over an algebraically closed field, and a geometric fibre form of $\omega$ identified with a polarization on the Tate space of $G$ in the sense of `RealizesTatePolarization`. It imposes no choice of coordinates on $V$.
+
+For the comparison theorems assume that the underlying space of $X$ is Noetherian, that $\omega$ is alternating in the coefficient sense and that $\ell$ is nonzero in the geometric field. Suppose $P$ is smooth of relative dimension $d$ and $q$ is a radical projection.
+
+* `IsRadicalProjection.of_affineDimension` treats connected $P$ of affine dimension $\delta$ with a realization on $P$ itself. Uniqueness identifies the two geometric forms. The Chevalley dimension formula and uniqueness of affine dimension give abelian dimension $d-\delta$ for the quotient used in the realization. `tateCoordinates_of_radical` identifies its Tate space with $V$ compatibly with $q$. The geometric Tate rank theorem therefore gives finite dimensionality and rank $2(d-\delta)$, together with `IsTateCoordinate ω d x q`.
+* `RealizesNeutralPairing.coordinates` gives the same conclusions for possibly disconnected $P$, assuming `HasChevalleyRanks P a δ` and `RealizesNeutralPairing P ω x`. `GeometricChevalley.on_component` reads the given ranks on the component used to realize the form. Its inclusion is open, so it has the same smooth relative dimension. It is connected over the field, and the first calculation applies.
