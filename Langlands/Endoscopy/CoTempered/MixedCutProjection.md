@@ -1,0 +1,7 @@
+# Reading the cut in a packet presentation
+
+`MixedCutProjectionStatement` connects the general linear coefficient in `MixedLinearCutStatement` with `MixedEndpointStages.Projection`. This is an internal step in the use of [AGIKMS, Theorem C.4.4(2), pp. 175–176, in §7.6(c), p. 132](https://arxiv.org/abs/2410.13504v3). The intended cut removes the positive endpoint from the full centered segment. The formulation allows any proper cut. The field, the representation spaces and the cuspidal data use universe zero.
+
+Suppose $P,Q$ are the two successive classical parabolics, $L$ the single parabolic for the full segment and $A$ the parabolic model in a presentation. The ranks of the two steps must agree with the degrees of the terminal and initial segments in that order. The premise `Chart` identifies the two refinements, including the ordered coordinates, residual group, moduli, continuity and compactness conditions. `Matches` requires inclusion of the parabolic of $L$ in that of $A$, equality of half characters and residual projections there, and a linear equivalence intertwining the two linear actions there. These conditions use the same coordinates. They must be verified separately for each presentation.
+
+Given the general linear cut statement and realizations $\pi,X,Y$ of the full, terminal and initial heads, the conclusion retains compactness of the quotient by $Q$ and gives a nonzero map from the linear space of $A$ to $X\otimes Y$ with the two half characters required by `Projection`. There is no choice of a residual packet member in this conclusion.

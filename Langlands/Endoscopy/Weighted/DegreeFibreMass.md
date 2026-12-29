@@ -1,0 +1,9 @@
+# The mass at one height of a restricted action
+
+Use the setting of `DegreeFibreDecomposition`. A group $P$ acts on $M$ and admits a surjective degree map $d:P\to\Lambda$ to an additive abelian group. The injection $\iota:K\to P$ identifies $K$ with its kernel. An equivariant injection $j:N\to M$ presents a $K$-invariant subset. A height $t:M\to\Lambda$ satisfies $t(gm)=t(m)+d(g)$.
+
+Let $p$ be an invariant label on the action groupoid of $P$ with values in $I$. Assume that $m$ lies in the image of $j$ exactly when $R(p(m),t(m))$ holds. The label `levels` on the restricted action records $(p(jx),t(jx))$, allowing a bijective reindexing of the admissible pairs. This pair is constant along arrows since the acting group has degree zero.
+
+For each admissible $(i,l)$, `levelEquivalence` identifies the full subgroupoid at this pair in the restricted action with the full subgroupoid at $i$ in the original action. The functor is induced by $j$ and $\iota$. Injectivity of $\iota$ gives faithfulness. Any arrow between images of two objects in the source preserves height, so the translation rule forces its degree to be zero. It lifts through $\iota$ and injectivity of $j$ verifies that the lift carries the given source to the given target. Finally, for any $m$ labelled $i$, choose $g$ with $d(g)=l-t(m)$. Then $gm$ has label $i$ and height $l$, hence lies in the image of $j$. The inverse of $g$ gives the required isomorphism to $m$.
+
+Suppose the restricted groupoid and the original fibre at $i$ are finite in the sense of groupoid cardinality. By `PointFibres.fibre_card` the indicator sum for the pair is the cardinality of the corresponding full subgroupoid. Transporting the constant weight one along the equivalence shows that this is the cardinality of the old fibre (`level_mass`). Finiteness of the entire original action groupoid is unnecessary. The proof imposes no relation between stabilizers over different original labels.

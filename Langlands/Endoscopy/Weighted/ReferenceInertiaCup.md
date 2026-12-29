@@ -1,0 +1,7 @@
+# The reference cup with trivial inertial cochains
+
+This derived criterion for the normalization calculation of Mœglin–Waldspurger I.6.3 (13), p. 164 concerns the logarithmic pairing of the original pair of words on a group with integral degrees. It assumes a degree-one lift, trivial restrictions of both cochains to the degree kernel, and trivial action of that kernel on both logarithm groups. The action on the geometric points and on the coefficients can be nontrivial.
+
+`normalizedLog` takes the identity as the logarithm of the identity in multiplicative notation and uses a function of the parameter value for the other logarithms. Right translation by inertia preserves that parameter value by the cocycle identity. Left translation also preserves it by normality. The lifted cochain therefore has both invariances and is trivial on inertia.
+
+For an inertial first argument, the point period and the cochain period both vanish by the action hypotheses and the two lift identities. For an inertial second argument the cochain period again vanishes, while the first character is evaluated on the identity by triviality of the geometric cochain on inertia. These are precisely the mixed identities needed in `ReferenceInertiaSplitting`. The resulting coboundary gives `Unramified.value`, vanishing in ordinary second group cohomology. Independence of the lift yields `Unramified.scalar` for any character of this cohomology group. The relation between this evaluation and an arithmetic pairing is a separate issue.

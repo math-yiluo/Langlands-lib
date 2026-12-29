@@ -1,0 +1,12 @@
+# One system of segment models for the packet induction
+
+`StarFamilyModelsStatement` supplies the implication from `StarComponentInputs` to `StarDirectModels` used in [the direct scalar application](StarDirectApplication.md). This is an internal combination of the initial step and the comparison of Jacquet powers for the induction of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §§7.2–7.6, with the paired segment calculation of Appendix C, Theorem C.4.4(1), pp. 175–176.
+
+For the local system and group $G$, assume the component claims below $G$ and the early stage at $G$. Fix common field and standard module data, the Aubert family and `StarRowModels`. Use a tensor catalog for the common field models and the ordinary determinant comparison. On tempered keys up to the degree of $G$, require regular Haar measures in the even orthogonal case and the determinant action. Assume constancy of the field model signs within each family and degree parity, a trace on cuspidal supports and coverage of tempered irreducibles in range by corresponding tempered packet occurrences.
+
+Cut the system at the standard degree of $G$. Require the standard Levi comparison, `InitialMVW.Inputs` and `TableAdmissible` on the resulting extension table. Under the component inputs on this cut, assume `StarFamilyModels` on the cut as well. For each marked case with surjective Weil basis and each choice of row labels it specifies the following data.
+
+* Fix one Jacquet datum over the field of the case. Require attached segments, tower, signs, finite series on listed Levis and agreement of ranks with the Weil basis. At each present block of length at least two require `OrbitRow` for every same-family shortening and actual system of Jacquet operators, and the [GL models and presentation data](StarFamilyHeads.md) for this occurrence and block.
+* For every matched row with these actual operators one may use the bounded segment comparisons on the family spectra at **all** such present blocks. Given these comparisons require one choice of parabolics supplying `InitialDirect.AtRow` in the almost supercuspidal case, a first derivative model in its complement, the Jacquet recursion and the mixed comparison in the non-initial case of type (c).
+
+Then the component inputs imply `StarDirectModels` on the same cut, including the initial equation. Existence of the indicated GL, transfer and branch data remains a hypothesis. The segment comparisons used in the branches are supplied by the implication itself.
