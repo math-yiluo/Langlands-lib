@@ -1,0 +1,9 @@
+# Extracting the auxiliary tuple
+
+`Provisional.AuxiliaryFamily` gives finite packets at finitely many auxiliary places, with component characters pulled back to a common additive group $H$. For each place the irreducible character functions on the allowed tests must be linearly independent. A chosen occurrence must be the only one with its label. The product of the chosen pairings must be trivial on $H$.
+
+`selector` constructs a single complex linear functional on functions of a tuple of tests. It sends the product of irreducible characters to one on the chosen tuple of labels and to zero on every other tuple. It sends the product of the packet sums weighted by the pairings to one at every $b\in H$.
+
+For each place, split the injective linear combination map from finitely supported coefficients and take the coordinate of the chosen label. To combine these functionals, start with evaluation at a tuple of tests. Such tests exist since the chosen characters are nonzero. Insert a place by applying its functional to the variable at that place with the others fixed. Induction on finite sets proves the resulting functional has the claimed product rule. Distinct tuples differ in some coordinate. In the weighted sum at a single place, uniqueness of the chosen label leaves just its pairing, so the hypothesis on their product gives one.
+
+This is an algebraic form of the selection in Arthur, *The Endoscopic Classification of Representations*, §7.4, (7.4.14)–(7.4.16), pp. 422–424, and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4, (8.4.8)–(8.4.10), pp. 240–241. A functional suffices for identities holding on all product tests. It need not be evaluation at a single test. The construction assumes independence on the specified test space and makes no assertion that connected tests distinguish full orthogonal labels.
