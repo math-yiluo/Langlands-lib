@@ -1,0 +1,7 @@
+# Real chamber products from a single coefficient
+
+This is a rank one input for the comparison in AGIKMS v3, Theorem 1.8.1 (p. 27) and §§2.1–2.3. It specializes the cotangent calculation in `ArchimedeanWallRealTests` to grade one with the standard real character. The separating family comes from `ext_compact_coefficient` as in the single coefficient method of `ArchimedeanSplitRealOrbit`.
+
+`HalfTurnCoefficient` asks for the sign law after applying a particular continuous linear form. For a real `RayChart`, evaluate its compact weight at $-1$. The rotation through $\pi$ is that diagonal and has square one, so the same sign applies to its inverse. With identity representative the same condition holds after transport to the other Levi. Right equivariance then gives the parity of the restricted functions.
+
+`CotangentChart.coefficientTests` assumes opposite cotangent charts with a common rotation, two minimal parabolics, irreducible unitary inducing data, a nonzero form with the half turn sign, and two continuations on a common line. The character has zero radial exponent. The forward and return orbit formulas follow from the cotangent integral in their respective convergence regions. The evaluations on the chart axes are $z$ and $-z$. Compact translates of the form separate sections on either side by irreducibility and minimality. Applying `productTests` in both orders, with admissibility and curve regularity, gives the line tests for the standard sign spectrum. Measures for a changed additive character are outside this calculation.

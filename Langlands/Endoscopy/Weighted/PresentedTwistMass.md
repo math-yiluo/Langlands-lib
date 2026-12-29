@@ -1,0 +1,11 @@
+# Transfer of untruncated cell masses along an action presentation
+
+Suppose $(\mu,f)$ presents the action of $Y$ on $M$ by that of $P$ on $U$ as in `TwistedActionPresentation`. For an invariant label $p$ on the presenting groupoid, `ActionPresentation.transfer` pulls $p$ back along the inverse equivalence. The counit at $y\in M$ supplies a representative $x\in U$ and a group element $g$ with $g f(x)=y$ such that the new label at $y$ is $p(x)$. A fibre of $p$ is closed under isomorphisms by invariance. Restricting the equivalence to the two full subcategories at any label gives `transferEquiv`. Hence finiteness and groupoid mass at each label transfer by pulling back the constant weight one (`transfer_mass`).
+
+`ChamberCells.presentedHitLabelling` applies this argument to the presentation of Frobenius twists. Use the degree restriction of `TruncatedTwistMass` from $Y$ on $M$ to the action on geometric points of $Z$ by the group scheme $G$. Write $d$ for the degree and $t$ for the height. Assume the presentation is compatible with Frobenius and the presenting twists are labelled invariantly by class and cell, with the finite fibre masses required there. The truncation hypothesis on a translate $g f(x)$ of the point of a presenting twist tests the sampled face body in its cell with height $t(f(x))+d(g)$.
+
+To check the index, let $\kappa:Y\to W$ be a Frobenius-invariant homomorphism to an abelian group. Suppose there is an injection $u:S\to W$ from the twist index group which takes the index of each geometric group element to $\kappa$ of its inclusion. For a presenting object with twist $p_0$ in class $c$ assume
+$$
+  \kappa(\mu(p_0))=u(-i(c)).
+$$
+Represent an arbitrary global twisted object by a translate of a presenting one. Its point has the height in the truncation test by the translation rule. Its twist is $g\mu(p_0)\sigma(g)^{-1}$, where $\sigma$ is Frobenius on $Y$. Under $\kappa$ the terms involving $g$ cancel. Thus any lift of this twist to the geometric group has index $-i(c)$ by injectivity of $u$. Transfer of the individual fibre masses completes the hypotheses of `hitLabelling`, giving the desired labelling on the restricted quotient. The local presentation, the tests on its representatives and the original masses remain hypotheses.

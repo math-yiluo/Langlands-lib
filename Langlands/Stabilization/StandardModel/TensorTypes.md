@@ -1,0 +1,7 @@
+# Distinguishing the two simple factors of an adjoint tensor
+
+The endoscopic sign argument in Arthur, *The endoscopic classification of representations* (2013), §4.6, pp. 225–226, compares the two reduced determinant products using the action of the same parameter group on a Lie algebra and its fixed part. Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv v5, §5.8, pp. 148–149, uses the same argument. `TensorTypesStatement` is a linear algebra step for comparing decompositions with different choices of bases or grouping of equal summands.
+
+A `TensorTypes.Label` consists of a simple matrix representation $\mu$ of a group $P$ and a simple matrix representation $\nu$ of $\mathrm{SL}_2(\mathbb C)$, both of positive dimension. These are the last two factors of a tensor as in `ParameterImage.AdjointFactor`. Its `action` is the matrix of $\mu(p)\otimes\nu(h)$ on pairs of coordinates. `Equivalent` means the sizes agree and, after transporting across that equality, the representations are conjugate. `Same` requires equivalence of each factor separately.
+
+A nonzero matrix intertwining the two product actions implies `Same`. In that case the two dimensions agree separately and `Selected` agrees for every common value $z$ of the global root number. This predicate requires a symplectic $\mu$, $z=-1$ and $\nu(-1)=-1$, as in the reduced product (4.6.4) on Arthur p. 216 and (5.8.10) on Mok p. 142. Invariance of the analytic root numbers under equivalence is separate from this assertion.

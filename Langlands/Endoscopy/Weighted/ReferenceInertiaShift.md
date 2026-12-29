@@ -1,0 +1,7 @@
+# Removing the geometric cochain on inertia
+
+This derived step for the reference calculation of Mœglin–Waldspurger I.6.3 (13), p. 164 uses the Galois group over a splitting field for the torus action. The motivating case is the Galois group above the maximal unramified extension.
+
+`WordFrame.translate` multiplies the conjugator on the left by a torus element. The normalizer ratio changes by the degree-zero coboundary. Commutation with the projected torus and the twisted point identity give the change by the differential in degree one. `WordPair.translate` thus uses the total boundary of this element, assuming regularity of the new cochain. `translate_scalar` follows from invariance of the pairing under such boundaries.
+
+`AbsoluteTorus.inertia_shift` assumes a Galois extension and a map from its Galois group to the reference group. It requires that the action on each simple coroot be the field action on the parameter, that simple weights be available, and that the geometric cochain pull back to a locally constant function. Simple coroot generation and the weight identities extend the action formula to weight coordinates of all points. In each coordinate the cycle condition gives a multiplicative Galois cocycle. The proof transfers it to the split multiplicative group and uses local constancy at one to apply `TorusH1.split_coboundary_of_finite`. Combining the solutions in the simple coroot product and translating by its inverse makes the entire pulled cochain trivial.

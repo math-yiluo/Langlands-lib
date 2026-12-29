@@ -1,0 +1,7 @@
+# The torus of fixed cocharacters
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.2.2, p. 30 and I.2.3, p. 33, identify the endoscopic dual torus with the neutral component of the fixed torus and compare the Galois actions. Here is the lattice calculation for the inclusion used in this identification.
+
+Let $M$ be the cocharacter lattice of the ambient dual torus and let $q:M\to R$ be `Presentation.Difference.q`, surjective onto the relation subgroup $R\subset M$. Write $H=\ker q$. If composing $q$ with $R\hookrightarrow M$ gives $1-\theta$, then $H=M^\theta$. `fixedAction` and `fixedForms` give the induced involutions on $H$ and $H^\vee$. Restriction of integral forms induces an equivariant map from the complex torus with cocharacters $H$ to that with cocharacters $M$. `fixed_image` shows that its image is fixed by the twist.
+
+For finite free $M$, evaluation on a basis embeds its integral dual into a finite product of copies of $\mathbb Z$. This proves `form_lattice` and applies also to $H$. Since $R$ is free, an integral splitting of $q$ gives a retraction onto $H$. Dualizing the retraction proves injectivity of the torus map. Expanding an integral form along the two summands proves `fixed_range`, which identifies the image with the kernel of the map induced by $q$. This uses $q$ before composing with the inclusion of $R$, so it requires no saturation assumption on $R\subset M$.

@@ -1,0 +1,9 @@
+# Direct evaluation of the reference factor on the covering Levi
+
+This is a derived sufficient condition for the normalization problem of Mœglin–Waldspurger I.6.3 (13), p. 164. The calculation uses a single `WallPinning` and the original pair of words in its reference action.
+
+`InertiaData` takes an integer degree homomorphism with a degree-one lift. Its kernel is the image of the Galois group over the inertia fixed field under a map compatible with the given projection to the absolute Galois group. On this image the outer and inner words of both frames must be identities. The geometric conjugator has locally constant orbit there, simple weights are given, and inertia acts on the simple coroot parameters by the field action. The complex group of the dual word has trivial inertial action, its torus cover is equivariant, and the scalar logarithms have integral periods as in `LogScalars`.
+
+The normalizer ratio gives local constancy of the geometric cochain. The outer word action and the simple coroot test give the required Galois action. `ReferenceInertiaShift` now supplies one torus translation killing the geometric cochain on inertia. The dual ratio is already trivial there. The dual action is trivial in degree zero by the outer word formula and in degree one by surjectivity of the complex cover. `DiagramLogUniqueness` lifts both identities to logarithms.
+
+The translated pair therefore satisfies `WordPair.Unramified`, so its reference scalar is one by the explicit splitting in `ReferenceInertiaCup`. The translation preserves the scalar. `InertiaData.normalized` uses `WallPinning.relative` to deduce that the relative constant is one. This criterion presupposes the wall presentation, including its compatibility of pairings, and the stated inertia data. It does not construct those data for an arbitrary matching torus.

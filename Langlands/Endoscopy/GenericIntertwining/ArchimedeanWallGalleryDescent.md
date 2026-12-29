@@ -1,0 +1,11 @@
+# Descent of the gallery calculation from a single outer line
+
+For the unnormalized integrals of AGIKMS, Appendix A.6, p. 151, the refinement argument needs a product on a line admissible for two original continuations. The scalar comparison can be made independently on the line through the origin. This internal reduction gives the link between the two choices of line.
+
+Let $c,d$ be compact lifts from a reference component to two refined chambers $P[A],Q[B]$. Their ratio $W$ has the same representative as the original lift $w$ between the outer chambers. Assume its inverse adjoint carries the regular element of $B$ to that of $A$. Fix a positive outer root with trace dual $H$ whose line contains all inversions of $w$. For an inner exponent $x$ and an outer curve $p$, `galleryCurve` transports the combined parameter back along $c$ to the reference component.
+
+Assume the spectrum axes are trace dual to nonzero multiples of their directions. For a crossed direction write it as the normalized ray of a root $\beta$. Its transport to $P[A]$ is an inversion of $W$. By `refinement_inversion` its outer restriction is a nonzero multiple $s$ of the wall root. The outer component of the corresponding trace dual is therefore $sH$. Multiplying both components by the nonzero factor converting $\beta$ to the weight defining the spectrum axis gives `crossing_axis`. In particular the transported axis has the form $(X,aH)$ with $a\ne 0$.
+
+When $p(z)(H)=z$, evaluation on this axis is $x(X)+az$. The same evaluation holds for the canonical wall line through zero. Thus `galleryDensity_eq` gives equality of the entire products, by checking each crossed factor separately.
+
+`RefinedDensity.ofGallery` takes irreducible unitary reference data transporting by $c$ to the refined source coefficient, nonzero scale, the transverse wall tests, and agreement of the canonical gallery product with the prescribed density on a punctured neighborhood of zero. The original curve has positive slopes along inversions and refinement preserves these slopes. Apply `WallTests.gallery` and identify the endpoint data using the ratio and the defining transport of `galleryCurve`. The resulting integral pair satisfies `RefinedDensity` by the preceding product equality. The scalar agreement on the canonical line remains a hypothesis.
