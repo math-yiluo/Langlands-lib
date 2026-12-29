@@ -1,0 +1,9 @@
+# Descent of norm-one representatives along a refinement
+
+This argument concerns the degree-one comparison in Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §3.5, Lemma 3.5.3. For a refinement $i\le j$, suppose the splitting fields $E$ for $i$ and $L$ for $j$ are nested inside the algebraic closure. The construction relates the two compact presentations of the cokernels.
+
+`upIdele_inclusion` proves that including idèles from $E$ into $L$ and then taking geometric units gives the same result as passing directly to geometric units over $E$. Express the underlying adèle in the tensor model and use additivity to reduce to pure tensors. The assertion there follows by transitivity of adelic inclusion and compatibility with principal adèles. This also gives `upClass_inclusion` on idèle classes.
+
+Lift a map in `normImage` for $j,L$ to idèles and restrict along $X_i\to X_j$. The geometric realization of this restriction belongs to the invariant points at level $i$. Surjectivity of `realizeU` over $E$ gives a representative with idèle values in $E$. By compatibility and injectivity of the geometric inclusions its image in $L$ is the original restriction. Since the norm of an included idèle is its $[L:E]$-th power and the absolute value commutes with the norm, every value of the descended map has absolute value one. Project its values to idèle classes to obtain `downNorm`. The identity `normC_downNorm` follows from the transition formula on idèles and equality of the two geometric realizations.
+
+To see continuity, embed the compact group `normImage` for $i,E$ into the Hausdorff product $C_L^{X_i}$ using inclusion of idèle classes. This map is continuous coordinate by coordinate, and injective by comparison in the geometric class group. It is therefore a topological embedding. After this embedding `downNorm` simply restricts the original class map along $X_i\to X_j$, which proves `continuous_downNorm`.

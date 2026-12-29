@@ -1,0 +1,9 @@
+# Character rows with independently chosen representatives
+
+This is a comparison for the torus coordinates and relative factors of Mœglin–Waldspurger, vol. 1, I.1.5 and I.2.2–3, and their application to the rational class matrix in I.4, pp. 91–92, 104. Fix an enumeration of columns with lifts to the cover, a source section, and a map from the character lattice of the enclosing torus to the relations. `CosetRow` allows the row to use any datum equivalent by an element of the specified dual torus. It requires coset coordinates whose projection is a cycle and gives the normalized unit factors by the oriented inverse pairing ratios.
+
+`cosetRow_of_fiber` derives these last two conditions from the doubled relative formula with common scalar, constant root term, and the projection equations on the auxiliary fiber product. The endoscopic representatives in the coset coordinates may vary independently with the Weil element.
+
+`CosetRow.presented` takes a normalizing section with a torus chart and a compatible reference section. Assume that the difference map is induced by the twist and that the two projections kill the torus intersection with the endoscopic dual and the ambient center in the torus, respectively. The canonical comparison gives a cycle. Its projection and that of the coset coordinates differ by a dual boundary by `Represents.project_equivalent`. Since the pairing on each geometric cycle is unchanged by this boundary, `Normalized.of_boundary` recovers the normalized row for the canonical comparison.
+
+`CosetRow.selection` applies this to the base row and to a row for every angular change, with the intersection condition also required for each changed datum. The torus chart and reference section are shared. The selection result for normalizing sections then chooses a distinct row for each character of the rational class subgroup. Existence of the rows is a hypothesis.

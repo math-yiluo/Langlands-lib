@@ -1,0 +1,10 @@
+# A normalized full matching at a hyperspecial row
+
+`PinnedLevi.HyperspecialRow` combines a positioned diagram and matching with `GeometricTarget.HyperspecialLifts`, the pinning and the root norm hypotheses for the same regular target row. The calculation uses two applications of this data.
+
+* `level` pulls the source level back by `PinnedLevi.intersection`. This supplies the level condition of `FullTransfer.calibration`, whose other inputs are reduction to the Levi and a realization on the bundle of a reference pinning.
+* `target_one` takes an original summand label. Its diagram supplies a regular fibre. `DiagramLevi.TargetChart.value_original` evaluates the target lift by stable transport to the integral semisimple part and triviality on the exponential. The parameter gives triviality on the derived cover, and the bound on the endoscopic group follows from the ambient bound and the root norms. The full regular argument need not be integral.
+
+A shifted row has such a label by coverage of its base point. Consequently the target value agrees with the source value at the prescribed hyperspecial origin. `FullTransfer.multiplier_one` deduces the unit multiplier from `Normalization.one_iff`. `hyperspecial` applies the comparison of `PinnedFullTransfer` at the very representative in the integral. `mw` gives the same result with the explicit absolute group product. `corrected` retains the type three multiplier from `ShiftedLeviFactor`. For characters unramified on the doubled indices, `corrected_of_unramified` uses the fact that two is a unit in the root fields.
+
+Finally `OrdinaryOrigin.Kostant` requires the pinning and Lie denominators of `PinnedKostantValue` on the matched target itself. Its `lift` theorem proves the equality used for the barred faces. `scalar` gives one after the change of Lie origin, and `comparison` identifies the weighted term with the ordinary transporter weight. These are conditional results for rows carrying the stated diagram, pinning and matching data.
