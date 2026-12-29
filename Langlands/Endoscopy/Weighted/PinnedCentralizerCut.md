@@ -1,0 +1,7 @@
+# The first roots on a pinned torus
+
+The ordinary centralizer in Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.1–5.4, contributes the roots of the ambient endoscopic group trivial on the torsion part. `DiagramPinned.ReferenceTorus` compares the embedded pinned torus with the reference torus over the separable closure by an isomorphism of the ambient group and a compatible torus isomorphism. Neither the torus nor the centralizer needs an unramified model for this calculation.
+
+`maximal` transports maximality from the reference torus. For the inclusion of a connected fixed subgroup with action given by conjugation by the image of the torus point, `root_iff` computes the first roots. Equality on geometric points identifies the action with the inner automorphism after base change. Form the ambient root datum on the embedded torus and transport it to the reference pinning. `DiagramEndoscopicCut.inner_pairs` gives the exact cut of the root and coroot pairs. Projection to characters gives both implications of the criterion.
+
+For a `ShiftedClass.PinnedChart`, a `FirstRealization` conjugates the torus of the finite chart to the first pinned torus using the scalar extension of the chart's character coordinates. `torsionPoint` is the image of the rational torsion point by this conjugation. `torsionValue` follows by extension of character values and functoriality of evaluation. Injectivity of the field embedding gives `torsionValue_one`.

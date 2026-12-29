@@ -1,0 +1,7 @@
+# The compact part of a finite extension
+
+For a topological group `G`, `Counting.compactPart G` consists of all elements lying in some compact subgroup. `HasCompactPart` asks for this set to be compact with nonempty interior. It is intrinsic to the topological group. A topological group isomorphism pulls the set back to the corresponding set in its domain. Thus two Haar measures assigning it the same mass correspond under the isomorphism, by `Measure.haarMeasure_unique` in the second-countable locally compact setting of `HasCompactPart.preserves`.
+
+The motivation is the finite component quotient in `SimultaneousTransfer.SchemeCentralizerStatement`. The neutral torus has a greatest compact open subgroup, so `of_greatest` applies there. `range` transports the property to the image of a topologically embedded homomorphism.
+
+`HasCompactPart.of_finite` handles a closed finite-index subgroup $H$ in an abelian topological group $G$. The product of two compact subgroups is compact by continuity of multiplication and is a subgroup by commutativity. In every coset meeting the compact part, pick one such element $x$. For any other such element $y$ in the coset, $x^{-1}y$ belongs to a compact subgroup. Intersect that subgroup with $H$, using closedness, to see that $x^{-1}y$ belongs to the compact part of $H$. Conversely each element of the translate by $x$ of that compact part lies in the compact part of $G$. This gives a finite union of compact images. Nonempty interior follows since $H$ is open.

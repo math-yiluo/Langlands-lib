@@ -1,0 +1,11 @@
+# Global K-families for a prescribed z-extension
+
+`Realization.AuxiliaryFamily.ExistenceStatement` isolates the geometric part of the auxiliary choices in Arthur, *A stable trace formula I*, §4, pp. 51–53, 56 and 58. This formulation is derived from the local product structure of a global K-group, the definition of a central extension and the unramified conditions on the auxiliary groups. It applies as well to a prescribed common refinement of two z-extensions.
+
+For a realization `R` over a number field and a z-extension `z` of its group with quasi-split source, the statement asks for a central extension of global K-groups. The index upstairs is distinguished. Its image downstairs comes with an isomorphism to the group of `R`. The derived groups upstairs are simply connected, and both localizations use the closure maps of the given setting.
+
+`AuxiliaryFamily.z` takes the actual extension on the distinguished component and composes its projection with the displayed identification. The identity isomorphism in that identification expresses the index equality by reflexivity, as in `QuasiSplitAuxiliary.imageIso`. The equality with the prescribed `z` includes the group schemes, the inclusion and the projection. This lets a dual realization for `z` be used with exactly those maps.
+
+`UnramifiedAt` applies `IsUnramifiedGroup` after base change to the finite completion. Whenever the source and kernel are unramified there, `IsGoodAt` requires the two local representatives to be unramified, the chosen compact open subgroup upstairs to consist of the integral points of a reductive model, and its image to be the chosen subgroup downstairs. The last condition is consistent with the choice of integral levels in `Descent.QuotientFrame.global`. These are precisely the first four clauses of `QuasiSplitAuxiliary.IsUnramifiedAt`. The inertia clause involves the embedding of L-groups and is separate.
+
+`IsUnramifiedGroup.of_iso` transports quasi-splitness by the given isomorphism. It transports the maximal torus inclusion by the inverse isomorphism after extension to the maximal unramified field, leaving the split torus itself unchanged. This module states the family existence assertion without proving it.
