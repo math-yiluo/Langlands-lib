@@ -1,0 +1,7 @@
+# Proof of equivariance of the Tits section
+
+`titsAction` proves [TitsActionStatement](TitsAction.md). Induction on words computes the action of a product of pinned simple representatives on the full character lattice. Each factor acts by the corresponding reflection. A torus point centralizes the torus and so acts trivially. Thus equality of two representatives up to torus points forces equality of the two actions and hence of the two Weyl elements.
+
+Choose a reduced expression for the given Weyl element. If every pinned simple representative satisfies `IsSimpleTitsElement`, that is, it has the rank-one form $x(1)y(-1)x(1)$ for a root homomorphism $x$ of $a$ normalized by the pinning and a root homomorphism $y$ of $-a$, then the list of its pinned lifts witnesses `IsTitsElement`, using the reduced-word condition for the section. For equivariance, map the expression by the permutation of simple roots. It represents the image Weyl element by compatibility on reflections. It remains reduced since applying the inverse permutation to any shorter expression would contradict minimality of the original length. Map the corresponding product by the homomorphism on points and use compatibility of the simple lifts.
+
+Finally, a fixed point written as a section value times a torus point has a second such presentation after application of the homomorphism. By uniqueness of the Weyl label and equivariance the section value itself is fixed.

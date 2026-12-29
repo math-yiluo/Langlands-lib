@@ -1,0 +1,7 @@
+# Eliminating the model volumes
+
+`ordinaryMassCriterion` combines `ordinaryCosetMass` and `ordinaryKostant` in the ordinary Lie algebra problem of Ngô §§1.11 and 8.2.5. Choose Haar measure on the first rational torus and use `OrdinaryPair.existsUnique_matching` for the second. A witnessing cameral isomorphism induces a homeomorphism of rational points. The volume of the second integral subgroup therefore equals the volume of its inverse image $V$ in the first torus.
+
+Let $U$ be the first integral subgroup and $C=U\cap V$. Both subgroups are compact open, so $C$ has finite index in each and its Haar volume $c$ is finite and strictly positive. By `Haar.relIndex_mul_measure` the volumes are $[U:C]c$ and $[V:C]c$, respectively. Cross multiplication and cancellation of $c$ put $[V:C]$ on the weighted side and $[U:C]$ on the stable side. Both indices are positive.
+
+The proof applies this calculation pointwise to the completed parameters for any identification of separable closures. It lifts geometric Frobenius using surjectivity of the absolute residue homomorphism. Reductivity from `ordinaryKostant` gives the smoothness and connected special fibres required of the ambient models in `ordinaryCosetMass`. The fixed identity cosets give positivity of both stable counts once the twisted skeletons are finite. The centralizer model, integral conjugation and finiteness hypotheses remain explicit.

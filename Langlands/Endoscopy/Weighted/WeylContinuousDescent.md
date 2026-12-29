@@ -1,0 +1,7 @@
+# Weyl comparison in continuous Galois cohomology
+
+This module extends the cohomological reduction for Mœglin–Waldspurger I.6.3 (13), p. 164, from the explicit splitting in `WeylGaloisCup` to the continuous degree-two group used for Galois cohomology of field units.
+
+Let \(\pi:W\to\operatorname{Gal}(\Omega/F)\) have dense image and induce the given action on \(\Omega^\times\). For an extendible two-cocycle on \(W\), `ExtendsLocally.unitClass` takes the locally constant extension first. `lift_cycle` proves its cocycle identity by equality on the dense image of the threefold product. Both sides are locally constant, since in the term involving the action one can first hold the value of the inner cochain fixed. The continuity of the Galois action on discrete units gives the required local constancy of each orbit. `unitClass_eq` permits a change by a coboundary when its specified primitive also extends.
+
+`ExtendsAlong.cupClass` applies this construction to the logarithmic cup restricted along an embedding into the common acting group. `continuous_descent` identifies the classes at two embeddings related by a Weyl twist. Its inputs include the simple reflection tests, the extension tests on the reference cochains and actions, and extendibility of the twist. `galois_descent` supplies a locally constant primitive for the ratio on the Galois group and `LocallySplit.galoisClass_eq` converts it into equality of classes. No descent of arbitrary cohomology classes on \(W\) is assumed.

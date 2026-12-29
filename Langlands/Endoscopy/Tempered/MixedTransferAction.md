@@ -1,0 +1,7 @@
+# Proof of the generic action from cycle transfers
+
+`mixedTransferAction` proves [`MixedTransferActionStatement`](MixedTransferActionStatement.md). Unpack the data in `MixedLevi.CycleComparison` and apply `mixedCycleTransfer` with `blocks p L` as the source group. This gives two families of linear distributions and a simultaneous match on every GL test. For the point-group normalization, rewrite the values of these distributions on the partial evaluations by their product sum formulas. The resulting hypothesis is exactly the orbital condition on the full tests.
+
+Apply `mixedOrbital` with the entire GL test space as spanning set. Its conclusions give the determinant comparison, residual naturality, the unrestricted trace and both operator formulas. Retain the detecting test and the residual comparisons it supplies. In particular the test is chosen before choosing any residual test.
+
+In the split zero case use the endpoint conclusion of `mixedOrbital` for the residual generic condition. In every other case use the given signed residual hypothesis. The helper `mixedGenericActionOfNatural` in [`MixedGenericAction`](MixedGenericAction.md) uses the residual naturality already obtained. It therefore applies also in the trivial point group, where there is no exterior element to specify. Apply it to the same parabolic, connected Levi measure, coordinate map and character. Its output gives the restriction formula, the Whittaker invariance and, with the indicated hypotheses on the inductions, `FixesGeneric` and the generic coefficient one.

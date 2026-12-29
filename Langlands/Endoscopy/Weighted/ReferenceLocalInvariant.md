@@ -1,0 +1,7 @@
+# Local invariant of a reference pair
+
+The reference calculation motivated by Mœglin–Waldspurger I.6.3 (13), p. 164, gives a class in continuous degree two with coefficients in the multiplicative group of the separable closure. This module evaluates it in complex units using the absolute local invariant `separableLocalInvariant` and the positive exponential convention of `LocalDuality.HasPhase`.
+
+`rationalPhase` descends \(q\mapsto\exp(2\pi i q)\) from the rationals to \(\mathbb Q/\mathbb Z\). The exponential kills the generating period one. Conversely, if the exponential of a rational representative is one, the complex exponential kernel formula shows that the representative is an integer. Thus `rationalPhase` is injective. Its composite `localPhase` with the local invariant is injective as well, and `localPhase_spec` states the phase identity for every rational representative of the invariant.
+
+`WordPair.arithmeticScalar` applies this map to `continuousValue`. It equals one exactly when that continuous class vanishes. For two pairs with locally extendible data, `OverGalois.scalar_eq` uses the comparison of classes under reindexing and adjoint word transport. If the second pair admits a geometric translation making it unramified for the Weil degree and integral at the selected Frobenius lift, `OverGalois.scalar_one` proves that the first scalar equals one. The integrality test is applied to the translated pair.

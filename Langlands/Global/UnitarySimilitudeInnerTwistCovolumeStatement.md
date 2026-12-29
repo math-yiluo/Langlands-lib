@@ -79,8 +79,9 @@ the reduced trace). The factor `n` is common to `σ` and `σ_h`.
   `X` whose coordinates in `b` are less than `ε` in absolute value, `exp` is
   `NormedSpace.exp` on `ℝ ⊗ B` with its module topology, and `exp(box_ε)` is read in the slice
   through the underlying unit. Every `exp X` with `X` skew has multiplier `1`, so it lies in the
-  slice. The number `c` is the density of `μ` at the identity relative to the self-dual measure
-  of the trace form. This is the convention of `Langlands.Shimura.KottwitzReal.HasTraceDensity`,
+  slice. When the trace form on the skew elements is nondegenerate, `c` is the density
+  of `μ` at the identity relative to its self-dual measure. This is the convention of
+  `Langlands.Shimura.KottwitzReal.HasTraceDensity`,
   written for the slice and the trace of `ℝ ⊗ B`.
 - `AlgebraInvolution.lieAlgebra σ` is `𝔤 = {X ∈ B : X + σ(X) ∈ ℚ}`, the Lie algebra of `I`.
 - `AlgebraInvolution.IsStableOrder σ Λ`: the subring `Λ` of `B` is finitely generated as an
@@ -126,19 +127,30 @@ pairings.
   `ℝ_{>0}` times one of `I₁`, the density on `𝔤(ℝ)` is the density on the skew elements
   times a factor depending only on `Φ(1, 1) = dim_ℚ B`, since the scalar line is `Φ`-orthogonal
   to the skew elements.
-- For the nondegenerate pairings in the covolume proposition, factor the finite
-  Haar measures into local measures `μ_p` and `μ'_p`. When `v_p(N)` is large,
+- For the nondegenerate pairings in the covolume proposition, write the finite
+  Haar measures as restricted products of `μ_p` and `μ'_p`, giving the respective
+  integral subgroups volume one outside a finite set `S`. When `v_p(N)` is large,
   the exponential gives a bijection from `L_{N,p}` to `K_{N,p}`. Its Jacobian
   relative to the tangent-normalized invariant form has absolute value one on
   a sufficiently small neighborhood. If `c_p` is the density of `μ_p` at the
   identity relative to the self-dual Lie measure `dX_p`, this gives
   `μ_p(K_{N,p}) = c_p · dX_p(L_{N,p})`, and likewise for the primed quantities.
-  At almost all primes an integral unit `e` with `σ(e) e = h` gives the
-  conjugation carrying the two group and Lie congruence lattices to their
-  primed counterparts and preserving `Φ` at every level. The remaining primes
-  are included in `N₀`. The finite equation thus compares the products of the
-  local densities. Equality of those products permits rescaling the local
-  factors to achieve placewise compatibility with the same finite product measures.
+  Enlarge `S` so that at each `p` outside it an integral unit `e` with
+  `σ(e) e = h` gives a conjugation identifying the two integral subgroups
+  and their congruence subgroups at every level. It preserves `Φ` and
+  identifies the Lie lattices. Thus the local Haar measures correspond by
+  the volume-one normalization, and `c_p / c'_p = 1`.
+
+  Choose `N₀` deep enough at each prime of `S` for the exponential formulas
+  on both sides. For every multiple `N` of `N₀`, pair the factors prime by
+  prime in the ratio
+  `μ_f(K_N) vol(L'_N) / (μ'_f(K'_N) vol(L_N))`.
+  Outside `S` the factors cancel by conjugation, and at `p ∈ S` the local
+  ratio is `c_p / c'_p`. Hence the finite compatibility equation is
+  `∏_{p ∈ S} (c_p / c'_p) = 1`. Multiplying each `μ'_p` for `p ∈ S` by
+  `c_p / c'_p` then matches the densities at every prime and leaves the
+  finite adelic measure `μ'_f` unchanged. This uses only a finite product
+  of ratios. The two separate infinite products of densities need not converge.
 - The condition does not depend on the order `Λ`. The statement asks for the condition with
   one order.
 

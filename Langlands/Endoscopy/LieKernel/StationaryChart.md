@@ -1,0 +1,7 @@
+# The quotient chart and adjoint estimates
+
+`Stationary.exists_chart_data` constructs a single local exponential map with the measure normalization and uniform estimates needed in the stationary phase argument. It uses the norm from `StationaryNorm` and the faithful representation that defines it.
+
+For regular $y$ write $Q=\operatorname{im}(\operatorname{ad} y)$. On a compact open ball about zero in $Q$, the map $w\mapsto T_y e(w)$ is an open embedding. The restricted quotient measure is the image of the self-dual measure for the restricted pairing multiplied by $a/b(y)$ in the kernel normalization. This follows by using uniqueness of the Lie exponential to identify the ambient and toral charts in the normalization, then applying `WeylCosetChart.cosetChart` to the Cartan and $Q$ decomposition with its product measure.
+
+For each $z$, the derivative of $w\mapsto e(w)^{-1}\cdot z$ at zero is $\operatorname{ad} z$ by restricting the derivative from `WeylExpChart.hasStrictFDerivAt_orbit`. In a fixed neighborhood of zero, the difference from $z$ has norm at most $\|w\|\|z\|$. After subtracting the linear term $[z,w]$ the error is bounded by $D\|w\|^2\|z\|$, and after subtracting $[[z,w],w]/2$ as well it is bounded by $D\|w\|^3\|z\|$. These inequalities follow from the matrix estimates in `StationaryTaylor` and the commutator identity for the differential. The same constant and neighborhood work for all $z$.

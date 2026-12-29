@@ -1,0 +1,7 @@
+# From scalar growth to an operator estimate on the twist family
+
+`PolynomialBound p f` means that $\|f(x)\|\le c(1+\|p(x)\|)^d$ for some natural degree $d$ and real constant $c$, uniformly in $x$. This internal criterion targets the local intertwining weights in the passage between (3.14) and (3.15) in Arthur, *A stable trace formula I. General expansions*, §3, pp. 47–49.
+
+`PolynomialBound.uniform` concerns continuous linear maps with a fixed complex Banach domain. If each vector has a polynomially bounded orbit, the operator norms have one common polynomial bound. To see this, cover the domain by the closed sets of vectors satisfying the estimates for a fixed natural degree and natural constant. Baire's theorem gives a ball in one of the sets. Subtracting the value at the centre from the values at displacements of half the radius controls all unit vectors.
+
+`PolynomialBound.of_matrix` applies this argument first to the functionals given by inner products with the orbit of a fixed vector, then to the operators. It allows the degree and constant to depend on both vectors. `MeasurableBasis.growth` uses the coordinates in $\ell^2$ supplied by the chosen bases to put the local weights on a common Hilbert space and transfers the norm estimate back. The scalar hypothesis in this theorem ranges over **all** pairs of square-summable coordinate vectors. It is a hypothesis about the particular weights, including any cutoffs used in their construction.

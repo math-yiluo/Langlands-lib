@@ -1,0 +1,7 @@
+# Extracting the regular bases
+
+With closed central images and the given semisimple and unipotent lists, `jordanGermDimension` bounds the dimension of the local test quotient by the total number of Jordan pairs. This quotient kills the test classes vanishing near the finite trace set $C$. The annihilator of the vanishing subspace is linearly equivalent to the dual of this quotient by `dualQuotEquivDualAnnihilator`. It has the same finite dimension as the quotient. Monotonicity gives the bound for the stable subspace.
+
+As $C$ is finite, it is compact. Use `traceGermImage` to identify the annihilator with the supported distributions and `traceGermLifts` for the projection. For any Shalika representative, `traceGermSpans` gives ordinary spanning in the prescribed neighborhood $V$ and gives a neighborhood $W$ of $C$ such that the stable rows span the stable subspace in every neighborhood contained in $W$. Apply this second assertion to $V\cap W$. Both families consist of images of individual rows at indices with strongly regular ambient image and trace in $V$.
+
+For each spanning family restrict the index type to the indicated set. Use `exists_linearIndependent'` to select an independent subfamily with the same span. The basis of this span has finite index type by finite dimensionality. Reindex by the finite ordinal of the dimension and keep the original indices as witnesses for the individual basis rows. The two bases can depend on the representative and on $V$.

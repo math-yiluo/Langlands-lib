@@ -1,0 +1,7 @@
+# Matrix coefficients and measurability of the section trace
+
+This is an internal criterion for the trace measurability used in the intertwining comparison for Arthur, *A stable trace formula I. General expansions*, §3, pp. 47–49, (3.14)–(3.15). `SectionFamily.MeasurableBasis` gives bases with a common countable index set along one twist family. It requires scalar measurability in the twist of each matrix entry of each group element and of the local weight. The Hilbert spaces may vary with the twist.
+
+`InducingSections.measurable_action` first multiplies the group coefficient by a compactly supported test. Continuity in the group variable and measurability in the parameter give joint measurability. Compact support gives integrability of the vector orbit multiplied by the test, so the coefficient of the integrated action is the scalar integral. Integrating out the group variable preserves measurability.
+
+`WeightedOperators.measurable_pairing` writes the trace of the weighted action as a sum over the diagonal of a Hilbert basis. It expands the image of each basis vector under the action before applying the weight and taking the inner product. Two successive countable sums of measurable functions give the result, without interchanging the sums. `MeasurableBasis.localTrace` applies these arguments to the lift of any level test and the given local weight, yielding strong measurability for the relative twists.
