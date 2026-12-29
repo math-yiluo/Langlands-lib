@@ -1,0 +1,7 @@
+# Transpositions of equal GL blocks
+
+This internal reduction uses the signed permutation group of `NormalizerGroup` and `ReflectionDescent`. For a presentation $p$, `BlockSwaps` requires the paired operator of a transposition of distinct positions with the same GL label to be the identity on each inducing class. It is automatic for an injective list. The hypothesis concerns the whole operator, including the chosen extension.
+
+For any monoid action `perm_of_swaps` proves triviality on all label-preserving permutations from these transpositions. Given a moved position $j$, multiply the permutation on the left by the transposition of $j$ and its image. Both labels agree and the size of the support decreases. Applying this induction to the action from `ActionLaws` gives `BlockSwaps.permutation`. The product rule now removes any such permutation on the right of a word in a trace (`BlockSwaps.value`).
+
+The signed permutation law says that interchanging two positions takes the reflection at the first to that at the second by conjugation. Thus `BlockSwaps.reflections` gives equality of the two paired operators. Together with `ReflectionScalars` for bad and retained blocks, these are the generator identities needed for descent to the full component quotient. `descent_of_swaps` works for arbitrary presentation length. It uses the residual sign on each occurrence representing an inducing class.

@@ -1,0 +1,7 @@
+# Complex chamber products from a single compact coefficient
+
+This module supplies the complex planar tests used in the rank one reduction for AGIKMS v3, Theorem 1.8.1, §1.7 and §§2.1–2.3. The calculation adapts `ArchimedeanWallComplexLine` to the hypothesis on one coefficient in `RayChart`.
+
+`CircleCoefficient` requires that the diagonal circle act on the chosen form by the character of integer weight $m$. For the map coming from the root chart, evaluating at $e^{it}$ gives the weight in the complex character data. For identity representative, the equation transports across the Levi identification. Restriction to $k r(s)^{-1}$ thus gives a function of weight $m$ on the compact group. The inverse in this restriction cancels the inverse in right equivariance.
+
+`PlanarChart.coefficientTests` assumes minimal parabolics, irreducible unitary inducing data, a nonzero continuous form, the circle condition, standard planar charts in both directions, a common line for the two continuations and zero character exponent. The chart uses twice the line axis, so half the parameter evaluated on the chart axis gives $z$ forward and $-z$ on return. On each convergence region the chart integral gives the orbit test. The restrictions separate smooth sections by `ext_compact_coefficient`, using all compact translates of the same form. `productTests` now applies in both orders with the density of `angularSpectrum 1`. Other Haar scales require a separate change of measure.
