@@ -1,0 +1,7 @@
+# The aligned ambient tori on geometric adeles
+
+Consider two resolutions $R,S$ with the same ambient group $G$, and denote their simply connected cover maps into $G$ by $\rho_R,\rho_S$. The map of derived subgroups induced by the identity of $G$ lifts to a homomorphism $c:C_R\to C_S$ with $\rho_S c=\rho_R$ by `SimplyConnectedHomLift.liftHom`. This is `exists_cover_map`.
+
+Let $A$ be an alignment whose ambient torus comparison is conjugation in $G$ by $\rho_S(p)$ for a geometric point $p$ of $C_S$. `Alignment.lifted_torus` gives the same formula on geometric adelic points, with the conjugating point included diagonally. Indeed equality on geometric points gives equality of the corresponding morphisms over the algebraic closure, since the source is smooth and the target affine. The lemmas `atGeom_conj` and `atWide_conj` compute the effect of postcomposition with an inner automorphism.
+
+For `Alignment.lifted_cover_torus` compare the two maps from the covering torus of $R$ to $C_S$ given by the alignment on covering tori and by $c$ followed by conjugation by $p$. They coincide after projection to $G$ by the cover square and the ambient formula. Cancel the inclusion of the derived subgroup and then the central isogeny on morphisms from a connected reductive group. Evaluation gives the required equality on geometric adeles. The quotient square `Alignment.quotient_wide` follows directly by extensionality on geometric points of tori.

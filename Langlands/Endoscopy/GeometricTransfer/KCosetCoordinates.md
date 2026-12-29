@@ -1,0 +1,7 @@
+# Coset coordinates and torus conjugacy
+
+This is a matrix comparison for the equivalence of endoscopic data in Mœglin–Waldspurger, vol. 1, I.1.5, and the torus coordinates used in I.2.2, p. 31 and I.2.3, p. 33. Fix a source section $n$ and a map $u$ from the dual torus. `CosetCoordinates` requires that $u(b_1(w))^{-1}n(w)$ lie over $w$ in the endoscopic extension and that $s=u(b_2)\hat\theta$. A normalizing section representing $b$ provides such coordinates. The coset condition allows a separate choice at each $w$.
+
+`Represents.project_equivalent` starts with a normalizing section for the first datum, coordinates for the second and an equivalence given by $u(x)$. Conjugating the second representatives back and dividing by the first section gives elements of the intersection of the torus with the first endoscopic dual. Assume that the dual of $q$ kills that intersection. `MatrixTorus.killsIntersection` deduces this from self-centralization of the fixed torus in the endoscopic dual, for a finite free presenting lattice.
+
+The ratio of the conjugated twisted elements is central. Assume that restriction along the character map of the cover kills central elements in the torus and that $q$ realizes the difference with the twist. Applying the two projections then gives precisely the dual boundary of the image of $x$ under the dual of $q$. The equality is for projected pairs before passage to cohomology and concerns conjugators in the specified torus.

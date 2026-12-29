@@ -1,0 +1,9 @@
+# Choosing rows from the angular changes of one datum
+
+This lemma links the dual calculations in Mœglin–Waldspurger I.2.2–3 to the rational class matrix on pp. 91–92 and the use of its rows on p. 104. Fix an orbit enumeration, lifts of corrected transporters on all columns, and a map from the enclosing torus characters onto the relations. A `CoverColumns.Presented` row admits torus coordinates relative to a fixed source homomorphism as in `KSectionCoordinates`. Its projected coordinates must be a dual cycle, and its normalized entries must agree with the oriented inverse pairing ratios of `KRestrictedRows`.
+
+`presented_of_fiber` gives a sufficient condition using the doubled relative formula. It assumes a fixed reference argument, a constant value of the root product on the row, a common row multiplier, and the indicated first projection of the doubled cycle. `Fiber.Projects.cycle` gives the cycle condition, while `Fiber.Projects.restriction` and `normalized_of_double` give the pairing formula.
+
+For an injective dual torus map and the twisting difference, `Presented.shift` compares two rows with the same orientation and source homomorphism when the second uses the modified datum and section of `KChangedDatum`. `Represents.project_varied` gives division by the sign cycle. `Normalized.shift` converts this to a character shift using the trivial boundary.
+
+`Presented.selection` assumes that the base row is presented and that for each lifted anti-invariant character there is a presented row for the changed section. Surjectivity of the class sign map and of the enclosing presentation give a row for every character of the rational class subgroup. `Shift.unique` makes the chosen rows distinct. Finite character duality reindexes them by the columns, giving a `Selection` for `KCharacterBlock`. The hypotheses concern changes of the base row alone. Existence of the input rows for the given endoscopic family is a separate mathematical condition.
