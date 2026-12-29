@@ -1,0 +1,11 @@
+# Coherent matrix models of the two strings
+
+For the determinant comparison in `ProperPairTwist`, a representation of a fixed matrix group must be compared with the representation attached to a twisted block of the same size. This module relates the two-string construction of `BlockStrings` to the multisegment calculation of `ProperTwistRows`. It is an internal step for ordered character changes in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §1.6.
+
+`HeadAt` identifies the chosen model with the pullback of a Langlands head by a matrix isomorphism fixed for each size. `changeSize` transports this fact with the irreducible label. `HeadModels` requires this description for the multisegment of each Weil row with the prescribed Arthur length. Fixing the coordinates simultaneously matters because `FromRows` allows a separate identification for each label.
+
+`HeadModels.blockTwists` assumes supercuspidal twist compatibility and a row comparison for each conjugate self-dual character in the catalogue. The comparison gives a quasi-character on the field, the corresponding twist relation on Weil rows, and agreement with the determinant character of the test chart in the fixed coordinates. The dimension and Arthur length of the block are invariant under the catalogue twist. Apply `WeilRow.TwistBy.equiv` to the two heads, restrict the intertwiner along the matrix isomorphism and compose with the two model identifications. The resulting equivalence proves `BlockTwists`.
+
+`matrix_heads` shows how to choose a general linear assignment satisfying both `FromRows` and `HeadModels` with identity matrix coordinates. Under the supercuspidal determinant hypothesis choose the discrete series of the centered segment and a Speh quotient. Its dimension follows by multiplying the two lengths with the Weil rank. Use `WeilRow.spehHead` to identify the multisegment. After identifying the dimensions, use the irreducible class of this quotient on the matrix group. The cuspidal embedding theorem supplies admissibility of the representative. A single equivalence to the quotient now witnesses both conditions.
+
+This existence result concerns a choice of general linear models. The coordinate condition on a preassigned family, the Weil row comparison and the compatibility of the supercuspidal correspondence with twists remain explicit in the comparison theorem.
