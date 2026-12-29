@@ -1,0 +1,12 @@
+# One-factor Levi comparisons for full and interior segments
+
+`StarFamilyLeviStatement` supplies the presentations in `StarFamilyHeads.Models` from comparisons on existing one-factor presentations. This is an internal step in the use of AGIKMS, Appendix C, Theorem C.4.4(1), pp. 175–176, for the Jacquet calculation of §7.5, pp. 131–132.
+
+Let $L$ be a local system, $G$ a group index, and $N$ its standard degree. Use the packet table over the extension of $G$ in the cut of $L$ at $N$. Assume `StarTablePairings`, `StandardRange`, `BlockTraceCatalog`, a tensor catalog, packet coordinates and ordinary determinants. Embed the labels in a Weil basis, with coordinates at every key and tempered label comparisons for all those coordinates. The Jacquet data $D$ over a p-adic field satisfy `Tower` and have ranks given by the Weil dimensions.
+
+Fix a good tempered occurrence $\sigma$ and a block $(\rho,d)$ present in its labeled parameter, with $d\ge 2$. The hypothesis `StarFamilyLevi.Models` retains finite induction, support geometry and the four GL rows from `StarFamilyHeads.Models`. The rows concern the full segment $S$, the two single deletions and the interior $Q$ when $d>2$. When $d=2$ the interior acts by the identity. The packet hypotheses are as follows.
+
+* For each position of $(\rho,d)$ at $\sigma$, assume `InitialPairRows.Charts` for $S$ and the corresponding catalog block. This compares the inducing models on one-factor presentations with that block over paired keys. For removal from a target in the family and degree parity of $\sigma$ with count exactly two, assume the listed Levi and head coordinates on each such presentation.
+* When $d>2$, assume the analogous chart comparison for $Q$ at each position of $(\rho,d-2)$ in a good tempered key of the same family and degree parity. At $d=3$ and rank one, for a source above the split even group of rank zero and a bounded target above the split plane with two labels $(\rho,1)$, assume `StarFamilyHeads.AtPlane` at the source. This gives the weighted line addition, actual induction and the comparison of $Q$ with the inducing line.
+
+The conclusion supplies the full and interior insertions wherever they fit under the bound, and a presentation for removal at every target in the family and degree parity with at least two full copies. At count two it includes the head coordinates for that same presentation. No oddness or Jacquet vanishing hypothesis is required.
