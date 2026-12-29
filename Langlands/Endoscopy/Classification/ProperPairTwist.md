@@ -1,0 +1,9 @@
+# The determinant twist of the changing factor
+
+In the ordered comparison of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §1.6, either factor can contain the pair removed in the induction of §1.10. `FactorPair.eta` takes the character of that upper factor. Its character and conjugate self-duality properties come from the corresponding ordered choice. The single block of the factor presentation is the twist of the ambient block by precisely this character.
+
+`GeneralLinear.BlockChart` gives matrix coordinates for the ambient block. `BlockTwists` asks for equivalence of the model for each conjugate self-dual twist to the corresponding determinant twist of the original model. Both models are viewed on one group using the equality of block dimensions. In `GeneralLinear.theta_twist` one transports both the label and the test across that equality. Equivalence supplies admissibility of the twisted model and identifies its distribution with that of the transported label. `Character.distribution_twist_weightedTest` moves the twist to the test.
+
+`FactorPair.weight` takes a test on the GL product of the changing factor to its sole block, transports it to the ambient block size, multiplies it by the determinant character and takes it back to the ambient GL product. `theta_weight` uses `SliceChart.Single.theta` with the Haar normalization of each chart. Applying the ambient inducing character to the weighted test then gives the inducing character on the changing factor.
+
+`PairOrbits.descent_of_twists` uses this identity in `PairOrbits.descent`. The representation comparison, two normalizations, orbital formulas and detection, descent of orbital relations, chart realizations, placement and packet inputs are hypotheses. In particular the character calculation does not establish twist compatibility of the block correspondence itself.

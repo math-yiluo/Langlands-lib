@@ -1,0 +1,7 @@
+# Integral counts from auxiliary spectral rows
+
+`Provisional.SpectralRows I A J` records rows indexed by a finite type $J$, with a distinguished label in $I$, an auxiliary tuple in $A$ and a natural weight. The coefficient `counts a i` adds the weights of all rows with labels $(i,a)$. `evaluate` expands the finite sum against any complex function on $I$ by the additivity of finitely supported sums. In particular, repeated labels retain their total multiplicity.
+
+`Admissible d` allows $d=1$, or $d=2$ with a fixed-point-free involution preserving both labels and the weights. `divides` proves that $d$ divides each coefficient. In the second case, number the rows and retain a summand if its number is smaller than its partner's. The original summand is the sum of the two retained values at a row and its partner. Permuting the summation shows that the total is twice the retained sum.
+
+The model isolates the divisibility argument in Arthur, *The Endoscopic Classification of Representations*, §7.4, Lemma 7.4.2, pp. 422–423, preceding (7.4.16). The undivided case also serves the selection in Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4, (8.4.8)–(8.4.10). For full group labels, invariance of the actual labels must be supplied. Invariance of a connected outer orbit alone would only give a count on that orbit. This argument does not construct a global spectrum or the free action on it.

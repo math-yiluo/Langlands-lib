@@ -24,9 +24,13 @@ criterion `FreeCharacterStalks` for restricting commuting free exterior
 actions. Choose any subset $W$ of the base and any defect relation $D$.
 For each support $Z$ occurring in $C$ and meeting $W$, require
 `FreeSupportAction` in dimension $\dim Z$ for every minimum $\delta$ of
-$D$ on **all** of $Z$. This includes a nonzero free graded module with
-generators of degree $-1$ spanning a space of rank $2(d-\delta)$, using
-truncated subtraction of natural numbers for the rank.
+$D$ on **all** of $Z$. This includes a nonzero free module over
+$\bigwedge V$ with $\dim V=2(d-\delta)$, using truncated subtraction of
+natural numbers. At one point of $Z$, the ordinary degree $-\dim Z$
+stalks of summands in perverse degree $n$ identify with subspaces $G_n$
+that span this module and satisfy $V\cdot G_n\subseteq G_{n-1}$.
+Ngô's direct sum grading supplies such subspaces. The amplitude argument
+uses only spanning and the lowering rule, so the $G_n$ may overlap.
 
 `CharacterRowBounds` asserts that for each simple subquotient of any
 perverse $\kappa$-piece with support $Z$ meeting $W$ and each such minimum,

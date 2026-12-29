@@ -1,0 +1,7 @@
+# Removing auxiliary coordinates on the reference subgroup
+
+This is the continuous Galois version of the reduction in `SignedReferenceValue` for the comparison motivated by Mœglin–Waldspurger I.6.3 (13), p. 164. The subgroup given by the reference homomorphism preserves the signs. Consequently the inversion products and the correction in the auxiliary cochain are one there.
+
+`SignedAction.ScalarOrbits` asks that each inverse permutation coordinate and each orbit under the geometric, dual and logarithm scalar actions extend locally constantly along the Galois projection. For a tuple of scalar values, first pick the coordinate by the inverse permutation, then apply the scalar action. The diagonal extension lemma and finiteness of the index set give an extension for the whole tuple. The vanishing of the inversion corrections makes the enlarged actions componentwise on the reference subgroup. Thus `ScalarOrbits.full` combines these extensions with the tests on the original restricted complexes and cochains.
+
+For corrected representatives which are cycles on the common action group, `ScalarOrbits.reference` identifies the continuous class of the enlarged cup on restriction with the class computed from the original restricted cochains and points. First restrict the cup and logarithm complexes. Then use the adjoint pair consisting of inclusion of the base geometric coordinates and projection to the base dual coordinates. The equations for the two representatives are exact here, so both translations in `LocalLogs.transport` are the identity.

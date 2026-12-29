@@ -1,0 +1,5 @@
+# Proof of the twisted splitting formula on points
+
+`splittingPath` proves [SplittingPathStatement](SplittingPath.md). The two frame elements are fixed, and the twist is defined over the ground field, so it also fixes $h_X^{-1}\sigma(h_Y)$. Pull this equality back through the bijection on base change points. The [equivariance and uniqueness of the Tits section](TitsActionProof.md) give fixedness of the Weyl label and of its representative. Compatibility in the frame now implies that the Weyl permutation commutes with the twist on the roots. The [inversion product](SplittingActionProof.md) is therefore fixed as well.
+
+Write $h_X^{-1}\sigma(h_Y)=n(w)t$ in the ambient group. Conjugating $t^{-1}$ first by $n(w)$ and then by $h_X$ gives $h_X n(w)\sigma(h_Y)^{-1}$. Multiplication on the left by the image of the inversion product gives the required formula. Injectivity of the maximal torus inclusion proves uniqueness and, since the inclusion intertwines the two actions and the right hand side is fixed, fixedness of the point.

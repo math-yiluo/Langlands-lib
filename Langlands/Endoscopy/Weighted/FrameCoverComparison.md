@@ -1,0 +1,9 @@
+# A common covering Levi under geometric alignment
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 153–154, passes from common representatives at the surviving twists to the classes on the inverse image of the smaller Levi in the simply connected cover. This module gives a compatibility result for this passage, including the ambient central term in the decomposition of §4.4.
+
+Let $i:H\to G$ and $i':H\to G'$ be Levi embeddings. Assume they become identified over a Galois extension by an ambient isomorphism inducing the identity on the displayed copy of $H$. Suppose $P\to H$ is the inverse image of $H$ in the simply connected cover of the derived group of $G$, and the given vector in $\mathfrak h(F)$ has been split into the image of a vector in $\mathfrak p(F)$ and a term $z$ central in $G$.
+
+`Shift.central_of_aligned` proves centrality of $z$ after embedding in $G'$. The full centralizer condition implies that the adjoint differential vanishes. Scalar extension of the ground-field Lie algebra spans the geometric Lie algebra, so the bracket vanishes there too. Transport along the ambient comparison and injectivity of scalar extension give a central vector over the ground field. The characteristic-zero centralizer criterion recovers the full group-scheme condition.
+
+`Shift.exists_realization` starts with a covering Levi at $i'$ and uses uniqueness of the comparison of inverse images over $H$ to descend the isomorphism of covering Levis. Precomposing the second inclusion with that isomorphism identifies its full inverse image with $P$ over the original map to $H$. `Realization.cover` uses this inclusion and `Realization.lift` uses the original two summands. Hence the shifted vector maps agree by definition. The comparison does not require an ambient isomorphism defined over the ground field.

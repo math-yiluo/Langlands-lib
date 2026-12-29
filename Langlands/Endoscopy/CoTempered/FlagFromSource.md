@@ -1,0 +1,7 @@
+# Six chambers from one Levi family
+
+This is an intermediate construction for the two paths of AGIKMS, Theorem 6.5.1, p. 114. Pull the successive parabolics back to the Levi of the initial standard module. The two products of representatives agree, so the pulled back terminal parabolic occurs only once in `visited`. The changes of inducing action come from these partial products because the coefficient identifications act by the identity on vectors.
+
+`Entries` asks for comparisons on the respective initial domains of the six integral arrows. The reordering and sorted arrows use the original family. The other four use its conjugates along the preceding lifts. The horizontal left factor is the same function on both paths and the vertical left factors are one. If the common horizontal representative belongs to the compact subgroup, the horizontal factor is entire and the original family is meromorphic on the visited parabolics, `Entries.chambers` transports meromorphy to the six pairs.
+
+`Entries.localProducts` applies multiplicativity to each successive triple at purely imaginary parameters away from a common analytic exceptional set. The conjugation formula identifies the transported products on sections, and the two left factors match. `Entries.products` then gives the four product witnesses used for specialization. These results require the initial integral comparisons, the stated analytic hypotheses and generic unitary multiplicativity. They do not establish the local normalization or its regularity at the marked point.

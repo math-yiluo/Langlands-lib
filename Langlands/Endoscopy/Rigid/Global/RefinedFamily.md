@@ -1,0 +1,9 @@
+# Refined elements with a common global lift
+
+Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations* (2018), §4.2, pp. 63–64, uses one lift of the global endoscopic element to construct the refined local elements. `RefinedFamily` keeps the common lift, the global realization and the torus of the endoscopic group as parameters. Its fields compare the two dual tori by conjugation inside the endoscopic dual group and give a central embedding for the corresponding cocharacter identification. This fixes one global quotient of the endoscopic group by the derived center for the whole family.
+
+Given a common lift, `nonempty` uses `EndoscopicCenterStatement`. If the comparison is by $x$ and the original element was put into torus coordinates by $g$, conjugation by $xg^{-1}$ is the ambient comparison required by that statement. `exists_global` also chooses compatible tori for the adjoint quotient and a common lift, assuming `MatrixSemisimpleMaximalTorusStatement` as well.
+
+For a local trivialization and factorization, `barPoint` evaluates $(s_{\rm sc}\dot y'_v,y''_v)$ on the two coordinates supplied by `EndoscopicCenter.extend`. The equation on the original torus follows from `extend_map`. Projecting to the ordinary dual group then yields the adjusted element, since $x$ commutes with it. `existsUnique_adjusted_place` gives a unique local dual plus element in these coordinates. `refinement` chooses this element and `refinement_coordinates` recovers its defining formula.
+
+`exists_family` takes arbitrary local trivializations, which exist by `localAdjustment` from local triviality of the connecting class. The factorizations may vary with the place. The construction requires no global trivialization. Uniqueness here is for fixed coordinates and fixed factors. Independence of the corrected transfer factor is a separate assertion.
