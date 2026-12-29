@@ -1,0 +1,16 @@
+import Langlands.Stabilization.Elliptic.RegularInnerFormReduction
+import Langlands.Stabilization.Elliptic.QuasiSplitInnerIdentificationProof
+import Langlands.Stabilization.Elliptic.InnerCentralizerTransportProof
+import Langlands.Stabilization.Elliptic.InnerStrongRepresentativeProof
+import Langlands.Stabilization.Singular.InnerFundamentalProof
+import Langlands.Stabilization.Singular.GeometricTwistProof
+import Langlands.Stabilization.Singular.CentreTransportProof
+
+namespace Langlands.Stabilization.Elliptic
+
+theorem regularInnerForm : RegularInnerFormStatement :=
+  regularInnerForm_of_inputs quasiSplitInnerIdentification innerStrongRepresentativeExistence
+    innerCentralizerTransport Singular.innerFundamental
+    Singular.GeometricTwist.geometricTwist Singular.centreTransport
+
+end Langlands.Stabilization.Elliptic

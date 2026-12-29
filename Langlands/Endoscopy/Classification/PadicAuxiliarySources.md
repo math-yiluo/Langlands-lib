@@ -1,0 +1,7 @@
+# Early auxiliary sources for the p-adic comparison
+
+`PadicAuxiliarySourcesStatement` is an application of [the auxiliary local construction](AuxiliaryLocalRows.md) to [bounded p-adic induction](PadicAssembly.md). The global application uses the auxiliary places in Arthur, *The Endoscopic Classification of Representations*, §7.4, and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4.
+
+The first implication uses `PadicCoPrinciples`, `PadicRowsThrough` up to a bound and the smaller conclusions at an index within that bound for the late comparisons. It gives `Transfers.Early` at every parameter of the index. The actual dual row will only be needed at the tame auxiliary parameters. This implication applies separately to the local fields at the auxiliary places.
+
+In `EarlySources` the simple lifts and places have a specified transfer on each auxiliary table satisfying `Early`. For any choice of dual rows and any resulting assembly on the sign-defined subsets one must realize the ordinary Hecke setup, pair factors with their sign laws and `OddPairs`, and the stable tests on squares for those same transfers. Under the two general Aubert reductions these sources imply `SquareSources` on the original distinguished system. This removes the explicit assumptions of point character relations and compatible source actions from the auxiliary data in [the Hecke criterion](PadicHeckeForms.md). The existence of the arithmetic and global analytic inputs remains separate.
