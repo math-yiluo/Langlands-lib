@@ -1,0 +1,9 @@
+# The interior segment at the split plane
+
+The two-end deletion in the paired segment calculation of AGIKMS, Appendix C, Theorem C.4.4(1), pp. 175–176, can leave a single line to be induced from the split even group of rank zero. This leads to the length-one packet comparison used for Lemma 7.2.2(3), pp. 123–124. `StarFamilyPlaneStatement` is an internal criterion for the exceptional input `StarFamilyHeads.AtPlane`. It uses the principal torus comparison at the particular pair of keys.
+
+Fix transfers $J$, Jacquet data $D$ with the tower properties, a Jacquet table $Z$, and a label $\rho$ with irreducible length-one representation $S=D.\mathrm{seg}(\rho,1)$. Take occurrences $x,y$ over the split even groups of ranks zero and one. Assume the parameter at $y$ has two labels $(\rho,1)$, equal labels there identify equal blocks, the target has the catalog presentation property, and both packet pairings are bijective.
+
+Assume the residual group is trivial. At $y$ assume the principal character relation `ECR1` and `AbelianIndexTwo`. Use a listed Levi from $x$ to $y$ with trivial radical and parabolic equal to the identity subgroup. Supply an index-two datum and a conjugation-invariant character of that subgroup satisfying `InitialBinaryTests.Matching`. The character must act on a nonzero vector of $S$ via the GL coordinate of the Levi projection.
+
+Let $Q$ be the interior GL model, equivalent to $S$ after identifying its degree with the rank of $\rho$. For every residual label assume there is a listed induction by $Q$ that is admissible and of finite length. These are the induction properties of the interior row of `StarHeadPair`. The conclusion gives an initial tower with actual induction counts on this line, weighted packet addition at $x$, and the comparison of $Q$ with $S$ required by `AtPlane`.

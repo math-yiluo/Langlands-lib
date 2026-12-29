@@ -1,0 +1,7 @@
+# Torsion coordinates from an unramified pinned torus
+
+`PinnedTorsionCoordinatesStatement` is an internal variant of `TorsionCoordinatesStatement` for the ramification argument of Waldspurger §5.4, p. 155. Work with a reference diagram over a nonarchimedean local field of characteristic zero. Let $\epsilon$ be a geometric point of the endoscopic group $H$ of finite order prime to the residue characteristic. Suppose an automorphism of $H$ acts on geometric points by conjugation by $\epsilon$. Let $j$ exhibit the group of a pinned datum $m$ as the connected fixed subgroup. Assume that the ordinary Galois action of the pinning agrees with the star action and that its torus splits over the fixed field of inertia.
+
+The assertion is the existence of a `TorsionPosition` for $\epsilon$ together with `AdjointCoordinates` whose common kernel centralizes the image of the geometric points under $j$. The position includes a maximal torus containing $\epsilon$ and a conjugator defined over the maximal unramified extension carrying that torus to the reference torus. The coordinates are surjective as a family and equivariant, with values in the groups of units indexed by embeddings of finite extensions.
+
+The hypotheses on the pinned torus supply the splitting and Galois action needed for the conjugator and simple-root coordinates. This formulation lets the integral-position argument test inertia of the given pinning directly, without invoking an equivalence between the existence of a reductive model and splitting of a pinned torus.

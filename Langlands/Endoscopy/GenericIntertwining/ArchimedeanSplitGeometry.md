@@ -1,0 +1,9 @@
+# Geometric inputs for a split minimal gallery
+
+This module isolates sufficient geometric and representation data for the split minimal parabolic case of the reduction in AGIKMS v3, Theorem 1.8.1, §§2.1–2.3. `RootSpectrum.splitGeometry_iff` identifies these hypotheses with the existence of a `SplitPresentation` for some scale function, bases and nonzero real scale, given an irreducible unitary inducing representation and a nonzero continuous form.
+
+`SplitWallChart` uses a real or complex split radical in a Levi subgroup, the indicated Weyl representative, a character of exponent zero giving the compact weight on the form, the additive character and its positive measure scale, and the compatibility `MinimalCells` of the three Jacquet cells. The full cell is common to the two labels at that step. The index fixes the actual ambient lift, refined representation and form, the grade one spectrum and its ambient axis. There is no hypothesis on the continuation or on a product of intertwining operators.
+
+`SplitWallChart.wall` works for any specified ambient measure. The zero Levi identification transports unitarity and irreducibility back to the inner representation. The split real and complex constructions give the reflected tests and determine the quotient scale. Conversely `SplitWall.chart` forgets the tests and the measure.
+
+`SplitGeometry` requires minimality, generic cells, translations including their measures for equal chambers, and a chart on some pair of labels realizing each adjacent chamber step. In `SplitGeometry.charts` the ambient inducing data transport along the first label and one can choose the quotient in arbitrary root bases. `SplitGeometry.presentation` uses `SplitCharts.unitPresentation` to derive the ambient tests and other compatibility conditions in the rescaled bases. The converse follows by forgetting those choices. This equivalence makes no assertion that a given group or spectrum admits the required charts.

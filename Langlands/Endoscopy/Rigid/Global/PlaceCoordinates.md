@@ -1,0 +1,7 @@
+# Local refined centers in global torus coordinates
+
+Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §§4.1–4.2, uses the same dual quotient torus at all places, with a different fixed-point condition for each decomposition group.
+
+For a valid central quotient and compatible maximal tori, `placeProject` projects the global quotient cocharacters to the algebraic fundamental group, takes the quotient by the local augmentation relations on the image of the original fundamental group, and transports this quotient to the completed pair. `placeCoordinates` is the pullback on complex characters. The projection is surjective, so these coordinates distinguish local plus characters. `placeCoordinates_diagonal` identifies the coordinates of the diagonal image of a global plus character with its original torus coordinates.
+
+`existsUnique_place` gives unique descent of a character on the global quotient torus at one place. Centrality of its restriction in the matrix model kills the original coroot image. Every quotient coroot lifts to that image, so the character factors through the quotient group's fundamental group. For each local augmentation generator, equivariance of the fundamental group map and the change of presentation reduce vanishing to invariance of the restriction under the decomposition group. Passing to this quotient and applying the completion equivalence gives the desired local character. No invariance at other places is required.

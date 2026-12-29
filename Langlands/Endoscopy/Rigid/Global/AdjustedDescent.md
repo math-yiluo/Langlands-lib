@@ -1,0 +1,7 @@
+# Local Galois invariance after adjustment
+
+In Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §4.2, the local adjustment makes the ordinary endoscopic element fixed under the local action. `localH` restricts the Galois form of the endoscopic L-group in a global `Realization` along the chosen decomposition map. `adjustedMatrix` expresses the product of the central multiplier and the original element in the common matrix space.
+
+`adjusted_commute` uses the unchanged dual subgroup of the localized datum. For `adjusted_lifts`, take a lift of the image of a local Weil element to the global endoscopic extension. The adjusted matrix commutes with its local pullback. On the dual center, `Realization.outer_centre` identifies this conjugation with that of a lift in the Galois form. Compatibility of the two Weil projections with restriction puts the latter lift over the required local Galois element.
+
+`existsUnique_adjusted` starts with a valid finite central quotient over the completion, a model of `localH` and a prescribed quotient torus point whose ordinary image is the adjusted matrix. This image belongs to the dual group because it comes from the ordinary torus. Local density and `PlusDescent.existsUnique_model` now give a unique plus character with those coordinates. The argument only uses the adjustment at this place and allows a globally nontrivial connecting class.
