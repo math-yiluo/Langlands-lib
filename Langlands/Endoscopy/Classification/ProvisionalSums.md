@@ -1,0 +1,9 @@
+# Provisional values from twisted GL traces
+
+For an ordered representative $s$ and test $f$, `OrderedCuts.GLSum` records pairs of connected tests whose regular orbital vectors sum to the source vector of $f$. Each of the two tests in each pair comes with a principal GL preimage in the coordinates of the corresponding factor key. The value `GLSum.trace` is the sum of products of the two extended GL traces. `glValue` uses a choice of presentation, with value zero if none exists.
+
+`glSum_of_generated` obtains a presentation on every supported test from the realization of ordered matching by regular orbital vectors and the generating property of a reference chart. It applies `PrincipalSum.of_image` and chooses the GL preimages there. This part needs no character comparison at the parameter.
+
+Given ECR1 for the two fixed factor keys, `GLSum.trace_eq` identifies the trace with the sum of the ordered character values. Under `KernelRows` this sum depends only on the orbital vector, by `KernelRows.sum_eq`. Thus `glValue_sum` compares the chosen presentation to every sum giving the vector. The empty sum gives vanishing on the zero vector, and a one-term sum gives `glValue_pair` on any supported matching pair. For a nonzero component class the factors are strictly smaller by `localFactors`. At class zero this evaluation can require ECR1 at the same degree.
+
+This is an internal construction for the provisional character values preceding the isolation in Arthur, *The Endoscopic Classification of Representations*, §7.4, and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4. It retains the two factor keys with their embedding characters as in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.10. It does not prove existence of the transfer geometry or the compatibility of the GL traces at class zero.

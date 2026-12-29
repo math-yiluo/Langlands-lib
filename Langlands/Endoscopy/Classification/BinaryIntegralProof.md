@@ -1,0 +1,5 @@
+# The same test for the orbital integral and induced character
+
+`binaryIntegral` proves `BinaryIntegralStatement` by combining two evaluations of a compact test. Fix the chart, inducing character, compatible orbital measures and requested open subgroup. `Chart.exists_level` gives a compact open level in the connected torus contained in that subgroup, with coordinate subgroup $U$ in the kernel of the character. This choice precedes the quantifier over sufficiently small nonzero coordinates $t$.
+
+By `eventually_small`, the set $tU$ satisfies the hypotheses of `SmallShell.exists_test` for all such $t$. Take the resulting test with the scalar of `BinaryLevel`. Its triangular values and twisted compact invariance give `Regular` for the prescribed torus average by `regular_of_values`. Its same triangular values and ordinary compact conjugation invariance give the character identity by `principal_trace`. Both arguments use the given general linear measure. This comparison is internal to the binary realization and uses no packet character relation.
