@@ -1,0 +1,9 @@
+# Local values on the parameter factors of the fixed Lie algebra
+
+Arthur, *The endoscopic classification of representations* (2013), §4.6, pp. 225–227, in the proof of Lemma 4.4.1, restricts the codomain of the parameter on a common source. Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv v5, §5.8, pp. 148–149, uses this comparison in the proof of Lemma 5.6.1. `LocalSignRestrictionStatement` treats the passage of local values used to select factors in the sign calculation.
+
+Take adjoint bases on the same source $P\times\mathrm{SL}_2(\mathbb C)$ and an equivariant embedding identifying the second tangent span with the fixed subspace of the first. Given `TensorTypesStatement` and the two instances of `EigenCopiesStatement`, every pair of simple types $(\mu',\nu')$ occurring in the second basis occurs up to equivalence in the first. This assertion needs no eigenvalue hypothesis on the fixing element.
+
+`LocalSign.Values` assigns to each place a group and a complex scalar on each class of matrix representations of that group up to change of basis. The intended scalars are local epsilon factors at the central point. `LocalSign.Uses` requires the prescribed values only on the actual adjoint factors, evaluated after restriction along the chosen local maps into $P$. Allow the local maps on the two sides to be conjugate in $P$ separately at each place.
+
+If the ambient root-number data use this prescription, root-number data for the second basis using it exist, including finite multiplicative support on each constituent. Any such data agree with the ambient ones on equivalent parameter factors in the sense of `FixedSign.Compatible`. The local scalar prescription and its realization on the ambient factors remain inputs. This result does not construct analytic epsilon factors.
