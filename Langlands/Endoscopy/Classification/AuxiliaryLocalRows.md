@@ -1,0 +1,9 @@
+# The auxiliary dual row from the earlier local steps
+
+`AuxiliaryLocalRowsStatement` connects the auxiliary occurrences in Arthur, *The Endoscopic Classification of Representations*, §7.4, (7.4.9)–(7.4.12), and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4, (8.4.4)–(8.4.7), to the co-tempered construction of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, Theorem 5.4.1, pp. 102–103. Both implications are deductions for the packet tables of this Library.
+
+First, `AuxiliaryPlace.TameAt` implies co-temperedness of the key. The relevant features are the trivial Deligne action of each indicated constituent, its identification through `IsFactor`, the absence of a paired remainder and the presentation of the key. This part is independent of the choice of a wild inertia subgroup.
+
+Second, assume the principal and ordered Aubert reductions. The predicate `Transfers.Early` identifies the table **and** the point transfer with those of a single local system. On its row normalization `AuxiliaryInput` requires the smaller-degree conclusions, the early comparison and tempered step, tests for the tempered determinant action, spanning on the overlap, and tempered pairing bijections. It also requires the local geometry on the target and overlap and the co-tempered assignment outside the overlap. These requirements apply at the auxiliary index and do not use its final comparison or its unitarity stage.
+
+The conclusion supplies a dual row, the action on its tempered source including determinant compatibility, and both point character relations on the given transfer. This statement does not construct a globalization, prove the two general Aubert reductions or provide the geometric data themselves.

@@ -1,0 +1,9 @@
+# Integral comparisons for fixed support pieces
+
+This is a reduction of `GLComplex.Columns.PlacementComparisons` in `ProperPlacements` to a comparison in two compact models. The line and the permutation come from `RowDirection`, and the comparison of stable factors uses `CompactVariation.normalized_common` in `NormalizedLine`.
+
+`IntegralComparison` asks that two fixed endomorphisms commute across each convergent intertwining integral along the specified line after identifying the compact models with those at parameter zero. For irreducible admissible blocks and a direction separating the inversions, `IntegralComparison.common` first invokes `normalized_of_integral`. The constant endomorphism families are analytic, so the comparison on the punctured line gives matching factors at zero.
+
+`SortedIntegrals` asks for each reflected row assignment at a fixed support cell to admit an equivariant chart from the induced grade to the sorted induction at zero. In this chart and the original column chart `zeroChart`, the two endomorphisms to be compared are exactly the conjugates of the fixed grade action and the given twisting operator.
+
+For `placementComparisons_of_integrals`, the cuts of a placement are symmetric. At each fixed whole cell the partner formula gives the equality of double cosets required by `ColumnOrbits.assignment_of_fixed`. The recovered assignment supplies both a reflected row function and the separating direction. Supercuspidality gives irreducibility and admissibility of the blocks. Applying `IntegralComparison.common`, reversing the matching and pulling it back by both charts gives the required comparison on the actual induced grade and the original representation. The reduction leaves the construction of the chart with its integral identity as a hypothesis.

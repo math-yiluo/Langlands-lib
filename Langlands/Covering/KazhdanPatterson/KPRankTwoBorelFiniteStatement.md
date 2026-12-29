@@ -1,0 +1,9 @@
+# Ordinary Borel asymptotics for left-finite tests
+
+`RankTwoMoments.KPRankTwoBorelFiniteStatement` asserts `BorelFinite F` for ordinary adelic `GL₂` over each number field $F$. It uses the canonical height cutoffs from `BorelContinuous`, with measurable compact sets whose complements have measure tending to zero. For each finite exceptional set, one family of Hecke character pairs works for all the tests. Each outside pair is Hermitian with trace of absolute value at most two.
+
+Both inputs are adelic test functions with finite-dimensional left translates under the infinite part of the chosen maximal compact. The first input must also be left fixed outside the exceptional set. It admits adelic test functions realizing all ordered outside words on sections. For the continuous diagonal paired against the second input, there are absolutely summable coefficients independent of the word. Each nonzero coefficient has equal roots at every outside place. Subtracting the resulting word sum leaves a `LineAsymptotic`. Thus after a further linear subtraction in the cutoff parameter, with slope allowed to depend on the word, the limits form a single `LineTrace`.
+
+At any one outside place one can instead insert the local discriminant $\operatorname{tr}^2-4\det$ by a linear combination of two longer words. This gives `LineAsymptotic` directly for the combined diagonal, since the discriminant vanishes on the fixed terms.
+
+This is an internal strengthening of `BorelContinuous` motivated by two features of `borelAsymptotic`. The compact restrictions of the normalized convolutions lie in a common finite-dimensional space for a left-finite test, and `borelWeyl_support` restricts the crossed coefficients to determinant twists. At the zero parameter a determinant twist takes the same value on the two diagonal placements of a uniformizer. The statement addresses the ordinary Borel term only.

@@ -1,0 +1,9 @@
+# Discrete packets from GL samples and product comparisons
+
+For a key with distinct good blocks and no paired remainder, `DiscreteSamples.isolated` applies `isolateProducts` to the provisional values built from GL preimages. The inputs are the geometric and trace hypotheses of `DiscreteSamples` and the product test identity of `AuxiliaryComparison` for each Fourier character. The occurrences of the resulting packet are the copies indexed by the selected row counts divided by their admissible factors. Each copy retains its distinguished label and Fourier character.
+
+`construct` gives ECR1 for this packet. Once the table has principal identities through the current degree, it gives `OrderedCharacter` with the fixed factor choices. `comparisons` then specializes to the one-pair identities of `Provisional.Comparisons`. These results do not assume the assignment of the constructed packet at the distinguished key.
+
+`route` adds an assignment matching occurrences, labels and characters to the table, the induction operators, and positivity of the degree and regularity of Haar measure in the even orthogonal case. It constructs `TraceRoute` by retaining the order of the two comparisons. `DistinctGood.noProper` excludes every positive presentation. Thus no comparison of positive induction words or late unitarity is needed to get this route.
+
+This combines the discrete selection arguments in Arthur, *The Endoscopic Classification of Representations*, §7.4, pp. 422–424, and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4, pp. 240–241, with the full component convention of Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, §§1.5 and 1.10. The global product identities, GL and geometric hypotheses, and the assignment to the system are separate inputs.

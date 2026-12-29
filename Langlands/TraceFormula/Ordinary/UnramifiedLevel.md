@@ -1,0 +1,9 @@
+# Component levels from unramified local data
+
+Arthur's outside unit in *A stable trace formula I. General expansions*, §1, pp. 13–14, uses hyperspecial subgroups and an unramified central character outside a finite set containing the infinite places. `DiscreteSystem.Unramified` records the finite part $S$ of that set, `AdelicLevels` on the components, hyperspeciality of the outside levels and hyperspecial subgroups of the common induced torus on which the character is trivial outside $S$. `AdelicLevels` includes the compact open products in the away factors.
+
+For each component and each $p\notin S$, `torus_mem` shows that the preimage of the component compact open subgroup lies in the indicated compact of the torus. The preimage is compact because the torus embedding is closed on local points. It commutes with the torus compact by centrality, so the subgroup they generate is their compact product. Maximal compactness of the hyperspecial torus subgroup gives the inclusion.
+
+`character_eq_one` deduces triviality of the adelic character on torus points whose image belongs to the full outside product. The coordinates at the exceptional and infinite places are one by injectivity on local points. The other coordinates have trivial character by `torus_mem`. The product formula `GlobalCentralTorus.Character.character_truncate` therefore gives one on every finite truncation. Continuity and `tendsto_truncate` give the claim on adeles.
+
+`test` uses `awaySubgroup_eq_awayPoints` to transport the compact open product used for spherical labels to the away factor for test extension. The adelic character identity verifies the required unramified condition. The central image is preserved by the projection onto the specified places by `ofPlaces_atPlaces_mem_map`. `level` combines these choices into a `DiscreteSystem.Level` whose compact open subgroups for the extension by the unit and for the spherical labels have the same image in each adelic component.

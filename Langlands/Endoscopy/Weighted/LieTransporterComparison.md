@@ -1,0 +1,7 @@
+# Comparing Lie transporter classes
+
+Let $K,L$ be extension fields of $F$ and $\tau\in\operatorname{Aut}_F(L)$. Use a torus inclusion $i:T\to G$ representing the full centralizer of $x\in\mathfrak g(F)$, with $G$ affine locally of finite type. Suppose $p\in G(K)$ and $g\in G(L)$ transport $x$ to the same rational vector $y$ over their respective fields.
+
+The condition `RepresentsClass` says that every locally constant cocycle $z$ satisfying $i(z_\sigma)=p^{-1}\sigma(p)$ has class $c$ in the torus cohomology group. Suppose also $i(a)=g^{-1}\tau(g)$. Given a comparison `AgreesOnTransporters` with projection $\varphi:T(L)\to P$, automorphism $s$ of $P$ and comparison $e$ to the torsion in the twist coinvariants of $P$, `compare_lie` shows that $e(c)$ is represented by $\varphi(a)$.
+
+First consider a separated scheme action with specified inclusion of its stabilizer fibre. The transporter $p$ gives a Galois-fixed endpoint since it is the extension of $y$. The comparison hypothesis produces a locally constant cocycle and an equality of twist classes. `coefficientStabilizer_points` rewrites the two coefficient stabilizer maps as $i$, so `RepresentsClass` identifies the cocycle class with $c$ and the equation on $a$ gives the desired equality. For Lie vectors the separated scheme is the adjoint vector scheme, the stabilizer map is given by `vectorStabilizer_comp`, and `vectorSection_act_iff` gives both transporter equations.

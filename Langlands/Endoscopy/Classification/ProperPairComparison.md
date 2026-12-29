@@ -1,0 +1,9 @@
+# The ordered comparison with connected character tests
+
+Consider a single pair removed from one side of the fixed ordered splitting of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §1.6, with the resulting inductions as in §1.10. This module uses connected character sums on the changing factor to prove the `OrderedReduction` needed for `ProperDescent`.
+
+`Side.slice_value` transports both tests to their packet keys. With `SliceChart.Connected`, the contracted test has the same connected value as the original test. `FactorPair.value_of_connected` combines this with the unchanged factor by `Side.carry_value` in the given order. Neither operation permutes the two factors.
+
+The changing factor has degree at most the ambient degree. In strictly smaller degree, compatibility gives the occurrence assignment and `connected_of_realizes` gives the connected equality. At full degree the class of the representative must be zero, since a nonzero class forces both factors to be smaller. `FactorPair.TopTests` requires a successful `FactorLevel` for that case only. `FactorPair.connected` uses the ordinary induction trace formula in both cases. The full-degree condition is on ordinary characters of the actual table and inductions. It leaves the assignment of individual occurrences at that degree out of the argument.
+
+`PairComparison` records single-block charts, their measure normalizations, the determinant twist comparison on GL models, and the orbital product, detection and descent data of `PairOrbits` for the specific weighted test map. `matching` applies `FactorPair.theta_weight` and the orbital comparison to get a residual matching pair. The contraction preserves the ordered value by the connected calculation. Together with the projected support, this gives a generator of `orderedSpan`. The equality of component classes is `Together.lift`. This proves `PairComparison.ordered` under the stated geometric, trace and packet hypotheses.

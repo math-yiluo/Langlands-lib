@@ -1,0 +1,5 @@
+# Restricting real spin covers
+
+`isSpinCoefficient_iff_linear` describes the coefficient identity in terms of a real linear functional on the Clifford algebra evaluated on spin units. The even basis coordinates give the functional in one direction. In the other direction, the odd coordinates vanish and the Clifford basis expansion gives the coefficient identity. Composing with the algebra map induced by adding a leading coordinate proves restriction to the smaller spin group.
+
+`RealSpinRestriction` packages continuous homomorphisms on the linear and spin groups, compatible with projection and scalar inclusion, together with preservation of spin coefficients. Its purpose is to transport a real spin cover along the linear homomorphism. `pullback` uses the fibre product covering and lifts the positive triangular coordinates there. A spin element maps to its ambient spin image paired with its smaller linear image. The scalar kernel description proves injectivity and identifies enough of the spin image to contain the new kernel. The two coordinate projections give `pullback_j` and `proj_toAmbient`.
