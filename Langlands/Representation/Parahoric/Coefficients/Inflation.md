@@ -49,7 +49,7 @@ of Crisp–Meir–Onn, *A variant of Harish-Chandra functors*,
 That source uses complex coefficients and virtual decompositions. The
 argument here uses genuine products for induction and allows nonsplitting
 fields of invertible pro-order. Compare the inflation square in Dat,
-*Finitude pour les représentations lisses des groupes p-adiques*,
+*Finitude pour les représentations lisses de groupes p-adiques*,
 `dat-math-0607405-v1`, proof of Corollaire 2.6, p. 7, in the setting of
 Proposition 2.2 with a pro-$p$ subgroup and $p$ invertible. The passage
 to general surjections here uses the open mapping theorem in Mathlib.

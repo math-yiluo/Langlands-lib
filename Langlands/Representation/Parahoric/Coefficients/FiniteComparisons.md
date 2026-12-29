@@ -39,7 +39,7 @@ stabilizer of a finite spanning set and then the decomposition basis.
 The finite-level method follows Crisp–Meir–Onn, *A variant of Harish-Chandra
 functors*, `crisp-meir-onn-1607-04486-v1`, Theorem 2.15(4)–(6), p. 10 and
 proof pp. 11–12, for complex representations and virtual decompositions.
-Compare Dat, *Finitude pour les représentations lisses des groupes
+Compare Dat, *Finitude pour les représentations lisses de groupes
 p-adiques*, `dat-math-0607405-v1`, proof of Corollaire 2.6 and Lemme 2.8,
 p. 7, and Corollaire 2.9, p. 8, in the pro-$p$ setting of Proposition 2.2.
 Here the comparisons are obtained from the smooth results for genuine

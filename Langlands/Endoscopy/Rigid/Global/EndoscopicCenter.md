@@ -1,0 +1,7 @@
+# The quotient of the endoscopic group by the derived center
+
+Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §4.2, uses the embedding of the derived center of the ambient group into the center of the endoscopic group. `EndoscopicCenter` expresses its compatibility with an identification of geometric cocharacter lattices. For every root of unity and cocharacter, equality of the evaluated point with the image of a specified geometric point of the derived center is equivalent on the two sides. This compares the embeddings point by point, including on disconnected centers. The construction here starts from such an embedding.
+
+`quotientData` uses normality of a closed central subgroup to take the affine fppf quotient. Central quotient reductivity and the kernel and surjectivity properties on algebraically closed points give `valid` for the resulting `pair`, using the original derived cover of the endoscopic group.
+
+`choices` keeps the given maximal torus before passage to the quotient. The pointwise comparison implies `mapsCenter` by taking a preimage in the finite subgroup. Applying the geometric kernel criterion produces `extend`, the integral map on quotient cocharacters to the product of the adjoint cocharacter lattice and the free quotient of the original fundamental group. `extend_map` describes its restriction to the original torus.

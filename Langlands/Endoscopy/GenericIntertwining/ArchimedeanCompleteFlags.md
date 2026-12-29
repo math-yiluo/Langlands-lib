@@ -1,0 +1,9 @@
+# Complete flags in the classical matrix models
+
+These are explicit minimal parabolics for the flag case of the intertwining comparison in AGIKMS v3, Theorem 1.8.1 and §§2.1–2.3. With zero-based indices the label is $2i+1-N$. Strict increase gives injectivity and reversal changes the sign. The negative label is the regular diagonal entry in the grading convention of `ArchimedeanFormGradings`.
+
+`glRealComplete` and `glComplexComplete` apply this construction to general linear groups. `unitaryComplete` uses the real quasi-split unitary model, `bcComplete` the split B and C models, and `specialComplete` the split even special orthogonal model. In the last two definitions the matrix field and positivity proof are parameters. These are flags in the corresponding matrix groups. Their construction alone gives no split rank-one chart assertion for their roots.
+
+For any such `FlagPair`, `complete_minimal` uses injectivity to prove minimality. Within the ambient group, `complete_induction`, `complete_levi` and `complete_unipotent` identify the induction subgroup, Levi and nilradical subgroup with the upper triangular, diagonal and upper unitriangular matrices respectively. Indeed every split direction lies in the Levi Lie algebra and hence is diagonal. The scalar-block condition is then automatic. The block tests of `ArchimedeanFlagInduction` and `ArchimedeanFlagBlocks` become entry tests by strict increase.
+
+For arbitrary injective labels and conjugate transpose as the Cartan anti-involution, `splitCoord_diagonal` gives the diagonal with entries $\log\lVert g_{ii}\rVert$ for a Levi element $g$. In the determinant formula of `ArchimedeanBlockHeight` each block is a singleton, so its determinant is the diagonal entry. The real dimension of the field cancels against the power in `localAbs`. The same determinant test gives `mem_zeroLevi_iff_norm`, which characterizes membership in the zero Levi by diagonality and norm one at every diagonal entry.

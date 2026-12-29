@@ -1,0 +1,9 @@
+# Continuous sections from a toral starting datum
+
+A `TorusDual.WeilLift` of a total cocycle $z$ is a continuous crossed homomorphism $a$ into the full dual torus whose restriction to the image torus is the Weil coordinate of $z$. Continuity is imposed on each integral cocharacter. A full lift in the sense of `FullLift` need only lift this coordinate pointwise. `WeilLift.ofRetraction` constructs a crossed lift by precomposing with a retraction of the cocharacter inclusion that commutes with the inverse Galois action. This is an integral splitting hypothesis.
+
+Suppose the original connected dual group equals the marked torus and the ambient marking is compatible. Write $C(w)$ for the continuous section of the original datum given by `MatrixSection.ofDatum`, $g_w$ for the chosen normal lift, and $j$ for the full torus embedding. The discrepancy $C(w)g_w^{-1}$ belongs to the marking, so $C(w)$ acts by the prescribed Galois action on the whole torus. For any crossed lift $a$, `toralSection` uses
+$$ C'(w)=j(a(w))C(w). $$
+The cocycle identity makes this a homomorphism. It is continuous by `MatrixRealization.continuous_embed`. Relative to any pointwise lift $M$, the discrepancy from $j(M.u(w))g_w$ lies in the marking by the dual norm identity in `MarkedComplex`, hence in the translated connected centralizer. This construction allows the latter group to be larger than the marking.
+
+If the translated connected group is also the marking, `weilLiftOfSection` reverses the construction. The two section discrepancies are marked torus elements. Lifting these by the dual norm puts $C'(w)C(w)^{-1}$ in the full torus with the prescribed restriction. Continuity of the torus coordinates follows by diagonalizing the faithful embedding as in `MarkedContinuity`. Multiplicativity of the sections gives the crossed identity by cancellation. Thus `toralSection_iff` identifies the two existence questions in the toral case without requiring the integral splitting.

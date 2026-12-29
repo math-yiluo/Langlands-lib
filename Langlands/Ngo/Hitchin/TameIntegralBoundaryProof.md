@@ -1,0 +1,7 @@
+# Construction of the integral boundary from tame evaluation
+
+The proof of `tameIntegralBoundary` uses `tameCentreImage` to value a loop in the cocharacter coinvariants by first evaluating it in the tame torus. The tame quotient gives the required test for a prescribed cocharacter. On sections this value kills the kernel of reduction to the component group by the neutral section hypothesis. Reduction is surjective by the hypothesis on central sections. The value therefore descends to a homomorphism on the component group.
+
+Every component is represented by a central section, so the image of the descended map consists exactly of the classes of the tame central constants. By `tameCentreImage` these classes form the kernel of the map to auxiliary coinvariants. The comparison of `centreCokernel` and surjectivity of the diagonal component projection also identify this kernel with the image of the required map from components of the centre.
+
+`liftedQuotient` uses universe lifts of the coinvariants and the auxiliary image. The quotient map is surjective by restriction to the image, which also makes its identification with the auxiliary image unique. The centre criterion gives exactness for the centre map. Transporting characters along the lift and applying `picardDual` gives both descent tests. The two parts of that theorem, applied to the identity on coinvariants and the map to the auxiliary image, give the closed immersions and their descriptions on points.

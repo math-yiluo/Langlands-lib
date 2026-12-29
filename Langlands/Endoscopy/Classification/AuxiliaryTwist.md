@@ -1,0 +1,9 @@
+# The determinant twist on the geometric Aubert model
+
+`AuxiliaryTwistStatement` derives the compatibility of `Swap.SourceAction` with the index-two construction of `LocalIndexTwoAubert`. The source for the terminal quotient is Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, Appendix B.4, especially Definition B.4.1 and Proposition B.4.2 on p. 163. The normalization on the full orthogonal group is from §4.4, pp. 88–89. The application to exchanged packets uses Theorem 5.4.1, p. 102.
+
+For an `ExtensionChart`, suppose one irreducible model is equivalent to the twist of another by the character with value $1$ on the identity subgroup and $-1$ outside. The two support degrees used for the terminal quotient agree. The corresponding normalized sharp models are related by the same twist. This is a consequence of functoriality on the identity subgroup and the effect of negating the involution in the terminal construction. The character here has value $-1$ on the chosen involution, whereas the extension in Lemma B.4.4 has value $1$ there.
+
+For a swap equipped with `Blocks`, the component comparison takes each generator to the corresponding generator with the same dimension. Every class represented by a binary vector therefore has a corresponding representative of the same determinant parity.
+
+Finally take the duality defined by `GeometricOperators`. Assume the component tempered subset and the determinant action for the source packet, and a `Blocks` comparison in even orthogonal type. Then the source packet satisfies `SourceAction`, including commutation of the duality with determinant twisting on the transported labels. The degree-zero full orthogonal case uses the trivial endpoint. These deductions use the supplied geometric and block data and do not construct the charts or the input tempered packet.

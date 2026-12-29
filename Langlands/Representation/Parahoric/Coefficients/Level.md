@@ -41,7 +41,7 @@ finite-level reduction used on p. 12 to prove the finite-dimensionality
 assertion of Theorem 2.15(6). The nonvanishing assertion of (6) requires
 a separate argument. Their setting allows virtual decompositions over the
 complex numbers. Compare Dat, *Finitude pour les représentations lisses
-des groupes p-adiques*, `dat-math-0607405-v1`, Définition 2.1, p. 4 and
+de groupes p-adiques*, `dat-math-0607405-v1`, Définition 2.1, p. 4 and
 proof of Corollaire 2.6, p. 7, with a pro-$p$ subgroup and $p$ invertible.
 Here all factors are averaged over a field of invertible pro-order, with
 no splitting hypothesis. The formulas between levels are applications to

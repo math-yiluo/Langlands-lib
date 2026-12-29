@@ -1,0 +1,15 @@
+# Quadratic Witt classes and the radical quotient
+
+Fintzen–Kaletha, *Supercuspidal representations and types via double covers and the Fourier–Weil representation*, arXiv:2611.31396v1, Appendix A.1, p. 72 (quadratic Witt group) and p. 73 (singular spaces), `fintzen-kaletha-fourier-weil-2611-31396-v1`, SHA-256 `d21ac661480aae60dc0e15241516088e2c4011b3f3fefa9b67461265983961a2`.
+
+## Presentation
+
+In `Langlands.Witt`, `Space k` consists of a finite-dimensional vector space and a quadratic form \(q\) whose polar map has kernel zero. The map sends \(x\) to the functional \(y\mapsto q(x+y)-q(x)-q(y)\). Symmetry identifies left and right nonsingularity. The space and field lie in the same universe. `Space.sum` uses the product with quadratic form \((x,y)\mapsto q(x)+r(y)\). Testing against vectors on either axis gives nonsingularity. `hyp k` has form \((x,y)\mapsto xy\), with the coordinate functionals recovered by testing the polar form against the two basis vectors.
+
+`QW k` is a presentation of the Grothendieck group in A.1. It starts from the free abelian group on `Space k`. `Relation` identifies isometric generators, makes orthogonal sum additive and kills `hyp k`. Indeed, an additive isometry invariant in an abelian group is invariant under the stable isometries of p. 72 precisely when it vanishes on the plane. In one direction add the appropriate numbers of planes on each side. In the other direction the plane is stably isometric to the zero space, whose value vanishes by additivity. Thus these relations implement the group completion without having to choose representatives of stable classes. `QW.lift` descends any such function by checking each generator of the relation subgroup lies in the kernel. `QW.lift_ofSpace` and `QW.hom_ext` give evaluation and uniqueness, the latter by surjectivity of the projection and freeness. The presentation itself works over any field. The application in A.1 and the singular-space construction below assume characteristic different from two.
+
+## Representatives and descent
+
+For invertible two the Mathlib radical equals the kernel of the polar map. `reduce q` lifts the quadratic form to the quotient by that radical. If a quotient vector pairs to zero, testing against all images of vectors puts its representative in the radical. Thus this quotient defines `classOf q` even for singular \(q\).
+
+`classOf_pullback` identifies the class of a surjective linear pullback of a nonsingular space with the class of that space. Surjectivity lets one test against every target vector, so the radical of the pullback equals the kernel of the map. The first isomorphism theorem gives an isometry from the quotient. Applied to the identity this gives `classOf_space`. Composing with a radical projection gives `classOf_comp` for arbitrary targets and hence invariance under isometry. For `classOf_prod` the product of the radical projections maps onto the orthogonal sum of the two nonsingular quotients. Finally, the zero form on the product of two copies of a space is pulled back from the first copy. Additivity and cancellation give `classOf_zero`.

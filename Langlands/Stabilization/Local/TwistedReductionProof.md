@@ -1,0 +1,7 @@
+# Compact reduction by Iwasawa integration
+
+`compactReduction_of_iwasawa` first shows that every nonempty open subset of the ambient group meets the image of the Iwasawa product. Its Haar measure is positive. The product map is measurable by measurability of the Levi inclusion, the two subgroup inclusions and multiplication. The measure identity therefore gives a preimage of positive measure.
+
+Enlarge the given compact set to the interior of a compact neighbourhood. If an ambient conjugate of a Levi point meets the original set, continuity gives a nonempty open set of conjugators taking it into this interior. Choose a product in that open set. The parabolic conjugation formula puts the corresponding Levi conjugate in the first projection of the compact parabolic preimage of the enlarged set. The inverse Levi element recovers the original point. This argument works for both the source and the auxiliary charts.
+
+`twistedReduction` applies the construction to the closed support of the test function. Outside the resulting Levi saturation the test vanishes on every ambient conjugate. Evaluating the descended density on a quotient representative gives zero, so the weighted integral vanishes. Finally, on the common regular locus, `exists_linearMap_semisimpleJ` supplies linear forms for the raw integrals. The recursion and the bounds just proved give the hypotheses of `CompactSystem.support`, which propagates the compact bounds through all lower terms.

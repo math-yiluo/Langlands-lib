@@ -1,0 +1,9 @@
+# Pointed cap actions at generic points
+
+`HasShiftedCapFiber` packages the hypotheses at a generic point of a support of dimension $z$. It asks for the neutral group ranks and pairing, a local chart for the boundary test in perverse degree $-z$, and a product model for the action on the quotient by the radical. The chart tests the simple retracts of the chosen complex at this point. The degree belongs to the point, so it is the same for every simple tested there.
+
+`HasWeightedGenericColumns.shiftedPointed` constructs `HasPointedCaps` for a retract whose projector commutes with the derived action. It takes the geometric fibre hypotheses, the weighted comparisons on strictly nested supports, alternation, invariance of the defect under field extension, strict local cap lifting, the stalk product action result, and split perverse degrees of the ambient complex. The base is of finite type over a finite or geometric field of characteristic different from the coefficient prime.
+
+First compute the rank $2(d-\delta)$ and the polarization of each quotient from the neutral ranks. Finite length and the shifted boundary test give the support lifts through `HasCapProductModel.shifted`, which also supplies free actions on the retract stalks and equivariance of the inclusions. For each strict inclusion of supports, change the projection in the weighted model to the one chosen by the product model. Its affine part then acts by zero on the required block. The local generic comparison gives the cap specialization for this pair, and `PointedCapTransport.of_germs` assembles these comparisons.
+
+This is a conditional formulation of the cap and specialization arguments of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.4 and 7.7. The choice of generic points on both supports and the corresponding local tests are internal hypotheses. The theorem does not construct the strict charts or the geometric product models.

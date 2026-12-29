@@ -1,0 +1,9 @@
+# Fourier transfer in product coordinates from ordinary geometry
+
+`GeometricFactorsStatement` is a reduction for the two endoscopic factors in the Lie algebra Fourier transfer of AGIKMS, Appendix D.3, pp. 184–185.
+
+Work over a nonarchimedean local field of characteristic zero with algebraic closure $K$. Use affine group schemes $G,S,H,L,R$ locally of finite type, with kernels $P,J,Q,A,B$ for the same unitary additive character. For $G,S,H$ assume the ordinary context carries roots, `OrdinaryGeometry` for the datum $D$, compatibility of $P,J,Q$, and the ordinary comparison for $P,Q$ and identity comparison for $Q,Q$. Assume `OrbitalHoweStatement` and `OrbitalBoundStatement`.
+
+A continuous linear equivalence $e$ identifies the Lie algebra of $H$ with the product for $L,R$. Require it to carry the pairing of $Q$ to the orthogonal sum $\beta$ of the pairings of $A,B$. At the target point of each ordinary row require `ClassProduct`, which relates brackets, stable classes, rational orbits and quotient measures. Take a surjection $q$ onto the ordinary rows. At each index $i$ let $X_i$ be the weighted source distribution of $q(i)$, and let $Y_i,Z_i$ sum the normalized orbital integrals on independent transversals of the two projected stable classes. Write $C_i=Y_i\otimes Z_i$.
+
+The pushforward of the self-dual measure of $Q$ is the product of those of $A,B$. The ratio $\gamma_P/\gamma_Q$ is the Fourier transfer factor for the source pairing and $\beta$. For tests $f,g$, equality $X_i(f)=C_i(g)$ at every index is equivalent to ordinary matching for $f,g\circ e$. The form $\beta$ is symmetric and nondegenerate. `KernelMatching` holds for $X,C$, the source transform, the transform defined by $\beta$ with any additive Haar measure equal to that product, and this Fourier transfer factor.

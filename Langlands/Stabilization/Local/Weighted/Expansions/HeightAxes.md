@@ -1,0 +1,7 @@
+# Coordinates for the integral in III.2.6
+
+`HeightAxesStatement` assembles the abelian character and measure data of MW III.2.6, pp. 336–338. The inputs are full lattices with a chosen additive splitting $e:\Lambda\simeq M\times N$, a surjective height $h:D\to N$ with compact open kernel $K$, Haar measure $\mu$ on $D$, and Haar probabilities on the three parameter tori. The group $D$ is locally compact, Hausdorff, totally disconnected, second countable and abelian. The statement takes the Borel structures on $D$ and its dual.
+
+`HeightAxes` records the extensions of the compact characters, the product decomposition of the ambient torus, the dual Haar measure and the parametrization of the annihilator of $K$. In particular, the measure of this annihilator is reciprocal to $\mu(K)$. At $d\in D$, `toAxes` uses the two coordinate inclusions in the product decomposition. Its compact character coefficient uses the inverse value of the extension at $d$. `toDual` supplies `TwistAxes.DualCoordinates` with this same group, point and measure.
+
+The conclusion constructs these choices simultaneously for all $d$. For a height $x$ whose second coordinate is $h(d)$, the phase at $-x$ on the quotient lift equals the phase at $-(e x)_1$. On the vertical axis it equals $w(u)(d)^{-1}$, the factor on p. 338 that permits recombination. The lattice splitting and height hypotheses remain inputs, as do the representation theoretic identifications in the application to `InducingSquare`.

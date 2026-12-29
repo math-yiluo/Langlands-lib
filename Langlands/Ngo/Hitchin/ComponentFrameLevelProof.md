@@ -1,0 +1,9 @@
+# Rigidification and the numerical level for a marked component
+
+`componentFrameLevel` proves `ComponentFrameLevelStatement`. It combines the marked component comparison for Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§4.8.2–4.9.3, pp. 68–70, with the dimension of the framing group.
+
+At any regular mark, `sectionBound_of_component` uses the finite and formally unramified fixed torus to bound the global sections. The bound allows `UnframedPicardPremise` to supply the unframed model. `rigidifiedOfComponent` constructs the framed model with the same premise. For any two such models, `framingProjection_of_sections` gives the forgetful projection. `regularFramingRank` computes the dimension of the marking group and shows that the projection preserves the abelian rank and shifts the affine rank by the rank of the character lattice.
+
+For the fixed map on this component, `cameralPicardDefect` identifies the stack kernel dimension with the cameral defect using the disc comparison and the product hypothesis. To apply the component rank theorem, the proof gets the normalized curve properties from `A.curve`. A geometric fixed point of a deck element maps to a fixed point in the full split cover by equivariance. Thus `MarkedSplitCameralProof.fixed_pow` kills the element by the Weyl group order. That order remains a unit over the geometric field by `weylOrderUnit`, so `tameInertiaNorm` gives the needed norm property.
+
+The proof applies `markedComponentPicardRank` with the two generic Picard premises at the identity of the spectrum of the geometric field. `cameralDeltaExtensionInvariant` and `deltaGeometricPoint` identify its numerical levels with those of the geometric defect. Finally `frameLevelOfModels` chooses the two models at each regular mark and composes the unframed equivalence with the rank shift. The same framed representative works for every numerical level at that mark.
