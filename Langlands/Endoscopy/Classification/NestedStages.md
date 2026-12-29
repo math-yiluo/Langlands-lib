@@ -1,0 +1,11 @@
+# Residual generators for nested presentations
+
+Consider two presentations $q,p$ at $x$ and a presentation $n$ at the residual parameter of $q$. Assume that $n$ and $p$ end at the same residual key. This internal reduction compares $q$ with $p$ using the lower intertwining relation at the residual key of $q$. In the proper outer case the latter key has strictly smaller degree.
+
+`NestedStages.Equivalences` supplies, for each occurrence at the common base, an equivariant equivalence from induction first along $n$ and then along $q$ to induction along $p$. The outer GL representation is the fixed product for $q$. The equality of the base keys transports the occurrence index sets. `index` uses the resulting equivalence on the first coordinate of the disjoint union in `OccurrenceSplitting`. With this index, the induced splittings in `RefinedResolution` give `resolution` between the two actual families of induced representations.
+
+`InnerOperators` requires that inducing the inner self-intertwiner and passing through the stage equivalence gives the paired operator for the signed lift in $p$ of the padded inner component. `scalar` combines this hypothesis with the eigenvalue formula on the chosen inclusions in the lower packet. It uses `stageResolution_scalar` to transport the lower pairing through every forward map.
+
+In `residual` an arbitrary residual component for $q$ is represented by a word for $n$. The signed lift of its padding has the required component by the inclusion formula. The residual action law for $q$ gives precisely the scalar just transported. This proves the generator comparison on the residual group. `OuterOperators` asks for the remaining comparisons on permutations and reflections of the outer GL blocks.
+
+`compare` obtains the occurrence splitting from the residual distributional intertwining relation and the inner action laws. Assuming the stage equivalences, inner operator compatibility, outer comparisons for the splittings, the action laws for $q$ and descent for $p$, the generator theorem of `PresentationResolution` now gives descent for $q$ and the marked trace identity on every test. For positive outer length this uses no ambient character relation. Existence of the stage equivalences and verification of the specified operator compatibilities are separate inputs.

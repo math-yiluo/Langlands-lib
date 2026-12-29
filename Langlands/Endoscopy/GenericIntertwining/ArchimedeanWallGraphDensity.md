@@ -1,0 +1,9 @@
+# Normalization by descent through a principal graph
+
+`PrincipalGraph.normalize` gives an analytic reduction of a same-Levi wall to tests on a finer parabolic and a scalar identity. Assume that the representative is one, the original and smaller inducing coefficients are irreducible and unitary, and there is a principal graph from the former to the induction of the latter on the Levi at a fixed inner exponent. The inversion set must be nonempty and contained in the real span of a positive root with trace dual $H$.
+
+Use Cartan-paired bases on the source refinement and a nonzero nonnegative volume scale. The remaining inputs are trace axes and wall tests for a root spectrum on this refinement with the refined coefficient, and equality of its relative density with the specified wall density on a punctured neighborhood of zero. The conclusion is `HasNormalization` at the root volumes obtained by coarsening the bases. The scalar equality is a hypothesis of this reduction.
+
+The common graph produces compact-finite lifts on both sides. The relative density identifies the crossed directions of the refinement independently of the choice of target refinement. The gallery construction gives the pair of refined families and its density for each parameter curve with the prescribed wall coordinate.
+
+`GraphComparison.normalize` chooses the two original continuations using irreducibility and takes a common line. `Calculation.ofConePair` uses positive slopes for the wall and refinement, and the opposite slopes after negation, to compare the two pairs of integrals in their respective initial regions. The projections preserve the specified measures by coarsening. Admissibility follows from irreducible unitarity, so the compact-finite transfer gives both product tests. Finally `RootBases.normalize_of_tests` applies the rank-one quotient and specialization argument at these same volumes.

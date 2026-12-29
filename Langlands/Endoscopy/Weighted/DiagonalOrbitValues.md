@@ -1,0 +1,9 @@
+# Values of orbit expansions at the required characters
+
+An `OrbitValues` witness for prescribed values $g(i)$ consists of a centralizer quotient and a table on all characters with an `OrbitExpansion` as in `DiagonalOrbitTrace`, together with the equalities of its entries at specified characters $\psi_i$ to $g(i)$. This separates the Fourier formula on the entire class group from the evaluations used in the trace comparison.
+
+For unit labels, `UnitOrbitValues` allows the choice of a finite abelian group $K$ of specified order and an invariant `inv` from the classes `B.block.C` to $K$. Every chamber cell over $c$ uses the same value $\mathrm{inv}(c)$. The chosen characters $\psi_i$ must satisfy $\psi_i(\mathrm{inv}(c))=1$ for every $i$ and every class $c$. The structure uses `OrbitValues` for that invariant with the extra exponent in the lift count set to zero.
+
+For even section degree $m$ and nonzero lower discriminant, put $d=(m/2)\,\mathrm{projectionDegree}$. At the original Levi $N$ use the global degree kernel and the characters `coarseCharacter`. With extra exponent $d(|I|-|\mathrm{roots}(N)|)$, `productCoefficient_of_orbits` identifies the original coefficient with a table entry. The specified evaluation then gives `productCoefficient_of_values`.
+
+On an induced row use the empty face at its top and any `UnitOrbitValues` witness whose class group has the order of the global degree kernel. By `nodeCoefficient_of_orbits` the hit trace at each specified character gives the required table entry. The assumption of triviality on the assigned classes changes that character to the trivial one by `faceHitTrace_eq`. The formula `unitFaceTrace_total` and the order equality turn the result into `nodeCoefficient_of_values`. Both calculations assume the orbit expansions and their prescribed evaluations.

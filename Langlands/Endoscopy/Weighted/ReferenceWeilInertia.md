@@ -1,0 +1,7 @@
+# The Weil projection in the inertia calculation
+
+This is an auxiliary construction for the reference action in the normalization problem of Mœglin–Waldspurger I.6.3 (13), p. 164. It uses the local Weil group of `Weil.Local.Assembly` on the separable closure of the given nonarchimedean local field.
+
+`IsWeilProjection` tests injectivity of a group homomorphism to the absolute Galois group and equality of its image with the preimage of the integer powers of geometric Frobenius on the residue field. The canonical projection satisfies this by the injectivity and image theorems for the pullback. Matching the two images gives a group isomorphism. No topological isomorphism is asserted. Transporting the local degree and the chosen geometric Frobenius along that isomorphism gives `degree` and `φ`, with the residue formula and degree one respectively.
+
+The fixed subgroup theorem identifies absolute inertia with the Galois group over its fixed field via restriction of scalars. The canonical inertia inclusion then gives `j`. Its projection is restriction of scalars and its image is exactly the degree kernel. In one direction project an element of degree zero into inertia and use injectivity. In the other direction use the defining degree of the inertia inclusion. Finally `point` pulls local constancy of the orbit of a separable-closure point of a connected reductive group back along continuous restriction of scalars. Any fixed coordinate function can be applied afterwards.
