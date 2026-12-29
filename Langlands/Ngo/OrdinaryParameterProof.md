@@ -1,0 +1,9 @@
+# Descending the endoscopic parameter
+
+`Langlands.Ngo.ordinaryParameter` proves [OrdinaryParameterStatement](OrdinaryParameter.md). It uses [ordinaryFrames](OrdinaryFramesProof.md) to justify the character choice in Ngô, *Le lemme fondamental pour les algèbres de Lie*, Remark 1.9.3 and §1.11, printed pp. 20–22. The proof works over the ambient orbit's chosen separable closure.
+
+For each transferred lift, `cameralLattice` supplies a lattice chart $L$. For a single Galois automorphism, choose its stabilizer label $q$ from `ordinaryFrames`. The identity on character coordinates follows from Galois descent of evaluation and the chart change formula. Pairing against the full character lattice gives the action on cocharacters by the inverse coweight equivalence of $q$. This argument only uses the equations for that automorphism.
+
+The stabilizer condition says that $\kappa$ is invariant under the coweight equivalence, hence also under its inverse. The cocharacter change formula between two transferred frames now shows that the prescribed coordinates in one chart imply the same coordinates in every chart. Composing $\kappa$ with the inverse of $L$ on cocharacters gives a fixed point by the Galois calculation. More precisely, if $L_Y$ is the cocharacter map, then the dual point is the character $\xi=\kappa\circ L_Y^{-1}$. The equations $\xi(L_Y\nu)=\kappa(\nu)$ determine it uniquely because $L_Y$ is surjective.
+
+For this fixed point the torsion restriction composed with the isomorphism of `torusDuality` supplies a character with the required cup evaluations. Every other witness uses the same fixed point and hence has the same values. Finally `IsSepClosure.equiv` supplies an identification of separable closures. For any such identification, `orbitClassChange` gives the cohomology transport needed by `ordinaryCup`, whose first assertion transports the fixed point to a completed parameter.

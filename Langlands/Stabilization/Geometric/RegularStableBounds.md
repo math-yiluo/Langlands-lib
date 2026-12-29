@@ -1,0 +1,11 @@
+# Stable support and ordinary lifts
+
+In the passage to the global Levi in Arthur, *A stable trace formula III. Proof of the main theorems*, §3, pp. 39–41, (3.10)–(3.12′), ordinary and distinguished factors require different support conditions. This module tests the two lifting conditions of `LeviProjectionEpsilon` on the stable evaluations themselves. It assumes all infinite places belong to $V$ and that the measured system covers the strongly regular points.
+
+At a finite place `within W v S p` means that a central translate of the height of $p$ belongs to the set assigned to its component. `bounded` requires this for every occurring lift at which the stable evaluation is nonzero. In the presence of `RegularImages`, `RegularStableSum` identifies this evaluation with the sum on the regular geometric fibre for compatible quotient measures.
+
+The projection rows have stable support by `regularRows_stable`. At a finite place there is only one component index up to equality. Hence geometric conjugacy preserves the local rational character values and the height. A central translation changes the height by an element of the central height image. By `add_mem_centralSaturation_iff`, `within` therefore has the same truth value at any two related lifts.
+
+`bounded_iff` compares the support of the stable evaluations to the supports of the measured rows. The character multiplier is a unit, so each nonzero row value gives a nonzero evaluation on its selected lifts. Conversely every occurring lift belongs to one of the ordinary projections. Its selected coordinate occurs with nonzero coefficient and has the same height condition as the lift. This proves the equivalence with `InsideRows`.
+
+The finite and projected height cuts of `LeviStableHeights` now give two equivalences. `compact_iff` characterizes the existence of an ordinary compact preimage by `bounded` for some family of finite height sets. `projected_iff` characterizes the existence of an ordinary preimage satisfying `Projected` by the same condition for inverse images of compact sets under the ambient height maps. At an infinite place `compact_arch` follows by surjectivity since the test space there already consists of ordinary factors. The results concern classes in the projected quotient. They do not assert realizability of arbitrary scalar functions satisfying support bounds.
