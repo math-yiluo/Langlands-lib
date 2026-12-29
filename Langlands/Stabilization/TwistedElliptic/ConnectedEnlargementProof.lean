@@ -1,0 +1,21 @@
+import Langlands.Stabilization.TwistedElliptic.ConnectedEnlargementReductionProof
+import Langlands.Stabilization.TwistedElliptic.SemiSpecialDescentProof
+import Langlands.Stabilization.TwistedElliptic.StableIdentityReductiveProof
+import Langlands.Stabilization.TwistedElliptic.StableToralCentralizerProof
+import Langlands.Stabilization.TwistedElliptic.StableModelGenerationProof
+import Langlands.Stabilization.TwistedElliptic.DerivedCoverLiftProof
+import Langlands.Stabilization.TwistedElliptic.DerivedCoverMaximalTorusComapProof
+import Langlands.Stabilization.TwistedElliptic.TorusClosedQuotientProof
+
+/-! # The connected enlargement of the stable centralizer -/
+
+namespace Langlands.Stabilization.TwistedElliptic
+
+universe u
+
+theorem connectedEnlargement : ConnectedEnlargementStatement.{u} :=
+  connectedEnlargementReduction semiSpecialDescent stableIdentityReductive
+    stableToralCentralizer derivedCoverLift derivedCoverMaximalTorusComap
+    torusClosedQuotient stableModelGeneration
+
+end Langlands.Stabilization.TwistedElliptic
