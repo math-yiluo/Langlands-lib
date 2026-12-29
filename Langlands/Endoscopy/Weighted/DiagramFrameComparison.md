@@ -1,0 +1,9 @@
+# Reference scalars from rank one comparisons
+
+This is a derived reduction for the normalization problem of Mœglin–Waldspurger I.6.3 (13), p. 164. `WordPair.FrameMove` uses period charts for a common scalar period character. It takes a lattice correspondence, geometric and dual `BasedMap` data in opposite directions, the two complex covers, bases and simple weights on the source of each map, scalar logarithms with integral periods and unrestricted regularity in the three targets. The root sets are finite and both fields of points are algebraically closed.
+
+`forward` and `backward` use `DiagramFrameAction` to obtain maps of the geometric and dual complexes. On logarithms the simple weights follow from the Cartan matrix calculation in `DiagramCartanCover`. Construct the two homomorphisms on logarithms by the dual lattice correspondence. To compare with the exponential, evaluate on coroot generators in degree zero and test by roots in degree one.
+
+For equivariance in each degree compare two homomorphisms from a divisible logarithm group. Their exponentials agree by equivariance on the complex side, so `DiagramLogUniqueness` makes the homomorphisms equal. The same argument compares the differentials. Thus `logarithm` is a map of complexes. All six coordinate identities now hold, giving adjointness by `DiagramPeriodTransport`. Together with the two transports on the original words this gives `move`.
+
+`compareFrames` first pulls the source pair back along a group map compatible with the coefficient actions and preserving the degree two invariant. With the indicated frame data after pullback, `scalar_eq_of_frames` follows from `Comparison.scalar_eq`. The comparison is conditional on the presentations by common lists of rank one generators and the maps of pinned groups in `BasedMap`.

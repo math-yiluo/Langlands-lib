@@ -1,0 +1,9 @@
+# Generic endomorphisms of local perverse columns
+
+In the proof of Proposition 7.7.4 of Ngô, *Le lemme fondamental pour les algèbres de Lie*, one uses geometric generic representations over a strict localization and evaluates extensions at the special point. This module isolates the required endomorphism comparison for a single local perverse object `R`. Applications can take `R` to be the sum of the normalized support columns.
+
+`HasGenericEndomorphisms R t m` asks that every linear endomorphism of the ordinary stalk in degree `m` commuting with the residue Galois group lift uniquely to an endomorphism of `R`. The point and degree are parameters. This is an explicit hypothesis, with no claim that it holds for all perverse objects or even that evaluation on a single branch detects endomorphisms on other branches. In a local application the dimension for the perverse normalization is measured by the closure in the whole local scheme. Removing the closed point can lower the dimension of an open containing the generic point.
+
+`HasGenericEndomorphisms.lift` conjugates an intertwiner through the generic coordinates. For each residue automorphism, `RealizesResiduePull` supplies a group element acting by this pullback, so the conjugate commutes with the residue action. The hypothesis supplies the unique lift.
+
+`HasIntermediateCaps.of_generic` uses the whole local scheme as the open in `HasIntermediateCaps`. The derived identity pullback is naturally isomorphic to the identity, hence preserves the two heart conditions. Its restriction to the heart has the identity functor as intermediate extension and no boundary. The natural isomorphism compares evaluations of endomorphisms before and after restriction. Bijectivity on endomorphisms transfers uniqueness, and the same naturality transfers the given simultaneous cap representatives. All special stalks are unchanged. The argument requires no perverse structure on a punctured open.

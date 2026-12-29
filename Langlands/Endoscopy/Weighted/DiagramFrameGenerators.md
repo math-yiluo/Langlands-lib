@@ -1,0 +1,9 @@
+# Rank one tests for transport of the reference words
+
+This derived step in the normalization problem of Mœglin–Waldspurger I.6.3 (13), p. 164 concerns the maps of the normalizer frames of `ReferenceWordFrame`.
+
+`WordFrame.RankOnePair` presents the source and target words by the same ordered list for each element of the reference group. The letters are evaluated on the pinned reflection in two families of rank one maps. The comparison homomorphism must carry the images of the elementary transvections to each other. Transvection induction extends this equality to each copy of $\mathrm{SL}_2$. Applying the homomorphism to the ordered product proves `RankOnePair.word`.
+
+`PinnedMap` requires such presentations for the outer and inner words. It takes maps on the simply connected and adjoint groups respecting the action on the former, the projection and the twist on the latter, and matching the origin and the conjugator up to the specified torus translation of the conjugator. It requires the outer rank one diagonals to be the indicated simple coroots and both group projections to agree with the torus covers there.
+
+For a lattice correspondence and simple weight coordinates, `LatticeMap.projection` compares the two projections on the whole torus by testing their Cartan pairings. `Cover.simple_ext_hom` uses the subgroup where two homomorphisms agree to pass from simple coroots to all points, allowing a noncommutative target. Thus the outer diagonals determine the map of the simply connected tori. Over an algebraically closed field, `Cover.surjective_units` lifts every adjoint point. The projection identities now give the adjoint torus equality. With the matching reference actions of `DiagramComplexTransport`, these calculations and both word identities give `PinnedMap.transport`.

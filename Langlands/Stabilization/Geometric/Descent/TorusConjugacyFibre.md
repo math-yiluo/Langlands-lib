@@ -1,0 +1,9 @@
+# Finitely many representatives in one fixed geometric torus
+
+In the comparison of semisimple images in Arthur, *A stable trace formula II. Global descent formulas*, §6, pp. 73–75, (6.1)–(6.2), one needs to bound the possible geometric classes in a group mapping to a prescribed class through a common torus. The following local ingredient bounds the possible points of the torus for a fixed embedding into the target group. The proof uses linear algebra.
+
+For a closed embedding $j:T\to G$ of a torus into a connected reductive group over an algebraically closed field, `torusFibre j x` consists of the points $t$ such that $j(t)$ is conjugate to $x$. The theorem `finite_torusFibre` proves this set finite. Maximality of the torus is unnecessary.
+
+First, `finite_commuting_fibre` treats a commuting family of semisimple endomorphisms of a finite dimensional space with injective indexing. Simultaneous triangularizability gives a spanning family of common generalized eigenspaces. Semisimplicity identifies these with common eigenspaces. Finite generation of the space yields a finite subfamily that still spans. Each operator similar to a fixed operator $g$ gives an eigenvalue of $g$ on each nonzero space in this subfamily, since an invertible intertwiner transports eigenvectors. Zero spaces are recorded by `none`. Equality of the resulting tuples forces the difference of the operators to vanish on a spanning family. This embeds the desired set of indices into a finite set.
+
+Choose a monomorphic matrix representation of $G$. The torus points act semisimply by the multiplicative type theorem and descent of semisimplicity from a scalar extension. The matrices commute, and the closed embedding and faithful representation give injectivity. Conjugacy in $G$ implies similarity in the representation, so the linear result bounds the fibre.

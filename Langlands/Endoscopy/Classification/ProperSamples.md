@@ -1,0 +1,9 @@
+# How many overlap pairs suffice?
+
+Fix a presentation $p$ and an ordered representative $s$. Write $m$ for the cardinality of the support of the residual packet, counting each label once. `ProperReflection` reduces the ordered comparison for simple sides, under its model, geometry and smaller principal hypotheses, to an identity on overlap pairs. The following finite-dimensional argument concerns that identity alone. It is derived from the product in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §1.6 and the operator expression of `ProperFlip` based on §1.10.
+
+For each `OverlapPair`, `flipVector` records the product of the two extended GL traces and the $m$ twisted traces of the simultaneous flip on the source test. The associated `flipRow` sums the latter traces with the projected Arthur-shifted sign **for each occurrence** and divides by the group index. Repeated labels share one trace coordinate. `flipRow_apply` identifies the result with `flipForm` on this test.
+
+`FlipBasis` selects actual overlap pairs whose vectors form a basis for the span of all such observations. `exists_basis` selects an independent spanning subfamily in dimension $1+m$, so `bound` gives at most $1+m$ pairs, allowing an empty list for the zero span. This is an existence theorem. It does not prescribe how to find pairs or certify spanning from a finite search.
+
+`detects` works for any linear functional on the last $m$ coordinates. The difference between the first coordinate and that functional vanishes on the entire span if it vanishes on the selected vectors. In particular `tests_iff` makes the finite equalities `Tests` equivalent to `FlipTests` on all overlap pairs. When these equalities hold, the first coordinate can be recovered linearly from the remaining coordinates. Independence then survives projection to the last $m$ coordinates and `bound_of_tests` improves the bound to $m$.

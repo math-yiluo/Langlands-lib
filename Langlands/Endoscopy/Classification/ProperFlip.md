@@ -1,0 +1,9 @@
+# The simultaneous flip for a split with simple sides
+
+The ordered endoscopic character identity of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §1.6 uses the representative $s$ to choose the factors, and $s+s_\psi$ to weight the packet. This calculation relates the second choice to the operator words of §1.10. It uses `SimpleSides` from `ProperSides` and a self-dual Levi presentation $p$ with at least one GL block. Both factor keys have strictly smaller degree by `SimpleSides.smaller`, since a central class would be a padding of zero.
+
+`Presentation.pairWord` keeps the residual entries of a representative and uses the sum modulo two of the two entries on each new good pair as its flip. The permutation is the identity. Expanding the representative in coordinate vectors and summing along the presentation equivalence proves `pairWord_class`. The quotient identifies the two generators on each new pair.
+
+Apply this to $s+s_\psi$. Restriction to the retained places commutes with the Arthur shift because the individual blocks are preserved. By `SimpleSides.flip` all the flip coordinates are one. Thus `flip_class` decomposes the shifted class into the padding of the shifted restriction and the class of `flipAll`.
+
+For a packet $Q$ satisfying `ProperModel`, `ProperModel.flip` evaluates its distribution at $s$ on **every** test as `flipForm` at the restriction of $s$. The comparison with the induced model gives the occurrence sum. The additive action law and the residual scalar law evaluate the padded part, and the word law identifies the remaining operator with the simultaneous flip. Linearity in that operator extracts the residual sign. Each residual occurrence contributes its own sign, including for repeated labels. The normalization is the reciprocal of the full group's index. This identity does not by itself compare with an endoscopic transfer.

@@ -1,0 +1,9 @@
+# Outer parabolic induction of elliptic Levi representations
+
+Mœglin–Waldspurger, IV.1.4, p. 433, uses the trace of a representation induced from an elliptic representation of a twisted Levi. `EllipticParabolicInductionStatement` constructs the point operators for this step at the unitary parameter of an elliptic realization.
+
+Let $P$ have full Levi $L$ of inner type. Take a topological twisted space $B$ for the ambient group, a twisted space $C$ for $L$, a map $\iota:C\to B$ satisfying `IsTwistedParabolic` for $P$, and a continuous unitary character $\omega$ of the ambient group. Fix an `EllipticRealization` $M$ in $C$ for the restriction of $\omega$, including its internal parabolic $Q$ in $L$, exponent $\nu$ and point operator. Write $\sigma$ for the extension of that operator by left translation on $C$.
+
+The split part of $P$ lies in that of $Q$ by `splitPart_le_fullLeviPair`. `EllipticRealization.outerExponent` is the restriction $\lambda$ of $\nu$ along this inclusion. The statement asserts that $\sigma$ is unitary, $\lambda$ is imaginary and the ordinary action of $\exp Z$ for $Z$ in the split part of $P$ is the scalar $\exp(\lambda(Z))$. Indeed this split part is central in $L$, so the central action on normalized induction in $L$ recovers the restriction of its inducing exponent.
+
+Form the ordinary normalized induction through $P$ of the restriction of the ordinary part of $\sigma$ to the zero Levi, with exponent $\lambda$. At each ambient point $\delta$ the statement gives a unique twisted intertwiner on this induction satisfying `IsTwistedInduction` for $\sigma$. This applies the unitary transport construction to the elliptic inducing model. It is an operator assertion for a fixed $P$. Trace identities, comparison between parabolics and continuation to complex parameters are separate questions.
