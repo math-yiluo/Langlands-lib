@@ -15,7 +15,9 @@ of a reduction twisted by Galois and conjugation.
 
 ## Proof
 
-Write \(O\) for the valuation ring of \(K\). The proof adapts the
+The general comparison is `IntegralModel.kernel_pow_map` in
+`Langlands.GroupScheme.IntegralModel.KernelPower`, used here with both
+models equal to `M.model`. Write \(O\) for the valuation ring of \(K\). The proof adapts the
 square-zero argument of `IntegralModel.CongruencePowers` to an ideal
 chosen for \(x\). This avoids any discreteness assumption on the valuation.
 

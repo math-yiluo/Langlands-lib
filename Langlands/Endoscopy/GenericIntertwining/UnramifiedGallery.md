@@ -1,0 +1,14 @@
+# The measured Whittaker equations from full-parameter chamber integrals
+
+This is a conditional nonarchimedean reduction of AGIKMS v3, Theorem 1.8.1, with the normalization of §1.7 and Appendix A.6. It combines the factorization in §§2.1–2.3 with the two rank-one calculations of `CellRayPair`. The reflected integral argument uses the setting of Arthur (2013), §2.3, (2.3.8)–(2.3.10) and Proposition 2.3.1 under its induction hypotheses.
+
+`PairAssembly.WeylWeights.UnramifiedGallery` uses the base extension for the inversion table. It requires the smooth inducing representation with an invariant positive form, a closed Levi, compact heights, signed chambers, duality and centering of the positive weights, and a real direction agreeing with the graded system. `RegularDirection` includes the full meromorphic expansions with denominators regular on the punctured line and nonzero weight slopes. The data also include chamber integrals with measured products, one continued Jacquet cell per chamber, and `RayWall` data on every outward edge. The same family $J$ occurs in the full chamber integrals and on the rays. The existence of the geometric reductions, the convergence and the genericity inputs on the walls remain hypotheses.
+
+`products` obtains smoothness of every twist from the kernel of the height on the compact open subgroup in the source Levi. Weak Fubini gives the additive identities locally in the full parameter space. `gallery` continues them there before restricting to the line, obtains line meromorphy and applies `CellGallery.ofRays`. This avoids asking the line to meet all the convergence chambers. The scalar step in that construction uses `IsSystem` in the split and unitary calculations of revised §2.6 and §2.7. The (S1′) convention takes the opposite character both in the inverse Weyl constant and in the gamma factors. The (S2′) inverse constant uses the original character. The same-Levi normalizer contains the half-shift epsilon ratio. The translation correction cancels the half-shift in the full Weyl normalization.
+
+For independently given Jacquet lines, `WindowChange.Matches` checks equality of the two window volumes and the action on the inducing seed, including the half modulus and the character phase. Each check gives a ratio of one. With the inversion enumeration, transport and standard Levi hypotheses, the window criteria yield the following two equalities on the source at zero.
+
+* `ordinary` gives $\Omega_w\circ R=\Omega$ for a lift from $D$ to $P$.
+* `exceptional` gives $\Omega_w\circ R=\Omega_\varepsilon\circ L(\varepsilon)$ for a self-lift of $D$. The residual Jacquet line starts on the conjugated parabolic. Its target functional is transported back by `ε.target`.
+
+Here $R$ uses the normalized value on the selected line. These implications do not construct the inputs for every generic tempered representation or assert joint holomorphy in all parameters.

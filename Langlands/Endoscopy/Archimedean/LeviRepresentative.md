@@ -1,0 +1,7 @@
+# Transport of section representatives
+
+MW IV.1.4, p. 433, uses representatives modulo conjugation and phase in each Levi and takes invariants for the Weyl group of the twisted minimal Levi. `LeviRepresentativeStatement` derives the laws controlling the discrete indices in these coordinates.
+
+For data $C,D$ with full Levi subgroups $H,K$, `MovesLevi` says $gHg^{-1}=K$. The relation `C.Takes D g i j z` compares the representative at $i$ with the phase $z$ times the representative at $j$. The comparison must be witnessed by `NormalizerLift.Carries` for some element of $Kg$. The extra element of $K$ permits the choice of representative in the target. The left correction already allowed in `Carries` lies in the smaller inducing subgroup of that representative.
+
+The identity transports each representative with phase one. A comparison is unchanged on replacing $g$ by an element of $Kg$, and determines both $j$ and $z$. Successive comparisons compose by multiplying the phases if the second conjugator moves the intermediate Levi subgroup onto the final one. These assertions apply whenever the comparisons exist. If $g$ moves $H$ onto $K$ and comparisons exist for every index both for $g$ and in the reverse direction for $g^{-1}$, the relation is the graph of a bijection of the two index sets together with a circle-valued function on the first. Existence of the comparisons for the geometric Weyl group and transport of split parameters are separate from this result.

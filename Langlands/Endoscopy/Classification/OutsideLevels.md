@@ -1,0 +1,10 @@
+# Nonvanishing on small invariant levels
+
+`OutsideLevelsStatement` gives two finite-place criteria for the complementary factors in Arthur, *The Endoscopic Classification of Representations*, §7.4, and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4. The enlarged case uses the full induction convention of Arthur §1.5 and Mok §2.5. For the orthogonal case see also Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Remark 1.6.2, pp. 22–23.
+
+Fix an open subgroup $U$ and a continuous involutive automorphism $\sigma$ of the group of points. `OnLevels` tests only normalized indicators of compact open subgroups inside $U$ and the identity subgroup that are preserved by $\sigma$. The identity automorphism is allowed. In the following cases a function $Z$ on identity tests [detects a level](OutsideTensor.md) in $U$. The scalar $s$ is fixed and nonzero.
+
+* At a key of the packet table, assume [principal coverage](OutsidePrincipal.md) and both point-normalized character identities. On the indicated levels, require $Z$ to equal $s$ times a [transfer value](LateTransferValues.md) at the Arthur component.
+* Take a positive presentation in the [extension range](PositiveInduction.md) with parabolic coordinates and a presentation of the connected component group at the residual key. Assume principal coverage and the two identities at this bounded residual key. The residual symmetry $c$ is the identity for a whole subgroup or the action of a reflection in positive even orthogonal degree with regular Haar measure and the determinant action. Assume endoscopic tensor values at the residual Arthur representative exist on zero extensions of $c$-invariant tests. On the indicated levels of the connected target require the constant term to be $c$-invariant in the residual variable and $Z$ to equal $s$ times every [Levi value](OutsideDescent.md) there.
+
+The symmetry of the constant term and the local transfer comparisons are hypotheses. The conclusion requires no positivity of the individual local characters on general tests.

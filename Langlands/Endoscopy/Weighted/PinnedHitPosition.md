@@ -1,0 +1,11 @@
+# A single regularity test and a common central translation
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 152–154, uses a common family of representatives and separates a central summand on passing to the covering group. The constructions here give sufficient conditions for [exponential positions](PinnedFramePosition.md) at all the survivors in a [common covering system](PinnedFrameCovers.md).
+
+`RationalLie.RegularTorus.of_geometric_conjugacy` preserves both parts of regularity under geometric conjugacy. The discriminants agree after scalar extension by invariance under the adjoint action. For the full centralizer, apply `DiagramFrameOrbit.regular` with both ambient inclusions the identity. The stabilizer of the extended source vector is the point image of its maximal torus, and the conjugating element transports this description to the target. The resulting torus descends even if the conjugator does not.
+
+`Descent.Covers.BaseRegular` tests the image of the smaller Levi base vector in the connected centralizer at the reference survivor. Restricting the geometric alignment of the attached models to the smaller Levi transports this regularity to any survivor. All the smaller Levi representatives are geometrically conjugate to the base vector. Their images remain geometrically conjugate by functoriality of the adjoint action. This proves `regular_at`.
+
+`CompatibleChart` identifies the common covering Levi with the pinned one, respecting the projection to the lower group and the chosen covering vector. The two base vector identities and the differential of the projection square show that the two translations agree, by cancelling the image of the covering vector. The common realization at the survivor gives the full group as the element centralizer of this translation. Differentiating the stabilizer condition in finite coordinates gives zero bracket with every vector. Applying the centralizer square to the translation proves `central`.
+
+Thus `CompatibleChart.position` takes the chart and the single reference regularity test. It supplies both the centrality and all the regularity conditions for the shifted row. It assumes the stated identifications of the covering groups and the base regularity test.

@@ -1,0 +1,9 @@
+# Parabolic terms on real K-spaces
+
+This is a conditional construction of the quotient map used in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.3.1, pp. 56–57, and of a comparison used for the passage to suitable Levi spaces in I.5.8–9, pp. 137 and 139. The test integral uses the convention of `ArchLevi.Common.evaluation`.
+
+A `Component.Term` supplies a compatible archimedean parabolic chart and a continuous map on smooth tests whose values are the chart constant term. `KOrbital.Terms` gives such a map for each Levi component from a specified ambient component. Its `raw` map on product tests takes the corresponding coordinate projections followed by the component maps. The relation `Pairs` records which ambient and Levi indices are compared, including the stabilizer measure and Jacobian hypotheses of `ArchLevi.Common`.
+
+With `Transfer.Archimedean.ParabolicOrbitStatement`, `Pairs.evaluation` gives equal normalized orbital values on tests. `Terms.restriction` combines these equalities, with scalar one, into an `ArchOrbital.RawRestriction`. This uses supplied orbital parameters, a compatible continuous map between the parameter spaces, density of the common Levi indices and continuity of the Levi index map and of each Levi orbital function. The resulting continuous quotient map realizes the product integral on every test. `Pairs.eval` proves the comparison for any quotient map realizing that integral by lifting an invariant class to tests.
+
+`Reduction.ofTerms` applies this quotient identity to the Levi branch of `KDiagram.Fibers.Matching.Reduction`. It suffices that the sampled ray and a Levi ray form common pairs arbitrarily close to zero on the positive side. The multiplier is the bounded constant one. The transfer rows and matrix inversion on the Levi are inputs, as is the identification of the quotient map in the diagram with the test integral.

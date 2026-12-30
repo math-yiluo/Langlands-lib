@@ -1,0 +1,9 @@
+# Recovering bounded Weil characters at degree two
+
+The degree-one coverage used in [the determinant criterion](ProperBlockDeterminants.md) follows from the block presentations in the sense of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §1.5. In fact `BoundedLines` asks for every continuous complex character with relatively compact image to occur as the Weil determinant of some degree-one block.
+
+`CharacterPlane.testIndex` chooses $\mathrm{SO}_3$ on the ordinary tower and $\mathrm U_2$ on the quadratic tower. Both have standard degree two. `CharacterPlane.test` uses the [plane formed by a line and its conjugate dual](ProperCharacterPlane.md) to supply an actual parameter with a prescribed first character at the chosen index.
+
+`BlockModels.boundedLines` assumes a topological ground Weil group, presentations at all keys, irreducibility of the blocks at the test index, and continuity of the common Weil identification there. Pull a character back to the test index. The identification is surjective, so the range is unchanged. Conjugation invariance of trace puts the resulting plane into the trace formula at its key. The [trace summand criterion](ProperTraceSummand.md) applies to the entire Arthur source with the partner as the remainder. Hence a block has the trace of the first line. Evaluation at the identity makes its dimension one. In this dimension trace is determinant, so transport back gives the original character.
+
+`TensorCatalog.boundedLines` uses tensor irreducibility. For `OrdinaryCatalog.boundedLines` one can take irreducibility from any tensor catalogue for the same table, since the ordinary models already use the identity Weil identification. `BoundedLines.tests` specializes to finite-image characters. Detection of catalogue units by the degree-one determinants remains a separate hypothesis.

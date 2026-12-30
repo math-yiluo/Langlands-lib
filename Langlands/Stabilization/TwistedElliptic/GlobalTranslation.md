@@ -1,0 +1,9 @@
+# Global matrix data with prescribed local central classes
+
+This construction uses `GlobalEndoscopicDatum` to keep track of the distinction between global cohomology and the prescribed local classes in twisted endoscopy. It combines `LocalTranslation`, `CharacterLift` and `TranslationElliptic` in the setting of Labesse IV and Kottwitz–Shelstad §§2.1 and 7.1.
+
+For a family of continuous maps from local Weil groups, `localKernel` is the intersection of the kernels of the ambient restriction followed by localization. `translated_localClass_iff` proves that membership of the total class is exactly the local condition on the translated central cocycle. With a continuous section this gives `translatedGlobal`. Any global equivalence of two such data forces cohomology of the actual global cocycles by `MatrixClasses.cohomologous`. One can therefore use the fixed-class comparison with a common representative. Conversely equal total classes have equal ambient restrictions and thus cohomologous global cocycles.
+
+For absolute characters `localCharacters` is the inverse image of this kernel. By `CharacterLift.multiplier_class` the central multiplier represents the inverse of the ambient restriction. Localization commutes with inversion, so the kernel condition tests exactly whether every localized multiplier class is trivial.
+
+`CharacterLift.global_equivalence_iff` recovers the character from the global datum up to equivalences that centralize the marking pointwise, assuming reductivity of the translated target. In this comparison both characters use the same arithmetic level. At a toral reference with an equivariant integral retraction, `ellipticTranslation` supplies the section and constructs an elliptic global matrix datum for every character in `localCharacters`. The construction does not identify the local kernel with the annihilator of the ambient adelic image, or classify equivalences moving the marking.

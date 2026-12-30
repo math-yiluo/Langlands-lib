@@ -10,7 +10,9 @@ Assume $F$ has an ultrametric norm, the diagonal torus has its Borel
 measurable structure and $dt$ is left invariant with mass one on the
 norm-one units. Translation by a diagonal element shifts logarithmic height
 by its height. Hence every height fiber over the lattice has mass one by
-`measure_height_eq`.
+`measure_height_eq`. For a lattice $\ell\mathbb Z$ with $\ell>0$,
+`measure_height_segment` sums these masses over the integer interval
+$[a,b]$ to compute the mass of the heights in $[a\ell,b\ell]$.
 
 * Suppose the lattice is $\ell\mathbb Z$, $\ell>0$, and $T$ belongs to it.
   When `pointLower` is at most `pointUpper`, the window is the disjoint

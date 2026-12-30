@@ -59,7 +59,8 @@ theorem elliptic_diagonal_gap [LocallyCompactSpace F] {x : G} (hx : x ∈ ellipt
   unfold d at *
   linear_combination he - hdet
 
-private theorem pivot_conjugate (y : G) :
+/-- A compact change of basis controls the lower left entry by the radius after conjugation. -/
+theorem pivot_conjugate (y : G) :
     ∃ k ∈ integral F, ∀ x : G, ‖(k⁻¹ * x * k).val 1 0‖ * cartanRadius y ^ 2 ≤
       cartanRadius (y⁻¹ * x * y) := by
   obtain ⟨k, hk, l, hl, t, rfl⟩ := cartan y
@@ -103,7 +104,9 @@ def ellipticBox (R ε : ℝ) : Set G :=
   {x | cartanRadius x ≤ R ∧ ‖x.val 1 0‖ ≤ ε^4 ∧
     (‖x.val 0 0 - 1‖ ≤ ε ∨ ‖x.val 0 0 - -1‖ ≤ ε)}
 
-private theorem box_bound [LocallyCompactSpace F] {x : G} (hx : x ∈ ellipticSet F)
+/-- The elliptic gap inequality forces the pivot near a sign when the
+lower left entry is small relative to the radius. -/
+theorem mem_ellipticBox_of_bounds [LocallyCompactSpace F] {x : G} (hx : x ∈ ellipticSet F)
     {R L ε : ℝ} (hR : 1 ≤ R) (hL : 1 ≤ L) (hε : 0 ≤ ε) (hr : R ^ 2 ≤ ε ^ 2 * L)
     (hxR : cartanRadius x ≤ R) (hc : ‖x.val 1 0‖ * L^2 ≤ R) : x ∈ ellipticBox R ε := by
   have hl := zero_lt_one.trans_le hL
@@ -156,7 +159,7 @@ theorem ellipticBox_section [LocallyCompactSpace F] (y : G) {R ε : ℝ} (hR : 1
     rw [cartanRadius_mul_right _ hj, cartanRadius_mul_left _ hi, cartanRadius_diagonal]
     exact Real.one_le_exp (abs_nonneg _)
   refine ⟨k, hk, fun x hx hxR hyR =>
-    box_bound (conjugate_mem_ellipticSet hx k) hR hy hε hr ?_ ((h x).trans hyR)⟩
+    mem_ellipticBox_of_bounds (conjugate_mem_ellipticSet hx k) hR hy hε hr ?_ ((h x).trans hyR)⟩
   rw [cartanRadius_mul_right _ hk, cartanRadius_mul_left _ ((integral F).inv_mem hk)]
   exact hxR
 

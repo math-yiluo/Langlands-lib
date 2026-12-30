@@ -1,0 +1,9 @@
+# Comparison of transfer products on common matching points
+
+Arthur, *A stable trace formula I*, §1 pp. 17–21, §4 p. 64 and §10 pp. 139–140, motivates comparing regular transfer sums after normalized descent. This module gives an algebraic step for that comparison. It permits different normalizations on the two sides and uses a joint test at the infinite places.
+
+For a local `RowChange` the weight at a source index \(p\) is \(t(\Delta(z,p)k(p))\), including the changes of target and source orbital integrals. A `RowChange.Pair` consists of matching points on the two sides whose lifts are conjugate in the ambient group. The row identities and invariance write both weights as the respective normalization unit times the same nonzero ambient factor. Conversely any ambient representative supplies such a pair by coverage on both sides.
+
+`Factors.ComponentPaths.ProductLaw` requires equality of the two products of weights on every tuple of such pairs. If a tuple exists, `normal_of_pair` cancels its common product of ambient factors. The product law is a hypothesis about the actual factors. The argument does not establish the arithmetic transfer-factor identity.
+
+`match_of_law` assumes the paths for tests supported on the selected infinite components. Summing on those components and using the finite and joint path identities gives proportionality with the local ratios of units. If the comparison has a nonzero sum in every block, a pair exists at every place. Indeed, absence of a pair makes every ambient factor zero at that place, so the entire finite or joint sum vanishes. Thus in the nonvanishing case the product of ratios is one by cancellation. When a block vanishes on one side it also vanishes on the other. `match_of_nonvanishing` then changes just that block's unit to compensate for the product discrepancy. This proves `Factors.Match` also for empty rows and for cancellations within a row.

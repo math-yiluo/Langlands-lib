@@ -80,7 +80,8 @@ private theorem lattice_index (r : ℝ) (hr : r ∈ lattice F) : ∃ a : ℤ, (a
 
 omit [IsUltrametricDist F] in
 include hℓ hΛ ht in
-private theorem measure_segment (a b : ℤ) :
+/-- The mass of a closed height segment is the number of lattice points it contains. -/
+theorem measure_height_segment (a b : ℤ) :
     dt {t | (a : ℝ) * ℓ ≤ height F t ∧ height F t ≤ (b : ℝ) * ℓ} =
       (Finset.Icc a b).card := by
   let f : ℤ → Set (diagonal F) := fun n => {t | height F t = (n : ℝ) * ℓ}
@@ -125,7 +126,7 @@ theorem integral_torusCutoff_eq (x y : G) (T : lattice F)
     have h := ha.le.trans (ho.trans hb.ge)
     exact_mod_cast (mul_le_mul_iff_left₀ hℓ).mp h
   have hw : dt (torusWindow x y T) = (Finset.Icc a b).card := by
-    rw [← measure_segment dt ht hℓ hΛ a b, ha, hb]
+    rw [← measure_height_segment dt ht hℓ hΛ a b, ha, hb]
     exact congrArg dt (Set.ext fun t => torus_mem_iff x y t ho)
   rw [torusCutoff_eq_indicator, integral_indicator_const _ (measurableSet_torusWindow x y T),
     Measure.real, hw, truncatedWeight, ← ha, ← hb, sigma_lattice_sum hℓ hΛ]

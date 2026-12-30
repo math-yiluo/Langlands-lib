@@ -25,9 +25,10 @@ into itself. At a minimum of $\|f(t)-t\|$, a nonzero residual would strictly
 decrease after applying $f$, since $\|f(t)+t\|<1$. Thus $t+t^2=z$, and
 $a+(a-d)t$ is a root of the characteristic polynomial, contradicting ellipticity.
 
-Use the Cartan decomposition of $y$ with an integral rotation if necessary.
-For the entries of $k^{-1}xk$ this gives $\|c\|r(y)^2\le R$ by direct
-multiplication. It follows that $\|c\|\le\varepsilon^4$ and that
+`pivot_conjugate` uses the Cartan decomposition of $y$ with an integral rotation if necessary.
+For the entries of $k^{-1}xk$ this gives $\|c\|r(y)^2\le r(y^{-1}xy)$ by direct
+multiplication, for every $x$. With the latter radius bounded by $R$,
+`mem_ellipticBox_of_bounds` deduces that $\|c\|\le\varepsilon^4$ and that
 $\|a-d\|r(y)\le R$ by the elliptic inequality. The determinant identity
 $(a-1)(a+1)=a(a-d)+bc$ now bounds the product of the two distances by
 $R^2/r(y)\le\varepsilon^2$. This last step needs no separation between the

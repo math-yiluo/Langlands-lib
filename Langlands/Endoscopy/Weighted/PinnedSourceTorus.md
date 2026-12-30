@@ -1,0 +1,9 @@
+# The source torus in the translated pinning
+
+This is a geometric comparison for the centralizers in Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.2–5.4. It uses a `SourcePlacement` for an exponential row. Write $R$ for the matching frame, $m$ for the inclusion of the original Levi, and $c$ for `SourcePlacement.conjugator` from `PinnedSourceAction`.
+
+`torusIso` takes $R.S$ over the separable closure to the ambient pinned torus by the two successive frame identifications and the torus chart of the pinning. `torusMap` restricts this map along $R.w$ to $R.W$, the neutral fixed torus. The two geometric conjugations compose in the order $g_0g_1$. Mapping the conjugation identity along $m$ proves `full_square`, and precomposing by the base change of $R.w$ gives `torus_square`.
+
+Under `D.HasRootNorms`, `exists_maximal` places $R.W$ in the connected centralizer of the source over the ground field. The frame logarithm and `source_jordan` identify the residual twisted point with the finite part in the exponential row. `DiagramFrame.Logarithm.exists_twist` places $R.W$ as a maximal torus of the connected fixed group in the Levi. The corrected origin gives equality of the two Levi actions on geometric points, hence of the automorphisms. By `diagramCentralizerModels` the Levi fixed group embeds as a split-torus centralizer in the ambient connected centralizer. Its maximal torus stays maximal by `IsMaximalTorus.comp_torusCentralizer`.
+
+`inclusion` chooses this ground-field maximal torus map. Its composite with the inclusion of the connected centralizer is $m\circ R.s\circ R.w$ by `inclusion_comp`. Thus `square` identifies its geometric image under $c$ with the pinned inclusion composed with `torusMap`. This comparison uses the same frame and the same conjugator as the transport of the connected fixed group.
