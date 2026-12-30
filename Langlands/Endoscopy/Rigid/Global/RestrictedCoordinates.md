@@ -1,0 +1,7 @@
+# Restriction and completion in the same torus coordinates
+
+The comparison of dual points in Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations* (2018), §§4.1–4.2 and the proof of Proposition 4.4.1, uses the restriction of a plus center to a maximal torus. This module relates `placeCoordinates` for the center to `torusPlaceCoordinates` for its restriction.
+
+`project_isTorusProjection` identifies the projection in the chosen presentation of the algebraic fundamental group with one obtained by geometric conjugation. The torus functoriality theorem `LocalDuality.torusFundamental` applied to the identity map of this maximal torus gives `torusFundamentalMap_eq_project`. The transitivity and identity laws for comparisons identify the reverse comparison with the inverse. This cancels the first change of presentation in `fundamentalCompletion_project`, leaving extension of cocharacters and the local projection.
+
+For a reductive pair with compatible maximal tori, `restrictAtPlace` applies the local dual restriction to the completed square of inclusions. `restrictAtPlace_transported` verifies the projection and evaluation conditions of `IsTransportedRefinement` on this torus. Finally `restrictAtPlace_coordinates` evaluates on an arbitrary global geometric cocharacter of the quotient torus. Compatibility of projection with completion makes this value exactly the coordinate of the original local plus point.

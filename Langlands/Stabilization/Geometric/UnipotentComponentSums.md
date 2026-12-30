@@ -1,0 +1,9 @@
+# Splitting a joint orbital sum over the represented components
+
+The regular stable sum in Arthur, *A stable trace formula I*, §1, especially (1.4) and (1.6), ranges over ordinary classes. For the comparison of regular transfer sums in §4 p. 64 and §10 pp. 139–140 one can work separately on the tuples of components occurring in that sum.
+
+`DistributionBasis.RegularLifts.represented` takes the finite image of the ordinary classes under the component map. Every point in one ordinary orbit has the same component tuple. `pointOf` chooses an actual point of one of the orbits over each tuple. No component which misses the stable class enters this construction.
+
+`LeviMeasuredPlaces.piece` sets a full test to zero away from one component tuple. The almost compact condition holds component by component. Each ordinary orbital pullback is unchanged or zero, which gives integrability and computes the full integral. `JointTest.onPiece` realizes the cut on the joint infinite factor alone since the finite indices are unique. It preserves an `OnTuple` identity on the chosen tuple and satisfies `SupportedOn`.
+
+In `sum_onPieces` the bijection of ordinary orbits with patterns reduces the assertion to a single orbit. Its measured representative belongs to that orbit, so exactly one component contributes its full integral. In `stable_sum_of_pieces`, a permutation of represented components and `Factors.Match` for corresponding pieces therefore imply equality of the sums of the full orbital integrals. The common nonzero measure ratio gives equality of the regular stable sums. Only the restrictions of the two original full tests must lie in the geometric test space. No such closure property is assumed for the individual cuts. This argument requires coherent measured choices and the common ratio, and leaves the matching of the pieces to the transfer comparison.

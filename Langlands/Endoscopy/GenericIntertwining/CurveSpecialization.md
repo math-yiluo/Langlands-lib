@@ -1,0 +1,9 @@
+# Joint and one-parameter normalized values
+
+This is a compact-picture specialization lemma for the normalized intertwining operators of AGIKMS v3, §1.7 and Theorem 1.8.1. It deals with the passage from all unramified parameters to a single curve through the given point. The statement is independent of the choice between (S1′) and (S2′) in §2.6.
+
+`SameLeviFamily.entryTest` restricts the image of a family of induced sections to $K$ and evaluates an algebraic linear form on that common function space. For a flat input the test of a holomorphic family is analytic at the center. The test of a `CurveEntries` family is continuous in the **full** parameter space at $\gamma(z)$ for all sufficiently small nonzero $z$. Both facts follow by evaluating a finite flat expansion. A denominator is divided out only in a neighborhood where it stays nonzero.
+
+`IsNormalizedValue.eq_along` assumes normalized values in the full space at $\gamma(0)$ and on the curve at zero, with the same family and scalar normalizer restricted to the curve. For the ordered pair in question it requires ambient continuity of the reciprocal normalizer at the nearby punctured parameters. Fix a flat extension of a source vector and a compact test. At each sufficiently near punctured parameter the tested joint holomorphic representative is continuous, as is the reciprocal factor times the unnormalized test. The joint dense set supplies frequent equality, so these functions agree at the curve point itself. The line representative agrees with this product frequently near zero on the punctured line. Continuity gives equality at zero. Separation by the algebraic dual and the Iwasawa decomposition then recover the operator entry.
+
+The argument needs no intersection of the joint dense set with the curve and makes no assertion of ambient holomorphic existence from one-dimensional regularity.

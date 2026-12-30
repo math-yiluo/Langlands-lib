@@ -1,6 +1,9 @@
 # Zariski closedness of quasi-semisimple twisted conjugacy classes
 
 Module `Langlands.Endoscopy.SimultaneousTransfer.TwistedClassZariskiClosed`. It proves
+`TwistedClassZariskiClosedGeneralStatement` from `TwistedClassZariskiGeneral` as
+`Langlands.Endoscopy.SimultaneousTransfer.twistedClassZariskiClosedGeneral`.
+Specializing this theorem also proves
 `Langlands.Endoscopy.SimultaneousTransfer.TwistedClassZariskiClosedStatement` (module
 `Langlands.Endoscopy.SimultaneousTransfer.TwistedClassZariski`) as the theorem
 `Langlands.Endoscopy.SimultaneousTransfer.twistedClassZariskiClosed`.
@@ -8,16 +11,12 @@ Module `Langlands.Endoscopy.SimultaneousTransfer.TwistedClassZariskiClosed`. It 
 ## Statement
 
 Let `k` be an algebraically closed field of characteristic zero, and `G` a connected reductive
-group over `k`. Let `θ` be an automorphism of `G` some positive power of which is inner. Let
+group over `k`. Let `θ` be any automorphism of `G`. Let
 `p ∈ G(k)` be such that `σ = Int(p) ∘ θ` (`adjointAt θ p`) preserves a Borel pair `(B, T)`: it
 restricts to automorphisms `e` of `B` and `d` of `T`. Then the twisted class
-`{g⁻¹ p θ(g) | g ∈ G(k)}` is the set of rational points of a closed subset of `G`. This is the
-twisted form of Springer–Steinberg, *Conjugacy classes*, II.3.6 and II.3.8, as cited in the
-statement module.
+`{g⁻¹ p θ(g) | g ∈ G(k)}` is the set of rational points of a closed subset of `G`. The specialization adds the hypothesis that some positive power of `θ` is inner.
 
-The proof uses neither the hypothesis that a power of `θ` is inner nor the characteristic. It
-shows the conclusion for every algebraically closed field and every automorphism `θ` for which
-`Int(p) ∘ θ` preserves a Borel pair.
+Both statements retain the characteristic-zero assumption.
 
 ## Proof
 

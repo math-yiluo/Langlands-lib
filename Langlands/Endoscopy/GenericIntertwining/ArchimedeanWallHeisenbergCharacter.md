@@ -1,0 +1,9 @@
+# The inducing character on the special unitary torus
+
+This module connects the compact character of a rank-one group map to the two graded blocks of `WeilBracket` for the same-Levi integral of AGIKMS, arXiv 2410.13504v3, Appendix A.6, p. 151. It is an internal reduction of the character hypotheses in `Heisenberg.Realization`.
+
+For a continuous group map $\iota$ out of the special unitary matrix group, `TorusAction ι σ χ` requires that the image of the diagonal $m(z)$ for $|z|=1$ be compact and lie in the source zero Levi. Its action on the inducing space must be multiplication by $\chi(z)$. For an irreducible unitary coefficient, `of_eigen` gives this condition if those zero-Levi elements are central there and one nonzero complex linear form detects the weight $m$ of $\chi$. The unitary commutant theorem first makes each operator scalar, then evaluation at a vector where the form is nonzero identifies the scalar.
+
+`phase` uses $z=\exp(-i\delta)$. The polar character equation gives $\chi(z)\exp(im\delta)=1$, so the action of the inverse is the required Fourier mode. This part works for any radial exponent.
+
+`rootData` takes a plane of zero radial exponent and a center with an equivariant `WeilBracket`, in singleton real block lists in that order at grades $n,2n$. It uses `WeilBracket.even` and `WeilBracket.spectrum_eq` after standardizing the additive character and measure. For a lift represented by one, the remaining hypotheses concern the compact block, the two exponential frames and the split diagonal at $2nH$. The construction applies `Realization.rootData`, and `mixed` places the resulting data in the multipliable alternative of `MixedRootWithHeisenberg`. Identification of the group map, frames, torus character and bracket for a specific inducing parameter is external to this calculation.

@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.SimultaneousTransfer.TwistedClassZariski
+import Langlands.Endoscopy.SimultaneousTransfer.TwistedClassZariskiGeneral
 import Langlands.Endoscopy.SimultaneousTransfer.TwistedClassBorelOrbit
 import Langlands.GroupScheme.InnerAutomorphism
 import Langlands.GroupScheme.HomConjugacy
@@ -6,7 +6,8 @@ import Langlands.GroupScheme.Torus.MaximalTransport
 
 /-! # Zariski closedness of quasi-semisimple twisted conjugacy classes
 
-Proof of `TwistedClassZariskiClosedStatement`. The twisted class of `p` is the `G(k)`-saturation
+Proof of `TwistedClassZariskiClosedGeneralStatement` and its finite outer order specialization.
+The twisted class of `p` is the `G(k)`-saturation
 of the `B(k)`-twisted orbit of `p`, which is a right translate of the image of the closed orbit
 `{c e(c)⁻¹}` in the solvable group `B`; the saturation of a closed `B`-stable set is closed by
 properness of `G/B`.
@@ -25,8 +26,8 @@ open Langlands.GroupScheme Langlands.GroupScheme.BorelPointContainment
   Langlands.Endoscopy.SimultaneousTransfer.TwistedClassClosed
 
 /-- Quasi-semisimple twisted conjugacy classes are Zariski closed. -/
-theorem twistedClassZariskiClosed : TwistedClassZariskiClosedStatement.{u} := by
-  intro k _ _ _ G _ _ _ hG θ _ p hp
+theorem twistedClassZariskiClosedGeneral : TwistedClassZariskiClosedGeneralStatement.{u} := by
+  intro k _ _ _ G _ _ _ hG θ p hp
   obtain ⟨B, T, i, j, ⟨hi, hj, f, hfj⟩, e, d, h1, h2⟩ := hp
   have : Smooth G.X.hom := hG.smooth
   have : ConnectedSpace G.X.left := hG.connectedSpace
@@ -120,5 +121,10 @@ theorem twistedClassZariskiClosed : TwistedClassZariskiClosedStatement.{u} := by
       (1 * (1 ≫ e.hom.hom.hom)⁻¹) ≫ i.hom.hom
     rw [GrpObj.inv_comp, MonObj.one_comp, inv_one, mul_one, MonObj.one_comp]
     group
+
+/-- The finite outer order specialization. -/
+theorem twistedClassZariskiClosed : TwistedClassZariskiClosedStatement.{u} := by
+  intro k _ _ _ G _ _ _ hG θ _
+  exact twistedClassZariskiClosedGeneral k G hG θ
 
 end Langlands.Endoscopy.SimultaneousTransfer

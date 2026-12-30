@@ -1,0 +1,9 @@
+# Regular place tests with the Haar measures of the stable basis
+
+Arthur, *A stable trace formula I*, §1 pp. 17–21, uses compatible measures for ordinary orbital integrals in the stable sum. This module implements a choice of local arguments for computing that sum on joint tests, as needed when comparing the regular transfer expressions in §4 p. 64 and §10 pp. 139–140.
+
+For a Haar family \(P\), `measuredPlaces` uses every strongly regular point of each component. It uses the quotient measure from the local Weil formula with the prescribed ambient and centralizer measures whenever one exists. An arbitrary regular quotient makes the definition total at the remaining points. The regular orbit integrability results apply to either choice.
+
+Suppose the measures on the regular lifts of the basis are normalized by \(P\) (`OnLifts`). Every entry of a factor choice is the projection of some ordinary orbit. Transporting the original lift's quotient measure to the chosen representative and taking its local factor shows that the first branch of the definition applies at that entry. `factor_normalized` thus verifies the prescribed local Weil formula for every entry used. `product_normalized` uses the product quotient identity to verify the global normalization for the coherent product lifts.
+
+`regular_sum` transfers the basis ratio to the product lifts. The correction is the inverse central character of the difference of the two central offsets. Both offsets are constant across the ordinary orbits, so a single unit works on the entire regular stable class and for every joint test. `stable_sum` splits the two sums into the represented components, uses the supplied `Factors.Match` after permuting them, then cancels this common unit. The assumptions include unitarity, a regular normalization of the basis, its compatibility with \(P\), and coherence of the chosen points. No new measure ratio for product lifts needs to be supplied.

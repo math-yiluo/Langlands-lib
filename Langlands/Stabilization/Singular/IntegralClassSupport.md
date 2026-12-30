@@ -1,0 +1,9 @@
+# Representatives and support at a fixed level
+
+`IntegralClassSupportStatement` makes explicit the change of representatives and the support argument used in Kottwitz, *Stable trace formula: elliptic singular terms* (1986), Proposition 8.2, pp. 390–391, especially the first paragraph of p. 391. Its local hypothesis is the integral conjugacy conclusion motivated by Proposition 7.1, pp. 385–387.
+
+Work over a number field $F$ with $G$ affine and locally of finite type. A `SemisimpleDatum` gives connected reductive inner forms $J,G$ with represented derived groups, the one for $G$ simply connected. It also gives a section of $J$ with represented connected reductive full centralizer and represented inverse image in the derived group. Let $x$ be an adelic point in its transported geometric class, $a$ its adelic conjugacy class, and $S$ a finite set of places. Write $b_v$ for the ordinary local component of an adelic conjugacy class $b$ in this geometric class.
+
+For each place choose a function $y_v$ from ordinary local conjugacy classes to local points which represents every class satisfying `MatchesAt`. Require $y_v(a_v)=x_v$ off $S$. There is a unique system of adelic representatives whose component at $v$ in class $b$ is $y_v(b_v)$, simultaneously for every $b$ and every place.
+
+Independently, let $U_v$ be local subgroups. `IntegralClassCondition` requires for $v\notin S$ that $x_v\in U_v$ and every point of $U_v$ in a matching class be $U_v$-conjugate to $x_v$. Then $g^{-1}x_vg\in U_v$ implies $g\in G_{x_v}(F_v)U_v$ there. For every factored test with arbitrary local functions on $S$ and subgroup indicators off $S$, if $b_v\ne a_v$ at even one place outside $S$, the orbit function on the ordinary centralizer quotient is zero at every point for every representative of $b$. The orbital integral is therefore zero for every quotient measure.
