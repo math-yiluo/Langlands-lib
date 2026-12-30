@@ -1,5 +1,7 @@
 # Harris 1998 Theorem 1.2 with multiplicity: the route without purity
 
+> **Convention update.** Read the older unrestricted chart here as a conditional route. For Frobenius at `vθ` on the normalized tower the right-frame test uses `θ.comp (starRingEnd ℂ)`. The [proved route via purity](theorem-12-purity-route.md) uses regular support. See [CM place and frame conventions](cm-frame-frobenius-conventions.md).
+
 This note describes the route to the theorem of Clozel and Kottwitz in Henniart's form
 with multiplicity (Henniart 2001, §5.5). It states the inputs of its geometric endpoint
 at their point of use, with the hypotheses of the Lean statements it applies, and the

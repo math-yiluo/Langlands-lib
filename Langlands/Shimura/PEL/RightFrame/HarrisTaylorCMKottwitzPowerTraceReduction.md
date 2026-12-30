@@ -1,5 +1,7 @@
 # Kottwitz's right-frame power-trace identity from the case of nonzero fixed vectors
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzFixedVectorPowerTraceStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the right-frame polynomial. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The declarations are in `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.RightFrame`. This
 module states the proposition `RightFrame.CMHarrisKottwitzFixedVectorPowerTraceStatement`
 and proves the theorem

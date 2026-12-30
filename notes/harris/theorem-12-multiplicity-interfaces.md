@@ -1,5 +1,7 @@
 # Harris 1998 Theorem 1.2 with multiplicity: source-to-interface map of the geometric endpoint
 
+> **Convention update.** Read the older unrestricted chart here as a conditional route. For Frobenius at `vθ` on the normalized tower the right-frame test uses `θ.comp (starRingEnd ℂ)`. The [proved route via purity](theorem-12-purity-route.md) uses regular support. See [CM place and frame conventions](cm-frame-frobenius-conventions.md).
+
 This note maps sources for `Langlands.GaloisRepresentation.HarrisEvenGeometricMultiplicityStatement`
 to Lean declarations and gives their dependency order. The module pages give the
 hypotheses and derivations. The companion note describes the geometric construction.

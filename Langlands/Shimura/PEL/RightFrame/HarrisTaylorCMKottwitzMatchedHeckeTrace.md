@@ -1,5 +1,7 @@
 # Kottwitz's (5.1)–(5.5) on a family of charts, with the stable orbital matching as a hypothesis
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzHeckeTraceOnStatement`, `CMHarrisKottwitzMatchedHeckeFrobeniusTraceStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the spherical test. Carry this index through the polynomial comparison as well. For a restricted family check which charts it admits. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 Module `Langlands.Shimura.PEL.RightFrame.HarrisTaylorCMKottwitzMatchedHeckeTrace`, namespace
 `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.RightFrame`. In R. E. Kottwitz, *On the λ-adic
 representations associated to some simple Shimura varieties*, Invent. Math. 108 (1992), §5,

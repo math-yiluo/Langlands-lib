@@ -1,5 +1,7 @@
 # Kottwitz's theorem on the Harris CM tower without purity
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzTraceIdentityStatement`, `CMHarrisKottwitzRegularMiddleDegreeStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the right-frame polynomial. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The ordinary Hecke statements use the `HarrisTaylorCMWeilLevel.RightFrame` namespace and the right-frame Kottwitz polynomial.
 
 This module states weight-free forms of the published

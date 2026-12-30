@@ -1,5 +1,7 @@
 # Frobenius comparison for the Harris CM tower
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzTraceComparisonStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the right-frame polynomial. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The ordinary Hecke statements use the `HarrisTaylorCMWeilLevel.RightFrame` namespace and the right-frame Kottwitz polynomial.
 
 `CMHarrisKottwitzTraceComparisonStatement` isolates the comparison needed at

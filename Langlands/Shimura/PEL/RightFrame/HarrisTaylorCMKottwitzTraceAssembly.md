@@ -1,5 +1,7 @@
 # Reducing the Harris Frobenius comparison to Frobenius power traces
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzPowerTraceInputs` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the right-frame polynomial. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The ordinary Hecke statements use the `HarrisTaylorCMWeilLevel.RightFrame` namespace and the right-frame Kottwitz polynomial.
 
 The declarations are in

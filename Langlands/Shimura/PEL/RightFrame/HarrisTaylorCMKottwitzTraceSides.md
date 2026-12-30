@@ -1,5 +1,7 @@
 # The geometric and spectral sides of Kottwitz's (5.1)–(5.3) on the Harris CM tower
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzLefschetzGeometricSideStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the spherical test. The regular-support theorem has a distinct hypothesis and the transported index. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 Module `Langlands.Shimura.PEL.RightFrame.HarrisTaylorCMKottwitzTraceSides`, namespace
 `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.RightFrame`. It contains two propositions,
 which it states and does not prove:

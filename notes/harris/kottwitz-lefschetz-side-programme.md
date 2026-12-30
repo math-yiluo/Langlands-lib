@@ -1,5 +1,7 @@
 # Kottwitz's Lefschetz side on the Harris CM tower at regular elements
 
+> **Convention update.** Read the older unrestricted chart here as a conditional route. For Frobenius at `vθ` on the normalized tower the right-frame test uses `θ.comp (starRingEnd ℂ)`. The [proved route via purity](theorem-12-purity-route.md) uses regular support. The regular comparison also changes the CM index, so imposing regular support alone does not give the required statement. See [CM place and frame conventions](cm-frame-frobenius-conventions.md).
+
 The endpoint is the regular-support case of
 `CMHarrisKottwitzLefschetzGeometricSideStatement` in
 `Langlands.Shimura.PEL.RightFrame.HarrisTaylorCMKottwitzTraceSides`. On the

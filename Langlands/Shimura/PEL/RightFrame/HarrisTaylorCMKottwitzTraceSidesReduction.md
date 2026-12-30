@@ -1,5 +1,7 @@
 # Kottwitz's (5.1)–(5.3) on the Harris CM tower from the two sides of (4.1)
 
+> **Conditional reduction.** The earlier CM chart in this reduction requires a separate justification. Keep all premises explicit. For a trace at `vθ` on the normalized tower the right-frame test has index `θ.comp (starRingEnd ℂ)`. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 Module `Langlands.Shimura.PEL.RightFrame.HarrisTaylorCMKottwitzTraceSidesReduction`. It
 contains:
 

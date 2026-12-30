@@ -1,5 +1,7 @@
 # Deduction of Kottwitz's theorem from the trace comparison
 
+> **Conditional reduction.** The earlier CM chart in this reduction requires a separate justification. Keep all premises explicit. For a trace at `vθ` on the normalized tower the right-frame test has index `θ.comp (starRingEnd ℂ)`. See [CM place and frame conventions](../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 `CMHarrisKottwitzDeductionStatement` is the implication from
 `CMHarrisKottwitzTraceComparisonStatement` to the published Harris CM
 proposition at the same two derived-category universes.

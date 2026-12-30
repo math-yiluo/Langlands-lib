@@ -1,5 +1,7 @@
 # Kottwitz's (5.1)–(5.5) for the Hecke-projected cohomology, with the right-frame polynomial
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzHeckeTraceStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the right-frame polynomial. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The declarations are in `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.RightFrame`. This
 module states the proposition `RightFrame.CMHarrisKottwitzHeckeTraceStatement` and proves
 the theorem `RightFrame.cmHarrisKottwitzFixedVectorPowerTrace_of_heckeTrace`. The theorem

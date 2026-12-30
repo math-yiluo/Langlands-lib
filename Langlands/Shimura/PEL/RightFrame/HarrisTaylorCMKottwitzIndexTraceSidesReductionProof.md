@@ -1,5 +1,7 @@
 # Proof of the matched Harris Hecke–Frobenius trace from the index tests
 
+> **Conditional reduction.** The earlier CM chart in this reduction requires a separate justification. Keep all premises explicit. For a trace at `vθ` on the normalized tower the right-frame test has index `θ.comp (starRingEnd ℂ)`. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 `cmHarrisKottwitzMatchedHeckeFrobeniusTraceIndexReduction` proves
 `CMHarrisKottwitzMatchedHeckeFrobeniusTraceIndexReductionStatement`.
 It takes the finite exceptional set of primes from the geometric hypothesis.

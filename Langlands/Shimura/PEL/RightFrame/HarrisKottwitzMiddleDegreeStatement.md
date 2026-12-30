@@ -1,5 +1,7 @@
 # The middle-degree family supplied by Kottwitz's theorem
 
+> **Conditional chart comparison.** `HarrisKottwitzMiddleDegreeStatement` assumes the earlier lambda-adic formulation. Its conclusion identifies the Euler polynomial using the same historical chart. Preserve the implication and check the chart before applying it to this tower. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The ordinary Hecke statements use the `HarrisTaylorCMWeilLevel.RightFrame` namespace and the right-frame Kottwitz polynomial.
 
 `HarrisKottwitzMiddleDegreeStatement` is a reduction to the published

@@ -1,17 +1,8 @@
 # Frobenius comparison for the Harris CM tower
 
-> **Superseded.** `CMHarrisKottwitzTraceComparisonStatement` takes the ordinary
-> Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on
-> the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for
-> this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
-> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statement
-> to use is `RightFrame.CMHarrisKottwitzTraceComparisonStatement`
-> ([RightFrame/HarrisTaylorCMKottwitzTraceComparison](RightFrame/HarrisTaylorCMKottwitzTraceComparison.md)),
-> which takes the frame polynomial and lets the central scalars act on `W` by `t^w`
-> instead of `t^{−w}`. This statement is kept as published, is not proved, and is not
-> a step of the route to Harris's Theorem 1.2. The notice does not concern
-> `CMHarrisKottwitzFrobeniusComparison` and `CMHarrisKottwitzVirtualIdentity`, which
-> involve no Kottwitz polynomial; the right-frame statement uses them as they are.
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzTraceComparisonStatement` needs both the inverse-opposite frame action and the change of CM base. For the normalized tower at `vθ`, use the right-frame polynomial indexed by `θ.comp (starRingEnd ℂ)`. The earlier frame-only correction leaves the place to be transported. See [CM place and frame conventions](../../../notes/harris/cm-frame-frobenius-conventions.md).
+
+> **Superseded.** `CMHarrisKottwitzTraceComparisonStatement` takes the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial` ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The earlier frame-only revision pointed to `RightFrame.CMHarrisKottwitzTraceComparisonStatement` ([RightFrame/HarrisTaylorCMKottwitzTraceComparison](RightFrame/HarrisTaylorCMKottwitzTraceComparison.md)), which takes the frame polynomial and lets the central scalars act on `W` by `t^w` instead of `t^{−w}`. This statement is kept as published, is not proved, and is not a step of the route to Harris's Theorem 1.2. The notice does not concern `CMHarrisKottwitzFrobeniusComparison` and `CMHarrisKottwitzVirtualIdentity`, which involve no Kottwitz polynomial; the right-frame statement uses them as they are.
 
 `CMHarrisKottwitzTraceComparisonStatement` isolates the comparison needed at
 Kottwitz (1992), §5. It uses the hypotheses of

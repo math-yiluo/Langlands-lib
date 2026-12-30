@@ -1,19 +1,8 @@
 # The middle-degree family supplied by Kottwitz's theorem
 
-> **Superseded.** `HarrisKottwitzGoodPrime` and `HarrisKottwitzMiddleDegreeStatement`
-> take the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The
-> ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame
-> transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
-> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statements to
-> use are `RightFrame.HarrisKottwitzGoodPrime` and
-> `RightFrame.HarrisKottwitzMiddleDegreeStatement`
-> ([RightFrame/HarrisKottwitzMiddleDegreeStatement](RightFrame/HarrisKottwitzMiddleDegreeStatement.md)),
-> which take the frame polynomial; the second also lets the central scalars act on `W`
-> by `t^w` instead of `t^{−w}`. Both are kept as published. `HarrisKottwitzGoodPrime`
-> is a predicate defined in this module, which `HarrisKottwitzMiddleDegreeStatement`
-> uses as a hypothesis; the module contains no proof that it is satisfied for the
-> required tower data. `HarrisKottwitzMiddleDegreeStatement` is not proved. Neither is a
-> step of the route to Harris's Theorem 1.2.
+> **Conditional chart comparison.** `HarrisKottwitzMiddleDegreeStatement` assumes the earlier lambda-adic formulation. Its conclusion identifies the Euler polynomial using the same historical chart. Preserve the implication and check the chart before applying it to this tower. See [CM place and frame conventions](../../../notes/harris/cm-frame-frobenius-conventions.md).
+
+> **Superseded.** `HarrisKottwitzGoodPrime` and `HarrisKottwitzMiddleDegreeStatement` take the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial` ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The earlier frame-only revision pointed to `RightFrame.HarrisKottwitzGoodPrime` and `RightFrame.HarrisKottwitzMiddleDegreeStatement` ([RightFrame/HarrisKottwitzMiddleDegreeStatement](RightFrame/HarrisKottwitzMiddleDegreeStatement.md)), which take the frame polynomial; the second also lets the central scalars act on `W` by `t^w` instead of `t^{−w}`. Both are kept as published. `HarrisKottwitzGoodPrime` is a predicate defined in this module, which `HarrisKottwitzMiddleDegreeStatement` uses as a hypothesis; the module contains no proof that it is satisfied for the required tower data. `HarrisKottwitzMiddleDegreeStatement` is not proved. Neither is a step of the route to Harris's Theorem 1.2.
 
 `HarrisKottwitzMiddleDegreeStatement` is a reduction to the published
 `CMHarrisKottwitzLambdaAdicStatement` (Kottwitz 1992, Theorem 1, p. 657). It is

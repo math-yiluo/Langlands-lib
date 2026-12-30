@@ -1,5 +1,7 @@
 # Reduction of the middle-degree Galois representation of Clozel's transfer
 
+> **Conditional reduction.** The earlier CM chart in this reduction requires a separate justification. Keep all premises explicit. For a trace at `vθ` on the normalized tower the right-frame test has index `θ.comp (starRingEnd ℂ)`. When matching a prescribed output place, also transport the Galois representation by CM conjugation. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The module `Langlands.Shimura.PEL.RightFrame.HarrisMiddleDegreeGaloisReductionStatement`
 states one `Prop`-valued definition, `HarrisMiddleDegreeGaloisReductionStatement`
 (namespace `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.RightFrame`). It says that the

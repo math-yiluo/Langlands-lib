@@ -1,20 +1,8 @@
 # Reducing the Harris Frobenius comparison to Frobenius power traces
 
-> **Superseded.** `CMHarrisKottwitzPowerTraceInputs` takes the ordinary Kottwitz
-> polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the
-> Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this
-> action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
-> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statement
-> to use is `RightFrame.CMHarrisKottwitzPowerTraceInputs`
-> ([RightFrame/HarrisTaylorCMKottwitzTraceAssembly](RightFrame/HarrisTaylorCMKottwitzTraceAssembly.md)),
-> which takes the frame polynomial and lets the central scalars act on `W` by `t^w`
-> instead of `t^{−w}`; `RightFrame.cmHarrisKottwitzTraceComparison_of_powerTraces`
-> derives the right-frame trace comparison from it. This statement is kept as
-> published, is not proved, and is not a step of the route to Harris's Theorem 1.2;
-> `cmHarrisKottwitzTraceComparison_of_powerTraces` below relates the two old-frame
-> statements. The notice does not concern `CMHarrisKottwitzAtPlacePowerTrace` and
-> `cmHarrisKottwitz_atPlace_of_powerTrace`, which involve no Kottwitz polynomial; the
-> right-frame module uses them as they are.
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzPowerTraceInputs` needs both the inverse-opposite frame action and the change of CM base. For the normalized tower at `vθ`, use the right-frame polynomial indexed by `θ.comp (starRingEnd ℂ)`. The earlier frame-only correction leaves the place to be transported. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../notes/harris/cm-frame-frobenius-conventions.md).
+
+> **Superseded.** `CMHarrisKottwitzPowerTraceInputs` takes the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial` ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The earlier frame-only revision pointed to `RightFrame.CMHarrisKottwitzPowerTraceInputs` ([RightFrame/HarrisTaylorCMKottwitzTraceAssembly](RightFrame/HarrisTaylorCMKottwitzTraceAssembly.md)), which takes the frame polynomial and lets the central scalars act on `W` by `t^w` instead of `t^{−w}`; `RightFrame.cmHarrisKottwitzTraceComparison_of_powerTraces` derives the right-frame trace comparison from it. This statement is kept as published, is not proved, and is not a step of the route to Harris's Theorem 1.2; `cmHarrisKottwitzTraceComparison_of_powerTraces` below relates the two old-frame statements. The notice does not concern `CMHarrisKottwitzAtPlacePowerTrace` and `cmHarrisKottwitz_atPlace_of_powerTrace`, which involve no Kottwitz polynomial; the right-frame module uses them as they are.
 
 The declarations are in
 `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`. This module does not prove

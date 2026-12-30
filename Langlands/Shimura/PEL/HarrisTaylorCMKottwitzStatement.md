@@ -1,15 +1,8 @@
 # Kottwitz's theorem on the λ-adic cohomology of the CM Shimura varieties
 
-> **Superseded.** `CMHarrisKottwitzLambdaAdicStatement` takes the ordinary Kottwitz
-> polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the
-> Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this
-> action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
-> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statement
-> to use is `RightFrame.CMHarrisKottwitzLambdaAdicStatement`
-> ([RightFrame/HarrisTaylorCMKottwitzStatement](RightFrame/HarrisTaylorCMKottwitzStatement.md)),
-> which takes the frame polynomial and lets the central scalars act on `W` by `t^w`
-> instead of `t^{−w}`. This statement is kept as published, is not proved, and is not
-> a step of the route to Harris's Theorem 1.2.
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzLambdaAdicStatement` needs both the inverse-opposite frame action and the change of CM base. For the normalized tower at `vθ`, use the right-frame polynomial indexed by `θ.comp (starRingEnd ℂ)`. The earlier frame-only correction leaves the place to be transported. See [CM place and frame conventions](../../../notes/harris/cm-frame-frobenius-conventions.md).
+
+> **Superseded.** `CMHarrisKottwitzLambdaAdicStatement` takes the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial` ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The earlier frame-only revision pointed to `RightFrame.CMHarrisKottwitzLambdaAdicStatement` ([RightFrame/HarrisTaylorCMKottwitzStatement](RightFrame/HarrisTaylorCMKottwitzStatement.md)), which takes the frame polynomial and lets the central scalars act on `W` by `t^w` instead of `t^{−w}`. This statement is kept as published, is not proved, and is not a step of the route to Harris's Theorem 1.2.
 
 This module states, as an unproved proposition, Theorem 1 of Kottwitz (1992),
 *On the λ-adic representations associated to some simple Shimura varieties*,

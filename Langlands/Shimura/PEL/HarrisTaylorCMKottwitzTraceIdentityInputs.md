@@ -1,21 +1,8 @@
 # Kottwitz's trace identity without purity from three named inputs
 
-> **Superseded.** `CMHarrisKottwitzPowerTraceIdentityStatement` takes the ordinary
-> Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on
-> the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for
-> this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
-> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The form to use
-> is the right-frame form of this input, which takes `IsKottwitzFramePolynomial` at the
-> chart places and serves `RightFrame.CMHarrisKottwitzTraceIdentityStatement`
-> ([RightFrame/HarrisTaylorCMKottwitzRegularStatement](RightFrame/HarrisTaylorCMKottwitzRegularStatement.md));
-> this file does not contain it. This statement is kept as published, is not proved,
-> and is not a step of the route to Harris's Theorem 1.2;
-> `cmHarrisKottwitzTraceIdentity_of_inputs` below relates old-frame statements. The
-> notice does not concern `CMHarrisKottwitzGoodReductionUnramifiedStatement`,
-> `CMHarrisKottwitzCohomologyDegreeBoundStatement`, `CMHarrisKottwitzAtPlaceTrace`,
-> `cmHarrisKottwitz_traceIdentity_atPlace` and
-> `subsingleton_cmHarrisHeckeMultiplicity_of_level`, which involve no Kottwitz
-> polynomial.
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzPowerTraceIdentityStatement` needs both the inverse-opposite frame action and the change of CM base. For the normalized tower at `vθ`, use the right-frame polynomial indexed by `θ.comp (starRingEnd ℂ)`. The earlier frame-only correction leaves the place to be transported. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../notes/harris/cm-frame-frobenius-conventions.md).
+
+> **Superseded.** `CMHarrisKottwitzPowerTraceIdentityStatement` takes the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial` ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The earlier frame-only revision pointed to the right-frame form of this input, which takes `IsKottwitzFramePolynomial` at the chart places and serves `RightFrame.CMHarrisKottwitzTraceIdentityStatement` ([RightFrame/HarrisTaylorCMKottwitzRegularStatement](RightFrame/HarrisTaylorCMKottwitzRegularStatement.md)); this file does not contain it. This statement is kept as published, is not proved, and is not a step of the route to Harris's Theorem 1.2; `cmHarrisKottwitzTraceIdentity_of_inputs` below relates old-frame statements. The notice does not concern `CMHarrisKottwitzGoodReductionUnramifiedStatement`, `CMHarrisKottwitzCohomologyDegreeBoundStatement`, `CMHarrisKottwitzAtPlaceTrace`, `cmHarrisKottwitz_traceIdentity_atPlace` and `subsingleton_cmHarrisHeckeMultiplicity_of_level`, which involve no Kottwitz polynomial.
 
 The declarations are in `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`. This module
 states three propositions about the Harris CM tower at a fixed small level `U`:

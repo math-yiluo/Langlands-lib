@@ -1,17 +1,8 @@
 # Kottwitz's power-trace identity from the case of nonzero fixed vectors
 
-> **Superseded.** `CMHarrisKottwitzFixedVectorPowerTraceStatement` takes the ordinary
-> Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on
-> the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for
-> this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
-> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The form to use
-> is the right-frame form of this proposition, which takes `IsKottwitzFramePolynomial`
-> at the chart places; this file does not contain it. This statement is kept as
-> published, is not proved, and is not a step of the route to Harris's Theorem 1.2;
-> `cmHarrisKottwitzPowerTraceIdentity_of_fixedVectorPowerTrace` below relates
-> old-frame statements. The notice does not concern the lemmas of the sections on
-> tensor products, the local map, spherical support and representations without
-> fixed vectors, which involve no Kottwitz polynomial.
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzFixedVectorPowerTraceStatement` needs both the inverse-opposite frame action and the change of CM base. For the normalized tower at `vθ`, use the right-frame polynomial indexed by `θ.comp (starRingEnd ℂ)`. The earlier frame-only correction leaves the place to be transported. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../notes/harris/cm-frame-frobenius-conventions.md).
+
+> **Superseded.** `CMHarrisKottwitzFixedVectorPowerTraceStatement` takes the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial` ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The earlier frame-only revision pointed to the right-frame form of this proposition, which takes `IsKottwitzFramePolynomial` at the chart places; this file does not contain it. This statement is kept as published, is not proved, and is not a step of the route to Harris's Theorem 1.2; `cmHarrisKottwitzPowerTraceIdentity_of_fixedVectorPowerTrace` below relates old-frame statements. The notice does not concern the lemmas of the sections on tensor products, the local map, spherical support and representations without fixed vectors, which involve no Kottwitz polynomial.
 
 The declarations are in `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`. This module
 states the proposition `CMHarrisKottwitzFixedVectorPowerTraceStatement` and proves the

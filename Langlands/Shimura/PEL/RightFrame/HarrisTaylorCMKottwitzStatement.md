@@ -1,5 +1,7 @@
 # Kottwitz's theorem on the λ-adic cohomology of the CM Shimura varieties
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzLambdaAdicStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the right-frame polynomial. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 The ordinary Hecke statements use the `HarrisTaylorCMWeilLevel.RightFrame` namespace and the right-frame Kottwitz polynomial.
 
 This module states, as an unproved proposition, Theorem 1 of Kottwitz (1992),

@@ -1,5 +1,7 @@
 # Kottwitz's (5.1)–(5.5) for the Hecke-projected cohomology from local and global inputs
 
+> **Historical CM chart.** The comparison in `CMHarrisKottwitzHeckeFrobeniusTraceStatement` uses the original index. At `vθ` on the normalized tower use `θ.comp (starRingEnd ℂ)` for the spherical test. The spectral isolation statement and the local admissibility lemmas are separate. The conditional reductions retain their stated hypotheses. See [CM place and frame conventions](../../../../notes/harris/cm-frame-frobenius-conventions.md).
+
 This module reduces `RightFrame.CMHarrisKottwitzHeckeTraceStatement` (module
 `RightFrame/HarrisTaylorCMKottwitzHeckeTraceInputs`) to two global propositions stated here,
 the semisimple Hecke model of the tower, and three local propositions about Kottwitz's test
