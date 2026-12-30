@@ -1,5 +1,7 @@
 # Unipotence passes from a limit to the element
 
+The group-scheme limit argument applies over a field in any universe. The block matrix calculation uses the original finite matrix indices.
+
 Module `Langlands.TraceFormula.GeometricKernel.UnipotentLimit`.
 
 Let `F` be a field, `G` a group scheme over `Spec F` and

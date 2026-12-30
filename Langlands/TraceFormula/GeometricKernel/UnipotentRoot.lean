@@ -5,6 +5,8 @@ import Langlands.GroupScheme.JordanComponentsProof
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry Polynomial
 open scoped CategoryTheory.MonObj
 
@@ -14,7 +16,7 @@ open GroupScheme GroupScheme.JordanComponents
 
 section Matrix
 
-variable {F : Type} [Field F] [CharZero F] {κ : Type} [Fintype κ] [DecidableEq κ]
+variable {F : Type w} [Field F] [CharZero F] {κ : Type} [Fintype κ] [DecidableEq κ]
 
 /-- Two polynomial matrices agreeing at every natural number are equal. -/
 theorem matrix_eq_of_eval_natCast {Φ Ψ : Matrix κ κ F[X]}
@@ -101,7 +103,7 @@ theorem powerFamily_eval_inv {W : Matrix κ κ F} (hW : IsNilpotent (W - 1))
 
 end Matrix
 
-variable {F : Type} [Field F] [CharZero F]
+variable {F : Type w} [Field F] [CharZero F]
 
 /-- **Unipotent roots.** Over a field of characteristic zero, a unipotent rational point of an
 affine group of finite type has a unique unipotent `N`-th root for every `N > 0`. -/
@@ -109,7 +111,7 @@ theorem existsUnique_unipotent_root {G : GroupScheme (Spec (CommRingCat.of F))}
     [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] {x : rationalPoints G}
     (hx : IsUnipotentSection x) {N : ℕ} (hN : 0 < N) :
     ∃! v : rationalPoints G, IsUnipotentSection v ∧ v ^ N = x := by
-  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{0} F G inferInstance inferInstance
+  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{w} F G inferInstance inferInstance
   have : Mono ρ.hom.hom := hρ.mono_overHom
   have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
   have hinj := ρ.rationalMatrix_injective

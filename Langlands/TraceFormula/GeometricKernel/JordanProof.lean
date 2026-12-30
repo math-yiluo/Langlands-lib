@@ -7,6 +7,8 @@ import Langlands.TraceFormula.GeometricKernel.JordanReduction
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
 
@@ -18,7 +20,7 @@ open GroupScheme GroupScheme.GaloisPointComparison Endoscopy.SimultaneousTransfe
 
 section Rational
 
-variable {F : Type} [Field F] {G A : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G A : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- Twisted conjugation by `p` acts on rational points by `y ↦ p θ(y) p⁻¹`. -/
 theorem rationalPoints_map_adjointAt_hom (θ : G ≅ G) (p y : rationalPoints G) :
@@ -64,9 +66,12 @@ end Rational
 reductive group `G` over a field of characteristic zero, an automorphism `θ` and a rational
 point `d`, there is exactly one rational point `s` with `θ`-twisted semisimple conjugation and a
 unipotent rational point `u` with `d = u s = s θ(u)`. -/
-theorem semisimplePart : SemisimplePartStatement := by
+theorem existsUnique_semisimplePart :
+  ∀ (F : Type w) [Field F] [CharZero F] (G : GroupScheme (Spec (CommRingCat.of F))),
+    IsConnectedReductive G → ∀ (θ : G ≅ G) (d : rationalPoints G),
+      ∃! s, IsSemisimplePart θ d s := by
   intro F _ _ G hG θ d
-  obtain ⟨A, π, hπ⟩ := adjointQuotientExistence.{0} F G hG
+  obtain ⟨A, π, hπ⟩ := adjointQuotientExistence.{w} F G hG
   have hAd : IsAdjoint A := hπ.isAdjoint
   have hA : IsConnectedReductive A := hAd.isSemisimple.isConnectedReductive
   have : Flat π.hom.hom.left := hπ.flat
@@ -122,6 +127,9 @@ theorem semisimplePart : SemisimplePartStatement := by
     have hvv := hvuniq _ (hu'.map_of_hom π) hv'x hss'
     have huu : u' = u := huuniq u' ⟨hu', hvv⟩
     rw [hs'eq, huu]
+
+/-- The specialization to fields in the first universe. -/
+theorem semisimplePart : SemisimplePartStatement := existsUnique_semisimplePart
 
 /-- **The rational twisted Jordan decomposition and the principal adelic classes.** -/
 theorem jordan : JordanStatement :=

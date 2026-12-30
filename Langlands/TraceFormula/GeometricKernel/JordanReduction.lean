@@ -10,6 +10,8 @@ import Langlands.GroupScheme.Torus.MaximalTransport
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
 
@@ -19,7 +21,7 @@ open GroupScheme Endoscopy.SimultaneousTransfer Global AdelicGroupPoints Twisted
 
 section Field
 
-variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- The identity point is unipotent. -/
 theorem IsUnipotentSection.one : IsUnipotentSection (1 : rationalPoints G) := by
@@ -88,7 +90,7 @@ end Field
 
 section NumberField
 
-variable {F : Type} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- The principal map is injective on an affine group. -/
 theorem principal_injective [IsAffine G.X.left] : Function.Injective (principal F G) :=

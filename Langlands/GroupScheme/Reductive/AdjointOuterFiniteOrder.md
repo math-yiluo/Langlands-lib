@@ -1,5 +1,7 @@
 # Automorphisms of adjoint groups have finite outer order
 
+`IsAdjoint.exists_iterate_eq_innerIso` gives the rational iterate formula in any field universe in characteristic zero. `adjointOuterFiniteOrder` specializes it to `AdjointOuterFiniteOrderStatement`.
+
 This module proves that every automorphism of a connected reductive adjoint group over
 a field of characteristic zero has a positive power that is an inner automorphism by a
 rational point. Over an algebraically closed field this is the finiteness of the outer

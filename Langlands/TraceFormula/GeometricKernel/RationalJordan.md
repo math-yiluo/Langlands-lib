@@ -1,5 +1,7 @@
 # Jordan decomposition of rational points over a field of characteristic zero
 
+The field in `exists_rational_jordan` can lie in any universe. The scalar extension lemmas take the extension field in the same universe, as for the algebraic closure used in the descent.
+
 This module proves `exists_rational_jordan`: let `F` be a field of characteristic zero, `K`
 its algebraic closure `AlgebraicClosure F` and `G` a connected reductive group over `F`. Every
 rational point `g` of `G` is `s * u` with `s`, `u` rational and commuting, `u` unipotent

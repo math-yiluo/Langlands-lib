@@ -57,19 +57,27 @@ character logarithm (`characterLog_eq_zero_on_compactSubgroup` for $k$), and so
 has $i(\tau a)=\theta(i(a))$. Hence $\psi(H)=c_\beta\,\omega_\beta(H)$ and
 $\psi(\varphi H)=c_\beta\,\omega_\beta(\varphi H)$.
 
+## Rational form of the estimate
+
+`siegelSupport_rational` works over a number field in any universe. It takes
+$g$ directly in the rational points of the standard parabolic. It also takes
+a subgroup $Z$ on which the character logarithm is a topological group
+isomorphism to the real character dual. The two inputs $n$ and $\theta(n)$
+must lift to norm-one points of the minimal parabolic. In this form the bound
+holds for any subset $J$ of the simple roots. The elliptic class argument uses
+$J=\Delta$ and $n=z=1$.
+
 ## The estimate for one simple root
 
 `exists_weight_bound` proves: there are $C_1$ and $C_2\ge0$ such that for every
-$J\subseteq\Delta$ with $\sigma(J)=J$, every norm-one $y$ in the Siegel set with
-$\alpha(H)\ge-r$ on $J$, every $g\in P_J(F)$, $n\in N_J(\mathbb A_F)$ and $z$ in
-the canonical split centre with $z\,y^{-1}g\,\theta(ny)\in\Omega$,
+$J\subseteq\Delta$, every norm-one $y$ in the Siegel set with
+$\alpha(H)\ge-r$ on $J$, every $g\in P_J(F)$, $n$ with the two lifts above and $z\in Z$ with $z\,y^{-1}g\,\theta(ny)\in\Omega$,
 $$\omega_\beta(\varphi H)\le\omega_\beta(H)+C_1,$$
 and, if $\beta\in J$ and $g\notin P_{\Delta\setminus\{\beta\}}(F)$,
 $$\beta(H)\le C_1+C_2\bigl(\omega_\beta(H)-\omega_\beta(\varphi H)\bigr).$$
 
 *The compact set.* Let $Z_0$ be the image of $\log|\cdot|(\Omega)$ under the
-inverse of `RestrictionSplitCentre.positiveCentreLogEquiv`, a compact set of
-central elements, and $C_0=(Z_0^{-1}\,\Omega\,\theta(K))\cup K$. The minimal
+inverse of the supplied logarithmic isomorphism, a compact subset of $Z$, and $C_0=(Z_0^{-1}\,\Omega\,\theta(K))\cup K$. The minimal
 parabolic has a compact norm-one rational cover (`compactNormOneCover_minimal`,
 from `hasCompactNormOneRationalCover_of_rationalLevi` for the minimal Levi
 subgroup). `exists_bruhat_height_bound_of_compactCover` for $\rho$, the line and
@@ -80,10 +88,8 @@ $b_1,b_2\in P_0(F)$ and $n_0$ normalizing $T$; let $w$ be the class of $n_0$.
 Since $P_0\subseteq P_J$, $g\in P_J(F)$ exactly when $n_0\in P_J(F)$, so $w$ lies
 in the Weyl group $W_J$ of $J$.
 
-*Rewriting the active element.* The point $n$ is $p_0(v)$ for a norm-one $v$
-(`exists_normOne_of_mem_unipotent`). Because $\theta$ transports $N_J$ to itself
-(`b.Transports` and $\sigma(J)=J$), also $\theta(n)=p_0(v')$ with $v'$ of norm
-one. The automorphism $\theta$ restricts to an endomorphism $e$ of $P_0$
+*Rewriting the active element.* Write $n=p_0(v)$ and $\theta(n)=p_0(v')$
+using the two norm-one lifts. The automorphism $\theta$ restricts to an endomorphism $e$ of $P_0$
 (`exists_parabolic_restriction`) and $\theta\circ i=i\circ\tau$ (`b.square`), so
 $$\theta(ny)=p_0(Q)\,i(\tau a)\,\theta(k),\qquad Q=v'\,e(q).$$
 The element $X=y^{-1}g\,\theta(ny)$ has trivial character logarithm, so $z$ has
@@ -122,7 +128,10 @@ and $C_2=c_\beta$.
 ## Assembly
 
 `siegelSupport` writes $d=g$ for a rational base point $g\in P_J(F)$
-(`mem_parabolic_iff_point`) and applies `exists_weight_bound` to every simple
+(`mem_parabolic_iff_point`). It uses `RestrictionSplitCentre.positiveCentreLogEquiv`
+on the canonical split centre. The orbit condition makes the radical stable under
+$\theta$, so `exists_normOne_of_mem_unipotent` supplies both lifts. The rational
+form `siegelSupport_rational` applies `exists_weight_bound` to every simple
 root, bounding the finitely many constants by $A_1\ge C_1(\beta)$ and
 $A_2\ge C_2(\beta)$. Put $g_\beta=\omega_\beta(\varphi H)-\omega_\beta(H)\le
 \max(A_1,0)$.

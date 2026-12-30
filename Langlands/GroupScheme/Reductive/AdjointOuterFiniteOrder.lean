@@ -239,8 +239,11 @@ def AdjointOuterFiniteOrderStatement : Prop := ∀ (F : Type) [Field F] [CharZer
     (fun e : A ≅ A => e ≪≫ α)^[m] (Iso.refl _) = A.innerIso x
 
 open GaloisPointComparison in
-theorem adjointOuterFiniteOrder : AdjointOuterFiniteOrderStatement := by
-  intro F _ _ A hGr hA α
+/-- Over a field in any universe an adjoint automorphism has an inner positive iterate. -/
+theorem IsAdjoint.exists_iterate_eq_innerIso {F : Type u} [Field F] [CharZero F]
+    {A : GroupScheme (Spec (CommRingCat.of F))} (hA : IsAdjoint A) (hGr : IsConnectedReductive A)
+    (α : A ≅ A) : ∃ m : ℕ, 0 < m ∧ ∃ x : rationalPoints A,
+      (fun e : A ≅ A => e ≪≫ α)^[m] (Iso.refl _) = A.innerIso x := by
   let K := AlgebraicClosure F
   let b := baseMap F K
   have hAK : IsAdjoint (baseChanged F K A) := hA.baseChange_fieldExtension
@@ -281,5 +284,9 @@ theorem adjointOuterFiniteOrder : AdjointOuterFiniteOrderStatement := by
   change (GroupScheme.baseChange b).map φ.hom = _
   rw [← Functor.mapIso_hom, hφ, baseChange_innerIso_hom,
     ← rationalExtend_eq_baseChangeBasePoint, hx]
+
+/-- Finite outer order in the statement's universe. -/
+theorem adjointOuterFiniteOrder : AdjointOuterFiniteOrderStatement :=
+  fun _ _ _ _ hGr hA => hA.exists_iterate_eq_innerIso hGr
 
 end Langlands.GroupScheme

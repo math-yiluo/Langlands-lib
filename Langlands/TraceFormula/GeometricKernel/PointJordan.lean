@@ -4,6 +4,8 @@ import Langlands.TraceFormula.GeometricKernel.UnipotentRoot
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry Polynomial
 open scoped CategoryTheory.MonObj
 
@@ -15,7 +17,7 @@ open GroupScheme GroupScheme.JordanComponents
 
 section Matrix
 
-variable {F : Type} [Field F] {κ : Type} [Fintype κ] [DecidableEq κ]
+variable {F : Type w} [Field F] {κ : Type} [Fintype κ] [DecidableEq κ]
 
 /-- Iterated forward differences of the sequence of powers of a matrix. -/
 theorem fwdDiff_iter_matrix_pow (M : Matrix κ κ F) (m : ℕ) :
@@ -75,7 +77,7 @@ end Matrix
 
 section Points
 
-variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- Semisimplicity on all finite dimensional algebraic matrix representations. -/
 def IsSemisimpleSection (s : rationalPoints G) : Prop :=
@@ -158,7 +160,7 @@ theorem semisimple_unipotent_unique [IsAffineHom G.X.hom] [LocallyOfFiniteType G
     {s u s' u' : rationalPoints G} (hs : IsSemisimpleSection s) (hu : IsUnipotentSection u)
     (hsu : s * u = u * s) (hs' : IsSemisimpleSection s') (hu' : IsUnipotentSection u')
     (hsu' : s' * u' = u' * s') (h : s * u = s' * u') : s = s' ∧ u = u' := by
-  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{0} F G inferInstance inferInstance
+  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{w} F G inferInstance inferInstance
   have : Mono ρ.hom.hom := hρ.mono_overHom
   have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
   exact semisimple_unipotent_unique_of_injective ρ ρ.rationalMatrix_injective (hs n ρ) (hu n ρ)
@@ -171,7 +173,7 @@ theorem exists_semisimple_mul_unipotent_point [IsAlgClosed F] [IsAffineHom G.X.h
     ∃ s u : rationalPoints G, s * u = g ∧ s * u = u * s ∧ IsSemisimpleSection s ∧
       IsUnipotentSection u := by
   have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
-  obtain ⟨N, ρ, hρ⟩ := affineLinearEmbeddingStatement.{0} F G inferInstance inferInstance
+  obtain ⟨N, ρ, hρ⟩ := affineLinearEmbeddingStatement.{w} F G inferInstance inferInstance
   have : Mono ρ.hom.hom := hρ.mono_overHom
   have hinj := ρ.rationalMatrix_injective
   obtain ⟨S, U, Φ, hSU, hcomm, hU, hΦ, hΦev⟩ :=

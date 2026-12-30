@@ -1,5 +1,7 @@
 # Unipotent lifts along homomorphisms with central kernel
 
+The field in `existsUnique_unipotent_lift` can lie in any universe, with the algebraic closure taken in the same universe.
+
 This module proves `existsUnique_unipotent_lift`: let `F` be a field of characteristic zero
 and `q : G ⟶ A` a homomorphism of connected reductive groups over `F` that is surjective and
 locally of finite presentation, with central kernel (`IsCentral (kernelι q)`). Every

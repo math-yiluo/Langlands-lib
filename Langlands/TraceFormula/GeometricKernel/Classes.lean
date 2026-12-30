@@ -6,6 +6,8 @@ import Langlands.GroupScheme.MatrixRepresentationRationalPoints
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj Matrix
 
@@ -13,7 +15,7 @@ namespace Langlands.TraceFormula.GeometricKernel
 
 open GroupScheme Endoscopy.SimultaneousTransfer Global TwistedParabolic
 
-variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- Unipotence on all finite dimensional algebraic matrix representations. -/
 def IsUnipotentSection (u : rationalPoints G) : Prop :=

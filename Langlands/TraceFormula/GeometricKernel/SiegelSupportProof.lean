@@ -26,7 +26,11 @@ open Langlands.GroupScheme Langlands.GroupScheme.RealTorusSpace Langlands.Global
 open Langlands.Aubert.General.RationalPointFamily Langlands.Group.RelativeWeylIndexing
   Langlands.Automorphic.GroupSchemeFunctions Langlands.BruhatTits.Cartan
 
-variable {F : Type} [Field F] [NumberField F]
+section General
+
+universe w
+
+variable {F : Type w} [Field F] [NumberField F]
   {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
   {T : CommGroupScheme (Spec (CommRingCat.of F))}
   {i : T.toGrp ⟶ G} [Mono i.hom.hom.left] {ν : cocharacterLattice T}
@@ -253,53 +257,6 @@ private theorem eval_lower_of_mem_closure {J : Set (characterLattice T)} (hJ : J
   rw [map_add, map_smul, smul_eq_mul] at h
   linarith
 
-omit [Mono i.hom.hom.left] in
-/-- Membership in a rational parabolic image through rational base points. -/
-private theorem mem_parabolic_iff_point (S : Set (characterLattice T)) (x : Gₐ) :
-    x ∈ parabolic i ν S ↔
-      ∃ g ∈ standardParabolicPoints i ν S, rational F G (basePointEquiv g) = x := by
-  let p := Standard.parabolicHom i ν S
-  have hrange : SubgroupFunctor.range p = standardParabolic i ν S :=
-    (Standard.isRepresentedBy_parabolicHom i ν S).2
-  constructor
-  · rintro ⟨_, ⟨q, rfl⟩, rfl⟩
-    let c := basePointEquiv.symm q
-    refine ⟨c ≫ p.hom.hom, ?_, ?_⟩
-    · change _ ∈ (standardParabolic i ν S).carrier Base
-      rw [← hrange]
-      exact ⟨c, rfl⟩
-    · rw [rational_basePointEquiv_comp, rationalNormOne_val, MulEquiv.apply_symm_apply]
-      rfl
-  · rintro ⟨g, hg, rfl⟩
-    obtain ⟨c, rfl⟩ : g ∈ (SubgroupFunctor.range p).carrier Base := by
-      rw [hrange]
-      exact hg
-    refine ⟨rational F _ (basePointEquiv c), ⟨_, rfl⟩, ?_⟩
-    have h := rational_basePointEquiv_comp p c
-    rw [rationalNormOne_val] at h
-    exact h.symm
-
-omit [Mono i.hom.hom.left] in
-/-- Points of a standard unipotent radical are images of norm-one points of the
-minimal parabolic. -/
-private theorem exists_normOne_of_mem_unipotent (hG : IsConnectedReductive G)
-    (hi : IsMaximalSplitTorus i) (hν : IsGenericCocharacter i ν)
-    {J : Set (characterLattice T)} (hJ : J ⊆ Δ) {x : Gₐ} (hx : x ∈ unipotent i ν J) :
-    ∃ v : normOneSubgroup F P₀, map F P₀ G p₀ v = x := by
-  have hle := Idempotence.unipotentRange_le hG hi hν (Set.empty_subset J) hJ
-  have hx' : x ∈ unipotent i ν ∅ := hle _ hx
-  obtain ⟨u, hu⟩ := hx'
-  let u' : AdelicGroupPoints F (Standard.unipotentScheme i ν ∅) := u
-  change map F _ G (Standard.unipotentHom i ν ∅) u' = x at hu
-  have hU := RepresentationGrowth.isUnipotent_standardUnipotentScheme F G T i ν hG hi hν ∅
-    (Set.empty_subset _)
-  let qN := map F _ P₀ (Standard.unipotentToParabolic i ν ∅) u'
-  refine ⟨⟨qN, (characterLog_eq_zero_iff F _ _).mp ?_⟩, ?_⟩
-  · simp only [qN, characterLog_map, characterLog_eq_zero_of_isUnipotent hU, map_zero]
-  · change map F P₀ G p₀ qN = x
-    rw [← map_comp_apply_of_hom, Standard.unipotentToParabolic_comp]
-    exact hu
-
 omit [NumberField F] [IsAffineHom G.X.hom] in
 private theorem comap_inv_eq {s : G ≅ G} {U V : SubgroupFunctor G}
     (h : U = V.comap s.hom) : U.comap s.inv = V := by
@@ -456,17 +413,21 @@ active summand bounds the shift of the fundamental weight of `β` under the twis
 and the height of `β` itself when the summand leaves the maximal parabolic of `β`. -/
 private theorem exists_weight_bound (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
     (hν : IsGenericCocharacter i ν) (D : RelativeRootReflectionData i) {θ : G ≅ G}
-    (hθ : FixesPair i ν θ) (b : BasedAction i ν θ) (hb : b.Transports)
+    (hθ : FixesPair i ν θ) (b : BasedAction i ν θ)
+    {Z : Subgroup Gₐ} (E : Z ≃ₜ* Multiplicative (RealCharacterDual F G))
+    (hE : ∀ a : Z, E a = characterLogHom F G a.val)
     {K : Subgroup Gₐ} (hK : IsIwasawaCompact p₀ K)
     (hρ : Function.Bijective (restrictToTorus F i ν ∅))
     (C : CompactFactors F G (Standard.unipotentScheme i ν ∅) (Standard.leviScheme i ν ∅))
     (hC : C.compactSubgroup = K) {Ω : Set Gₐ} (hΩ : IsCompact Ω) (r : ℝ)
     (β : SimpleRoot i ν) :
-    ∃ C₁ C₂ : ℝ, 0 ≤ C₂ ∧ ∀ J : Set (characterLattice T), J ⊆ Δ → b.image J = J →
+    ∃ C₁ C₂ : ℝ, 0 ≤ C₂ ∧ ∀ J : Set (characterLattice T), J ⊆ Δ →
       ∀ y ∈ siegelSet hi hK hρ C ∅ 0, y ∈ normOneSubgroup F G →
       (∀ α ∈ J, -r ≤ eval T α (height hi hK hρ y)) →
-      ∀ g ∈ standardParabolicPoints i ν J, ∀ n ∈ unipotent i ν J,
-      ∀ z ∈ RestrictionSplitCentre.canonicalSubgroup F G,
+      ∀ g ∈ standardParabolicPoints i ν J, ∀ n : Gₐ,
+      (∃ v : normOneSubgroup F P₀, map F P₀ G p₀ v = n) →
+      (∃ v : normOneSubgroup F P₀, map F P₀ G p₀ v = adelicPointsIso F θ n) →
+      ∀ z ∈ Z,
         z * (y⁻¹ * rational F G (basePointEquiv g) * adelicPointsIso F θ (n * y)) ∈ Ω →
         ArthurRelative.weight hG hi ν D Δ β.1
             (cocharacterMapReal b.torus.hom (height hi hK hρ y)) ≤
@@ -483,7 +444,6 @@ private theorem exists_weight_bound (hG : IsConnectedReductive G) (hi : IsMaxima
   obtain ⟨dd, j, ρ, hP, hT, c, ζ, hc, hψ, hdisp⟩ := exists_line_weight hG hi hν D β
   set ψ := ρ.torusCoordinateLineCharacter i j hT with hψdef
   let Dw (w : relativeWeylGroup i) : characterLattice T := ψ - schemeWeylCharacterAction i w ψ
-  let E := RestrictionSplitCentre.positiveCentreLogEquiv F G hG
   let Z₀ : Set Gₐ := Subtype.val '' (E.symm '' (characterLogHom F G '' Ω))
   have hZ₀ : IsCompact Z₀ :=
     ((hΩ.image (characterLogHom F G).continuous).image E.symm.continuous).image
@@ -500,7 +460,7 @@ private theorem exists_weight_bound (hG : IsConnectedReductive G) (hi : IsMaxima
     eval T (Dw w - β.1) ((1 : ℝ) ⊗ₜ[ℤ] ν)).bddAbove
   obtain ⟨e, he⟩ := exists_parabolic_restriction hθ
   refine ⟨max ((Real.log B + max r 0 * M) / c) (Real.log B + max r 0 * M'), c, hc.le, ?_⟩
-  intro J hJ hJs y hy hy1 hr g hg n hn z hz hΩz
+  intro J hJ y hy hy1 hr g hg n hn hnθ z hz hΩz
   obtain ⟨q, a, k, hk, hy₀, hylog⟩ := siegel_factorization hG hi hν hK hρ C hC hy
   -- The Bruhat cell of the rational point.
   obtain ⟨n', hn', b₁, hb₁, b₂, hb₂, hγ⟩ := (rationalBruhat F G hG T i hi ν hν).1 g
@@ -529,12 +489,8 @@ private theorem exists_weight_bound (hG : IsConnectedReductive G) (hi : IsMaxima
     have hMw := mul_le_mul_of_nonneg_left (hM ⟨w, rfl⟩) (le_max_right r 0)
     linarith
   -- The adelic points in the active summand.
-  obtain ⟨v, rfl⟩ := exists_normOne_of_mem_unipotent hG hi hν hJ hn
-  have hUJ : standardUnipotent i ν J = (standardUnipotent i ν J).comap θ.hom := by
-    have h := (hb J hJ).2.2
-    rwa [hJs] at h
-  obtain ⟨v', hv'⟩ := exists_normOne_of_mem_unipotent hG hi hν hJ
-    ((adelicPointsIso_mem_unipotent i ν J θ hUJ _).mpr hn)
+  obtain ⟨v, rfl⟩ := hn
+  obtain ⟨v', hv'⟩ := hnθ
   have hΘ (x : Gₐ) : adelicPointsIso F θ x = map F G G θ.hom x := rfl
   let τa := map F T.toGrp T.toGrp (CommGroupScheme.groupHom b.torus.hom) a
   have hτ : map F T.toGrp G i τa = adelicPointsIso F θ (map F T.toGrp G i a) := by
@@ -566,7 +522,7 @@ private theorem exists_weight_bound (hG : IsConnectedReductive G) (hi : IsMaxima
       change Multiplicative.ofAdd (characterLog F G _) = 1
       rw [hlogX]
       rfl
-    rw [map_mul, h1, mul_one, ← RestrictionSplitCentre.positiveCentreLogEquiv_apply F G hG ⟨z, hz⟩]
+    rw [map_mul, h1, mul_one, ← hE ⟨z, hz⟩]
     exact E.symm_apply_apply _
   have hxC : z⁻¹ * (z * (y⁻¹ * rational F G (basePointEquiv g) *
       adelicPointsIso F θ (map F P₀ G p₀ v * y))) * adelicPointsIso F θ k⁻¹ ∈ C₀ :=
@@ -663,18 +619,34 @@ private theorem exists_weight_bound (hG : IsConnectedReductive G) (hi : IsMaxima
 
 end Orbit
 
-/-- Arthur's support estimate on a relative Siegel set: around each orbit of the
-twisted simple roots the heights of an active summand differ by a bounded amount,
-and simple roots of the Levi with large height can be removed from the parabolic
-containing the rational summand. -/
-theorem siegelSupport : SiegelSupportStatement := by
-  intro F _ _ G _ _ hG T i _ hi ν hν θ hθ b hb K hK hρ C hC Ω hΩ r
+/-- Bruhat support in rational coordinates. The logarithm identifies `Z` with the
+real character dual. The auxiliary insertion and its twist must lift to norm-one
+points of the minimal parabolic. -/
+theorem siegelSupport_rational [LocallyOfFiniteType G.X.hom]
+    (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i) (hν : IsGenericCocharacter i ν)
+    {θ : G ≅ G} (hθ : FixesPair i ν θ) (b : BasedAction i ν θ)
+    {Z : Subgroup Gₐ} (E : Z ≃ₜ* Multiplicative (RealCharacterDual F G))
+    (hE : ∀ a : Z, E a = characterLogHom F G a.val)
+    {K : Subgroup Gₐ} (hK : IsIwasawaCompact p₀ K)
+    (hρ : Function.Bijective (restrictToTorus F i ν ∅))
+    (C : CompactFactors F G (Standard.unipotentScheme i ν ∅) (Standard.leviScheme i ν ∅))
+    (hC : C.compactSubgroup = K) {Ω : Set Gₐ} (hΩ : IsCompact Ω) (r : ℝ) :
+    ∃ c : ℝ, 0 < c ∧ ∀ J ⊆ Δ,
+      ∀ y ∈ siegelSet hi hK hρ C ∅ 0, y ∈ normOneSubgroup F G →
+      let H := height hi hK hρ y
+      (∀ α ∈ J, -r ≤ eval T α H) →
+      ∀ g ∈ standardParabolicPoints i ν J, ∀ n : Gₐ,
+      (∃ v : normOneSubgroup F P₀, map F P₀ G p₀ v = n) →
+      (∃ v : normOneSubgroup F P₀, map F P₀ G p₀ v = adelicPointsIso F θ n) →
+      ∀ z ∈ Z, z * (y⁻¹ * rational F G (basePointEquiv g) * adelicPointsIso F θ (n * y)) ∈ Ω →
+      (∀ a : Δ, |eval T a.val H - eval T (b.perm a).val H| ≤ c) ∧
+      ∀ R ⊆ J, (∀ α ∈ J \ R, c < eval T α H) → g ∈ standardParabolicPoints i ν R := by
   obtain ⟨D, -⟩ := relativeRootReflectionExistence F G hG T i hi
   have hΔfin : (simpleRelativeRoots i ν).Finite :=
     (ArthurRelative.finite_relativeRoots hG hi).subset
       (simpleRelativeRoots_subset_relativeRoots i ν)
   let : Fintype (SimpleRoot i ν) := hΔfin.fintype
-  have hex (β : SimpleRoot i ν) := exists_weight_bound hG hi hν D hθ b hb hK hρ C hC hΩ r β
+  have hex (β : SimpleRoot i ν) := exists_weight_bound hG hi hν D hθ b E hE hK hρ C hC hΩ r β
   choose C₁ C₂ hC₂ hbd using hex
   obtain ⟨A₁, hA₁⟩ := (Set.finite_range C₁).bddAbove
   obtain ⟨A₂, hA₂⟩ := (Set.finite_range C₂).bddAbove
@@ -685,11 +657,8 @@ theorem siegelSupport : SiegelSupportStatement := by
       |pair T ((1 : ℝ) ⊗ₜ[ℤ] a.1) (D.realCoroot (simpleToRelativeRoot i ν x))|).bddAbove
   refine ⟨max 1 (max (max R₀ 0 * G₀) (A₁ + max A₂ 0 * G₀)),
     lt_of_lt_of_le one_pos (le_max_left _ _), ?_⟩
-  intro I J y hy hy1 H hr d hd n hn z hz hΩz
-  obtain ⟨g, hg, rfl⟩ := (mem_parabolic_iff_point J d).mp hd
-  have hJ : J ⊆ simpleRelativeRoots i ν := roots_subset b.perm I
-  have hJs : b.image J = J := Langlands.TraceFormula.GeometricKernel.Adelic.image_roots b I
-  have hb' (β : SimpleRoot i ν) := hbd β J hJ hJs y hy hy1 hr g hg n hn z hz hΩz
+  intro J hJ y hy hy1 H hr g hg n hn hnθ z hz hΩz
+  have hb' (β : SimpleRoot i ν) := hbd β J hJ y hy hy1 hr g hg n hn hnθ z hz hΩz
   let gv (β : SimpleRoot i ν) : ℝ :=
     ArthurRelative.weight hG hi ν D (simpleRelativeRoots i ν) β.1
         (cocharacterMapReal b.torus.hom H) -
@@ -750,8 +719,6 @@ theorem siegelSupport : SiegelSupportStatement := by
           (le_max_left _ _).trans (le_max_right _ _)
   · have hJfin : J.Finite := hΔfin.subset hJ
     have hRfin : R.Finite := hJfin.subset hRJ
-    apply (mem_parabolic_iff_point R _).mpr
-    refine ⟨g, ?_, rfl⟩
     have key := mem_standardParabolicPoints_of_complements hG hi hν
       (I := hJfin.toFinset) (J := hRfin.toFinset)
       (by rw [Set.Finite.coe_toFinset]; exact hJ)
@@ -780,5 +747,86 @@ theorem siegelSupport : SiegelSupportStatement := by
       (le_max_right _ _).trans (le_max_right _ _)
     change eval T β.1 H ≤ _ at hle
     linarith
+
+end General
+
+variable {F : Type} [Field F] [NumberField F]
+  {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
+  {T : CommGroupScheme (Spec (CommRingCat.of F))}
+  {i : T.toGrp ⟶ G} [Mono i.hom.hom.left] {ν : cocharacterLattice T}
+
+local notation "P₀" => Standard.parabolicScheme i ν ∅
+local notation "p₀" => Standard.parabolicHom i ν ∅
+local notation "Δ" => simpleRelativeRoots i ν
+local notation "Gₐ" => AdelicGroupPoints F G
+local notation "Base" => Over.mk (𝟙 (Spec (CommRingCat.of F)))
+
+omit [Mono i.hom.hom.left] in
+/-- Membership in a rational parabolic image through rational base points. -/
+private theorem mem_parabolic_iff_point (S : Set (characterLattice T)) (x : Gₐ) :
+    x ∈ parabolic i ν S ↔
+      ∃ g ∈ standardParabolicPoints i ν S, rational F G (basePointEquiv g) = x := by
+  let p := Standard.parabolicHom i ν S
+  have hrange : SubgroupFunctor.range p = standardParabolic i ν S :=
+    (Standard.isRepresentedBy_parabolicHom i ν S).2
+  constructor
+  · rintro ⟨_, ⟨q, rfl⟩, rfl⟩
+    let c := basePointEquiv.symm q
+    refine ⟨c ≫ p.hom.hom, ?_, ?_⟩
+    · change _ ∈ (standardParabolic i ν S).carrier Base
+      rw [← hrange]
+      exact ⟨c, rfl⟩
+    · rw [rational_basePointEquiv_comp, rationalNormOne_val, MulEquiv.apply_symm_apply]
+      rfl
+  · rintro ⟨g, hg, rfl⟩
+    obtain ⟨c, rfl⟩ : g ∈ (SubgroupFunctor.range p).carrier Base := by
+      rw [hrange]
+      exact hg
+    refine ⟨rational F _ (basePointEquiv c), ⟨_, rfl⟩, ?_⟩
+    have h := rational_basePointEquiv_comp p c
+    rw [rationalNormOne_val] at h
+    exact h.symm
+
+omit [Mono i.hom.hom.left] in
+/-- Points of a standard unipotent radical are images of norm-one points of the
+minimal parabolic. -/
+private theorem exists_normOne_of_mem_unipotent (hG : IsConnectedReductive G)
+    (hi : IsMaximalSplitTorus i) (hν : IsGenericCocharacter i ν)
+    {J : Set (characterLattice T)} (hJ : J ⊆ Δ) {x : Gₐ} (hx : x ∈ unipotent i ν J) :
+    ∃ v : normOneSubgroup F P₀, map F P₀ G p₀ v = x := by
+  have hle := Idempotence.unipotentRange_le hG hi hν (Set.empty_subset J) hJ
+  have hx' : x ∈ unipotent i ν ∅ := hle _ hx
+  obtain ⟨u, hu⟩ := hx'
+  let u' : AdelicGroupPoints F (Standard.unipotentScheme i ν ∅) := u
+  change map F _ G (Standard.unipotentHom i ν ∅) u' = x at hu
+  have hU := RepresentationGrowth.isUnipotent_standardUnipotentScheme F G T i ν hG hi hν ∅
+    (Set.empty_subset _)
+  let qN := map F _ P₀ (Standard.unipotentToParabolic i ν ∅) u'
+  refine ⟨⟨qN, (characterLog_eq_zero_iff F _ _).mp ?_⟩, ?_⟩
+  · simp only [qN, characterLog_map, characterLog_eq_zero_of_isUnipotent hU, map_zero]
+  · change map F P₀ G p₀ qN = x
+    rw [← map_comp_apply_of_hom, Standard.unipotentToParabolic_comp]
+    exact hu
+
+/-- Arthur's support estimate on a relative Siegel set, with the canonical
+positive centre and the standard unipotent radical. -/
+theorem siegelSupport : SiegelSupportStatement := by
+  intro F _ _ G _ _ hG T i _ hi ν hν θ hθ b hb K hK hρ C hC Ω hΩ r
+  have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
+  obtain ⟨c, hc, h⟩ := siegelSupport_rational hG hi hν hθ b
+    (RestrictionSplitCentre.positiveCentreLogEquiv F G hG)
+    (RestrictionSplitCentre.positiveCentreLogEquiv_apply F G hG) hK hρ C hC hΩ r
+  refine ⟨c, hc, ?_⟩
+  intro I J y hy hy1 H hr d hd n hn z hz hΩz
+  obtain ⟨g, hg, rfl⟩ := (mem_parabolic_iff_point J d).mp hd
+  have hJ : J ⊆ simpleRelativeRoots i ν := roots_subset b.perm I
+  have hUJ : standardUnipotent i ν J = (standardUnipotent i ν J).comap θ.hom := by
+    have hU := (hb J hJ).2.2
+    rwa [show b.image J = J from image_roots b I] at hU
+  obtain ⟨hcyc, hpar⟩ := h J hJ y hy hy1 hr g hg n
+    (exists_normOne_of_mem_unipotent hG hi hν hJ hn)
+    (exists_normOne_of_mem_unipotent hG hi hν hJ
+      ((adelicPointsIso_mem_unipotent i ν J θ hUJ _).mpr hn)) z hz hΩz
+  exact ⟨hcyc, fun R hR ht => (mem_parabolic_iff_point R _).mpr ⟨g, hpar R hR ht, rfl⟩⟩
 
 end Langlands.TraceFormula.GeometricKernel.Adelic

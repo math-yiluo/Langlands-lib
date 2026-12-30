@@ -1,5 +1,7 @@
 # Unipotent roots of unipotent rational points
 
+The field in `existsUnique_unipotent_root` can lie in any universe. The matrix root calculation uses finite indices independent of the field universe.
+
 This module proves `existsUnique_unipotent_root`: over a field `F` of characteristic zero, let
 `G` be an affine group scheme of finite type over `Spec F` (`IsAffineHom G.X.hom`,
 `LocallyOfFiniteType G.X.hom`) and `x` a unipotent rational point (`IsUnipotentSection x`:

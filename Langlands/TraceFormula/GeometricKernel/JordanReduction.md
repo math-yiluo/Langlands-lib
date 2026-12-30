@@ -1,5 +1,7 @@
 # From the rational quasi-semisimple part to the partition by classes
 
+The conjugacy and principal-point lemmas apply over fields in any universe, with the number field hypothesis for adelic points. The partition statement specializes these results to its own field universe.
+
 This module proves `jordanStatement_of_semisimplePart`: `SemisimplePartStatement` implies
 `JordanStatement`. The first assertion of `JordanStatement` is the case of a number field.
 The other two assertions, the partition of the principal points by the sets of `Classes θ`

@@ -8,6 +8,8 @@ import Langlands.GroupScheme.Rational.SplitRankTransport
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry Polynomial
 open scoped CategoryTheory.MonObj
 
@@ -19,11 +21,11 @@ open GroupScheme GroupScheme.GaloisPointComparison
 
 section Matrix
 
-variable {F : Type} [Field F] {κ : Type} [Fintype κ] [DecidableEq κ]
+variable {F : Type w} [Field F] {κ : Type} [Fintype κ] [DecidableEq κ]
 
 /-- Over a perfect field, semisimplicity of a matrix survives every ring homomorphism to a
 field: the minimal polynomial is separable. -/
-theorem isSemisimple_toLin'_map [PerfectField F] {L : Type} [Field L] (f : F →+* L)
+theorem isSemisimple_toLin'_map [PerfectField F] {L : Type w} [Field L] (f : F →+* L)
     {M : Matrix κ κ F} (hM : Module.End.IsSemisimple (Matrix.toLin' M)) :
     Module.End.IsSemisimple (Matrix.toLin' (M.map f)) := by
   have hsq : Squarefree (minpoly F M) := by
@@ -45,18 +47,18 @@ theorem isSemisimple_toLin'_map [PerfectField F] {L : Type} [Field L] (f : F →
 
 end Matrix
 
-variable {F : Type} [Field F] [CharZero F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] [CharZero F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 omit [CharZero F] in
 /-- Scalar extension of a closed embedding is a closed embedding. -/
-theorem isClosedSubgroup_baseChange_rep (L : Type) [Field L] [Algebra F L] {n : ℕ}
+theorem isClosedSubgroup_baseChange_rep (L : Type w) [Field L] [Algebra F L] {n : ℕ}
     (ρ : MatrixRepresentation G (Fin n)) (hρ : IsClosedSubgroup ρ) :
     IsClosedSubgroup (ρ.baseChange (baseMap F L)) :=
   (hρ.baseChange (baseMap F L)).comp_iso (GeneralLinear.baseChangeIso (Fin n) (baseMap F L))
 
 omit [CharZero F] in
 /-- Extended rational points are fixed by coefficient conjugation. -/
-theorem rationalConjugate_rationalExtend' (L : Type) [Field L] [Algebra F L]
+theorem rationalConjugate_rationalExtend' (L : Type w) [Field L] [Algebra F L]
     (σ : L ≃ₐ[F] L) (g : rationalPoints G) :
     rationalConjugate F L G σ (rationalExtend F L G g) = rationalExtend F L G g := by
   apply (baseChangeCoeffEquiv F L G).injective
@@ -77,7 +79,7 @@ theorem exists_rational_jordan (hG : IsConnectedReductive G) (g : rationalPoints
   have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
   have : IsAffineHom (baseChanged F K G).X.hom := hGK.isAffineHom
   have : Smooth (baseChanged F K G).X.hom := hGK.smooth
-  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{0} F G inferInstance inferInstance
+  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{w} F G inferInstance inferInstance
   have : Mono ρ.hom.hom := hρ.mono_overHom
   let ρK := ρ.baseChange (baseMap F K)
   have hρK : IsClosedSubgroup ρK := isClosedSubgroup_baseChange_rep K ρ hρ

@@ -1,5 +1,7 @@
 # Jordan decomposition of rational points
 
+The field and its group schemes share an arbitrary universe. The matrix tests in `IsSemisimpleSection` use finite ordinals as index types.
+
 This module defines semisimple rational points and proves the existence (over an
 algebraically closed field) and uniqueness (over any field of characteristic zero) of the
 multiplicative Jordan decomposition of a rational point of an affine group scheme of finite

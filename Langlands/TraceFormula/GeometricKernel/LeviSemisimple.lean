@@ -9,6 +9,8 @@ import Langlands.GroupScheme.Rational.NoProperPseudoParabolicSplitTorusCentralRe
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
 
@@ -18,7 +20,7 @@ open GroupScheme Endoscopy.SimultaneousTransfer TwistedParabolic Dynamic.GradedC
 
 section Cocharacter
 
-variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- On rational points, an inner automorphism acts by conjugation. -/
 theorem map_innerIso_hom (c p : rationalPoints G) :
@@ -46,7 +48,7 @@ end Cocharacter
 
 section Fixed
 
-variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- The fixed-point property behind the Levi case. Let `u * s = s * θ(u)` be a decomposition with
 `s` twisted semisimple, `u` unipotent and `u` in the centralizer of `χ`, and let `x` be a rational
@@ -88,12 +90,13 @@ end Fixed
 /-- **The Levi case.** For a rational point `m` of the standard Levi subgroup of a twisted
 standard parabolic and a rational point `n` of its unipotent radical, the quasi-semisimple part
 of `m * n` is the twisted conjugate of that of `m` by a rational point of the radical. -/
-theorem leviSemisimpleConjugacy (hJordan : JordanStatement) {F : Type} [Field F] [NumberField F]
+theorem leviSemisimpleConjugacy_of_unique {F : Type w} [Field F] [NumberField F]
     {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
     [LocallyOfFiniteType G.X.hom] (hG : IsConnectedReductive G)
     {T : CommGroupScheme (Spec (CommRingCat.of F))} {i : T.toGrp ⟶ G} [Mono i.hom.hom.left]
     (hi : IsMaximalSplitTorus i) {ν : cocharacterLattice T} (hν : IsGenericCocharacter i ν)
-    {θ : G ≅ G} (b : BasedAction i ν θ) (I : Index b.perm) :
+    {θ : G ≅ G} (b : BasedAction i ν θ) (I : Index b.perm)
+    (huniq : ∀ d : rationalPoints G, ∃! s, IsSemisimplePart θ d s) :
     ∀ m ∈ standardLeviPoints i ν (roots b.perm I),
     ∀ n ∈ standardUnipotentPoints i ν (roots b.perm I),
     ∀ s t : rationalPoints G, IsSemisimplePart θ m s → IsSemisimplePart θ (m * n) t →
@@ -103,7 +106,6 @@ theorem leviSemisimpleConjugacy (hJordan : JordanStatement) {F : Type} [Field F]
   obtain ⟨χ, -, hM, hN, hχ⟩ := b.exists_dynamic_of_index hG hi hν I
   have : Smooth G.X.hom := hG.smooth
   have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
-  have huniq : ∀ d : rationalPoints G, ∃! s, IsSemisimplePart θ d s := (hJordan F G hG θ).1
   have hm' : m ∈ (Dynamic.centralizer χ).carrier (Over.mk (𝟙 _)) := by
     rw [← hM]
     exact hm
@@ -231,5 +233,19 @@ theorem leviSemisimpleConjugacy (hJordan : JordanStatement) {F : Type} [Field F]
     group
   rw [hmn] at hP
   exact ⟨(ν0 : rationalPoints G)⁻¹, (hN0 _).2 (inv_mem ν0.2), (huniq (m * n)).unique ht hP⟩
+
+/-- The Levi case under the full rational Jordan hypothesis. -/
+theorem leviSemisimpleConjugacy (hJordan : JordanStatement) {F : Type} [Field F] [NumberField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
+    [LocallyOfFiniteType G.X.hom] (hG : IsConnectedReductive G)
+    {T : CommGroupScheme (Spec (CommRingCat.of F))} {i : T.toGrp ⟶ G} [Mono i.hom.hom.left]
+    (hi : IsMaximalSplitTorus i) {ν : cocharacterLattice T} (hν : IsGenericCocharacter i ν)
+    {θ : G ≅ G} (b : BasedAction i ν θ) (I : Index b.perm) :
+    ∀ m ∈ standardLeviPoints i ν (roots b.perm I),
+    ∀ n ∈ standardUnipotentPoints i ν (roots b.perm I),
+    ∀ s t : rationalPoints G, IsSemisimplePart θ m s → IsSemisimplePart θ (m * n) t →
+      ∃ r ∈ standardUnipotentPoints i ν (roots b.perm I),
+        t = r⁻¹ * s * rationalPoints.mapEquiv θ r :=
+  leviSemisimpleConjugacy_of_unique hG hi hν b I (hJordan F G hG θ).1
 
 end Langlands.TraceFormula.GeometricKernel

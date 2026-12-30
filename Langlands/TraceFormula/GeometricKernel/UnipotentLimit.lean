@@ -15,6 +15,8 @@ product of a unipotent rational point of the centralizer `Z(χ)` and a rational 
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry Polynomial
 open scoped CategoryTheory.MonObj Matrix
 
@@ -81,7 +83,7 @@ theorem isNilpotent_sub_one_of_conj {A : Type*} [Ring A] (U : Aˣ) {X : A}
   have h2 := congrArg (fun y => (↑U⁻¹ : A) * y * (U : A)) hk
   simpa [mul_assoc] using h2
 
-variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- **Unipotence of points with unipotent limit.** If the conjugation orbit of a rational point
 `g` under a cocharacter `χ` has the limit `l` at `t = 0` and `l` is unipotent, then `g` is

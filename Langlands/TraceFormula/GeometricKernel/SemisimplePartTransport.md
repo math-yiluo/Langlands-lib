@@ -1,5 +1,7 @@
 # Transport of quasi-semisimple parts
 
+The transport identities work over a field in any universe and use the matrix tests in `Classes` for unipotence.
+
 Module `Langlands.TraceFormula.GeometricKernel.SemisimplePartTransport`.
 
 This module shows how the notions from `Langlands.TraceFormula.GeometricKernel.Classes` change

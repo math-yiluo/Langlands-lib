@@ -1,5 +1,7 @@
 # Rational classes of the quasi-semisimple part
 
+The field can lie in any universe. The unipotence tests still use representations indexed by `Fin n`.
+
 In the namespace `Langlands.TraceFormula.GeometricKernel`, use left
 coordinates $d\delta_0$ on a twisted space, with
 $\theta=\operatorname{Ad}(\delta_0)$. A rational element $s\delta_0$

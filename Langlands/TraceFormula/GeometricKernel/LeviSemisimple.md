@@ -10,8 +10,10 @@ Levi subgroup `M_J` and unipotent radical `N_J`. The quasi-semisimple part `IsSe
 `Langlands.TraceFormula.GeometricKernel.Classes` (`d = u * s = s * θ(u)` with `u` unipotent and
 `s` twisted semisimple). This module proves the Levi case of the radical statement
 `RadicalSemisimpleConjugacyStatement` (module `RadicalSemisimple`). The point `d` is taken in
-`M_J(F)` instead of `P_J(F)`. The proof assumes `JordanStatement`, and uses only its
-uniqueness of quasi-semisimple parts.
+`M_J(F)` instead of `P_J(F)`. `leviSemisimpleConjugacy_of_unique` works over a number field in any universe and
+assumes existence and uniqueness of the quasi-semisimple part for every rational point
+of this group and twist. `leviSemisimpleConjugacy` supplies this hypothesis from the
+first assertion of `JordanStatement`.
 
 The argument replaces the usual Lie algebra argument (semisimplicity of `Ad(s) ∘ θ` on the Lie
 algebra of `N_J`) by fixed-point properties that follow from that uniqueness, together with an

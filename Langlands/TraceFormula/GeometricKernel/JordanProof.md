@@ -1,5 +1,7 @@
 # Proof of the rational twisted Jordan decomposition
 
+`existsUnique_semisimplePart` gives existence and uniqueness in any field universe under the characteristic zero hypothesis. `semisimplePart` specializes it to `SemisimplePartStatement`.
+
 This module proves `jordan : JordanStatement` (`Langlands.TraceFormula.GeometricKernel.Jordan`)
 as `jordanStatement_of_semisimplePart semisimplePart`. Here `semisimplePart` proves
 `SemisimplePartStatement`: over a field `F` of characteristic zero, for `G` connected
@@ -16,7 +18,7 @@ The statement is the rational Jordan decomposition in a twisted space of Labesse
 *La formule des traces tordue*, `labesse-waldspurger-2012-friday-morning-seminar`, file
 `1204.2888.tex`, lines 4445–4474. The proof here goes through the adjoint quotient
 `π : G ⟶ A`. On `A` the twisting automorphism has finite order modulo inner automorphisms
-(`adjointOuterFiniteOrder`), which reduces quasi-semisimplicity to the ordinary Jordan
+(`IsAdjoint.exists_iterate_eq_innerIso`), which reduces quasi-semisimplicity to the ordinary Jordan
 decomposition of one rational point of `A`. The centre of `G`, on which `θ` may act with
 infinite order, is the kernel of `π` and plays no role.
 

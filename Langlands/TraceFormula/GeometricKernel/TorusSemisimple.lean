@@ -6,6 +6,8 @@ import Langlands.GroupScheme.Torus.FiniteGaloisSplittingProof
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry Polynomial
 open scoped CategoryTheory.MonObj
 
@@ -17,7 +19,7 @@ open GroupScheme
 
 section Matrix
 
-variable {F : Type} [Field F] {κ : Type} [Fintype κ] [DecidableEq κ]
+variable {F : Type w} [Field F] {κ : Type} [Fintype κ] [DecidableEq κ]
 
 /-- A diagonal matrix is semisimple: it is killed by a product of distinct linear factors. -/
 theorem isSemisimple_toLin'_diagonal (d : κ → F) :
@@ -56,10 +58,10 @@ theorem isSemisimple_toLin'_of_mul_eq {M D : Matrix κ κ F} (C : GL κ F)
 
 end Matrix
 
-variable {F : Type} [Field F]
+variable {F : Type w} [Field F]
 
 /-- Every rational point of a split torus is semisimple in every matrix representation. -/
-theorem isSemisimpleSection_splitTorus (I : Type) [Fintype I] [DecidableEq I]
+theorem isSemisimpleSection_splitTorus (I : Type w) [Fintype I] [DecidableEq I]
     (x : rationalPoints (splitTorus (Spec (CommRingCat.of F)) I)) :
     IsSemisimpleSection x := by
   intro r ρ

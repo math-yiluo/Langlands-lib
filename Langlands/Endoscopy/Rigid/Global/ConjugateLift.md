@@ -1,0 +1,7 @@
+# A conjugate of a global rigid cocycle with values in a subgroup
+
+In the proof of Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations* (2018), Proposition 4.4.1, a geometric conjugator $g_{\rm sc}$ puts a global rigid cocycle into the simply connected covering torus. This module isolates the step after the containment of its values in the torus has been established. It works for a subgroup with an injective map on geometric points and the same band subgroup as in the ambient group.
+
+`IsConjugateLift` prescribes the image of every value by the formula $g^{-1}z(e)\sigma_e(g)$. Given the range condition, `existsUnique_conjugateLift` takes preimages of these values. Injectivity gives the cocycle identity and uniqueness. The orbit map of the geometric point $g$ is locally constant, as is $z$, so their product remains locally constant upon taking preimages. On the band the Galois projection is trivial and $z$ takes central values. Its restriction therefore survives conjugation unchanged and lifts into the specified subgroup.
+
+`IsConjugateLift.atPlace` applies the coefficient embedding to the defining equality and uses its equivariance. This identifies the local cocycle for every localizing map, before passage to classes. `IsConjugateLift.map_localization` then uses the image of $g$ as a witness of cohomology after applying the subgroup inclusion.

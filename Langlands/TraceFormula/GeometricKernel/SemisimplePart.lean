@@ -10,6 +10,8 @@ import Langlands.GroupScheme.Adjoint.Isomorphism
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
 
@@ -35,7 +37,7 @@ end Iterate
 
 section Points
 
-variable {F : Type} [Field F] {G A : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G A : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- On rational points, a composite acts as the composite of the actions. -/
 theorem rationalPoints_map_comp {H : GroupScheme (Spec (CommRingCat.of F))} (f : G ⟶ A)
@@ -140,7 +142,7 @@ end Points
 
 section Rational
 
-variable {F : Type} [Field F] [CharZero F] {G A : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] [CharZero F] {G A : GroupScheme (Spec (CommRingCat.of F))}
 
 omit [CharZero F] in
 /-- Scalar extension to an algebraic closure is injective on rational points. -/
@@ -199,7 +201,7 @@ theorem exists_adjoint_unipotent (hA : IsConnectedReductive A) (hAd : IsAdjoint 
           v' = v := by
   have : IsAffineHom A.X.hom := hA.isAffineHom
   have : Smooth A.X.hom := hA.smooth
-  obtain ⟨m, hm, x, hx⟩ := adjointOuterFiniteOrder F A hA hAd α
+  obtain ⟨m, hm, x, hx⟩ := hAd.exists_iterate_eq_innerIso hA α
   have hαx := map_eq_self_of_iterate_eq_innerIso hAd α m x hx
   obtain ⟨xs, v₀, hx₀, hc₀, hxs, hv₀⟩ := exists_rational_jordan hA x
   obtain ⟨hαxs, hαv₀⟩ := jordan_parts_map_eq hA α hαx hx₀ hc₀ hxs hv₀
@@ -275,7 +277,7 @@ theorem exists_stableBorelPair_adjoint (hA : IsConnectedReductive A) (α : A ≅
     rw [Iso.trans_hom, rationalPoints_map_comp, rationalPoints_map_innerIso_hom, hαt, inv_inv,
       mul_assoc, ← hvt, ← mul_assoc, inv_mul_cancel, one_mul]
   have hAK := connectedReductiveFieldExtensionStatement F (AlgebraicClosure F) A hA
-  refine twistedStableBorelPair.{0} (AlgebraicClosure F) _ hAK
+  refine twistedStableBorelPair.{w} (AlgebraicClosure F) _ hAK
     ((GroupScheme.baseChange (toAlgebraicClosure F)).mapIso (α ≪≫ A.innerIso v⁻¹)) m hm
     (rationalExtend F (AlgebraicClosure F) A ((v ^ m)⁻¹ * x))
     (baseChange_iterate_eq_innerIso _ m _ (iterate_trans_innerIso_inv α m x v hx hαv)) hss ?_

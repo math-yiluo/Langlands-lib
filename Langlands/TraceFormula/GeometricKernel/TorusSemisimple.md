@@ -1,5 +1,7 @@
 # Points of tori are semisimple
 
+The field and the finite splitting index of the torus lie in the same arbitrary universe. Each matrix representation still has a finite ordinal as its index.
+
 This module proves that rational points of split tori, and over an algebraically closed field
 the images of rational points of maximal tori, satisfy `IsSemisimpleSection`
 (`Langlands.TraceFormula.GeometricKernel.PointJordan`): they are semisimple in every matrix

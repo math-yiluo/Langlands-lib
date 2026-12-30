@@ -7,6 +7,8 @@ import Langlands.GroupScheme.ConjugacyBaseChange
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj Matrix
 
@@ -14,7 +16,7 @@ namespace Langlands.TraceFormula.GeometricKernel
 
 open GroupScheme Endoscopy.SimultaneousTransfer
 
-variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
 
 local notation "bc" => GroupScheme.baseChange (toAlgebraicClosure F)
 

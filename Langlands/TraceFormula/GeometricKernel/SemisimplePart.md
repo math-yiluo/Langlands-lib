@@ -1,5 +1,7 @@
 # The rational quasi-semisimple part in the adjoint group
 
+The proof works over a field in any universe. The finite outer order argument uses descent in that same universe.
+
 This module collects the steps of the existence of the rational quasi-semisimple part that
 take place in an adjoint group, and the two results that pass from the adjoint group back to
 a connected reductive group through a central quotient. The final argument is
@@ -52,7 +54,7 @@ characteristic zero, and `α` an automorphism of `A`. There are `m > 0` and rati
 - uniqueness: every unipotent `v'` commuting with `x` such that `(v' ^ m)⁻¹ x` is semisimple
   over `K` equals `v`.
 
-Proof. `adjointOuterFiniteOrder` gives `m > 0` and `x` with `α ^ m = Int x`, and
+Proof. `IsAdjoint.exists_iterate_eq_innerIso` gives `m > 0` and `x` with `α ^ m = Int x`, and
 `map_eq_self_of_iterate_eq_innerIso` gives `α(x) = x`. Write `x = x_s v₀` by
 `exists_rational_jordan`; `α` fixes `x_s` and `v₀` (`jordan_parts_map_eq`). Let `v` be the
 unique unipotent `m`-th root of `v₀` (`existsUnique_unipotent_root`). Then `α(v)` and

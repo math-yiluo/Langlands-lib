@@ -12,6 +12,8 @@ import Langlands.GroupScheme.IdentityComponentRationalGalois
 
 noncomputable section
 
+universe w
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
 
@@ -22,7 +24,7 @@ namespace Langlands.TraceFormula.GeometricKernel
 open GroupScheme GroupScheme.GaloisPointComparison
 
 /-- The identity point is semisimple in every representation. -/
-theorem isSemisimpleSection_one {F : Type} [Field F]
+theorem isSemisimpleSection_one {F : Type w} [Field F]
     {G : GroupScheme (Spec (CommRingCat.of F))} :
     IsSemisimpleSection (1 : rationalPoints G) := by
   intro r ρ
@@ -31,7 +33,7 @@ theorem isSemisimpleSection_one {F : Type} [Field F]
 
 section AlgClosed
 
-variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k]
   {G A : GroupScheme (Spec (CommRingCat.of k))}
 
 omit [CharZero k] in
@@ -87,7 +89,7 @@ end AlgClosed
 
 section Rational
 
-variable {F : Type} [Field F] [CharZero F] {G A : GroupScheme (Spec (CommRingCat.of F))}
+variable {F : Type w} [Field F] [CharZero F] {G A : GroupScheme (Spec (CommRingCat.of F))}
 
 /-- Unipotence of a rational point persists over the algebraic closure. -/
 theorem isUnipotentSection_rationalExtend (hG : IsConnectedReductive G) {u : rationalPoints G}
@@ -97,7 +99,7 @@ theorem isUnipotentSection_rationalExtend (hG : IsConnectedReductive G) {u : rat
   have : IsAffineHom G.X.hom := hG.isAffineHom
   have : Smooth G.X.hom := hG.smooth
   have : IsAffineHom (baseChanged F (AlgebraicClosure F) G).X.hom := hGK.isAffineHom
-  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{0} F G inferInstance inferInstance
+  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{w} F G inferInstance inferInstance
   have hρK := isClosedSubgroup_baseChange_rep (AlgebraicClosure F) ρ hρ
   refine isUnipotentSection_of_isClosedSubgroup _ hρK ?_
   rw [RealCompactForm.rationalMatrix_baseChange_extend]
@@ -115,7 +117,7 @@ theorem isUnipotentSection_of_rationalExtend (hG : IsConnectedReductive G)
     IsUnipotentSection u := by
   have : IsAffineHom G.X.hom := hG.isAffineHom
   have : Smooth G.X.hom := hG.smooth
-  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{0} F G inferInstance inferInstance
+  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{w} F G inferInstance inferInstance
   refine isUnipotentSection_of_isClosedSubgroup ρ hρ ?_
   have h := hu n (ρ.baseChange (baseMap F (AlgebraicClosure F)))
   rw [RealCompactForm.rationalMatrix_baseChange_extend] at h
@@ -137,7 +139,7 @@ theorem isUnipotentSection_rationalConjugate (hG : IsConnectedReductive G)
   have : IsAffineHom G.X.hom := hG.isAffineHom
   have : Smooth G.X.hom := hG.smooth
   have : IsAffineHom (baseChanged F (AlgebraicClosure F) G).X.hom := hGK.isAffineHom
-  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{0} F G inferInstance inferInstance
+  obtain ⟨n, ρ, hρ⟩ := affineLinearEmbeddingStatement.{w} F G inferInstance inferInstance
   have hρK := isClosedSubgroup_baseChange_rep (AlgebraicClosure F) ρ hρ
   refine isUnipotentSection_of_isClosedSubgroup _ hρK ?_
   have hmat : ((ρ.baseChange (baseMap F (AlgebraicClosure F))).rationalMatrix

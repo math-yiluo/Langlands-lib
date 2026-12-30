@@ -1,0 +1,9 @@
+# Multiplicative transfer by leading terms
+
+Given two tame gradings $P,Q$ over a common finite residue field, `TameGrading.leadingTransfer` sends a nonzero element of the first tame field to the preferred representative in the second of its leading term. This is an internal construction for moving multiplicative data in torus coordinates. It uses the sections in `TameGrading`, the action in `TameEquivarianceProof` and the multiplication laws in `FacetFixedGradeProof`.
+
+The Teichmüller lifts of two nonzero residues and their product have orders dividing numbers of the form $q^m-1$, with $q$ the residue cardinality. The product of these three exponents is prime to the residue characteristic. Uniqueness of a root of unity of that order given its residue proves multiplicativity of the lifts. The chosen powers of the uniformizer multiply under addition of tame depths, so the representatives `sectionAt` multiply exactly.
+
+For a nonzero element, its valuation is finite, the denominator is tame and the reduction at that valuation is nonzero by the kernel formula. This defines a unit in the other field by `sectionAt`. Multiplicativity of reduction and of the sections gives the multiplicative law. Cancellation gives preservation of the identity.
+
+The image has the same graded term as the source, and inputs from either field with the same graded term have equal images in any third field. Thus the quotient of a matched unit by the preferred image maps to one under the target’s own transfer. The image of $-1$ squares to one. In odd residue characteristic the reduction at depth zero distinguishes it from $1$, so the homomorphism preserves the sign. When Galois automorphisms of the two tame fields realize the same tame operator, the depth is preserved and the reductions transform by the same action. Equivariance of `sectionAt` then gives equivariance of the homomorphism.
