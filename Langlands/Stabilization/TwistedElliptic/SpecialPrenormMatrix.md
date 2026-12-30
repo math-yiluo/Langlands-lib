@@ -45,12 +45,17 @@ $$
 \end{pmatrix}.
 $$
 
-## The two products in the norm condition
+## The commutant and the two products in the norm condition
 
 If $z$ centralizes $S$, `scalar_of_commute` uses the two sign changes to
 kill all off-diagonal entries of $\rho(z)$. The displayed matrix forces all
-diagonal entries to coincide. Thus $\rho(z)=cI$ and $c^4=1$. In
-`bar_fourth`, $c$ is one of $\pm 1,\pm a^2$, so $\bar c c=1$ follows from
+diagonal entries to coincide. Thus $\rho(z)=cI$ and $c^4=1$ by the determinant
+condition. The lemmas `stable_matrices` and `scalar_of_stable` separate this
+calculation from the Galois hypotheses. For injective $\rho$, it gives
+$z^4=1$ by applying $\rho$ to both sides (`unitary_commutant`). This
+bounds the exponent of the commutant even without any descent data.
+
+For the norm calculation, injectivity is unnecessary. In `bar_fourth`, $c$ is one of $\pm 1,\pm a^2$, so $\bar c c=1$ follows from
 $\bar a a=1$. The unitary Galois relation
 
 $$

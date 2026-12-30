@@ -140,6 +140,22 @@ private theorem scalar_not_mem (ρ : M →* Mat) (x : M) (a : k) (ha : a ^ 4 = -
 variable {F : Type u} [Field F] [CharZero F] {G : GroupScheme (Spec (CommRingCat.of F))}
   {θ : G ≅ G} {L : QuasiSplitChart F}
 
+private theorem scalar_of_stable (hG : IsConnectedReductive G) (θ : G ≅ G)
+    (p : rationalPoints G) (ρ : Geom G →* Mat) (a : k) (ha : a ^ 4 = -1)
+    (hdet : ∀ t, (ρ t).det = 1)
+    (h₁ : ∃ t ∈ geomStable hG θ p, ρ t = diagonal ![1, 1, -1, -1])
+    (h₂ : ∃ t ∈ geomStable hG θ p, ρ t = diagonal ![1, -1, 1, -1])
+    (h₃ : ∃ t ∈ geomStable hG θ p, ρ t = shift (a ^ 2))
+    (z : Geom G) (hz : ∀ t ∈ geomStable hG θ p, z * t = t * z) :
+    ∃ c : k, ρ z = c • (1 : Mat) ∧ c ^ 4 = 1 := by
+  have hc (Y : Mat) (h : ∃ t ∈ geomStable hG θ p, ρ t = Y) : ρ z * Y = Y * ρ z := by
+    obtain ⟨t, ht, rfl⟩ := h
+    rw [← map_mul, hz t ht, map_mul]
+  have ha0 : a ≠ 0 := by intro h; simp [h] at ha
+  obtain ⟨c, hcz⟩ := scalar_of_commute (ρ z) _ (pow_ne_zero 2 ha0) (hc _ h₁) (hc _ h₂) (hc _ h₃)
+  have hc4 : c ^ 4 = 1 := by simpa [hcz, det_smul] using hdet z
+  exact ⟨c, hcz, hc4⟩
+
 /-- Matrix data sufficient for the degree-four obstruction. Only three specified
 matrices have to belong to the image of the stable subgroup. -/
 private theorem degree_four (hG : IsConnectedReductive G) (p : rationalPoints G)
@@ -158,12 +174,7 @@ private theorem degree_four (hG : IsConnectedReductive G) (p : rationalPoints G)
   suffices hu : (geomIso D.groupIso).symm (D.u σ * (σ • D.u σ)) ∉ preservesForm ρ by
     refine hu (norm_mem hG p σ hσ (preservesForm ρ) (fun {t} => hfix t) ?_ hq)
     intro z hz
-    have hc (Y : Mat) (h : ∃ t ∈ geomStable hG θ p, ρ t = Y) : ρ z * Y = Y * ρ z := by
-      obtain ⟨t, ht, rfl⟩ := h
-      rw [← map_mul, hz t ht, map_mul]
-    have ha0 : a ≠ 0 := by intro h; simp [h] at hb
-    obtain ⟨c, hcz⟩ := scalar_of_commute (ρ z) _ (pow_ne_zero 2 ha0) (hc _ h₁) (hc _ h₂) (hc _ h₃)
-    have hc4 : c ^ 4 = 1 := by simpa [hcz, det_smul] using hdet z
+    obtain ⟨c, hcz, hc4⟩ := scalar_of_stable hG θ p ρ a ha hdet h₁ h₂ h₃ z hz
     exact scalar_norm_mem ρ z (σ • z) bar (hgal z) c hcz hc4 (bar_fourth bar a ha hb c hc4)
   let g := (geomIso D.groupIso).symm (D.u σ)
   have he : (geomIso D.groupIso).symm (D.u σ * (σ • D.u σ)) = (σ • g) * g := by
@@ -271,27 +282,19 @@ private theorem shift_eq (i : k) (hi : i ^ 2 = -1) :
   fin_cases r <;> fin_cases s <;>
     simp [block, shift, Matrix.mul_apply, Fin.sum_univ_succ, ← sq, hi]
 
-/-- The degree-four matrix data on the geometric points imply failure of
-special prenorm existence. The fixed subgroup only enters via the full
-centralizer, without a connectedness hypothesis. -/
-theorem unitary_obstruction [IsAlgClosed k] (hG : IsConnectedReductive G)
-    (p : rationalPoints G) (D : TwistedInnerForm θ L)
-    (σ : Gal F) (hσ : σ * σ = 1) (ρ : Geom G →* Mat)
-    (bar : k →+* k) (a : k) (ha : a ^ 4 = -1) (hb : bar a * a = 1)
-    (hdet : ∀ t, (ρ t).det = 1) (hsurj : ∀ X : Mat, X.det = 1 → ∃ t, ρ t = X)
-    (hgal : ∀ t, ρ (σ • t) * diagonal ![1, 1, 1, -1] * ((ρ t).map bar)ᵀ = diagonal ![1, 1, 1, -1])
-    (horig : ρ ((geomIso D.groupIso).symm (D.u σ)) =
-      !![0, 0, 0, -a; 0, 0, a, 0; 0, -a, 0, 0; -a, 0, 0, 0])
-    (hfull : ∀ t, t ∈ geomFull hG θ p ↔
-      ρ t * diagonal ![1, 1, 1, -1] * (ρ t)ᵀ = diagonal ![1, 1, 1, -1]) :
-    ∀ q : Geom L.group, ¬ D.SpecialPrenorm p q := by
+private theorem stable_matrices [IsAlgClosed k] (hG : IsConnectedReductive G) (θ : G ≅ G)
+    (p : rationalPoints G) (ρ : Geom G →* Mat) (a : k) (ha : a ^ 4 = -1)
+    (hsurj : ∀ X : Mat, X.det = 1 → ∃ t, ρ t = X)
+    (hfull : ∀ t, t ∈ geomFull hG θ p ↔ ρ t * form * (ρ t)ᵀ = form) :
+    (∃ t ∈ geomStable hG θ p, ρ t = diagonal ![1, 1, -1, -1]) ∧
+    (∃ t ∈ geomStable hG θ p, ρ t = diagonal ![1, -1, 1, -1]) ∧
+    (∃ t ∈ geomStable hG θ p, ρ t = shift (a ^ 2)) := by
   have hlift : ∀ X : Mat, X.det = 1 → X * form * Xᵀ = form → ∃ g ∈ geomFull hG θ p, ρ g = X := by
     intro X hd he
     obtain ⟨g, rfl⟩ := hsurj X hd
     exact ⟨g, (hfull g).mpr he, rfl⟩
   have ht := plane_mem hG θ p ρ hlift
-  refine degree_four hG p D σ hσ ρ bar a ha hb hdet hgal horig
-    (fun t h => (hfull t).mp (geomStable_le_geomFull hG θ p h)) ?_ ?_ ?_
+  refine ⟨?_, ?_, ?_⟩
   · obtain ⟨g, hg, he⟩ := ht 2 (-1) (by simp)
     refine ⟨g, hg, ?_⟩
     rw [he, plane_neg_one]
@@ -309,6 +312,38 @@ theorem unitary_obstruction [IsAlgClosed k] (hG : IsConnectedReductive G)
     obtain ⟨z, hz, ez⟩ := ht 2 (a ^ 2) hi0
     refine ⟨x * y * z, (geomStable hG θ p).mul_mem ((geomStable hG θ p).mul_mem hx hy) hz, ?_⟩
     rw [map_mul, map_mul, ex, ey, ez, shift_eq _ hi]
+
+/-- For a faithful representation satisfying the matrix test, the commutant
+of the stable subgroup has exponent dividing four. -/
+theorem unitary_commutant [IsAlgClosed k] (hG : IsConnectedReductive G) (θ : G ≅ G)
+    (p : rationalPoints G) (ρ : Geom G →* Mat) (a : k) (ha : a ^ 4 = -1)
+    (hi : Function.Injective ρ) (hdet : ∀ t, (ρ t).det = 1)
+    (hsurj : ∀ X : Mat, X.det = 1 → ∃ t, ρ t = X)
+    (hfull : ∀ t, t ∈ geomFull hG θ p ↔
+      ρ t * diagonal ![1, 1, 1, -1] * (ρ t)ᵀ = diagonal ![1, 1, 1, -1])
+    (z : Geom G) (hz : ∀ t ∈ geomStable hG θ p, z * t = t * z) : z ^ 4 = 1 := by
+  obtain ⟨h₁, h₂, h₃⟩ := stable_matrices hG θ p ρ a ha hsurj hfull
+  obtain ⟨c, hcz, hc4⟩ := scalar_of_stable hG θ p ρ a ha hdet h₁ h₂ h₃ z hz
+  apply hi
+  rw [map_pow, map_one, hcz, smul_pow, hc4, one_smul, one_pow]
+
+/-- The degree-four matrix data on the geometric points imply failure of
+special prenorm existence. The fixed subgroup only enters via the full
+centralizer, without a connectedness hypothesis. -/
+theorem unitary_obstruction [IsAlgClosed k] (hG : IsConnectedReductive G)
+    (p : rationalPoints G) (D : TwistedInnerForm θ L)
+    (σ : Gal F) (hσ : σ * σ = 1) (ρ : Geom G →* Mat)
+    (bar : k →+* k) (a : k) (ha : a ^ 4 = -1) (hb : bar a * a = 1)
+    (hdet : ∀ t, (ρ t).det = 1) (hsurj : ∀ X : Mat, X.det = 1 → ∃ t, ρ t = X)
+    (hgal : ∀ t, ρ (σ • t) * diagonal ![1, 1, 1, -1] * ((ρ t).map bar)ᵀ = diagonal ![1, 1, 1, -1])
+    (horig : ρ ((geomIso D.groupIso).symm (D.u σ)) =
+      !![0, 0, 0, -a; 0, 0, a, 0; 0, -a, 0, 0; -a, 0, 0, 0])
+    (hfull : ∀ t, t ∈ geomFull hG θ p ↔
+      ρ t * diagonal ![1, 1, 1, -1] * (ρ t)ᵀ = diagonal ![1, 1, 1, -1]) :
+    ∀ q : Geom L.group, ¬ D.SpecialPrenorm p q := by
+  obtain ⟨h₁, h₂, h₃⟩ := stable_matrices hG θ p ρ a ha hsurj hfull
+  exact degree_four hG p D σ hσ ρ bar a ha hb hdet hgal horig
+    (fun t h => (hfull t).mp (geomStable_le_geomFull hG θ p h)) h₁ h₂ h₃
 
 end Langlands.Stabilization.TwistedElliptic.SpecialPrenormObstruction
 

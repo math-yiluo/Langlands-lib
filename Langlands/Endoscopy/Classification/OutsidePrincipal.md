@@ -1,0 +1,7 @@
+# A finite packet detected by principal transfer
+
+Arthur, *The Endoscopic Classification of Representations*, §7.4, pp. 421–424, and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, §8.4, pp. 239–241, specialize the factors away from the distinguished place. `OutsidePrincipalStatement` gives a derived nonvanishing criterion using the two [local character identities with point normalization](LocalIndex.md). It applies at a key of the ordinary packet table and also supplies a nonemptiness test for an inducing packet.
+
+`PrincipalCoverage` requires the general linear twist to be a continuous involution and every test on its coset to have a matched connected test at the principal embedding. Under this hypothesis and `PointECR1`, there is a matched pair on which the twisted distribution and the packet value at the zero representative both equal one. The occurrence type is nonempty and the index of the identity subgroup is nonzero as a natural number. This argument also applies at degree zero.
+
+Assume in addition `PointECR2`. Fix an open subgroup $U$ and local values $Z$ on identity tests. For each normalized compact open indicator inside both $U$ and the identity subgroup, require that its $Z$ value be a [transfer value](LateTransferValues.md) at the component of the Arthur representative. Then $Z$ [detects a level](OutsideTensor.md) in $U$. This assertion only needs one nonzero trace sum at the shifted origin. It does not identify an occurrence with trivial component character or assert the unitarity of packet members.
