@@ -1,0 +1,9 @@
+# The sorted model of the induced support grade
+
+The geometric lemma calculation in AGIKMS §4.3, pp. 84–86, compares the contribution of a whole cell with a reordered product. This module derives an ordinary representation equivalence for that step on an actual column realization `L` of the middle term. The orbit data `D` can be chosen with `x.orbitData T hn` in positive rank or supplied explicitly. All formulas use the same data.
+
+For a row assignment `x` at index `i` of the chosen support order `O`, `rowChart` passes from the transported Jacquet grade to the grade on the original column induction by the inverse of `supportGradedIso`. It then applies `supportEquiv` to obtain normalized refined induction on the row Levi.
+
+`sortedChart` induces that equivalence to the general linear group and applies `geometricInduction`. The target is normalized induction at zero parameter in stable row order. `sortedChart_apply` records the composite. By `sortedChart_eval`, to evaluate the resulting section at an ambient point, evaluate the original section there, use the row chart and evaluate at the Levi identity. Remove the full refined Jacquet quotient and reindex the tensor by the stable sort. This follows from the evaluation formula for `geometricInduction` and pointwise action of the induced equivalence.
+
+`supportClass` maps the upper support step onto the actual Jacquet grade. Surjectivity follows from the surjective support projection and the isomorphism of grades. `rowChart_eval` cancels that isomorphism with its inverse and applies `supportEquiv_eval`. It gives one orbit restriction of the section, using the plain permutation matrix, whose normalized integral computes the lifted row value at every element of the Levi. The ordinary equivalence alone makes no assertion about the transported twisted action.

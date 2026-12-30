@@ -1,0 +1,7 @@
+# Ellipticity under enlargement of the connected centralizer
+
+This is a sufficient condition for preservation of Kottwitz–Shelstad §2.1 ellipticity in the matrix translation of `TranslatedDatum`. Suppose that the initial dual endoscopic group is contained in the connected centralizer of the translated twisting element. Then the translation defined by any compatible continuous section is elliptic. In particular this holds if the initial dual group is the marked torus, since `mark_le_translatedH` embeds the marking in every translated connected centralizer.
+
+An element of the translated dual group centralizing the entire translated extension centralizes the marked torus. By the ambient marking it belongs to the full torus, so it commutes with the multipliers on the twisting element and on every Weil lift. Cancellation shows that it commutes with the original twist and the original normal lifts. The inclusion hypothesis gives commutation with the original kernel, and every element of the original extension is a product of such a kernel element and a normal lift.
+
+The original dual group is the identity component in the full centralizer of the original twist. Thus the identity component of the new fixed centre lies in the old dual group. Its preconnectedness and the commutation with the original extension put it in the identity component of the original fixed centre. Ellipticity of the initial datum now gives the desired inclusion in the ambient centre. This argument does not require a separate reductivity hypothesis on the new connected centralizer.
