@@ -1,0 +1,16 @@
+# Local transfer from Fourier kernel comparisons
+
+`ordinaryImplication` and `nonstandardImplication` prove the [ordinary](OrdinaryImplication.md) and [nonstandard](NonstandardImplication.md) local implications. Both concern Lie algebras over a nonarchimedean local field of characteristic zero. The argument adapts Waldspurger, *Une formule des traces locale pour les algèbres de Lie p-adiques* (1995), VIII.7, remark (8), pp. 91–92. There, finite combinations of regular Fourier kernel columns give identities of germs near zero. Here the span argument applies directly to bounded families of orbits.
+
+## Image on a bounded family
+
+The common lemma `boundedImage` applies [`imageReduction`](ImageReductionProof.md), which uses Fourier inversion and the conull regular locus from `FourierProof.testFourier` and `RegularProof.regular`. Fourier transforms of tests with a common compact support have a common open period. On these transforms [orbital Howe finiteness](OrbitalHoweProof.md) bounds the rank of evaluation on the given family of orbits. The [column argument](ColumnSpanProof.md) then identifies the image of the test functions on that family with the span of the regular columns of the Fourier kernel. The representation of each Fourier-transformed orbital integral by a density absolutely integrable against each test is part of the kernel hypotheses. The nonzero scalar relating the density to a column at a regular frequency is independent of the row.
+
+## Passing from columns to tests
+
+Both parts of [`comparisonReduction`](ComparisonReductionProof.md) use `weil` to show that the Weil factors are nonzero. Each comparison of Fourier columns can therefore be divided by the source Weil factor.
+
+* `ordinaryImplication` uses the first part with `ordinaryBounds`. Its hypotheses are `OrdinaryGeometry`, compatibility of the three kernels through the quasi-split form, and `OrdinaryComparison`. For a regular source frequency $z$, choose representatives $w$ of the reverse fibre and let $n_w$ count the rational orbits in the stable class of $w$. The source column is the sum of target columns with coefficients $(\gamma_H/\gamma_G)\Delta(w,z)/n_w$. An empty reverse fibre gives the zero column. These choices work for every row. The source orbital sum retains its relative factor $\Delta(y,x)$.
+* `nonstandardImplication` uses the second part at universe zero with `toralCoverage` and `nonstandardBounds`. It assumes `NonstandardCompatible` and `NonstandardComparison`. The bijection of regular stable classes and toral coverage give a corresponding frequency starting on either side. The proportionality of the columns gives both span inclusions for the same two kernels. The matching sums use discriminant-normalized orbital integrals.
+
+For each source test, the support bounds select a bounded family of rows. On this family [`columnTransfer`](ColumnTransferProof.md) uses `boundedImage` to obtain a single matching test. Multiplication by the indicator of the invariant clopen cutoff preserves the target test on the selected orbits. On all other rows both sums vanish. Thus the same test works for every row and all choices of representatives. The analytic hypotheses in each compatibility condition supply absolute convergence of the regular orbital integrals.

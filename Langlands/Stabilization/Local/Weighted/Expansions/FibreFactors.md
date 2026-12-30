@@ -1,0 +1,7 @@
+# Normalizing the restricted factor
+
+MW, *Stabilisation de la formule des traces tordue*, vol. 1, III.2.5, pp. 334–335 takes the smaller absolute transfer factor to be the restriction of the ambient one. `FibreFactorsStatement` compares this choice with a pre-existing normalization of the smaller factor. It uses the convention of `SimultaneousTransfer.Bifactor`, with the discriminant contribution included in the normalized orbital integrals.
+
+`FibrePair` relates two matching pairs when the auxiliary and source points in the second are the images of the first. On this relation `FibreFactors` assumes transport of the root terms with cancellation of the extra terms, and adjoint maps of complexes carrying the geometric and dual cycles up to boundaries. These are the hypotheses `RootRestriction` and `PairingRestriction` of the relative factor comparison. Their verification for specific data is separate.
+
+There is a scalar \(c\in\mathbb C^\times\) such that \(c\Delta\) is a factor for the original smaller bifactor, obeys the required covariance law and equals the ambient factor on every related pair. Every transfer map \(T\) for the original normalization becomes \(cT\) for the new one. If the initial factors agree at one related pair whenever such pairs exist, the scalar can be taken to be one. The assertion concerns the common pairs. `NormFibreStatement` separately ensures coverage of every smaller match under the geometric hypotheses.

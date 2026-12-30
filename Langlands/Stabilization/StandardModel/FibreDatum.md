@@ -1,0 +1,7 @@
+# The endoscopic subgroup for the fibre product of L-groups
+
+In Arthur, *The endoscopic classification of representations* (2013), §1.4, p. 30, (1.4.4), the parameter source before the Arthur factor is a fibre product of L-groups over the absolute Galois group. The construction on pp. 36–37, (1.4.11), uses the product of the parameter image and the connected centralizer in the dual group. `FibreDatumStatement` verifies the image conditions needed for that construction.
+
+Take any family of matrix L-groups over a common topological group $W$, with continuous homomorphic sections of their projections. Retain the base coordinate in `ParameterFibre.fibre`, and use the ordinary product and subgroup topologies. Let $\psi$ on this fibre product times $\mathrm{SL}_2(\mathbb C)$ have continuous matrix homomorphism and the prescribed common projection. Then its matrix image over the identity is preconnected, and the parameter image has a continuous homomorphic section. The statement also includes connectedness of $\mathrm{SL}_2(\mathbb C)$.
+
+Given `ParameterDatumStatement` and algebraicity of the target dual group, every semisimple element of the parameter centralizer thus gives an embedded standard endoscopic datum with the indicated product subgroup. This uses only the source structure of the factors. It does not require a choice of cuspidal representations or prove that a homomorphism of the stated kind is automorphic.
