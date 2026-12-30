@@ -1,0 +1,5 @@
+# A common convergence cone for Whittaker derivatives
+
+`DerivedJacquetConvergence` gives one translated positive cone on which the Jacquet integrals converge absolutely for every smooth Whittaker functional in the derivative span of the original inducing functional. Membership in the span is tested on the smooth vectors, as in `DerivedJacquetCone`. The inducing representation is unitary and the cell is generic. The cone may depend on the initial data, while its depth is independent of the derived functional and the smooth section.
+
+This is an internal uniform version of the convergence estimate used for Wallach, *Real Reductive Groups II*, Theorem 15.4.1. The source of uniformity is `WhittakerSplitDerivatives`. The Whittaker equations remove the unipotent factor in the Iwasawa decomposition of the zero Levi, and the split identity moves all derivatives to the vector. The remaining compact factors can change the bounds on compact sets of vectors while leaving the growth exponent of the original functional unchanged. This is the exponent that sets the cone in the shell estimate for absolute convergence.

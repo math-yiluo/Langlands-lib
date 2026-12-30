@@ -1,4 +1,6 @@
 import Langlands.Endoscopy.LieKernel.CartanSliceChart
+import Langlands.Endoscopy.LieKernel.CartanSaturationChart
+import Langlands.Endoscopy.LieKernel.CartanSaturationScaling
 import Langlands.Endoscopy.LieKernel.WeylExpChart
 import Langlands.Analysis.Local.WeylChartCoordinates
 import Langlands.Galois.Local.AbsoluteDefinitions
@@ -278,17 +280,11 @@ private theorem transverse (μ : Measure E) [μ.IsAddHaarMeasure]
 
 end Slice
 
-private theorem sat_stable {F L : Type*} [Field F] [LieRing L] [LieAlgebra F L]
-    (g : L ≃ₗ⁅F⁆ L) (hg : ∀ c ∈ LieAlgebra.center F L, g c = c)
-    {B : Set L} {x : L} (hx : x ∈ sat F B) : g x ∈ sat F B := by
-  obtain ⟨y, hy, a, ha, rfl⟩ := hx
-  exact ⟨y, hy, a.trans g, fun c hc => (congrArg g (ha c hc)).trans (hg c hc), rfl⟩
-
-set_option maxHeartbeats 800000 in
-/-- A product chart transverse to the inner automorphism orbit of any element
-gives the volume comparison with a constant independent of the slice subset. -/
-theorem sliceChart : SliceChartStatement.{u,v} := by
-  intro F _ _ _ _ _ L _ _ _ _ _ _ _ T μ _ z W hw σ _ U hu
+set_option maxHeartbeats 1200000 in
+/-- Regular patches have open saturation. For a direct sum of any subspace of
+orbit directions and a complement, the product chart compares volumes. -/
+theorem chart : ChartStatement.{u,v} := by
+  intro F _ _ _ _ _ L _ _ _ _ _ _ _ T
   let := LocalGalois.localNormedField F
   let := LocalGalois.localNormedField_ultrametric F
   let := LocalGalois.localNormedField_complete F
@@ -310,6 +306,36 @@ theorem sliceChart : SliceChartStatement.{u,v} := by
     change ‖d x - d z‖ ≤ max ‖d x - d y‖ ‖d y - d z‖
     simpa only [dist_eq_norm] using dist_triangle_max (d x) (d y) (d z)⟩
   have := FiniteDimensional.proper F L
+  refine (and_iff_right_of_imp ?_).mpr ?_
+  · intro hvol B δ hB
+    have := FiniteDimensional.proper F T
+    apply isOpen_iff_mem_nhds.mpr
+    rintro _ ⟨_, ⟨y, hy, rfl⟩, g, hg, rfl⟩
+    have hd : Weighted.lieDiscriminant F y.val ≠ 0 := by
+      have h := hB.2.1
+      rw [← (hB.2.2 y hy).2, Weighted.lieDiscriminantFactor] at h
+      intro he
+      simp [he] at h
+    have hc := (WeylLinear.isCompl_ker_range hd).symm
+    rw [(hB.2.2 y hy).1] at hc
+    have hu : (fun w : T => y + w) ⁻¹' B ∈ 𝓝 0 := by
+      have h := (show Continuous (fun w : T => y + w) from
+        continuous_const.add continuous_id).tendsto (0 : T)
+      exact h (hB.1.mem_nhds (by simpa using hy))
+    obtain ⟨V, hVc, hVo, hV0, hVu, _, _, h⟩ :=
+      hvol (addHaar : Measure L) y.val _ T le_rfl hc (addHaar : Measure T) _ hu
+    obtain ⟨K, _, hK, hKn, _⟩ := h V Subset.rfl hVc
+    have hmem : sat F (T.subtype '' B) ∈ 𝓝 y.val := by
+      refine mem_of_superset (hKn (hVo.mem_nhds hV0)) ?_
+      intro x hx
+      obtain ⟨_, ⟨w, hw, rfl⟩, a, ha, hax⟩ := hK hx
+      exact ⟨_, ⟨y + w, hVu hw, rfl⟩, a, ha, hax⟩
+    have hg' := (g.symm.toLinearEquiv.toContinuousLinearEquiv.continuous.tendsto (g y.val))
+    change Tendsto g.symm (𝓝 (g y.val)) (𝓝 (g.symm (g y.val))) at hg'
+    rw [g.symm_apply_apply] at hg'
+    refine mem_of_superset (hg' hmem) fun x hx => ?_
+    simpa using (sat_map_iff (S := T.subtype '' B) hg (g.symm x)).mpr hx
+  intro μ _ z P W hp hw σ _ U hu
   let : LieRing (Module.End F L) := LieRing.ofAssociativeRing
   let b : L →L[F] L →L[F] L :=
     (LinearMap.toContinuousLinearMap.toLinearMap.comp
@@ -324,25 +350,27 @@ theorem sliceChart : SliceChartStatement.{u,v} := by
     let g := LieEquiv.ofBijective a hx.1
     have hg : ∀ c ∈ LieAlgebra.center F L, g c = c := fun c hc =>
       hx.2.2 c ((LieModule.mem_maxTrivSubmodule F L L c).mp hc x)
-    change g y ∈ sat F B ↔ _
-    refine ⟨fun h => ?_, sat_stable g hg⟩
-    have hs : ∀ c ∈ LieAlgebra.center F L, g.symm c = c := fun c hc =>
-      (congrArg g.symm (hg c hc).symm).trans (g.symm_apply_apply c)
-    simpa using sat_stable g.symm hs h
+    exact sat_map_iff hg y
   let a := LieAlgebra.ad F L z
   obtain ⟨s, hs⟩ := a.rangeRestrict.exists_rightInverse_of_surjective a.range_rangeRestrict
-  let j : a.range →L[F] L := (-s).toContinuousLinearMap
-  have hj : ∀ r : a.range, b (j r) z = r.val := by
+  let i : P →ₗ[F] a.range := Submodule.inclusion hp
+  let j : P →L[F] L := (-(s.comp i)).toContinuousLinearMap
+  have hj : ∀ r : P, b (j r) z = r.val := by
     intro r
-    change ⁅-s r, z⁆ = r.val
+    change ⁅-s (i r), z⁆ = r.val
     rw [neg_lie, lie_skew]
-    exact congrArg Subtype.val (LinearMap.congr_fun hs r)
+    exact congrArg Subtype.val (LinearMap.congr_fun hs (i r))
   have hsub : ∀ B : Set L, B ⊆ sat F B := fun _ y hy =>
     ⟨y, hy, LieEquiv.refl, fun _ _ => rfl, rfl⟩
   obtain ⟨V, hVc, hVo, hV0, hVu, c, hc, h⟩ :=
-    transverse μ b (sat F) hsub hinv z a.range W hw j hj σ U hu
+    transverse μ b (sat F) hsub hinv z P W hw j hj σ U hu
   refine ⟨V, hVc, hVo, hV0, hVu, c, hc, fun D hD hDc => ?_⟩
   obtain ⟨K, hK, hKs, hKn, hm⟩ := h D hD hDc
   exact ⟨K, hK, hKs, hKn, fun B _ _ => hm (T.subtype '' B)⟩
+
+/-- Taking every orbit direction gives the comparison for nilpotent descent. -/
+theorem sliceChart : SliceChartStatement.{u,v} := by
+  intro F _ _ _ _ _ L _ _ _ _ _ _ _ T μ _ z W hw
+  exact (chart T).2 μ z _ W le_rfl hw
 
 end Langlands.Endoscopy.LieKernel.CartanSaturation

@@ -1,0 +1,7 @@
+# The normalized principal character at degree zero
+
+The negative side of [the ordered split](../ECR/Split.md) selects the good blocks with nonzero coordinate. At representative zero this multiset is empty, and twisting the empty multiset preserves it. `Transfers.negative_degree_zero` uses the degree equality in the packet table to show that the negative key has standard degree zero.
+
+`PrincipalData.PointChart` supplies matrix coordinates of the stated degree, Haar measure of total mass one and a nonzero vector fixed by the chosen extension. These hypotheses specify the point normalization for the GL factor. The degree-zero conclusion concerns the principal GL space, independently of the description of the classical group at the key.
+
+`PointChart.character_eq` computes the extended trace of [PrincipalCycle](PrincipalCycle.md) under these hypotheses. Matrix coordinates at degree zero force the group to have one element. Choose a linear functional $\ell$ with $\ell(v)=1$ on the fixed vector. The difference between the extension and $w\mapsto\ell(w)v$ intertwines the action since the group is trivial. By `admissibleSchur_scalarEndomorphism` this difference is scalar, and evaluating at $v$ forces zero. The indicator of the whole group acts by the identity by `Hecke.integratedAction_subgroupIndicator_of_fixed` and the mass assumption. Its twisted trace is therefore one by `FiniteRankEnd.trace_rankOne`. Every test is its value at the identity times this indicator, giving $\Theta(f)=f(1)$.

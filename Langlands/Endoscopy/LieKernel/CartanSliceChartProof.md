@@ -1,6 +1,7 @@
 # A chart transverse to the inner automorphism orbit
 
-`CartanSaturation.sliceChart` proves
+`CartanSaturation.chart` proves [`ChartStatement`](CartanSaturationChart.md).
+Its specialization `CartanSaturation.sliceChart` proves
 [`SliceChartStatement`](CartanSliceChart.md). Let $L$ be a finite dimensional
 Lie algebra over a characteristic-zero nonarchimedean local field $F$. Give
 $L$ the sup norm in a basis, inducing the given module topology. Write
@@ -26,12 +27,13 @@ $\exp(D)b(y)=b(\exp(D)y)\exp(D)$. Applying both sides to a vector proves
 preservation of the bracket. The exponential is invertible and fixes every
 vector killed by $D$, in particular every central vector. This proves
 `exp_bracket` and supplies a Lie automorphism. Both it and its inverse
-preserve every saturation by composition (`sat_stable`).
+preserve every saturation by composition (`sat_map_iff`).
 
 ## The transverse coordinates
 
-Fix $z\in L$, let $R=[z,L]$, and let $W$ complement $R$. Take a linear
-section of $\operatorname{ad}z:L\to R$ and denote its negative by $j$, so
+Fix $z\in L$, let $R$ be any subspace of $[z,L]$, and let $W$ complement
+$R$ in $L$. Take a linear section of $\operatorname{ad}z:L\to [z,L]$ and
+denote the restriction of its negative to $R$ by $j$, so
 $[j(r),z]=r$. The map used in `transverse` is
 
 $$
@@ -74,4 +76,15 @@ The product measure of a rectangle is the product of the two outer measures.
 Consequently the comparison constant is $c_0\tau(A)$, finite and positive
 because $A$ is a compact neighbourhood. The same constant works for all
 $D$ and $B$. Applying this to the image in $L$ of each regular parameter set
-in $T$ proves the stated comparison.
+in $T$ proves the volume clause. Taking $R=[z,L]$ gives the comparison
+in `SliceChartStatement`.
+
+## Openness
+
+If $y$ lies in a regular parameter set $B\subseteq T$, its positive
+half-discriminant makes $[y,L]$ complementary to $\ker(\operatorname{ad}y)=T$
+by `WeylLinear.isCompl_ker_range`. Apply the chart with $z=y$, $R=[y,L]$
+and $W=T$, choosing $V$ so that $y+V\subseteq B$. With $D=V$ the resulting
+$K$ is a neighbourhood of $y$ contained in the saturation of $B$. Every
+centre-fixing Lie automorphism is a homeomorphism and preserves that
+saturation, giving the neighbourhood property at each of its points.

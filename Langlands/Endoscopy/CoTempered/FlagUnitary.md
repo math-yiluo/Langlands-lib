@@ -1,0 +1,7 @@
+# The character line and the two induced representations
+
+In AGIKMS, Theorem 6.5.1, p. 114, the outer reflection acts on a family with one moving determinant twist. These lemmas supply two inputs to `MaximalRegularityStatement` for the rational outer flag of `FlagOuter`.
+
+For a complex series $A$, `Series.logDirection` is the real function $m\mapsto\log |\chi_1(m)|$ on its Levi. Its continuity and additivity follow from continuity and multiplicativity of the character, since its values are units. If for each $m$ there is a real $r$ with $\chi_s(m)=\exp(sr)$ for every $s$, evaluating the norm at one recovers $r$. `exponential_line` uses the twist action and $\chi_0(m)=1$ to deduce the exponential law for the representation. For `Wing.series`, `Wing.direction` takes $r$ to be the negative rational character valuation times the logarithm of the residue cardinality, using `Wing.twist`.
+
+`Series.admissible_point` obtains compactness of the coset space from compact representatives in the Iwasawa decomposition. It applies admissibility of normalized induction to a smooth twist of the admissible Levi representation. The representative acts on the inducing Levi by a continuous group isomorphism, so the translated series has the same admissibility property. `Wing.admissible_pair` applies these two conclusions after pulling back the original representation through the Levi point homeomorphism. This holds for every complex parameter. Unitarity of the inducing tensor and the reflection chamber identities are separate inputs to maximal regularity.
