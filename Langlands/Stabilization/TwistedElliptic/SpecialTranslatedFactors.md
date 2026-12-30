@@ -1,0 +1,7 @@
+# Translating special factorizations
+
+`descent_factorization` chooses a factorization with central cochain taken from admissibility of the representative. The transporter condition and an initial factorization both come from descent of the special space. `Enlargement.exists_factorization_with` replaces the central cochain as required.
+
+`exists_translation` starts with such a source factorization. Matching the ambient torus factor and the ambient cover point gives $z$, and `matched_coset` shows that translation on the right by the adjusted conjugator $f$ gives the required target coset. Take a descent factorization there too. The structure `Translation` records the matched torus factors, a geometric factorization of $f$, and the geometric change of the central cochains from `adjusted_factors`.
+
+`Translation.product` uses the target lift of the inner twist and the target central cochain. It translates the two source cover factors by the respective geometric factors after applying the matched torus actions. The projection laws for lifted conjugation move the geometric factors across the torus points, giving the required representative and discrepancy equations. For the latter equation the target central cochain commutes with the whole stable product. Local constancy follows from that of the factors. `Translation.quotient` removes the geometric ambient torus point on projection to classes and uses the quotient comparison of the matching relation.

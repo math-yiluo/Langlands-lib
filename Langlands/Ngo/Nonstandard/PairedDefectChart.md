@@ -1,0 +1,9 @@
+# Two pointed charts on a common bounded open
+
+The support step of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.8.6 uses the good locus for both groups. `CameralChartData.pairedThreshold` gives a simultaneous form of the [bounded chart criterion](BoundedPointedChart.md) for a pair on one curve. It does not require equality of the two defect functions.
+
+`CameralChartData` collects the inputs fixed before varying the line bundle. These include the pinned group in good characteristic, root datum equivalence, toral twist with dilation and Weyl data, and a finite étale trivialization representing the torsor. For a given line bundle `Marked` supplies the finite type scheme representing the base, a mark and an open of the pointed base. `Marked.defect` pulls back the cameral defect to this open. `Marked.Realizes` asks for `HasPointedPicardData` for a graded family with a map to this open.
+
+On a smooth proper geometrically connected projective curve over a finite field, `threshold` applies `boundedPointedChart` for one bound. `pairedThreshold` takes the maximum of the two degree thresholds. A line bundle with a square root and degree strictly above that maximum works for every pair of marked data. The conclusion supplies defect loci on each side. Given maps from a common scheme $Z$ to the two pointed opens and a map $j:I\to Z$ with image in their [common bounded open](BoundedCapRanks.md), `commonDefectOpen_iff` yields both image conditions. The two applications of `threshold` now produce stable cap charts on $I$ for any two families with the indicated realizations.
+
+The bounds, marks and representing schemes can differ. The theorem supplies neither a nonempty common domain nor the geometric realizations on it. It gives the two support inputs before comparing the families on a transverse locus.
