@@ -1,0 +1,7 @@
+# From geometric walls to one spectrum
+
+This is a derived construction for the split minimal case of AGIKMS v3, Theorem 1.8.1 and §2. `PhaseWalls` assumes generic cells with translations and a geometric `PhaseChart` for each adjacent pair of chambers after choosing representatives. Each occurrence of the same root uses the same axis and norm-one diagonal in base coordinates. Reversing a root negates its axis and inverts the diagonal parameter, preserving the additive scales. These are geometric compatibility requirements.
+
+A nontrivial representation detects at most one `Weight` per coordinate. Choose a continuous form nonzero on some vector and cancel its value. Evaluation at minus one gives real parity. Evaluation on the circle gives the signed complex weight by `CompactGrade.weight_eq`. With exponent zero the parameter formulas determine the characters on all units.
+
+`exists_chart` realizes each oriented root by induction on a gallery that crosses it. The half-sum difference of two proves the axis is nonzero. For scalar actions `exists_unique_spectrum` extracts a weight on each such chart, transports it to the base zero Levi and uses uniqueness to deduce the duality of the weights on opposite rays. `Realizes` fixes all axes and specifies the empty list outside the root set to give literal uniqueness. Its `flagCharts` theorem transports these weights to every step and uses a norm-one continuous form for detection. The geometry contains no inducing representation and the derived spectrum requires no separate choices of parity or integral weight.
