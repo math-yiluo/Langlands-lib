@@ -1,0 +1,7 @@
+# Matching while varying the complementary test
+
+`OutsideMatchingStatement` applies the [polarization lemma](OutsideRoot.md) to [stable matching for the ordinary comparison](OutsideHecke.md). This internal reduction concerns the product of tests used in Arthur, *The Endoscopic Classification of Representations*, (7.4.8)–(7.4.14), and Mok, *Endoscopic Classification of Representations of Quasi-Split Unitary Groups*, (8.4.3)–(8.4.8).
+
+For a fixed globalization and Hecke setup, `AdmissibleOutside` requires that the pointwise product of the variable tests with each complementary test, pulled back through the given adelic coordinates, lies in the global Hecke space. The measure defining the complementary convolution is the one in those coordinates. `ProductMatching` imposes the individual stable term identities for every element of the span of complementary products. The extra factors have the form $\Lambda_{a+z}(s)$ for complex linear functionals on the complementary tests, where $z$ indexes the unshifted term, $a$ is the Arthur element and $s$ is the complementary test. A single positive scale in the transfer product may vary with the tests.
+
+If $\Lambda_0$ detects some element of this span, one root gives `OutsideTests` with a nonzero shifted origin. `withRoot` keeps the spectral data, measures, groups and coordinates and changes the tensor test to the one for this root. No assertion about the other values of $\Lambda$ is required beyond the given matching. Admissibility, matching and detection of the span are hypotheses.

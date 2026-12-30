@@ -1,0 +1,5 @@
+# Toral actions associated with a special factorization
+
+`stable_action_product` applies the concrete frame of `TransporterClassConcrete` and the multiplication formula `stable_image_mul` to a solution of the stable equation. The product of the first toral factor with the Galois translate of the second differs from the projected defect times the final toral factor by a point centralizing the enlarged stable subgroup. `lifted_neutral` removes that point. On the cover the difference between the two actions is therefore conjugation by the defect, also after a change of coordinates.
+
+`residual_product` uses `residual_eq` to get the ambient version in the enlarged group. For `toral_classes`, the residual toral factor differs from the stable torus factor by the constants coming from the central cochain and the lift of the twist. After applying the closed torus inclusion their ratio is geometric, hence it is geometric in the torus by `RationalGeometric.diagonal_of_map`. Projecting to classes yields the toral identity used by `ToralExtension.Matches`.

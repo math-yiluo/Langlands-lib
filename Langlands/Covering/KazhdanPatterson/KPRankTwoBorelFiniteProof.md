@@ -1,0 +1,9 @@
+# Extracting the ordinary Borel contribution for left-finite tests
+
+`kpRankTwoBorelFinite` proves `KPRankTwoBorelFiniteStatement`. It uses the common Iwasawa compact, height cutoff and spectral basis of `borelAsymptotic`. Specializing the outside types at parameter zero gives the common family of pairs. The basis vectors are nonzero by orthonormality, so `heckePair_at_empty` identifies the pairs with outside values of Hecke characters. The bounds follow from the parameter family.
+
+For the two chosen tests `borelPoleLocal_leftFinite` gives both local estimates needed in the asymptotic formula. Write $f_j(t)$ for the first crossed Gram coefficient along the diagonal, and $m$ for the product of the central Haar factor, $4\pi$ and the squared chart factor in `borelAsymptotic`. Take $c_j=\pi f_j(0)/m$. The first local estimate yields absolute summability. Pulling constants through the sum gives exactly `weylAtom` for every word. The remaining family satisfies `LineAsymptotic` by the two estimates.
+
+If $c_j$ is nonzero, `borelWeyl_support` forces a determinant type. The lemma `BorelDeterminantType.equal_roots` passes to the singleton blocks and uses uniqueness of the outside type of a nonzero section. At parameter zero the power factor is one. The two diagonal placements of the same local uniformizer idèle have identical determinant, as follows by computing the determinant of each diagonal matrix. The inducing character therefore has equal values on these placements, proving the support assertion.
+
+For the discriminant assertion, `LineTrace.cons` absorbs one extra letter into each density. The word bound and `unitaryLine_word_integrable` preserve integrability and absolute summability. `LineAsymptotic.discriminant` takes the difference of the two prefixed limits with coefficients $1$ and $-4$, using the same combination of their slopes. Each fixed term cancels because $(x+x)^2=4x^2$, and the remaining limit is again a line trace.
