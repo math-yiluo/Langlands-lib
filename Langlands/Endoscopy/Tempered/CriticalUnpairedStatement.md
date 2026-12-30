@@ -1,0 +1,9 @@
+# The rank-one Arthur comparison without a paired expansion
+
+`CriticalUnpairedStatement` specializes the exceptional comparison of Arthur §4.5, pp. 207–208, and §6.4, pp. 330–332, to a nonregular Arthur row. It allows a single symplectic double when no opposite plane with a reflection is available. The output is `Signs.ArthurCase` on the given family and the transport `CriticalRow.Reads` of both distinguished lifts.
+
+Fix the assembled parameter, degree identification, simple family, selected site, realization and one system of trace tests and predictions. Assume the general family Hecke lemmas, finite place product, adjoint sign and sigma statements. `CriticalTrace.Ready` supplies the consequences of comparison on this family. Every other site must pass the corresponding `other` test. In particular this hypothesis must still be justified if another site has the same determinant character.
+
+`CriticalRow.Unpaired` asks for a selection on the realization, an archimedean index, global coefficient data with simple twist, a local lifting model, a rank-one cover of the centralizer, and a finite cover for the expansion containing the selected site. For each surjectivity witness, family model and determinant reading it asks for local forms. With the specified barred realization, adjoint data, identities, separation and products, the forms must have the selected regrouping and a Levi packet with actions and decompositions realizing the exceptional expansion. The hypotheses include activity, finite range and localization after augmentation, at the coefficient given by the datum coefficient times the classical constant divided by four.
+
+This is a conditional production of the principal case. It does not deduce the realization, proper Levi models, regroupings or spectral estimates from the sign pattern alone.

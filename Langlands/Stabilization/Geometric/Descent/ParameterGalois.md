@@ -1,0 +1,9 @@
+# Galois action and the descendant outer automorphisms
+
+Arthur, *A stable trace formula II. Global descent formulas*, §3, pp. 40–41, describes the descendant outer automorphism factor by fixed Weyl cosets in the proof of Proposition 3.1(iii). Here the underlying group is represented by a matrix dual model and a chosen torus. The isomorphism of sets `Realizes.outerEquiv` recovers the outer group of a Galois elliptic triple realized on that torus.
+
+`matrixGalois` is conjugation by the integral linear action on the torus. To see that conjugation preserves `matrixWeyl`, choose a matrix lift over the Galois element. Conjugating a representing matrix by that lift realizes the conjugate linear map by `Represents.conjugated`. Applying the argument to the inverse Galois element proves equality of subgroups. Thus the action factors through the normalizer, independently of the choices of lifts. Its compatibility with evaluation is `matrixGalois_compatible`.
+
+For a connected reductive group over a number field, the Weyl action fixes its dual centre by centrality of the corresponding matrices. For any `Realizes` witness, evaluation of the extension cocycle at each Galois element writes the difference between the parameter and its translate as a central element. The subgroup `innerWeyl` fixes the point since the connected endoscopic dual lies in its centralizer. Lifts in the extension group normalize that dual, giving Galois invariance of the subgroup.
+
+`Realizes.weyl` packages these facts as `WeylData` for any subgroup containing `innerWeyl` and fixing the parameter. For a realized triple `Realizes.models` verifies the hypotheses of `WeylData.Models.outerEquiv`. For the outer comparison alone one can take the subgroup to be `innerWeyl` itself. The later comparison with a larger ambient group requires its own intersection subgroup.

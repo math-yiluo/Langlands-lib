@@ -43,8 +43,8 @@ making \(x\) an adelic point of the special space, and `D.IsSpecialPoint q`
   (`Y.Matched ρ τ`),
 - a finite set `s` of places and a homeomorphism `e` between the elements of
   `Y.stabilizer x` and of the image of \(I_1^*(\mathbb A_F)\) that are trivial
-  at the places of `s`, given by conjugation by \(y\,x\) with
-  \(y\in I_1^*(\overline{\mathbb A})\) (`Y.OutsideMap x s e`),
+  at the places of `s`, satisfying `Y.OutsideMap x s e` as in
+  `SpecialTransport`,
 - for each place \(p\in s\), shrinking neighbourhoods `U p`, `V p` of the
   identity and a positive number `a p` comparing the local trace-form
   densities of the two representations (`RatioAt`),
@@ -54,6 +54,19 @@ the identity, and for every such compact neighbourhood \(C\) the ratio of the
 `m`-measure of the box \(C\cdot\prod_{p\in s}U_p(r)\) to the measure, under
 the push-forward of `di`, of the box \(e(C)\cdot\prod_{p\in s}V_p(r)\) tends
 to \(\prod_{p\in s}a_p\) as \(r\to0^+\).
+
+The placewise form of the outside comparison uses the same adelic
+homeomorphism \(e\) at every place. For each \(v\notin s\) there is a
+point \(y_v\in I_1^*(\overline F\otimes_F F_v)\) such that
+\[
+ (e g)_v=\operatorname{Int}(i(y_v)x_v)\bigl(\psi_{1,v}(g_v)\bigr)
+\]
+for every \(g\) in the domain of \(e\). Here the subscript \(v\) uses
+\(\mathrm{id}_{\overline F}\otimes\mathrm{ev}_v\) on geometric adelic
+coefficients. If the comparison is given in the stronger uniform form
+by a single \(y\in I_1^*(\overline{\mathbb A})\), its specializations
+give such \(y_v\). The placewise formula alone imposes no common finite
+field of definition on these points.
 
 ## Statement
 

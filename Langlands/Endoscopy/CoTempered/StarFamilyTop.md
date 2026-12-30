@@ -1,0 +1,7 @@
+# A table for the full powers before the interior calculation
+
+`StarFamilyTopStatement` separates two uses of the Jacquet calculations of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §§7.2–7.5, especially pp. 123–124 and 131–132, and Appendix C, pp. 166–174. In the interior of a segment of length three, a single line can remain over the rank-zero split even group. The packet calculation there uses a table with top derivatives. The restriction identities for the preceding power are needed later.
+
+Work with a local system cut at the ambient degree, with component tempered input and spectral comparisons on the original system. Assume the bounded pairing bijections, the trace and tensor catalogs, packet coordinates and ordinary determinants. Fix a Weil basis embedding and table labels with compatible coordinates on tempered keys. Require the indicated regularity and even actions in range.
+
+For the Jacquet data assume segment attachment, a tower with signs, finite series, the rank comparison and the `OrbitRow` transfer hypotheses for actual Jacquet operators and the indicated shortenings. Then there exists a `JacquetTable` with exactly the prescribed labels and with actual Jacquet multiplicities. This conclusion includes a top derivative at each present block of length at least two. It leaves `JacquetTable.Previous` open and requires no interior segment or split-plane packet calculation.
