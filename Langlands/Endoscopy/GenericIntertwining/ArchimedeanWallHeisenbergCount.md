@@ -1,0 +1,3 @@
+# Counting real coordinates for a multipliable wall
+
+`RootSpectrum.CountsWalls` asks that the count at an adjacent crossing equal the real dimension of the corresponding reverse space. The [real and complex calculations](ArchimedeanWallCount.md) give dimensions one and two. For `HeisenbergRootData`, the index type is in bijection with two plane indices and one line index, and the induced plane and the real character have total rank three. This proves `Wall.HeisenbergRootData.coordinates`. Applying the three counts to the [three rank-one models](ArchimedeanWallHeisenbergMixed.md) gives `MixedRootsWithHeisenberg.counts`.

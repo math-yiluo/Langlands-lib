@@ -1,0 +1,7 @@
+# Slices for the middle flags
+
+In the diagram of AGIKMS, Theorem 6.5.1, p. 114, the quotient on each side is induced from a quotient inside the outer Levi. `Inside` records the inclusions of parabolics, Levis and radicals, with the compact subgroup exhaustion used for the modulus. It yields a literal refinement by `Series.refinementOfLimit`.
+
+`Inside.slice` takes a section of the middle induction at a group element $x$ and produces a section on the outer Levi. At $m$ the result is the original value at $mx$ multiplied by the inverse outer half modulus. Every inner section occurs at $x=1$. For an inner quotient, `Inside.quotient` expands by normalized induction in stages and applies the inner map pointwise. It is surjective by surjectivity of smooth induction over the compact quotient, and `quotient_eval` gives the formula at every $x$. `Inside.middle` induces the equivariant identification between the two inner standard modules at zero. `middle_slice` describes its action before flattening.
+
+For a rational rectangle, `Blocks.middle_nested` proves the required inclusions from the matrix tests. Different wing ranks are strictly ordered in the middle flag, and equal middle ranks have equal wing ranks. `Rectangle.middleFlags` applies this to the dynamic parabolic of the wings and the middle parabolic of the frame. The radical exhaustion follows from contraction by the flag cocharacter. Translation of the inducing data preserves these point subgroups, giving both refinements. The inner maps themselves remain inputs to induction.

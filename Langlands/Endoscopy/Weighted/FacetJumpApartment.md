@@ -1,0 +1,9 @@
+# Removing a unipotent factor from a lattice comparison
+
+`Chart.KPLatticeAt.remove_dynamic_unipotent` starts with the chart comparison at $gu$, where $g$ carries the reference torus to a maximal split torus in the chart and $u$ is in the dynamic unipotent subgroup of a reference cocharacter. It proves the comparison at $g$ using adjoint compatibility and invertibility of $2$.
+
+Take a relative weight vector $X$ in the reference lattice at rational depth $d$. The transported vector $Y=\operatorname{Ad}(g)X$ has pure weight for the transported cocharacter. The comparison at $gu$ gives the chart bound for $\operatorname{Ad}(gug^{-1})Y$. Functoriality places $gug^{-1}$ in the transported dynamic unipotent subgroup. The geometric torus containment places the transported cocharacter in the chart apartment. By `InApartment.splitBound_of_unipotent_smul` the bound holds for $Y$ itself. Applying the same comparison in the other direction now places $\operatorname{Ad}(u^{-1})X$ in the original lattice.
+
+For arbitrary vectors, shift $d$ by the integer `indexShift` so that the shifted depth is nonnegative and still rational. `IsAdjointCompatible.le_of_weight_vectors` extends the preceding implication at this depth to the full lattice. The membership test for real depths uses multiplication by all scalars in the corresponding ideal power. These multiplications commute with the adjoint action, so the implication holds at $d$ as well.
+
+Finally, write $N=\operatorname{Ad}(u^{-1})-1$. This operator preserves the lattice and is nilpotent. Induction on an exponent killing $X$ shows that $\operatorname{Ad}(u)X$ also belongs to the lattice. In the successor step apply the induction hypothesis to $NX$ and use $\operatorname{Ad}(u)NX=X-\operatorname{Ad}(u)X$. Stability in both directions cancels the factor $u$ in the lattice comparison.

@@ -1,0 +1,9 @@
+# Combining split real, complex and multipliable root directions
+
+In a real group, different directions may use different rank-one models. The split real calculation in `ArchimedeanWallRealRoot` uses scale $1$, while `ArchimedeanWallComplexRoot` uses scale $\sqrt{2}$ with the real basis of the complex coordinate. The latter gives the factor $2$ in the self-dual complex measure in real dimension two. The multipliable model in `ArchimedeanWallHeisenbergRoot` uses scale $1$ for a plane and a line. This module gives an internal way to combine the three calculations for a fixed family of ambient real bases.
+
+The dilation formula [for split real and complex directions](ArchimedeanWallMixed.md) identifies the quotient measures for bases dilated by $r$ at scale $r$ with those for the original bases at scale one.
+
+`Wall.MixedRootWithHeisenberg` permits `RealRootData` or `HeisenbergRootData` for the original bases and `ComplexRootData` for the bases dilated by $\sqrt{2}$. Thus in a complex direction the hypothesis on each root subgroup concerns the complex coordinate basis, with the ambient real basis scaled up by $\sqrt{2}$ to obtain it. This is a condition on the coordinates in both directions. `MixedRootWithHeisenberg.tests` applies the corresponding rank-one calculation for irreducible unitary data under the trace duality and inversion hypotheses. In the complex case it rewrites both measures by the dilation identity.
+
+`RootSpectrum.MixedRootsWithHeisenberg` requires such data at every indicated adjacent crossing. `RealRoots.mixedWithHeisenberg` includes the split real case. Given trace axes and irreducible unitary coefficients, `MixedRootsWithHeisenberg.wallTests` takes trace duality and collinearity from `traceAxis` and nonemptiness from the sign change at the crossing. It then gives `WallTests` at scale one. The multipliable case needs the two frame factorizations, the dilation and the specified two-grade spectrum.
