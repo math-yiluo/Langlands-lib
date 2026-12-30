@@ -1,0 +1,5 @@
+# Transporting Weyl generation to the quotient
+
+`SignedWeyl.exists_of_mem` lifts Weyl group induction through a homomorphism of point groups. Assume every generating reflection has a normalizing representative whose image carries an action in a given subgroup `W`. Multiplication of the representatives composes both actions, so every Weyl element has such a representative.
+
+For `mem_of_carries`, the source group is connected reductive over an algebraically closed field with a split maximal torus. The point homomorphism is injective and maps that torus into the ambient torus. The preimage of the ambient torus centralizes the source torus, hence equals it. Consequently a point whose image carries a quotient action normalizes the source torus. The Weyl image theorem and the preceding induction supply another point with the same character action and with quotient action in `W`. The torus is split, so equal character actions give equal torus automorphisms. The quotient of the points belongs to the source torus and acts trivially after mapping to the ambient group. Uniqueness of the carried action proves membership in `W`.

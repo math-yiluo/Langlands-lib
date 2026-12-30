@@ -1,0 +1,15 @@
+# Rigidified levels on the pointed Kostant chart
+
+`KostantRigidifiedLevelsStatement` compares two affine ranks with the same numerical label on the pointed normalization strata. Its geometric inputs are `UnframedPicardPremise` and `NeutralNormPropernessPremise`. They concern representability of the unframed Picard sheaf under a bound on sections and properness of the neutral Picard group for the normalized comparison, respectively. The rigidified presentation on the pointed chart is also given.
+
+Take a smooth proper geometrically connected curve over a field, a line bundle $D$, a pinned split group in good characteristic with an identification of its root datum, and a twist by a finite étale torsor preserving the pinning base. The statement supplies the splitting cover, twisted Kostant data and regular centralizer, regular cameral evaluation satisfying the root condition, and a quasi-compact locally finite type scheme of sections for the twisted base. The $D$-twisted centralizer is smooth and affine.
+
+Over an algebraically closed field, take a projective pullback curve as specified in the statement. The regular bases form a cartesian square. There is a universal cameral normalization, and for each marking there are normalization strata on the pointed chart $Z$ and a lift of the mark to the splitting cover. Each such stratification admits a label $\delta$ giving `deltaAtPoint` for the original `cameralDelta` at the projected point. Each lift determines a unique monodromy labelling.
+
+Let $e$ be the rank of the character lattice. At a geometric point $z$ over $\Omega$ with image $y$, the label $n=\delta(y)$ equals `cameralDelta` at the original geometric parameter. Suppose the torus fixed by the second subgroup of the monodromy pair is finite and formally unramified over $\Omega$, for some choice of basis of the cocharacter lattice. Then the unframed Picard affine rank for the original parameter is $d$ exactly when $d=n$. The fibre of **any given** rigidified presentation on $Z$ has Chevalley affine rank $e+d$ exactly when $d=n$.
+
+For any map $v:T\to Z$, test this fixed subgroup condition at each $v(t)$ over the algebraic closure of its residue field. Under these tests the pullback group has affine dimension $e+\delta(v(t))$ at $t$, uniquely. Its `affineDimensionStratum` of index $e+n$ is the set of points with label $n$. This is an equality of sets. No constancy hypothesis on relative dimension is needed.
+
+## Origin
+
+This is a derived application of Ngô, *Le lemme fondamental pour les algèbres de Lie*, Publ. Math. IHÉS **111** (2010), §§4.5.6–4.5.7, 4.8.4, 4.9.3 and 5.6.6. `KostantPointedDefectStatement` gives the unframed affine rank on these strata under the fixed subgroup condition. The regular mark and transport of rigidified presentations along cartesian changes of parameter and curve allow the framing comparison to be applied to the given fibre. Framing adds $e$ to the affine rank. Uniqueness of Chevalley ranks and invariance under base change then give the shifted levels on pullbacks.
