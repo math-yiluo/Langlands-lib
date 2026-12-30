@@ -1,0 +1,7 @@
+# Linear forms of the principal orbital equations
+
+The principal rows of [SwapPrincipal](SwapPrincipal.md) use the measured orbits of [LocalPrincipalTerms](LocalPrincipalTerms.md). Their equations compare finite sums of stable orbital values with transfer-factor weighted sums of twisted GL orbital values. The module expresses both sums as linear forms on Schwartz–Bruhat tests, for use in comparing a test with a finite expansion.
+
+`PrincipalCuts.Orbit.form` is the discriminant-normalized integral in `Orbit.value`. The twisting character of the integrand is trivial. On the representative $x$ the integrand is $f(x^{-1}p\theta(x))$. Linearity follows on representatives and then under the integral, using the integrability field of the orbit for the addition step. `Row.glForm` retains each specified transfer factor. `Row.stableForm` sums the ordinary orbital forms. `Row.matches_iff` rewrites their matching equation in terms of these two distributions.
+
+`Transfers.PrincipalKernel` says that the specified extended GL character vanishes on every GL test matching the zero connected test. `PresentsRows.kernel_iff` identifies this condition with `Detected` from [ResidualLeviOrbits](ResidualLeviOrbits.md) for the GL forms of the supplied row family. Indeed the restricted zero test is zero and all stable forms vanish there. Only the weighted sums have to vanish on the GL side. Neither a finite spanning set of rows nor a packet at the key is needed in this argument. The analytic vanishing itself remains a hypothesis.

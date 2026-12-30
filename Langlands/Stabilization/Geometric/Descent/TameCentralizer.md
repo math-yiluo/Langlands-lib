@@ -1,0 +1,5 @@
+# Passing to the tame centralizer
+
+`neutral_tame_part` considers a semisimple point in a compact subgroup with unit generalized Weyl discriminant. It applies `matrix_fixed_space_tame` to the adjoint representation. Conjugation by a constant dual-number point describes the adjoint action on the Lie algebra. Thus the tangent space of the scheme-theoretic centralizer is the fixed space of this action. The same choice of coordinates identifies the characteristic polynomial after subtracting the identity with the generalized Weyl polynomial. Equality of the fixed spaces gives equality of the neutral subgroups by `Singular.neutralRange_of_lie_eq` in characteristic zero.
+
+`descendant_tame_part` applies this calculation to the image of an integral element in a central quotient. The topological Jordan decomposition maps to a decomposition under the continuous quotient map. Pulling the neutral subgroup back, the subgroup equality in `rationalComponentRatio` identifies the result with the neutral centralizer of the tame part upstairs. This is the centralizer used for the fixed-point construction of the integral model.

@@ -1,0 +1,7 @@
+# Fixed spaces of limits of powers
+
+`matrix_fixed_space_tame` is the linear algebra step for the local descendant level theorem. Its argument uses the unit hypothesis on the lowest nonzero coefficient of the shifted characteristic polynomial. Write $A$ for the matrix of a compact element, $B$ for the matrix of its prime-to-residue-characteristic part, and $q$ for the cardinality of the residue field.
+
+`boundedSubgroupStableLattice` supplies an integral matrix in a suitable basis. Over the residue field, `FiniteField.Matrix.charpoly_pow_card` says taking a $q$th power preserves the characteristic polynomial. Translating the polynomial variable by one gives the same conclusion for the shifted polynomial. Iteration and the criterion for units in the valuation ring show that any unit coefficient remains a unit along $A^{q^n}$.
+
+For a prime-to-$p$ exponent $m$ killing the finite part, take $n=\varphi(m)j$. These matrices converge to $B$ by the topological Jordan decomposition, since $q$ is a positive power of $p$. Continuity and closedness of the unit locus preserve the unit coefficient in the limit. Every fixed vector remains fixed by passage to the limit. Semisimplicity of $A$ identifies its fixed dimension with the trailing degree of the shifted polynomial. The preserved coefficient bounds the corresponding trailing degree of $B$ from above, bounding even the generalized fixed dimension. Thus the fixed spaces coincide.
