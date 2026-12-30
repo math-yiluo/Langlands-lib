@@ -1,0 +1,12 @@
+# Pointwise defect bounds in the transverse comparison
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.8 and 8.8.3–8.8.7, extends the transverse comparison through the common good locus. The following sufficient condition separates the defect estimates at individual points from the support calculation on neighborhoods.
+
+Fix two [cameral data](PairedDefectChart.md) on a smooth proper geometrically connected projective curve over a finite field, and a bound for each defect. For a twisting line bundle and two bounded constructible complexes on an irreducible separated finite type comparison base over a finite field, `CameralChartData.HasPointwiseData` requires the following inputs.
+
+* On a common irreducible smooth affine open the complexes have lisse cohomology and satisfy the transverse tests.
+* Each point admits a flat neighborhood with a chosen lift, over a fixed auxiliary field, as in [the flat cover criterion](FlatCapCover.md). Pullback preserves the perverse heart. There are maps to two marked opens, and pointed Picard realizations of the pulled back perverse gradings on this neighborhood. The bounds on the two cameral defects are required at the chosen lift alone. The marked data may vary with the point.
+
+`pointwiseThreshold` uses the uniform degree threshold from `pairedThreshold`. Assume the twist admits a square root and has degree strictly above the threshold. At each point intersect the preimages of the two bounded defect opens on its neighborhood. The intersection contains the chosen lift. The neighborhood is Noetherian, so this open immersion is quasi-compact. The open pullback preserves the heart by `openIntermediate`. Its composite with the original flat map therefore gives a new flat neighborhood. The two pointed realizations restrict to it by [the shrinking lemma](PointedChartShrink.md), using `chartRestrictComp` to compare the restrictions with pullback along the composite. On this neighborhood `pairedThreshold` now yields both stable cap charts. Applying `HasTransverseCapCharts.of_flat` gives the required support cover.
+
+`comparisonThreshold` applies [the cap chart comparison](StableCapChart.md) to obtain a common semisimplification in the arithmetic perverse heart in each degree. It assumes the proper ceiling, support splitting, support geometry, strict local cap, cap row, filtration, stalk product action, character average, character symmetry and stable support meeting statements. The geometric realizations and transverse tests remain hypotheses.

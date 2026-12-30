@@ -1,0 +1,9 @@
+# An integral torsion test on the endoscopic argument
+
+`IntegralSupport Z x` uses the endoscopic point alone. It asks for a compact Jordan decomposition and a conjugating element over the separable closure such that the conjugate of the full point is rational for the central cocycle `Z` and the conjugate of the prime-to-p part belongs to the unramified integral subgroup. It does not require a matching twisted orbit.
+
+This test isolates the representative used in the descent of Waldspurger, *À propos du lemme fondamental pondéré tordu*, §§5.1–5.4 and 6.1. It is a sufficient way to express the integral position needed for diagrams. The results here do not identify it with existence of a reductive model of the torsion centralizer.
+
+`of_representative` reads the test from an `IntegralRepresentative`. Conversely, for a rational point with a regular diagram fibre and reference pinning, `representative` uses uniqueness of the torsion part, `DiagramJordan.conjugate` and invariance of the rational diagram locus. The resulting representative works for the given Jordan decomposition, even if the test used a different one.
+
+`project` descends the test through a group homomorphism extending to the two integral models. The original and lifted points are assumed rational, the lifted point maps to the original, and the centralizer of the original point over the separable closure is commutative. Equivariance and cancellation at this pair of points identify the two rationality equations on images (`rational_image`). The point map is continuous, so the image decomposition retains compactness and topological unipotence. Products, commutation and the prime-to-p power equation pass through the homomorphism. The integral model map sends the conjugated torsion point into the required subgroup. In particular, failure of the test below excludes every lift with these compatibilities, irrespective of the central translate used upstairs.

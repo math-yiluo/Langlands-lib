@@ -1,0 +1,7 @@
+# Rational parameters on a slice of the comparison base
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§8.6.6 and 8.8.7, chooses parameters over extensions of every sufficiently large degree. For the unpointed comparison the following criterion uses a geometrically integral affine parameter scheme. One intended source is an affine open in an affine space of sections with prescribed jets. The criterion does not require any assertion of geometric integrality for a finite cover of that space.
+
+A `ComparisonSlice` over $k$ consists of a separated finite type base $Z$, a finite type algebra $A$ with $\bar k\otimes_k A$ a domain, and a $k$-morphism $i:\operatorname{Spec} A\to Z$. The morphism need not be an immersion. For a field extension $E/k$, `extend` is $Z_E$. A homomorphism $p:A\to E$ of $k$-algebras gives `sectionAt p` by pairing $i\circ\operatorname{Spec}(p)$ with the identity of $\operatorname{Spec} E$. The pullback projection formula `sectionAt_fst` identifies its image on $Z$. When $E$ is finite, `point` is the resulting point of $Z_E$ with finite residue field.
+
+For finite $k$, `points_large` applies [the affine Lang–Weil estimate](../Counting/AffineLangWeil.md). The resulting size bound $N$ also suffices as a degree bound, since $|E|=|k|^{[E:k]}\ge 2^{[E:k]}>[E:k]$. Finally `parameters` takes a finite field extension of each prescribed positive degree above this bound. This proves existence of parameters conditional on the slice, without a rational point assumption on the slice over $k$ itself.

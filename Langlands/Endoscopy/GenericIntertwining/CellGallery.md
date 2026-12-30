@@ -1,0 +1,14 @@
+# The normalized Weyl comparison from measured chamber calculations
+
+`PairAssembly.WeylWeights.CellGallery` assigns a continued Jacquet cell and normalized window to each chamber of a fixed Levi. Each outward edge has a `CellWall`. The three calculations on such an edge use the same pair of quotient measures. The signed chamber data, accumulation identities for products, height data, meromorphic entries, real direction, centered decompositions and smooth inducing representation with invariant positive form are explicit inputs. Each cell and edge retains its own analytic and representation hypotheses, including multiplicity one at zero, the two ordered scalar calculations and generic irreducibility on the indicated accumulating set.
+
+## Argument
+
+1. `dual` obtains duality for a negative weight by comparison with the initial chamber. `aligned` combines the two gamma tests on each edge with the common chamber forms. The latter ensure exact agreement at every shared chamber.
+2. `normalized` uses `measuredAdjacency` with the reflected pair of integral realizations from each edge. Compactness and openness of the compact model follow from the initial cell. Adjoint reflection and the composition calculation for the aligned tests give existence of the normalized specialization. In particular the chosen `normalizedValue` represents it.
+3. `value` uses the product of coefficients on a minimal gallery and the limit for the supplied inversion list. Cancellation of the ambient normalizer and specialization on the source window give value one for the target chamber form after the same-Levi operator and its translation scalar.
+4. `ordinary_iff` and `exceptional_iff` characterize both equations for any specified endpoint forms at zero by equality on the two window sections. The source window in the exceptional case goes through $L(\epsilon)$. `ordinary` and `exceptional` prove the equations for the forms transported from the cells, since both prescribed window values are one. In particular the exceptional equality is on the original self-lift. For independently normalized forms one still has to match the window values.
+
+## Scope
+
+The criterion is derived for AGIKMS v3 (arXiv:2410.13504), §1.7 pp. 24–25, Theorem 1.8.1 and §§2.1–2.3, with the base conductor and the common-Levi normalization of Appendix A.6. It requires the stated transport of the pair data, standard Levi and inversion enumeration. The revised §2.6 (S1′) enters through the two ordered words on each edge, with the opposite character on both the inverse Weyl constant and the gamma factors. In (S2′) the inverse constant uses the original character, which would change the field sign calculation. The argument with reflected parameters and normalized products follows the setup of Arthur (2013), §2.3, (2.3.8)–(2.3.10) and Proposition 2.3.1 under its induction hypotheses. No existence of cell galleries for arbitrary tempered inducing data is asserted.
