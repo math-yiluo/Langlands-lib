@@ -1,0 +1,7 @@
+# Local restriction of the translated central class
+
+The local condition on a global endoscopic datum in `Endoscopy.Data.Localization` is a condition on central cocycles pulled back along the maps from the local Weil groups. This module computes that condition in the two-term torus complex used for the comparison with Labesse IV. The restriction formula works for any continuous homomorphism $i\colon W'\to W$.
+
+`MatrixRealization.weilPullback` keeps the Galois model. The kernel of the pulled-back extension is unchanged by `dual_weilPullback`, and a lift over $w'$ therefore acts as a lift over $i(w')$. On the torus side `localCycle` precomposes the Weil coordinate by $i$ and keeps the vertex. It preserves boundaries, giving `localClass` on continuous cohomology. `localClass_ambient` shows that localization commutes with restriction to the dual of $[T_{\rm sc}\to T]$. Full lifts restrict by the same formula.
+
+`MatrixPairing.local_compare_iff` says that the two translated central cocycles become cohomologous on $W'$ exactly when their ambient classes become equal there. After cancellation of the common original cocycle, the proof applies `cohomologous_matrixFactor_iff` in the pulled-back model. Surjectivity over $W'$ follows from the original lifts over $i(w')$. Comparing with the trivial translation gives `local_central_iff`. This criterion tests the local class without assuming that the global ambient class vanishes.

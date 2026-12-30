@@ -1,0 +1,11 @@
+# Integral transport of the geometric reference frame
+
+This is a geometric criterion for the integral lift used by `LeviArithmeticCalibration` in the normalization of the constant in Waldspurger §5.4, p. 155. It uses the Library theorem `diagramIntegralTransport` for two tori over a common reductive model.
+
+`IntegralChart.ExtendsTorus` means that the subgroup of geometric points is the image of a maximal torus over the base field admitting a reductive model with a map into the given group model. Suppose \(x\) conjugates such a subgroup \(U\) onto another such subgroup \(V\). Then `exists_translate` finds \(v\in V\) with \(vx\) integral over the maximal unramified extension. To see this, take a simply connected derived cover and apply integral transport to obtain a point whose projection \(n\) induces exactly the same conjugation on \(U\) as \(x\). The model of the cover makes \(n\) unramified integral. Now \(x^{-1}n\) centralizes \(U\), so it belongs to \(U\) by the centralizer theorem for a maximal torus. Conjugation by \(x\) gives \(v=nx^{-1}\in V\).
+
+`IntegralChart.Model` identifies the ambient group of the geometric frame with the geometric points of a connected reductive group over the base field and intertwines the Weil action. It requires a reductive integral model for which membership of the projection in the chart subgroup is equivalent to integrality of model coordinates. The pinned torus and its inverse conjugate by the given frame element must both extend as above.
+
+`Model.exists_unit` applies the transporter calculation and writes the translating element in the coordinates of the pinned torus. The Frobenius stability in `Model.frobenius` follows for every Weil element since the field automorphism preserves integrality. In `Model.exists_lift`, the integral point over the unramified field is fixed by inertia. The Weil projection identifies degree zero with this inertia group, giving the required fixed point in the original frame.
+
+`ArithmeticPinning.IntegralReference.ofModel` applies this construction to the restricted geometric complex, whose cochains have no further regularity test. It retains the separate length, period, character and dual inertia hypotheses of `IntegralReference`. In particular the criterion requires the extension properties of the two actual tori.

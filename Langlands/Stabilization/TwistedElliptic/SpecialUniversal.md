@@ -1,0 +1,7 @@
+# Universal image in the geometric twisted chart
+
+The construction `SpecialSupport.universalImage` expresses the chart map of `TwistedInnerForm.phiAdelic` using continuous adelic functions with geometric coefficients. It supplies a single tensor for each regular invariant whose values we want to bound on a compact set. The construction follows from the affine functor of points and the definition of the inner form in Labesse, *Stable twisted trace formula, elliptic terms* (2004), III.2.
+
+Let $R=C(G(\mathbb A_F),\mathbb A_F)$ be the ring of continuous functions. Evaluation at an adelic point $x$ gives an algebra homomorphism `evalAdelic` from $R$ to $\mathbb A_F$. By `universalPoint_specialize` from `InnerStabilizerClosedProof`, the universal point in $G(R)$ specializes to $x$ under this homomorphism.
+
+Write $K$ for the algebraic closure. Regard the universal point over $K\otimes_F R$ as a point of the base change, compose with the geometric group isomorphism and multiply on the right by the constant origin. This defines `universalImage`. The homomorphism `specialize` evaluates the right tensor factor. The lemma `specialize_image` identifies the specialization of this universal point with the chart image of the adelic point over $K\otimes_F\mathbb A_F$. This uses naturality of `Lie.affineBaseChangeEquiv` on the group factor and the compatibility of the constant point with scalar extension on the origin factor.
