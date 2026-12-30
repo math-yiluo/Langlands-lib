@@ -1,0 +1,11 @@
+# Rational centralizers with specified pinned vectors
+
+`OrdinaryRational.PinnedChart p t x` records a regular rational chart for $x$, a geometric conjugator from the pinned torus to the chart torus, its torus isomorphism $e$, and the equality taking $t$ to the extended chart tangent. The construction adapts the arguments of `LieTrace.OrdinaryImageToral` and `LieTrace.OrdinaryToralChart` to actual tangent vectors over fields in an arbitrary common universe.
+
+By `geometricPoint_iff` the tangent equality is equivalent to diagonalization of $x$ by the inverse conjugator. Indeed both tangents can be tested after the chart inclusion, whose differential is injective. Base change takes the extended chart point to the extension of $x$. The differential of a conjugating isomorphism takes the pinned vector to its adjoint translate. Applying the inverse adjoint action gives the equivalence.
+
+Given a diagonalization with nonvanishing root values, `RegularCartan.exists_tangent_unit` and `GeometricLie.weylUnitCentralizer` identify the full geometric centralizer with the torus. The Weyl group order is a unit in characteristic zero. `GeometricLie.toralConjugation` gives a rational maximal torus representing the centralizer and a conjugating torus isomorphism. The polynomial annihilator from `regularToralSemisimple` implies nonvanishing of the Lie discriminant via `RegularCartan.lieDiscriminant_ne_zero_of_aeval`. The tangent factor through the full centralizer supplies its rational coordinate. This gives `PinnedChart.nonempty`.
+
+Conversely `PinnedChart.regular` uses the root datum supplied by `RegularCartan.pinning` at the chart torus. The roots transported by $e$ are roots there by `conjugatingIsoRoots`. Their evaluations are nonzero by `RegularCartan.rootValue_ne_zero`, and `PinnedChart.eval` identifies those evaluations with the original ones.
+
+To compute the Galois action, compare the conjugator with its Galois translate. Their quotient normalizes the pinned torus and so acts through the Weyl group by `exists_weyl_of_isNormalizingPoint`. On the chart character $e^{-1}$ followed by $\chi$, the action is thus given in pinned coordinates by $w\sigma\chi$. Rationality of the chart tangent and `OrdinaryToralRational.eval_galois` give the simultaneous equality $t(w\sigma\chi)=\sigma(t(\chi))$ in `weyl_eval`.

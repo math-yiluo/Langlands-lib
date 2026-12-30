@@ -1,0 +1,9 @@
+# Convergence of unweighted sums of orbital integrals
+
+The integrand is a continuous function of the whole tuple of local points. For each coordinate, assume that a nonzero value puts that coordinate in a central translate of a fixed compact set.
+
+`match_orbits` starts with the bijections of `match_reps`. For a limit representative \(r\), let \(u_n\) denote the transported sequence tending to \(r\), and let \(w_n=g_n^{-1}u_ng_n\) be the chosen representatives. The stabilizer of \(u_n\) equals that of \(r\). By `TorusCoherent` the identity on cosets preserves the quotient measures. By `Measures.Coherent` the map from the quotient for \(u_n\) to the quotient for \(w_n\) sending \([y]\) to \([g_n^{-1}y]\) preserves the measures too. Evaluation of the orbit of \(w_n\) after this change of variables gives \(y^{-1}u_ny\), which converges pointwise to \(y^{-1}ry\).
+
+At all sufficiently large indices the two bounds of `compact_mod_center` apply whenever the test is nonzero. The first bounds the argument \(y^{-1}u_ny\) in a fixed compact set. The second bounds \(y^{-1}ry\) in a fixed compact set, whose preimage on the quotient is compact by the closed embedding of the regular orbit. The preimage is measurable and has finite measure by regularity of the quotient measure.
+
+`integral_pi_equiv` takes the product of the local changes of variables. In `tendsto_product` one bound on the norm of the test on the product of the first compact sets suffices. Multiply its nonnegative part by the indicator of the product of the quotient preimages. This majorant is integrable by the product measure formula, and eventual domination holds simultaneously in the finitely many coordinates. The filter version of dominated convergence gives convergence of the integrals. Finally `tendsto_jointSum` reindexes by the product of the local bijections and takes the limit of the resulting fixed finite sum.

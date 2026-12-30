@@ -1,0 +1,9 @@
+# Orbital rows in group and Lie algebra coordinates
+
+`OrbitCoordinatesStatement` is a change of variables for the local matching argument in Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, Appendix D.3, pp. 183–184. It is a derived result. When comparing character expansions to a Lie algebra transfer calculation, both the group realization and the coordinates on its Lie algebra may change. `RowTransportStatement` treats a change of acting group with the same underlying vector space.
+
+Let $F$ be a nonarchimedean local field. Let $b:G\to H$ be a topological group isomorphism carrying the chosen Borel measure to that of $H$, and let $a:Y\to Z$ be a continuous linear equivalence of topological $F$-modules with the module topology. The actions must satisfy $b(g)\cdot a(y)=a(g\cdot y)$. For any indexed family of measured orbital rows on $Y$, there is a family on $Z$ with the same indices satisfying all three properties below.
+
+* Its weighted orbital distribution on each row acts by pulling the test function back along $a$.
+* For any two character germs with the same representation and regular orbit index sets, suppose that their regular dimensions agree and that the second regular distributions act by pullback along $a$ from the first. Regular slice conditions then pass from the first row and germ to the second with the same unit and coefficients. There is no condition on the lower distributions.
+* Consider any two charts whose sources correspond under $a$ and whose values satisfy $e'(a(y))=b(e(y))$ on the first source. For any scale, dimension and row, each system of group classes compatible with the first chart gives a compatible system for the second. The second weighted group integral, evaluated on an arbitrary test, is the first on its pullback along $b$.

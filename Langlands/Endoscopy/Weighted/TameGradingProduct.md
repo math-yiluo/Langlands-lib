@@ -1,0 +1,7 @@
+# Leading terms of products in the framed tame field
+
+For two tame gradings over different fields with the same residue field, `SameGradedTerm` asks for equal valuations and equal reductions at every depth where both elements belong to the corresponding pieces. This module derives the rules for one, products and inverses from two facts about a single grading. `TameGrading.reduce_mul` in `FacetFixedGradeProof` makes reduction multiplicative at any pair of rational depths. `Facet.LiftGrade.reduce_one` in `FacetRationalLift` gives the reduction of $1$ at depth zero.
+
+For `SameGradedTerm.one` and `SameGradedTerm.mul`, the valuations agree by the valuation laws. At depths strictly below this common value, both reductions vanish by `GradedField.ker_reduce`. At depth zero for $1$, both reductions are $1$. If a product has valuation equal to the chosen rational depth, the valuations of its two factors must be finite, say $a$ and $b$, and the depth is $a+b$. Multiplicativity then reduces the comparison to the two given equalities at $a$ and $b$.
+
+For `SameGradedTerm.inv`, if one element is zero then both valuations are infinite and both inverses vanish. Otherwise the common valuation $a$ is finite and the inverses have valuation $-a$. Again the reductions at smaller depths vanish. At the leading depth, `reduce_mul_inv_at_opposite_depths` applies multiplicativity to $x\cdot x^{-1}=1$ at depths $a$ and $-a$. Thus each inverse reduces to the inverse of the common leading term.

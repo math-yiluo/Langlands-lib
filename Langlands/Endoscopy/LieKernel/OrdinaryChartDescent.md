@@ -1,0 +1,11 @@
+# Descent of the matching isomorphism
+
+The lemma `MatchedCharts.image` constructs an admissible rational image from matching charts and the action lifting property. The key point is that the target tangent distinguishes the Weyl corrections even though the chart conjugators need not be rational.
+
+Suppose two corrections $w,w'$ give the same evaluations on a regular torus tangent after a fixed Galois automorphism. Since $w'$ and the Galois action are surjective on characters, $w(w')^{-1}$ fixes the evaluations on every character. `unique_weyl` uses a splitting of the torus to exhibit the character lattice as finite free over $\mathbb Z$. It then applies `GeometricLie.weyl_eq_one_of_root_values` to the additive evaluation map. The order of the Weyl group is a unit in characteristic zero and no root evaluates to zero, so the quotient is the identity.
+
+Take the source chart's Weyl correction and lift it by `LiftsAction`. The evaluation formulas from `PinnedChart.weyl_eval` and `coord_map` show that the lift and the target chart's correction have the same evaluations. Uniqueness identifies them. The resulting identity between the two actions, applied to characters obtained from the pinned target by the inverse chart isomorphism, gives equivariance of pullback by `geometricIso`. These characters exhaust the target character lattice.
+
+For descent, `galoisHomTransport_eq` converts equivariance of character pullback into equality with each Galois conjugate of the torus morphism. On the underlying group schemes, `descentConjugate_eq_iff` gives the compatibility required by `Descent.GaloisHom.iso`. Its base change has the specified geometric homomorphism, by `baseChange_iso_hom`. This argument works for the whole algebraic closure.
+
+The composite of the source chart isomorphism with the descended map after base change is the pinned identification followed by the target chart isomorphism. On cocharacters this is precisely admissibility. On tangent vectors the same equation carries the geometric chart point to its counterpart. `point_of_geometric` applies `baseChange_targetMapLinear` and injectivity of extension of Lie vectors to recover the equality on rational coordinates.
