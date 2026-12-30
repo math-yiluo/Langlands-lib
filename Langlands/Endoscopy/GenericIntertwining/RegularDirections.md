@@ -1,0 +1,9 @@
+# Regular real directions for unramified intertwining families
+
+This is an analytic choice lemma for the parameter lines used in the reduction of AGIKMS v3, Theorem 1.8.1, §§2.1–2.3. The involution $z\mapsto-\bar z$ on such a line reflects the unramified parameter when its direction is real. This choice concerns the unnormalized family and is independent of the local coefficient convention of §2.6.
+
+For a family on $\mathbb C^\iota$, `SameLeviFamily.RegularDirection` means that the line $z\mapsto(a_i z)_i$ has `CurveEntries` and that each of the specified block exponents $\sum_i a_i\beta(\mathrm{wt}_i)$ is nonzero. `dense_regularDirection` proves density in $\mathbb R^\iota$ when the chamber set is countable, the full family has `MeromorphicOn`, each chamber has flat extensions and an Iwasawa decomposition, and for each listed weight at least one $\beta(\mathrm{wt}_i)$ is nonzero.
+
+For an entire denominator nonzero at $x$, `dense_real_ne` first varies $\operatorname{Re}x+z\operatorname{Im}x$. At $z=i$ this recovers $x$, so isolated zeros give a real nonvanishing point. A second affine line joins any given real base point to this real nonvanishing point. Again isolated zeros give nonvanishing arbitrarily close to the base point. Continuity makes each nonvanishing locus open. A coordinate vector witnesses nonvanishing for each exponent. Baire's theorem intersects these conditions with one chosen denominator per ordered pair. At a resulting direction each chosen denominator is nonzero at parameter one, hence nonzero on some punctured neighborhood of zero on that line. The neighborhoods may depend on the pair.
+
+The lemma does not change the direction of a given system of graded factors. One must still match the chosen direction with those factors and the integral calculations on the walls.

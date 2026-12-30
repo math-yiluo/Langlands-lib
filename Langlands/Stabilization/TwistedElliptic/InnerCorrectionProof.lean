@@ -108,7 +108,11 @@ private theorem conjugate_eq {B : Type*} [Group B] {c d x y : B}
   exact mul_inv_eq_iff_eq_mul.symm.trans eq_comm
 
 variable {G I : GroupScheme (Spec (CommRingCat.of F))} [Smooth I.X.hom] [IsAffineHom I.X.hom]
-  {i : I ⟶ G} {T : TorusResolution i} {R : TorusResolution M.i}
+  {i : I ⟶ G} {T : TorusResolution i}
+
+section
+
+variable {R : TorusResolution M.i}
   {e : overClosure G ≅ overClosure L.group} (A : T.Alignment R (geomIso e))
 
 include A in
@@ -155,15 +159,24 @@ private theorem normalizers (H : InnerComparison i q e) :
   unfold k
   group
 
-private theorem first_corrections (H : InnerComparison i q e) :
+end
+
+variable {H J : GroupScheme (Spec (CommRingCat.of F))} [Smooth J.X.hom] [IsAffineHom J.X.hom]
+  {j : J ⟶ H} {R : TorusResolution j} {e : overClosure G ≅ overClosure H}
+  (A : T.Alignment R (geomIso e))
+
+private theorem first_corrections (P₀ : AdelicPair R)
+    (n : Gal F → Geom H) (hl : IsLocallyConstant n)
+    (hm : ∀ σ, ∃ k, onPoints j k = n σ)
+    (ha : ∀ σ x, onPoints R.t (σ • geomIso A.t x) =
+      n σ * onPoints R.t (geomIso A.t (σ • x)) * (n σ)⁻¹) :
     ∃ (Z : Gal F → (overClosure T.T.toGrp ⟶ overClosure R.Ssc.toGrp))
       (V : Gal F → (overClosure T.V.toGrp ⟶ overClosure R.Tsc.toGrp)),
       IsLocallyConstant Z ∧ IsLocallyConstant V ∧
       (∀ σ x, onPoints T.v x = 1 → IsCentralPoint (onPoints T.t x) → atGeom (Z σ) x = 1) ∧
       ∀ (σ : Gal F) x, σ • geomIso A.t x / geomIso A.t (σ • x) =
         onPoints R.r (onPoints R.f (atGeom (Z σ) (σ • x)) * atGeom (V σ) (σ • onPoints T.v x)) := by
-  obtain ⟨n, hl, hm, ha⟩ := normalizers A H
-  let P (k : Geom L.group) (p : (overClosure R.T.toGrp ⟶ overClosure R.Ssc.toGrp) ×
+  let P (k : Geom H) (p : (overClosure R.T.toGrp ⟶ overClosure R.Ssc.toGrp) ×
       (overClosure R.V.toGrp ⟶ overClosure R.Tsc.toGrp)) :=
     (∀ x, onPoints R.v x = 1 → IsCentralPoint (onPoints R.t x) → atGeom p.1 x = 1) ∧
     ∀ x, k * onPoints R.t x * k⁻¹ * (onPoints R.t x)⁻¹ =
@@ -172,7 +185,9 @@ private theorem first_corrections (H : InnerComparison i q e) :
     have hn (y : Geom R.T.toGrp) : ∃ z, onPoints R.t z = n σ * onPoints R.t y * (n σ)⁻¹ := by
       obtain ⟨x, rfl⟩ := (geomIso A.t).surjective y
       exact ⟨σ • geomIso A.t (σ⁻¹ • x), by simpa only [smul_inv_smul] using ha σ (σ⁻¹ • x)⟩
-    obtain ⟨Z, K, h⟩ := stableNormalizerCorrection R (n σ) (hm σ) hn
+    obtain ⟨a, he⟩ := hm σ
+    rw [← he] at hn ⊢
+    obtain ⟨Z, K, h⟩ := NormalizerLift.correction P₀ a hn
     exact ⟨(Z, K), h⟩
   obtain ⟨p, hlp, hp⟩ := lc_choice hl P hp
   refine ⟨fun σ => A.t.hom ≫ (p σ).1, fun σ => A.c.hom ≫ (p σ).2,
@@ -207,6 +222,7 @@ private theorem lc_difference (hl : IsLocallyConstant Z) :
   exact (hl.comp_continuous (continuous_fst.mul continuous_snd)).div
     (hc.mul (hl.comp_continuous continuous_fst))
 
+omit [NumberField F] in
 private theorem difference_central
     (hc : ∀ σ x, onPoints T.v x = 1 → IsCentralPoint (onPoints T.t x) → atGeom (Z σ) x = 1)
     (σ τ : Gal F) (x : Geom T.T.toGrp) (hx : onPoints T.v x = 1)
@@ -219,6 +235,7 @@ private theorem difference_central
   rw [smul_inv_smul, hc _ _ (by rw [onPoints_smul, hx, smul_one]) hz', smul_one] at ha
   rw [difference, atGeom_div, atGeom_mul, ha, hc _ _ hx hz, hc _ _ hx hz, one_mul, div_one]
 
+omit [NumberField F] in
 /-- Applying the discrepancy twice gives an identity after the ambient covering
 map. Take roots in the source torus to remove its bounded-exponent kernel. -/
 private theorem difference_image (h : ∀ (σ : Gal F) x, σ • geomIso A.t x / geomIso A.t (σ • x) =
@@ -247,7 +264,10 @@ private theorem difference_image (h : ∀ (σ : Gal F) x, σ • geomIso A.t x /
   rw [div_pow, div_eq_one] at hy
   simpa only [atGeom, map_pow] using hy
 
-private theorem complete_correction (hlZ : IsLocallyConstant Z) (hlV : IsLocallyConstant V)
+private theorem complete_correction
+    (hdiv : ∀ {m : ℕ}, 0 < m → ∀ x : Geom R.T.toGrp, onPoints R.v x = 1 →
+      ∃ y : Geom R.T.toGrp, onPoints R.v y = 1 ∧ IsCentralPoint (onPoints R.t (x / y ^ m)))
+    (hlZ : IsLocallyConstant Z) (hlV : IsLocallyConstant V)
     (hc : ∀ σ x, onPoints T.v x = 1 → IsCentralPoint (onPoints T.t x) → atGeom (Z σ) x = 1)
     (h : ∀ (σ : Gal F) x, σ • geomIso A.t x / geomIso A.t (σ • x) =
       onPoints R.r (onPoints R.f (atGeom (Z σ) (σ • x)) * atGeom (V σ) (σ • onPoints T.v x))) :
@@ -256,7 +276,7 @@ private theorem complete_correction (hlZ : IsLocallyConstant Z) (hlV : IsLocally
       (w : overClosure T.V.toGrp ⟶ overClosure R.Ssc.toGrp) :=
     (GroupScheme.baseChange (toAlgebraicClosure F)).map T.v ≫ w = D
   have hp (p : Gal F × Gal F) : ∃ w, P (difference Z p.1 p.2) w := by
-    apply A.factor_difference _ (difference_central Z hc p.1 p.2)
+    apply A.factor_difference_of_divisible hdiv _ (difference_central Z hc p.1 p.2)
     intro x hx
     rw [difference_image A Z V h, hx]
     simp only [atGeom, map_one]
@@ -271,12 +291,29 @@ private theorem complete_correction (hlZ : IsLocallyConstant Z) (hlV : IsLocally
   rw [← he', atGeom_comp', ← onPoints_eq_atGeom, onPoints_smul, hy] at he
   simpa only [boundary, atGeom_div, atGeom_mul, mul_smul, atGeom_conjugate] using he
 
+/-- A locally constant family of subgroup normalizers realizing the Galois
+discrepancy gives a correction, provided the target admits an adelic pair
+and its toral kernel is divisible modulo the ambient centre. -/
+theorem correction_of_normalizers (P₀ : AdelicPair R)
+    (n : Gal F → Geom H) (hl : IsLocallyConstant n)
+    (hm : ∀ σ, ∃ k, onPoints j k = n σ)
+    (ha : ∀ σ x, onPoints R.t (σ • geomIso A.t x) =
+      n σ * onPoints R.t (geomIso A.t (σ • x)) * (n σ)⁻¹)
+    (hdiv : ∀ {m : ℕ}, 0 < m → ∀ x : Geom R.T.toGrp, onPoints R.v x = 1 →
+      ∃ y : Geom R.T.toGrp, onPoints R.v y = 1 ∧ IsCentralPoint (onPoints R.t (x / y ^ m))) :
+    Nonempty A.Correction := by
+  obtain ⟨Z, V, hlZ, hlV, hc, h⟩ := first_corrections A P₀ n hl hm ha
+  exact complete_correction A Z V hdiv hlZ hlV hc h
+
 end InnerCorrection
 
 /-- Galois corrections exist for every alignment of an inner comparison. -/
 theorem innerCorrection : InnerCorrectionStatement.{u} := by
   intro F _ _ G I _ _ _ i L q M e H T R A
-  obtain ⟨Z, V, hlZ, hlV, hc, h⟩ := InnerCorrection.first_corrections A H
-  exact InnerCorrection.complete_correction A Z V hlZ hlV hc h
+  obtain ⟨n, hl, hm, ha⟩ := InnerCorrection.normalizers A H
+  obtain ⟨P⟩ := enlargement_nonempty M R R.coverI.isConnectedReductive
+    (stableModelGeneration M).1 (stableModelGeneration M).2
+  exact InnerCorrection.correction_of_normalizers A P.toAdelicPair n hl
+    (fun σ => InnerComparison.lift_mem M (hm σ)) ha (fun hn => R.ker_divisible_mod_center hn)
 
 end Langlands.Stabilization.TwistedElliptic

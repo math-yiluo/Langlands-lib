@@ -6,8 +6,13 @@ over the algebraic closure. This is the geometric part of the canonical
 comparison. It does not require choosing a Galois correction.
 
 `InnerComparison.subgroupIso` restricts the comparison to the stable
-subgroups. `GeometricCovers.exists_of_square` then lifts the resulting
-square to compatible comparisons on the two simply connected covers.
+subgroups. The rest of the construction is `TorusResolution.alignment_of_square`.
+It applies over any field to resolutions of two subgroup inclusions
+identified by a commutative square of geometric isomorphisms. In particular,
+it applies to the identity square when comparing resolutions of a single
+inclusion.
+
+`GeometricCovers.exists_of_square` lifts the given square to compatible comparisons on the two simply connected covers.
 `GeometricCovers.align_stable` conjugates these comparisons so that they
 identify the stable covering tori. It records the element of the target
 stable subgroup that induces the change on ambient points.

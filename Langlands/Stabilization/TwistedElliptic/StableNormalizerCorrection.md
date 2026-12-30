@@ -10,7 +10,9 @@ Also $Z(x)=1$ if $v(x)=1$ and $t(x)$ is central in the ambient group. All the po
 
 ## Proof
 
-Use the central enlargement supplied by `enlargement_nonempty`. Denote its ambient and stable tori by $T^+$ and $S^+$, with $S^+$ the kernel of $T^+\to V$. The image of $k$ still normalizes $T^+$, since each geometric point of $T^+$ is a product of an auxiliary central point and the image of a point of $T$.
+`NormalizerLift.correction` proves the formula for any resolution with an `AdelicPair` and any geometric point of the subgroup whose image normalizes the ambient torus. For a stable model, `enlargement_nonempty` supplies the pair and `InnerComparison.lift_mem` lifts $k$ to a subgroup point.
+
+Use the central enlargement in the pair. Denote its ambient and stable tori by $T^+$ and $S^+$, with $S^+$ the kernel of $T^+\to V$. The image of $k$ still normalizes $T^+$, since each geometric point of $T^+$ is a product of an auxiliary central point and the image of a point of $T$.
 
 `NormalizerLift.lift_commutator` uses the lifting property of a simply connected derived cover on the test scheme given by a torus over the algebraic closure. Take the commutator of the constant point and the torus inclusion. The inclusion and its conjugate factor through the ambient torus, as can be tested on geometric points since the source is reduced. The cover preimage condition then places the lifted commutator in the covering torus. Divide the lift by its value at the identity. This preserves its image and makes it a pointed morphism of tori, hence a homomorphism.
 

@@ -1,0 +1,12 @@
+# Inducing blocks in common matrix coordinates
+
+In the induction and ordered endoscopic character comparisons of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §§1.6 and 1.10, the general linear representations and the determinant twists must use compatible coordinates. This module combines the [comparison on singletons](ProperBlockDeterminants.md), [transport of Weil representations](ProperWeilTransport.md) and [centered quotient models](ProperHeadCoordinates.md) to supply these coordinates.
+
+`TwistCoordinates` fixes packet coordinates, the ordinary determinant comparison, continuity of the inverse Weil identifications and a unit chart giving the specified reciprocity twists of the tensor representatives. Given packet coordinates and inverse continuity, the two constructions use a surjective map from the relevant Weil group to the catalogue units, the degree-one tests and comparison of singleton determinants on the Weil group. The degree-one tests give equality of the kernels of the unit map and reciprocity.
+
+* `ordinary` uses an ordinary catalogue. Multiplicativity of determinants gives the comparison on all multisets. The unit chart realizes the specified map, and conjugation acts trivially on the units. The tensor representatives may differ from the catalogue representatives within their Arthur classes.
+* `quadratic` uses a Weil catalogue in a common closure and normalized reciprocity there. The theorem gives geometric reciprocity for the intermediate field, rebases the tensor catalogue to its standalone Weil group and realizes the pullback there by a unit chart respecting the given field action. The inverse Weil maps are continuous by composition. The ordinary determinant condition is vacuous on this tower.
+
+Assume determinant and twist compatibility for the same supercuspidal map. For any given general linear models with coherent centered quotients, `blocks` identifies the twisted blocks with the determinant twists in their specified matrix coordinates. It uses the equivalence of coherence with realizing the heads, then applies the twist comparison for the heads. `matrix` constructs labels with both properties on the matrix groups with identity coordinates.
+
+For the existing operators of a local system, `LocalSystem.induction_twists` gives both `InductionCatalog` and the block twist comparisons at every block. The catalogue uses `CoherentRows.fromRows` for the given representations. The existence of labels in the matrix construction alone does not identify the representations used in a particular system.

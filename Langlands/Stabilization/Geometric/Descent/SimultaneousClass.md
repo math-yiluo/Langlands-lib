@@ -1,0 +1,7 @@
+# Simultaneous rational classes
+
+Arthur, *A stable trace formula I*, §2, (2.6), sums over rational classes modulo central units. `SimultaneousClass` forms the quotient of rational Jordan pairs by `SameRationalClass` using `rationalComponentRatio`. `project` remembers their rational semisimple class in the quotient group. `unitOrder` records the order of the stabilizer among the central units, using both factors of the pair. The two quantities descend by `SameRationalClass.project_eq` and `SameRationalClass.unitStabilizer_eq`. The latter order is nonzero, as can be checked on a representative.
+
+For a basis label $e$, `atLabel` consists of classes with a `RationalOrbit` representative of that label whose full element can be conjugated into the chosen subgroups outside $S$. This imposes no extra nonvanishing condition on its weight. `enumeration` identifies the indices of any `InvariantExpansion` with this set. Injectivity follows from uniqueness in the expansion and surjectivity from its coverage of rational orbits.
+
+Consequently an expansion implies finiteness and `Measured`, the existence in each class of a representative with a quotient measure realizing a ratio to the orbital basis. Conversely, given these two conditions, choose such representatives and assign the prescribed raw coefficients to them. Equality in the quotient gives exactly the uniqueness and coverage required of the resulting expansion. This construction supplies the indexing of the sum and makes no assertion about its value.

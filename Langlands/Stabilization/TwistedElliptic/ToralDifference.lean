@@ -117,24 +117,25 @@ private theorem central_neutral (M : StableModel L q) (x : Geom L.group) (hx : x
 
 /-- The full toral subgroup is divisible modulo its intersection with
 the ambient centre. No connectedness of this subgroup is required. -/
-theorem ker_divisible_mod_center (R : TorusResolution M.i) {n : ℕ} (hn : 0 < n)
+theorem ker_divisible_mod_center_of_product (R : TorusResolution i)
+    (hprod : ∀ x : Geom G, x ∈ (SubgroupFunctor.range i).carrier _ →
+      ∃ z : Geom G, IsCentralPoint z ∧ ∃ y : Geom (identityComponent I),
+        z * onPoints (identityComponentι I ≫ i) y = x)
+    {n : ℕ} (hn : 0 < n)
     (x : Geom R.T.toGrp) (hx : onPoints R.v x = 1) :
     ∃ y : Geom R.T.toGrp, onPoints R.v y = 1 ∧ IsCentralPoint (onPoints R.t (x / y ^ n)) := by
   let w := R.s ≫ R.πI ≫ R.dI
-  let j := identityComponentι M.I ≫ M.i
+  let j := identityComponentι I ≫ i
   have : Mono j.hom.hom := ((IdentityComponent.isClosedSubgroup_identityComponentι _).comp
-    M.closed).mono_overHom
+    R.closed).mono_overHom
   have hker (t : Geom R.T.toGrp) : onPoints R.v t = 1 ↔
-      onPoints R.t t ∈ (SubgroupFunctor.range M.i ⊓ torusCentralizer (w ≫ j)).carrier _ := by
+      onPoints R.t t ∈ (SubgroupFunctor.range i ⊓ torusCentralizer (w ≫ j)).carrier _ := by
     rw [torusCentralizer_eq_centralizer_range]
     simp only [w, j, Category.assoc]
     simpa only [S, toralCentralizer, Category.assoc] using!
       (R.geometricExact (AlgebraicClosure F)).2 t
   have hs := (hker x).mp hx
-  have hi : onPoints R.t x ∈ L.I q := by
-    rw [← M.range_onPoints]
-    exact SubgroupFunctor.mem_range.mp hs.1
-  obtain ⟨z, hz, u, hu⟩ := central_neutral M _ hi
+  obtain ⟨z, hz, u, hu⟩ := hprod _ hs.1
   obtain ⟨A, a, ha, he⟩ := neutral_torus R
   have hneutral : u ∈ (SubgroupFunctor.range a).carrier _ := by
     rw [he, ← torusCentralizer_comp_comap_of_mono _ j, SubgroupFunctor.mem_comap]
@@ -146,9 +147,9 @@ theorem ker_divisible_mod_center (R : TorusResolution M.i) {n : ℕ} (hn : 0 < n
   obtain ⟨c, hc⟩ := geom_divisible ha hn b
   let d := onPoints a c
   have hd : d ^ n = u := by rw [show d = onPoints a c from rfl, ← map_pow, hc]; exact hb
-  have hm : onPoints j d ∈ (SubgroupFunctor.range M.i ⊓ torusCentralizer (w ≫ j)).carrier _ := by
+  have hm : onPoints j d ∈ (SubgroupFunctor.range i ⊓ torusCentralizer (w ≫ j)).carrier _ := by
     constructor
-    · exact ⟨onPoints (identityComponentι M.I) d, (StableIndexCount.onPoints_comp _ _ d).symm⟩
+    · exact ⟨onPoints (identityComponentι I) d, (StableIndexCount.onPoints_comp _ _ d).symm⟩
     · change d ∈ ((torusCentralizer (w ≫ j)).comap j).carrier _
       rw [torusCentralizer_comp_comap_of_mono, ← he]
       exact ⟨c, rfl⟩
@@ -161,15 +162,28 @@ theorem ker_divisible_mod_center (R : TorusResolution M.i) {n : ℕ} (hn : 0 < n
   rw [map_div, map_pow, hy, ← map_pow, hd, ← hu, mul_div_cancel_right]
   exact hz
 
+/-- Divisibility modulo the ambient centre for a stable model. -/
+theorem ker_divisible_mod_center (R : TorusResolution M.i) {n : ℕ} (hn : 0 < n)
+    (x : Geom R.T.toGrp) (hx : onPoints R.v x = 1) :
+    ∃ y : Geom R.T.toGrp, onPoints R.v y = 1 ∧ IsCentralPoint (onPoints R.t (x / y ^ n)) := by
+  apply R.ker_divisible_mod_center_of_product _ hn x hx
+  intro g hg
+  apply central_neutral M g
+  rw [← M.range_onPoints]
+  exact SubgroupFunctor.mem_range.mp hg
+
 namespace Alignment
 
-variable {T : TorusResolution i} {R : TorusResolution M.i} {e : overClosure G ≅ overClosure L.group}
+section
+
+variable {H J : GroupScheme (Spec (CommRingCat.of F))} [Smooth J.X.hom] [IsAffineHom J.X.hom]
+  {j : J ⟶ H} {T : TorusResolution i} {R : TorusResolution j} {e : overClosure G ≅ overClosure H}
   (A : T.Alignment R (geomIso e))
 
 /-- Alignment preserves and reflects ambient centrality on the torus. -/
 theorem central_iff (x : Geom T.T.toGrp) :
     IsCentralPoint (onPoints R.t (geomIso A.t x)) ↔ IsCentralPoint (onPoints T.t x) := by
-  let a := (geomIso e).trans (MulAut.conj (onPoints M.i A.k))
+  let a := (geomIso e).trans (MulAut.conj (onPoints j A.k))
   have h : onPoints R.t (geomIso A.t x) = a (onPoints T.t x) := A.ambient x
   rw [h]
   constructor
@@ -181,7 +195,7 @@ theorem central_iff (x : Geom T.T.toGrp) :
     rw [map_mul, map_mul]
     exact (commute_of_mem_center hx (a g)).eq
   · intro hx
-    apply InnerFormCochain.isCentralPoint_of_commute L.quasiSplit.isConnectedReductive
+    apply InnerFormCochain.isCentralPoint_of_commute R.coverG.isConnectedReductive
     intro g
     obtain ⟨g, rfl⟩ := a.surjective g
     exact (commute_of_mem_center hx g).map a
@@ -189,14 +203,17 @@ theorem central_iff (x : Geom T.T.toGrp) :
 include A in
 /-- A difference trivial on the central part of the kernel and projecting
 to the identity on the entire kernel descends to the quotient torus. -/
-theorem factor_difference (D : overClosure T.T.toGrp ⟶ overClosure R.Ssc.toGrp)
+theorem factor_difference_of_divisible
+    (hdiv : ∀ {n : ℕ}, 0 < n → ∀ x : Geom R.T.toGrp, onPoints R.v x = 1 →
+      ∃ y : Geom R.T.toGrp, onPoints R.v y = 1 ∧ IsCentralPoint (onPoints R.t (x / y ^ n)))
+    (D : overClosure T.T.toGrp ⟶ overClosure R.Ssc.toGrp)
     (hc : ∀ x, onPoints T.v x = 1 → IsCentralPoint (onPoints T.t x) → atGeom D x = 1)
     (hd : ∀ x, onPoints T.v x = 1 → onPoints R.r (onPoints R.f (atGeom D x)) = 1) :
     ∃ g : overClosure T.V.toGrp ⟶ overClosure R.Ssc.toGrp, (bc).map T.v ≫ g = D := by
   apply factor_of_geom_kernel T.maxT.1 T.torusV R.maxSsc.1 T.quotient
   intro x hx
   obtain ⟨n, hn, hk⟩ := pow_eq_one_of_rf_eq_one R
-  obtain ⟨y, hy, hz⟩ := R.ker_divisible_mod_center hn (geomIso A.t x)
+  obtain ⟨y, hy, hz⟩ := hdiv hn (geomIso A.t x)
     (by rw [A.quotient, hx, map_one])
   obtain ⟨y, rfl⟩ := (geomIso A.t).surjective y
   rw [A.quotient, map_eq_one_iff _ (geomIso A.c).injective] at hy
@@ -205,6 +222,20 @@ theorem factor_difference (D : overClosure T.T.toGrp ⟶ overClosure R.Ssc.toGrp
   have he : atGeom D (x / y ^ n) = atGeom D x / (atGeom D y) ^ n := by
     simp only [atGeom, map_div, map_pow]
   rwa [he, hk _ (hd y hy), div_one] at h
+
+end
+
+variable {T : TorusResolution i} {R : TorusResolution M.i} {e : overClosure G ≅ overClosure L.group}
+  (A : T.Alignment R (geomIso e))
+
+include A in
+/-- A difference trivial on the central part of the kernel and projecting
+to the identity on the entire kernel descends to the quotient torus. -/
+theorem factor_difference (D : overClosure T.T.toGrp ⟶ overClosure R.Ssc.toGrp)
+    (hc : ∀ x, onPoints T.v x = 1 → IsCentralPoint (onPoints T.t x) → atGeom D x = 1)
+    (hd : ∀ x, onPoints T.v x = 1 → onPoints R.r (onPoints R.f (atGeom D x)) = 1) :
+    ∃ g : overClosure T.V.toGrp ⟶ overClosure R.Ssc.toGrp, (bc).map T.v ≫ g = D := by
+  exact A.factor_difference_of_divisible (fun hn => R.ker_divisible_mod_center hn) D hc hd
 
 end Alignment
 end Langlands.Stabilization.TwistedElliptic.TorusResolution

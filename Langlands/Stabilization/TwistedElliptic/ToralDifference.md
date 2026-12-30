@@ -16,6 +16,11 @@ Both tests are on geometric points. This criterion applies to a difference
 of lifts of a discrepancy in `RationalTransport`. The central condition on
 the correction is what allows for components of the toral subgroup.
 
+`Alignment.factor_difference_of_divisible` gives the same conclusion for any
+target resolution with geometric quotient kernel divisible modulo its
+ambient central part. The alignment can cover any geometric isomorphism
+of the ambient groups. Their reductivity follows from the derived covers.
+
 ## Divisibility modulo the ambient centre
 
 `neutral_torus` identifies the centralizer in the identity component of
@@ -29,11 +34,15 @@ equality.
 a point of the target stable group as an ambient central point times a
 neutral point. The inclusion of neutral components and
 `StableModel.identityGeometricIso_hom_comp` put the latter in the identity
-component of the model. For a point of the target quotient kernel, the
+component of the model.
+
+`ker_divisible_mod_center_of_product` takes just this decomposition as a
+hypothesis for an arbitrary subgroup with a resolution. For a point of
+the target quotient kernel, the
 neutral factor still centralizes the covering torus image. It therefore
 belongs to the torus just identified. Take an $n$-th root there for any
 positive $n$. This root still maps to the toral subgroup, which is contained
-in the ambient maximal torus. Thus `ker_divisible_mod_center` writes a
+in the ambient maximal torus. For a stable model, `ker_divisible_mod_center` therefore writes a
 kernel point as an $n$-th power of a kernel point times an ambient central
 kernel point.
 

@@ -1,0 +1,12 @@
+# Principal Levi data at a mixed source
+
+`MixedSourceLevisStatement` supplies `KeyChange.HasSourceLevis` for the source of a [charted comparison](MixedChartedPrincipal.md). This is a conditional input to the mixed step of AGIKMS §7.6, pp. 135–137. The transfer argument is the principal case of Xu, *On Mœglin's parametrization of Arthur packets for p-adic quasisplit Sp(N) and SO(N)*, Appendix A, (A.1)–(A.3) and Proposition A.1. The hypotheses use the actual complex with both charts set to the source. No temperedness is required of that parameter.
+
+The ordinary parabolics are the [ordered charts at component zero](../Classification/AubertCharts.md). The twisted parabolics use the same diagonal embedding, unipotent radical and diagonal block of the unsigned coefficient operator as the [principal cut terms](../Classification/LocalPrincipalTerms.md), with `GLTransport` allowing an arbitrary source. `Charts` adds the twisted Levi charts, the ambient orbital rows and the rows for each Levi embedding. `Presents` specifies exactly the ambient matching, `MatchesConstants` its descent, `TraceCharts` the second countability of the twisted ambient and Levi groups, involutivity of the twist and compatibility of the chart root with the block half modulus and `Jacquet` the transfer identity for Jacquet characters. The latter uses independently chosen ordinary tests for all relevant Weyl labels.
+
+The other inputs are the [principal sign identity](../Classification/LocalPrincipalSigns.md), the [ordinary induction character formula](../Classification/LeviCharacter.md), the [twisted induction trace formula](../SimultaneousTransfer/InductionTrace.md), equality with the duality of a model, its component-zero induction formula and `Realizable`. The last condition concerns the full group's finite virtual characters tested on the identity component. If $q^*$ interchanges the two orientations when there are two and fixes $q$ otherwise, it requires that for each standard $q$ and irreducible $\pi$ some such character restrict to
+$$
+\tfrac12\bigl(\operatorname{tr}(i_q r_q(\pi|_{G^\circ}))+
+  \operatorname{tr}(i_{q^*} r_{q^*}(\pi|_{G^\circ}))\bigr).
+$$
+Here $r$ and $i$ are normalized Jacquet restriction and induction. This formulation allows a pair of distinct oriented terms for split even orthogonal groups. The averaging is internal to this construction of [the six transport properties](../Classification/LocalTransportLevi.md). It imposes no separate extension of either oriented character to the full group.

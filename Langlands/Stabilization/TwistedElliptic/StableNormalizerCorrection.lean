@@ -359,7 +359,9 @@ private theorem kills_center (k : Geom G)
   simpa only [atGeom, map_pow] using hker _ hk
 
 include P in
-private theorem correction (k : Geom I)
+/-- An adelic pair suffices to split the commutator of a subgroup point
+normalizing the ambient torus, with the stable lift trivial on the central kernel. -/
+theorem correction (k : Geom I)
     (hn : ∀ x, ∃ y, onPoints R.t y = onPoints i k * onPoints R.t x * (onPoints i k)⁻¹) :
     ∃ (Z : overClosure R.T.toGrp ⟶ overClosure R.Ssc.toGrp)
       (K : overClosure R.V.toGrp ⟶ overClosure R.Tsc.toGrp),

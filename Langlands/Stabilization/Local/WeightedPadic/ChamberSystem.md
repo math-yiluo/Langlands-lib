@@ -1,0 +1,7 @@
+# Height coordinates and scheme parabolics for rational chambers
+
+`ChamberFrame L R a` gives height coordinates on a Levi flat of the root system. The real linear projection of ordinary character heights is characterized by pairings with the twist-invariant characters. These pairings separate points, and the heights of rational points span the flat. The relative subspace cuts out precisely the kernel of the ambient twisted height on the Levi.
+
+`ChamberSystem D` supplies the geometric input for turning such coordinates into `RationalChambers`. Its scheme parabolics have the specified origin and Levi embedding, exhaust all such parabolics up to isomorphism over the ambient group and have distinct rational radicals. Central twist-fixed elements realize the chambers and detect radical membership by contraction. The compact open subgroup must be maximal compact and give all Levi–radical–compact factorizations.
+
+The wall inequality uses the direction positive on the first chamber. With radicals indexed by adjacent chambers $S,T$, whenever $u i(m) w$ lies in the compact subgroup with $u$ in the first radical and $w$ in the second, the full height of $m$ must be a nonnegative multiple of this direction. Indeed, two factorizations of the same element give such a product by taking the inverse of the first parabolic factor times the second. This explains the difference in the order $H_T-H_S$ in `ArthurHeights.positive`.
