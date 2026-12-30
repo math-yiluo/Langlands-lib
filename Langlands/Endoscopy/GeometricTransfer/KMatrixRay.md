@@ -1,0 +1,11 @@
+# Inversion along real rays from compatible elliptic data
+
+This module applies finite inversion of the kind used in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.9 and I.4.13, to the local injectivity needed in I.5.7–9. It combines `KMatrixRows` with the argument of `KCharacterRay` for bounded coefficients. The hypotheses here concern real K-spaces and prescribed source and auxiliary target supports.
+
+`HasMatrixRows` requires rational representatives containing the desired source column and a realization of `CoverColumns.MatrixRows`. This includes a chart and normalized rows for compatible elliptic data. The orbit, enclosing torus, matrix data and choice of origin are existential at each point. The theorem `HasMatrixRows.inverse` applies `MatrixRows.boundedInverse` to the indicated column. Only shifts from a base row enter the selection.
+
+`MatrixRay` fixes finitely many target rays above the given supports. The regular rows agree with them for sufficiently small positive parameters. At such parameters we require `HasMatrixRows`, an eventual upper bound for the source centralizer index and bounded inverse transfer factors along the source direction. The selected square submatrix can change with the parameter.
+
+`coefficients` uses the component at parameter one to evaluate the common determinant root for each target index. Its validity at every other parameter follows from the component comparison in `KCommonRoot` used by the pointwise inverse. At each parameter we choose a whole inverse row satisfying the estimate and the recovery formula for all matching linear maps and all tests, using zero when no such row exists. The two conclusions hold eventually. Replacing the index in the estimate by its upper bound and using the bound on inverse factors gives $O(1)$ for each coefficient.
+
+`inversion` specializes recovery to continuous transfer and replaces the regular row points by the target ray points. For chamber charts with these data on the open direction sets, `Fibers.localTests_injective_of_matrix` applies the jet separation theorem to deduce local injectivity. This step assumes matching on the specified fibers, that the source rays lie over the prescribed class, and that vanishing of the homogeneous extensions on all charts detects the kernel of localization.

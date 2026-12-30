@@ -1,0 +1,7 @@
+# Relevance and the character on the ambient group
+
+The lemma in MW, *Stabilisation de la formule des traces tordue*, vol. 1, III.2.5, p. 334 uses a regular rational match on the smaller fibre to deduce that the ambient class \(\mathbf a_H\) is trivial. `FibreRelevanceStatement` gives this implication in the rational correspondence coordinates of `MW.LeviNorm.Relevant`. Both matching records and the chart comparison `NormFibre` are given.
+
+Relevance of the smaller chart is equivalent to the existence of a smaller strong auxiliary row whose image has an ambient rational match. It implies relevance of the ambient chart. This formulation tests the existence of a rational correspondence on the fibre. The identification of such relevance with nonemptiness of the twisted endoscopic space in MW I.1.9 is separate.
+
+Assume now that the ambient twist is the identity, \(q:H\to D\) takes the source fibre to \(d\), and each element of \(D(F)\) has the form \(q(z)d^k\) for \(z\in Z(H(F))\) and \(k\in\mathbb Z\). This is the generation property used in III.2.3. Take a local triplet whose torus law comes from a natural torus correspondence. Suppose that its pinned Weil class is represented by the pullback of a central parameter \(a\) of \(D\). The conclusion gives triviality of the torus character, equivalence of \(a\) to the trivial parameter modulo coboundaries, and triviality of both the ambient Weil class and the associated character. No choice of a trivial cocycle representative is required.

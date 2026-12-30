@@ -1,0 +1,9 @@
+# Uniform component bounds on regular norm rows
+
+In Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.2.4 (p. 35), the transfer coefficients contain the reciprocal of the index of the rational points of the algebraic identity component in the full rational centralizer. Inverting the transfer block puts this index in the numerator. This module proves a uniform bound for the index at regular matches in a given norm chart.
+
+`geometricIndex` is the cardinality of the quotient by the identity component on points over the algebraic closure. The theorem `index_le_geometricIndex` identifies the rational coset space with the component quotient of the representing group scheme via `schemeCentralizer`. The component quotient injects into that of the base change by `rationalComponentBaseChange_injective`.
+
+`geometricIndex_eq` compares two regular matches for one norm datum. Base change of the fixed subgroup shows that any regular model of the extended point has full centralizer isomorphic to the base change of the original model. Pull both points back to the pinned torus times the origin. On this torus the fixed subgroup of each regular point is contained in that of the other by `NormChart.fixed_source_le` in `NormFamily`. Hence their full centralizers represent the same subgroup. Each conjugator transports its respective fixed subgroup by the intertwining identity for the twisted adjoint. Composing the resulting isomorphisms identifies the geometric component quotients. No equality of the rational component counts is required.
+
+`norm_index_bound` uses the geometric count of any one regular match, taking zero if there are none. For real K-spaces `KDiagram.columnIndex_bound` takes a finite supremum over components and applies this estimate to the representatives in every regular row with the given endoscopic index.

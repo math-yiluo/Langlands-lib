@@ -1,0 +1,7 @@
+# Local compression and the translated radius series
+
+The comparison in Arthur, *A stable trace formula I. General expansions*, §3, pp. 47–49, (3.14)–(3.15), splits a global weight into local weights multiplied by outside ratios. `SectionFamily.TestBlocks.compressed` uses this sum with the local weights compressed to the finite blocks of `BlockRestriction`. It changes the family only at the spherical labels on the selected support. The blocks may depend on the intermediate Levi and on the test.
+
+The pairing with the integrated test is linear in the weight. `pairing` distributes it over the finite Levi sum, pulls out each outside ratio and uses `TestBlocks.localTrace` on that summand. No equality of the compressed and original operators on the fixed space is needed.
+
+Suppose the **uncompressed** split sum agrees with the global weight almost everywhere on the outside fixed vectors, as in `SectionFamily.ChamberFactorization.agree`. `trace` combines the pairing identity with `trace_reweight` for this uncompressed sum. Away from the selected spherical labels both families use the same operator. Integrating with the discrete coefficient gives `contribution` for every unrestricted label. By `CentralInduction.contribution_translate` a central translate multiplies each side by the same inverse central character. Hence `series` gives equality term by term under the sum for every such translate. This transfers the translated identity for a single test. Convergence of the series is a separate question.
