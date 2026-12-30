@@ -6,9 +6,8 @@ degree-zero classes of the abelianized pre-endoscopic complexes attached to ever
 geometric comparison, compatible with inverses and composites, and equal to the
 identity for the endoscopic Weyl group (Labesse, *Stable twisted trace formula:
 elliptic terms* (2004), §IV.3, p. 517). This module states six inputs and
-proves the statement from them together with the Library statements
-`EndoscopicWeylStatement` and `EndoscopicSpaceStatement`
-(`endoscopicTransport_of_inputs`). All indices below are assumed good
+proves the statement from them and the fact that every endoscopic Weyl element
+relates its index to itself (`endoscopicTransport_of_related`). All indices below are assumed good
 (`PreIndex.Good`) and all comparisons related (`PreIndex.Related`).
 
 ## The inputs
@@ -40,10 +39,10 @@ representatives: the lifts, corrections and transports are part of
 `PreIndex.Canonical`, the Weyl input is the clause for the endoscopic Weyl group,
 and an induced transport agrees with the continuous isomorphism `C`.
 
-That every element of the endoscopic Weyl group is a geometric comparison of the
-index with itself is `PreIndex.related_of_mem_weyl` of the module
-`EndoscopicWeylRelated`, from `EndoscopicWeylStatement` and
-`EndoscopicSpaceStatement`.
+`endoscopicTransport_of_inputs` obtains the extra hypothesis on Weyl elements
+from `EndoscopicWeylStatement` and `EndoscopicSpaceStatement` via
+`PreIndex.related_of_mem_weyl` in `EndoscopicWeylRelated`. The proof of
+`endoscopicTransport_of_related` uses this hypothesis only in the Weyl clause.
 
 ## The proof
 
@@ -56,7 +55,7 @@ its map on classes is the identity; by `onH0_comp` this map is
 `I.Weyl` equal to the identity in the cases used, so no transport of lifts along
 equalities of comparisons is needed (`self_trans_symm_mem`).
 
-For the endoscopic Weyl group, `related_of_mem_weyl` gives the comparison, the
+For the endoscopic Weyl group, the hypothesis `hR` gives the comparison, the
 Weyl input gives the identity directly, and the existence inputs give the lifts,
 corrections and transports demanded by `PreIndex.Canonical`.
 

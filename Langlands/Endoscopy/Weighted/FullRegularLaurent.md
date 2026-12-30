@@ -1,0 +1,9 @@
+# Regular support from full matching and the Laurent Lie equations
+
+`Unramified.FullRegularLaurentStatement` states a conditional family version of Waldspurger, *À propos du lemme fondamental pondéré tordu*, §3.8 p. 141 and §§6.1–6.5 pp. 158–174. It uses [the corrected coefficient](DescentCoefficient.md) of *Errata* §1 p. 1 in the nonstandard comparison. The formulation on the span of regular evaluations is for Mœglin–Waldspurger II.4.2–4 pp. 301–304.
+
+Let `U` be a model field with `U.F` of characteristic zero and residue field κ of characteristic p. For a bound N assume p > 2, `WaldspurgerGood N p`, weighted facet independence, and the [standard and paired Lie equations](LaurentInputs.md) over κ((t)) through rank N. The Lie hypotheses follow the formulations associated with Halleck–Dubé, Theorems 16.6 and 17.9, pp. 152 and 174.
+
+Each member of the family gives `InducedRegular` data. Each regular argument requires a [support presentation](PinnedFullSupport.md). On the vanishing branch this accounts for the original transfer and each auxiliary translate at an attained height. On the compact branch it gives a [full expansion](PinnedFullExpansion.md) with the original positive subgroup masses, matching of the covering rows, center comparisons, product measures and the other descent data. `Models N` supplies the local models at the main argument and every node of this expansion. Existence of the presentations and models is a hypothesis.
+
+The first conclusion equates the two finite sums on each regular argument. The second supplies comparisons for the family, identifies both linear forms on each regular evaluation with the corresponding sum and asserts their equality on the span of these evaluations. This is the linear extension of the pointwise conclusion via `inducedRegular` and `eq_of_mem_regularSpan`. No assertion is made on distributions outside that span.

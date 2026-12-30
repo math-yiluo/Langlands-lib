@@ -1,0 +1,9 @@
+# Quotient measures at local representatives
+
+In Arthur, *A stable trace formula I*, §1, pp. 17–21, ordinary orbital integrals have a quotient measure and a discriminant normalization. For the regular transfer relation in §4, p. 64 we compare the classical integrals, keeping the scalar in the test identity explicit.
+
+`Argument.UsesHaar` requires compatibility in the Weil integration formula with the ambient and full centralizer Haar measures of the local transfer data at the **same** point. The equality in this condition includes the specified identification of components. The condition does not compare values of test functions.
+
+`Argument.identify` starts with an argument regular modulo the central torus and a rationally conjugate local representative. It expresses the argument on the indicated component, uses uniqueness of the compatible measure on the closed subgroup quotient, then applies coherence of the local transfer measures with central multiplier one. The resulting measurable equivalence preserves measures. On a coset represented by $z$, the change of representative from $s$ to $x^{-1}s x$ sends the coset to the one represented by $x^{-1}z$. Both orbit maps therefore evaluate at the same point.
+
+`FactorChoice.OverPoint.finiteValues` uses the finite transversal comparison for a measured choice over a point of the given stable class. It requires the infinite places in the place set, the local stable data based at that point, `UsesHaar` for the measured arguments and a pointwise test identity on the component, up to a scalar $k$. Change of variables in the actual quotient integral gives each measured orbital value as $k$ times the corresponding classical transfer integral. Any half-discriminant or further normalization entering $k$ must be supplied in the test identity.

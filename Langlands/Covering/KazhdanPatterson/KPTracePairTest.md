@@ -1,0 +1,7 @@
+# A spin test on the pullback cover
+
+For a fixed sign $s$, `realPairKernel` evaluates the ambient test on the product of the signed square of the first block, the image of the final cover variable and the lifted radical element. `realPairSpinTest` integrates this kernel by `realPairDescent` with exponent two and the pullback projection as parameter map. Projection of the product gives the required support bound. The projection of the pullback cover is proper, so a continuous compactly supported ambient test descends to a continuous compactly supported test when $y^2$ is regular semisimple.
+
+For a positive spin radial ambient test, the descended test vanishes off positive determinant by the determinant of the projected product. On the left, spin multiplication passes the signed first block square and acts through the spin inclusion. Restriction of coefficients and integration on the orbit times the radical preserve the coefficient identity. For cyclicity under orthogonal lifts, conjugate the radical variable, commute the first block square past the orthogonal lift and apply ambient cyclicity.
+
+`realPairSquare_eq_principal` evaluates the descended cover test on the principal lift of $w^2$ for positive determinant and nonzero trace. The result is the signed square transform with sign $s\,\mathrm{realSpinSignTwo}(w)$, by the block factorization and the normalized trace bound for $w^2$.

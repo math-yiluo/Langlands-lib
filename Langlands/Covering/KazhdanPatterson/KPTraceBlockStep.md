@@ -1,0 +1,5 @@
+# Matching across a complex conjugate pair
+
+`realSpinBlockStep` proves the implication `RealSpinBlockStep` for each nonempty first block and each integral cocycle parameter. Fix the first block orbit measure and the radical Haar measure. For each admissible positive split replacement in the last two coordinates, `matchAt_pair_iff` gives weighted orbital matching after descent. The linear descent is spherical, and the cover descent is positive spin radial. The auxiliary signed square transform agrees with the principal square evaluation on the positive determinant and positive trace region. The rank two split criterion thus gives an Abel pair on the pullback cover.
+
+On the elliptic orbit the determinant and the nonzero trace are constant. The principal square evaluation includes exactly the sign `realSpinSignTwo` for this orbit. The rank two Abel formula identifies it with the half-angle transfer of the descended linear test. The elliptic square orbital identity supplies the desired weighted equality. Applying the converse direction of `matchAt_pair_iff` returns to the full real group.

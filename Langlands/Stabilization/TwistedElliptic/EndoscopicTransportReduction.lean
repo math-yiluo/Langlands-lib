@@ -86,17 +86,18 @@ theorem self_trans_symm_mem {I J : PreIndex L} (w : I.TorusMap J) : w.trans w.sy
 end PreIndex
 
 open PreIndex in
-/-- The transport statement follows from the comparison of Weyl groups, the existence of
-quasi-split realizations and the six inputs of this module. -/
-theorem endoscopicTransport_of_inputs (hW : EndoscopicWeylStatement.{u})
-    (hS : EndoscopicSpaceStatement.{u}) (h3 : LiftStatement.{u})
+/-- The six inputs suffice once Weyl elements give comparisons of each good index with itself. -/
+theorem endoscopicTransport_of_related
+    (hR : ∀ {F : Type u} [Field F] [NumberField F] {L : QuasiSplitChart F} (I : PreIndex L),
+      I.Good → ∀ w ∈ I.Weyl, I.Related I w)
+    (h3 : LiftStatement.{u})
     (h4 : CorrectionStatement.{u}) (h5 : InducedStatement.{u}) (h6 : CompositionStatement.{u})
     (h7 : WeylTrivialStatement.{u}) (h8 : ContinuityStatement.{u}) :
     EndoscopicTransportStatement.{u} := by
   intro F _ _ L I hI
   refine ⟨fun w hw => ?_, fun J hJ => ⟨fun w hw => ?_, fun w C hC => ?_, fun K hK w v C D hC hD => ?_⟩⟩
   · -- endoscopic Weyl elements
-    have hr := related_of_mem_weyl hW hS hI hw
+    have hr := hR I hI w hw
     refine ⟨hr, h3 I I hI hI w hr, fun A => ⟨h4 I I hI hI w hr A, fun B =>
       ⟨h5 I I hI hI w hr A B, fun φ hφ z => h7 I hI w hw A B φ hφ z⟩⟩⟩
   · -- existence of the canonical isomorphism
@@ -180,6 +181,16 @@ theorem endoscopicTransport_of_inputs (hW : EndoscopicWeylStatement.{u})
     rw [r₁] at e
     change φ''.onH0 z = D (C z)
     rw [← r₂ (φ''.onH0 z), e, hφC, hφD]
+
+/-- The transport statement follows from the comparison of Weyl groups, the existence of
+quasi-split realizations and the six inputs of this module. -/
+theorem endoscopicTransport_of_inputs (hW : EndoscopicWeylStatement.{u})
+    (hS : EndoscopicSpaceStatement.{u}) (h3 : LiftStatement.{u})
+    (h4 : CorrectionStatement.{u}) (h5 : InducedStatement.{u}) (h6 : CompositionStatement.{u})
+    (h7 : WeylTrivialStatement.{u}) (h8 : ContinuityStatement.{u}) :
+    EndoscopicTransportStatement.{u} :=
+  endoscopicTransport_of_related
+    (fun _ hI _ hw => PreIndex.related_of_mem_weyl hW hS hI hw) h3 h4 h5 h6 h7 h8
 
 /-- Conversely, the transport statement implies five of the six inputs. -/
 theorem inputs_of_endoscopicTransport (h : EndoscopicTransportStatement.{u}) :

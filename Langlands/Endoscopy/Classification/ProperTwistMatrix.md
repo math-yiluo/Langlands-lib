@@ -1,0 +1,9 @@
+# Determinant twists in reciprocity coordinates
+
+This is a compatibility calculation for the ordered twists of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §§1.6 and 1.10. It connects the Weil constituent of `ProperTwistCatalog` to the general linear representations of `ProperTwistHeads` and the determinant tests of `ProperPairTwist`.
+
+A `UnitChart` identifies the units of a p-adic field with the catalogue group of units. Each permitted character pulls back to a continuous character of the field units. The determinant composed with a topological group isomorphism into the matrix group is continuous. Hence the inverse image of the open kernel of the quasi-character is open, giving local constancy of the complex-valued determinant twist. The dimension of a singleton multiset agrees with the dimension of its block. `single` transports the matrix coordinates along this equality, and `det` verifies that this transport preserves the determinant character.
+
+`ReciprocityTwists` requires that for every permitted conjugate self-dual character, its specified pullback by reciprocity implements the twist of every Arthur block. It implies `CommonTwist`. Given tensor and packet coordinates, `weilRow_twist` now identifies the twists of the irreducible Weil constituents by the same field character used in `det`. With supercuspidal twist compatibility, `HeadModels.blockTwists_of_reciprocity` applies the comparison of Langlands heads to get `BlockTwists` in the prescribed coordinates.
+
+With supercuspidal determinant compatibility as well, `matrix_twists` takes the common matrix models from `matrix_heads`. They satisfy `FromRows`, `HeadModels` and all the singleton twist comparisons simultaneously. The result makes a choice of models and assumes reciprocity compatibility of the catalogue. Applying it to other preassigned models requires identifying their coordinates.
