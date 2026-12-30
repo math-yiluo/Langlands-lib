@@ -24,10 +24,6 @@ local notation "K" => AlgebraicClosure F
 
 namespace GeometricTransport
 
-/-- A geometric adele specialized to a completion, retaining geometric coefficients. -/
-def specialize (p : Place F) : GeomAdeles F →ₐ[K] (K ⊗[F] (placeCompletion F p)) :=
-  Algebra.TensorProduct.map (AlgHom.id K K) (adeleProjection F p)
-
 /-- The subgroup of geometric adelic points trivial on the given places. -/
 def away (H : GroupScheme (Spec (CommRingCat.of F))) (s : Finset (Place F)) :
     Subgroup (WidePoints H) :=
@@ -61,7 +57,7 @@ theorem specialize_extend (p : Place F) (g : AdelicGroupPoints F H) :
   rw [extend, ← Lie.affineMap_comp, h, Lie.affineMap_comp]
   rfl
 
-private theorem right_inj [IsAffine H.X.left] (p : Place F) :
+theorem right_inj [IsAffine H.X.left] (p : Place F) :
     Function.Injective (Lie.affineMap H (Algebra.TensorProduct.includeRight :
       placeCompletion F p →ₐ[F] K ⊗[F] (placeCompletion F p))) := by
   intro x y h
@@ -120,6 +116,37 @@ namespace Inner
 
 variable (Y : P.Inner D) (x : WidePoints P.H) (y : WidePoints P.I)
 
+/-- In local coefficient coordinates an outside map acts by one conjugation
+on all inputs. At an exceptional place both projections are trivial. -/
+theorem OutsideMap.local_formula {Y : P.Inner D} {x : WidePoints P.H}
+    {s : Finset (Place F)} {e : outside (Y.stabilizer x) s ≃ₜ outside (adelicImage P.i) s}
+    (he : Y.OutsideMap x s e) (p : Place F) :
+    let j : placeCompletion F p →ₐ[F] LocalCoefficients p := Algebra.TensorProduct.includeRight
+    ∃ z : Lie.AffinePoints P.H (LocalCoefficients p), ∀ g : outside (Y.stabilizer x) s,
+      Lie.affineMap P.H j (AdelicGroupPoints.atPlace F P.H p (e g).val) =
+        z * transport Y.e _ (Lie.affineMap Y.B j (AdelicGroupPoints.atPlace F Y.B p g.val)) *
+        z⁻¹ := by
+  intro j
+  by_cases hp : p ∈ s
+  · refine ⟨1, fun g => ?_⟩
+    have ht {A : GroupScheme (Spec (CommRingCat.of F))}
+        {S : Subgroup (AdelicGroupPoints F A)} (t : outside S s) :
+        AdelicGroupPoints.atPlace F A p t.val = 1 := by
+      have ht := t.property
+      simp only [outside, Subgroup.mem_inf, Subgroup.mem_iInf, MonoidHom.mem_ker] at ht
+      exact ht.2 p hp
+    simp [ht g, ht (e g)]
+  obtain ⟨u, hu⟩ := he p hp
+  refine ⟨localMap P.i p u * specializePoint P.H p x, fun g => ?_⟩
+  have h := hu g
+  change Lie.affineMap P.H ((specialize p).restrictScalars F) (extend P.H (e g).val) =
+    (localMap P.i p u * specializePoint P.H p x) *
+      Lie.affineMap P.H ((specialize p).restrictScalars F)
+        (transport Y.e (GeomAdeles F) (extend Y.B g.val)) *
+      (localMap P.i p u * specializePoint P.H p x)⁻¹ at h
+  rw [← transport_natural Y.e (specialize p), specialize_extend, specialize_extend] at h
+  exact h
+
 theorem conjugate_action (z : WidePoints P.H) (σ : Gal F) (w : WidePoints Y.B) :
     conjugate Y.e z (action Y.B σ w) = P.discrepancy D z σ *
       action P.H σ (conjugate Y.e z w) * (P.discrepancy D z σ)⁻¹ := by
@@ -166,6 +193,9 @@ theorem exists_outsideMap_of_centralAway {s : Finset (Place F)}
   have : IsAffine P.I.X.left := isAffine_of_isAffineHom P.I.X.hom
   let z := wideMap P.i y * x
   let f := conjugate Y.e z
+  suffices h : ∃ e, Y.GlobalOutsideMap x s e by
+    obtain ⟨e, he⟩ := h
+    exact ⟨e, he.outsideMap⟩
   rw [Y.exists_outsideMap_iff]
   refine ⟨y, Set.Subset.antisymm ?_ ?_⟩
   · rintro _ ⟨_, ⟨g, hg, rfl⟩, rfl⟩

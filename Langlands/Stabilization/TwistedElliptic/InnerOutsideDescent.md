@@ -38,7 +38,15 @@ which is therefore fixed (`exists_adelicImage`). Conversely, applying
 point that descends to the outside stabilizer. Both directions use
 `exists_extend_of_fixed` from `AdelicChartDescentProof`. The resulting
 equality of extended subgroups gives the topological comparison by
-`exists_outsideMap_iff`.
+`exists_outsideMap_iff` for `GlobalOutsideMap`. Specialization of that
+uniform correction gives `OutsideMap` by `GlobalOutsideMap.outsideMap`.
+
+For any `OutsideMap`, `OutsideMap.local_formula` gives a single conjugator
+at a specified place for all elements of the outside subgroup. Off the
+exceptional set this follows from naturality of transport applied to the
+specialized equality, using `specialize_extend` to identify both local
+projections after extension of coefficients. At an exceptional place both
+projections equal the identity, so one may use the identity conjugator.
 
 This argument assumes centrality for the specified \(s\) and \(y\).
 It does not require admissibility or establish the existence of such

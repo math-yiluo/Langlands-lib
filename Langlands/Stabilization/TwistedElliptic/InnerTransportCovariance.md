@@ -23,9 +23,10 @@ tube. These facts give `LocalRatio.conjugateTo_left` and hence
 unchanged.
 
 For the outside identification, take a geometric stabilizer point \(z\)
-whose image is \(x'(x\psi_1(h))^{-1}\). Replace the correcting point \(y\)
-by \(yz^{-1}\). The new conjugator is then the old one multiplied on the
-right by \(\psi_1(h)\), as required for precomposition by the inverse of
+whose image is \(x'(x\psi_1(h))^{-1}\). At each place outside the
+exceptional set, multiply the correcting point \(y_v\) on the right by the
+inverse of the specialization of \(z\). The new local conjugator is then
+the old one multiplied on the right by \(\psi_1(h)_v\), as required for precomposition by the inverse of
 the outside homeomorphism.
 
 The pushforward is Haar and right invariant by the group isomorphism.

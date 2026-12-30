@@ -157,7 +157,7 @@ end Langlands.Stabilization.TwistedElliptic.TraceDensity
 
 namespace Langlands.Stabilization.TwistedElliptic.Enlargement.Inner
 
-open GroupScheme Global Adelic TraceDensity QuotientIntegration
+open GroupScheme Global Adelic TraceDensity GeometricTransport QuotientIntegration
 
 universe u
 
@@ -174,13 +174,15 @@ theorem OutsideMap.conjugateTo_left [IsAffine Y.B.X.left]
     (hg : ∀ z, g * z * g⁻¹ ∈ Y.stabilizer x' ↔ z ∈ Y.stabilizer x)
     (hx : x' * (Y.acts x g⁻¹)⁻¹ ∈ (wideMap P.i).range) :
     Y.OutsideMap x' s ((conjugateBetween _ g (conjTo_mem_outside g hg s)).symm.trans e) := by
-  obtain ⟨y, hy⟩ := h
+  intro p hp
+  obtain ⟨y, hy⟩ := h p hp
   obtain ⟨z, hz⟩ := hx
-  refine ⟨y * z⁻¹, fun a => ?_⟩
+  refine ⟨y * (specializePoint P.I p z)⁻¹, fun a => ?_⟩
   rw [Homeomorph.trans_apply, hy]
-  change wideMap P.i y * x * Y.wide (extend Y.B (g⁻¹ * a.val * g)) *
-    (wideMap P.i y * x)⁻¹ = _
-  simp only [map_mul, map_inv, hz, acts]
+  change (localMap P.i p y * specializePoint P.H p x) *
+    specializePoint P.H p (Y.wide (extend Y.B (g⁻¹ * a.val * g))) *
+    (localMap P.i p y * specializePoint P.H p x)⁻¹ = _
+  simp only [map_mul, map_inv, ← specializePoint_wideMap, hz, acts]
   group
 
 /-- Pushforward by the actual stabilizer conjugacy preserves the transport normalization. -/

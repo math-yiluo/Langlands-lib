@@ -20,11 +20,11 @@ allowed outside map.
 ## Passage to the global limit
 
 `OutsideMap.comparison` promotes the homeomorphism in the outside map to a
-support-preserving topological group isomorphism. Extension of coefficients
-is injective, and after extension the given map is conjugated transport,
-which is multiplicative. Applying `GeometricTransport.conjugate_mem_away`
-to a singleton proves preservation and reflection of triviality at each
-place. `RatioAt.subsets` checks that the chart tubes with thickening set
+support-preserving topological group isomorphism. At each place, `OutsideMap.local_formula`
+identifies the local projection after an injective extension of coefficients
+with conjugated transport, a group isomorphism. This proves both preservation
+of products and reflection and preservation of the identity in that factor.
+Equality at all places gives equality of adelic points. `RatioAt.subsets` checks that the chart tubes with thickening set
 \(\{1\}\) lie in their respective one-place subgroups.
 
 `LocalNormalization.limits` takes arbitrary left Haar measures on the

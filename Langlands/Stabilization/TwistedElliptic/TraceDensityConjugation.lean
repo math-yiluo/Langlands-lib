@@ -160,7 +160,7 @@ end Langlands.Stabilization.TwistedElliptic.TraceDensity
 
 namespace Langlands.Stabilization.TwistedElliptic.Enlargement.Inner
 
-open GroupScheme Global Adelic TraceDensity
+open GroupScheme Global Adelic TraceDensity GeometricTransport
 
 universe u
 
@@ -175,13 +175,15 @@ theorem OutsideMap.conjugate_left [IsAffine Y.B.X.left]
     {e : outside (Y.stabilizer x) s ≃ₜ outside (adelicImage P.i) s}
     (h : Y.OutsideMap x s e) (g : Y.stabilizer x) :
     Y.OutsideMap x s ((conjugateOn _ g.val (conj_mem_outside g s)).symm.trans e) := by
-  obtain ⟨y, hy⟩ := h
+  intro p hp
+  obtain ⟨y, hy⟩ := h p hp
   obtain ⟨z, hz⟩ := (Y.mem_stabilizer x g.val).mp g.property
-  refine ⟨y * z⁻¹, fun a => ?_⟩
+  refine ⟨y * (specializePoint P.I p z)⁻¹, fun a => ?_⟩
   rw [Homeomorph.trans_apply, hy]
-  change wideMap P.i y * x * Y.wide (extend Y.B (g.val⁻¹ * a.val * g.val)) *
-    (wideMap P.i y * x)⁻¹ = _
-  simp only [map_mul, map_inv, hz]
+  change (localMap P.i p y * specializePoint P.H p x) *
+    specializePoint P.H p (Y.wide (extend Y.B (g.val⁻¹ * a.val * g.val))) *
+    (localMap P.i p y * specializePoint P.H p x)⁻¹ = _
+  simp only [map_mul, map_inv, ← specializePoint_wideMap, hz]
   group
 
 end Langlands.Stabilization.TwistedElliptic.Enlargement.Inner

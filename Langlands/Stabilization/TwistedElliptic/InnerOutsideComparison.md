@@ -1,14 +1,14 @@
 # Recognizing the outside comparison on geometric adelic points
 
 `Enlargement.Inner.exists_outsideMap_iff` gives a criterion for the
-homeomorphism in `OutsideMap` from `SpecialTransport`. Fix an inner
+homeomorphism in `GlobalOutsideMap` from `SpecialTransport`. Fix an inner
 enlargement \(Y\), a geometric adelic point \(x\) of \(H\) and a finite
 set \(s\) of places. Let \(S\) be the subgroup of `Y.stabilizer x`
 trivial on \(s\), and let \(T\) be the corresponding subgroup in the
 adelic image of \(i:I\to H\). Write \(j_B,j_H\) for extension of adelic
 points to \(\overline F\otimes_F\mathbb A_F\).
 
-An outside map exists if and only if there is a geometric adelic point
+A uniformly corrected outside map exists if and only if there is a geometric adelic point
 \(y\) of \(I\) for which
 \[
  \operatorname{Int}(i(y)x)\,Y.e\big(j_B(S)\big)=j_H(T).

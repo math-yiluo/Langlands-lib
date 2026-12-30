@@ -224,9 +224,9 @@ variable {F : Type u} [Field F] [NumberField F]
   {q : Geom L.group} {M : StableModel L q} {R : TorusResolution M.i}
   {P : Enlargement M R} {D : TwistedInnerForm θ L}
 
-/-- A set-theoretic criterion for existence of the outside map. -/
+/-- A set-theoretic criterion for the stronger uniform outside comparison. -/
 theorem exists_outsideMap_iff (Y : P.Inner D) (x : WidePoints P.H) (s : Finset (Place F)) :
-    (∃ e, Y.OutsideMap x s e) ↔
+    (∃ e, Y.GlobalOutsideMap x s e) ↔
       ∃ y : WidePoints P.I, conjugate Y.e (wideMap P.i y * x) ''
         (extend Y.B '' (outside (Y.stabilizer x) s : Set _)) =
           extend P.H '' (outside (adelicImage P.i) s : Set _) := by

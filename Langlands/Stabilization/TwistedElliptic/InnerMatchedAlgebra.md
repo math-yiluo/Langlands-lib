@@ -38,10 +38,9 @@ families defined over a smaller coefficient ring.
 
 ## Specialization
 
-For an `OutsideMap`, take $z=i(y)x$ from its defining equality. Apply
-`GeometricTransport.specialize` to that equality, use naturality of
-transport and identify the specialization of each extended adelic point
-by `specialize_extend`. The result is precisely the hypothesis of
-`conjugate_over` with the displayed coefficient map. This argument
+At each place `OutsideMap.local_formula` gives the hypothesis of
+`conjugate_over` with the displayed coefficient map. The conjugator is
+$z=i(y_v)x_v$ outside the exceptional set. On the exceptional set both
+projections are trivial and one can take $z=1$. This argument
 uses the full local tensor algebra and requires no choice of an embedding
 of the algebraic closure into a local algebraic closure.

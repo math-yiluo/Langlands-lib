@@ -48,11 +48,12 @@ assumption on the factors.
 For `OutsideMap.conjugate_left`, let \(w\) denote extension followed
 by `Y.wide`, and write \(i\) also for the map on geometric adelic points.
 If \(g\) is in the stabilizer, choose \(z\) with
-\(i(z)=xw(g)x^{-1}\). If the old outside map \(e\) uses correction
-\(y\), the new map \(e\circ\operatorname{Int}(g)^{-1}\) uses
-\(yz^{-1}\), since
+\(i(z)=xw(g)x^{-1}\). At each \(v\notin s\), write \(z_v,x_v,w(g)_v\)
+for the specializations in \(\overline F\otimes_F F_v\). Given the correction
+\(y_v\) for \(e\), the map \(e\circ\operatorname{Int}(g)^{-1}\) uses
+\(y_v z_v^{-1}\), since
 \[
- i(yz^{-1})x=i(y)xw(g)^{-1}.
+ i(y_v z_v^{-1})x_v=i(y_v)x_v w(g)_v^{-1}.
 \]
 Thus conjugating the outside set on the stabilizer and changing the
 outside map in this way keeps its image on the rational side fixed.

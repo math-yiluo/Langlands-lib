@@ -1,0 +1,9 @@
+# Freeness on spectral rows from a split connected restriction
+
+The role of the supplementary place is motivated by Arthur, *The Endoscopic Classification of Representations*, Lemma 7.4.2, pp. 422–423. Two distinct connected constituents exchanged by the outer action prevent fixed spectral indices. The calculation here starts with a concrete local model on the full group and a decomposition of its restriction.
+
+Let $H$ be the identity subgroup of index two in a `LocalGroup`, with reflection $\varepsilon$ and conjugation $c$ as in `LocalGroup.Reflection`. The square relation and the commutation law give $c^2=1$. For an admissible irreducible full label $\pi$ and a connected member with representation $\sigma$ and inclusion $j$, assume `Tempered.ConjugatePieces`. Thus $(x,y)\mapsto jx+\pi(\varepsilon)jy$ is a linear isomorphism onto the full space. In these coordinates $h\in H$ acts by $\sigma(h)$ and $\sigma(c h)$ on the two summands, and $\varepsilon$ interchanges them.
+
+`ConnectedMember.moved` excludes an equivalence $E$ of $\sigma$ with its conjugate. Indeed $(x,y)\mapsto(Ey,Ex)$ would commute with $H$ and with $\varepsilon$, hence with the full group. The admissible Schur lemma makes this operator scalar, contradicting the image of $(x,0)$ for nonzero $x$.
+
+`SpectralRows.Reflected` specifies an involution of the spectral indices, preserving the weight and both remaining labels. It also specifies one full label at a supplementary place, a connected member at each index, the two-piece decompositions and the equivalence between the member at the transformed index and the conjugate member. `Reflected.paired` excludes fixed indices by `moved`, giving `SpectralRows.Paired`. Neither the decomposition nor the action on global indices is constructed here. For application to `SupplementaryFamily.retain` the data are needed only on the selected fibre.

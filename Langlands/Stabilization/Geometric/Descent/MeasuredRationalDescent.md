@@ -1,0 +1,19 @@
+# Noncentral rational descent from measured component sums
+
+`MeasuredRationalDescentStatement` is a sufficient criterion for the rational part of Proposition 2.1 and the noncentral rational formulas (1.4) and (2.8) of James Arthur, *A stable trace formula II. Global descent formulas*. It uses the coefficient families of *A stable trace formula I*, §§2 and 7. The statement also makes the choices at the inner and outer sums explicit.
+
+## Inputs
+
+Fix a number field, a global reductive K-group and its indicated central quotient. The assertion is eventual in the finite set of places for that quotient. The test and raw coefficient data impose the archimedean and unramified conditions. The general hypotheses are the descendant level and dimension bounds, unipotent raw projection and invariant Levi transport. The resolved coefficient system supplies the lower families, and the induction hypothesis concerns the cases of strictly smaller derived dimension.
+
+Only for a group that is not quasi-split does the statement require a z-extension and comparison data. These include the dimension identity, the trace system for Levi transport and the character projection hypotheses. The assumed instance of (1.8) is for admissible noncentral extended elliptic labels of the non-quasi-split extension with simply connected derived group and trivial central subgroup. There is no comparison hypothesis for the original group in its own dimension.
+
+Let `a` be a noncentral extended elliptic invariant label. `SystemData` is required at the orbital label of its semisimple part. It contains admissibility, projection for nonunipotent discrete elliptic labels in the same block, and a measured presentation at each rational index admitting a bounded representative. Here a bounded representative (`RationalFibre.BoundedRep`) is an elliptic semisimple lift in the source group, bounded outside $S$ and equipped with an adelic conjugator taking it into the specified subgroups at every place outside $S$. Such a presentation uses local test and measure matching, a descendant in the coefficient system, local unipotent finiteness and ordinary raw descent for rational Jordan pairs. These analytic and geometric inputs are hypotheses. The formulation allows different descendant bases and normalizations at different rational lifts.
+
+## Conclusions
+
+The invariant and endoscopic coefficients at `a` are equal. If the semisimple part has no rational lift, both vanish. There is a unique finitely supported function on the rational fibre with the following properties.
+
+* It is zero at indices without bounded representatives and identically zero when `a` is outside the discrete elliptic subset.
+* At every index with a bounded representative there is a presentation giving this value for both inner sums. In every presentation the possible pair of values in `MeasuredOrbit.ComponentSum` is exactly this diagonal pair. The two sums use a single finite orbit of unipotent labels, the denominator given by the order of the quotient of rational points of the centralizers, and the common ambient normalization. If no unipotent line matches, both values are zero. For a compatible basis and an exact Jordan match, `componentSum_of_agrees` gives the unscaled orbit sums.
+* Every function agreeing with these values at the bounded indices gives both rational formulas. `HasRationalSum` includes finite support after weighting and the identity for every choice of outer representatives. The weight is one exactly when the rational representative in the quotient is elliptic and some adelic conjugator in the quotient takes its local components into the specified images $q(K_v)$ simultaneously for all $v\notin S$ (Arthur II, p. 12). Otherwise the weight is zero. Boundedness outside $S$ alone does not provide this level condition.

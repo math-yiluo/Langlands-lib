@@ -1,0 +1,7 @@
+# Descent by folded reflections
+
+For a twist `T` and a base `B`, `T.outside B a` is the integral linear form on the root lattice that counts the simple summands outside the orbit of `a`, with multiplicity. This auxiliary construction uses the integral basis `B.toWeightBasisInt`. Its value on each basis vector is zero in the forward orbit and one elsewhere. It makes sense for arbitrary `a`.
+
+`induction_nonlong` applies to a reduced datum with positivity detected by the twisting cocharacter and a base preserved by powers of the twist. A predicate holding on simple roots and transported back along the `W` associated to orbits with `S = 2` holds on every root outside `T.long`.
+
+For a positive nonsimple root `b`, positivity of the root form against its orbit sum supplies a simple `a` pairing positively with that sum. The reflection for `cc a` lowers the pairing of the orbit sum with the twisting cocharacter. To check positivity after reflection, `pos_folded` applies the outside height to both orbit sums. The reflection leaves this height unchanged. A change of sign would force vanishing. By induction on positive roots, vanishing implies that the restricted root is a positive integral multiple of the restriction of `a`. The alternatives of `orbit_compare` would then make `b` simple or long. Thus the smaller positive height permits strong induction. For a negative root the reflection for its own `cc` negates the orbit sum, reducing to the positive case.

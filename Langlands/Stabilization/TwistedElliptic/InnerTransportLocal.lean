@@ -52,12 +52,6 @@ theorem RatioAt.subsets {n : ℕ} {ρ : MatrixRepresentation H (Fin n)}
       Valued.toNontriviallyNormedField (FiniteCompletion F v) (WithZero (Multiplicative ℤ))
     exact LocalRatio.subsets h r
 
-private theorem trivial_iff [IsAffine H.X.left] (p : Place F) (g : AdelicGroupPoints F H) :
-    AdelicGroupPoints.atPlace F H p g = 1 ↔ extend H g ∈ GeometricTransport.away H {p} := by
-  have h := (mem_outside (⊤ : Subgroup (AdelicGroupPoints F H)) {p} g).symm.trans
-    (mem_outside_iff _ _ _)
-  simpa using h
-
 end TraceDensity
 
 namespace Enlargement.Inner
@@ -76,24 +70,27 @@ def OutsideMap.comparison (h : Y.OutsideMap x s e) :
       map_mul' := by
         have := P.reductive.isAffineHom
         have : IsAffine P.H.X.left := isAffine_of_isAffineHom P.H.X.hom
-        obtain ⟨y, hy⟩ := h
-        change ∀ g, extend P.H (e g).val = conjugate Y.e (wideMap P.i y * x) (extend Y.B g.val) at hy
         intro g k
         change e (g * k) = e g * e k
         apply Subtype.ext
-        apply extend_inj P.H
-        rw [hy (g * k), Subgroup.coe_mul, Subgroup.coe_mul, map_mul (extend P.H), hy g, hy k,
-          map_mul (extend Y.B), map_mul] }
+        apply AdelicGroupPoints.ext_atPlace F P.H
+        intro p
+        apply right_inj p
+        obtain ⟨z, hz⟩ := h.local_formula p
+        rw [hz (g * k), Subgroup.coe_mul, Subgroup.coe_mul,
+          map_mul (AdelicGroupPoints.atPlace F Y.B p), map_mul (AdelicGroupPoints.atPlace F P.H p),
+          map_mul (Lie.affineMap P.H _), hz g, hz k, map_mul, map_mul]
+        group }
   support := by
     have := P.reductive.isAffineHom
     have := Y.reductive.isAffineHom
     have : IsAffine P.H.X.left := isAffine_of_isAffineHom P.H.X.hom
     have : IsAffine Y.B.X.left := isAffine_of_isAffineHom Y.B.X.hom
-    obtain ⟨y, hy⟩ := h
     intro g p
     change AdelicGroupPoints.atPlace F P.H p (e g).val = 1 ↔ _
-    change ∀ g, extend P.H (e g).val = conjugate Y.e (wideMap P.i y * x) (extend Y.B g.val) at hy
-    rw [trivial_iff, trivial_iff, hy, conjugate_mem_away]
+    obtain ⟨z, hz⟩ := h.local_formula p
+    rw [← map_eq_one_iff _ (right_inj (H := P.H) p), hz g, mul_inv_eq_one, mul_eq_left,
+      map_eq_one_iff _ (MulEquiv.injective _), map_eq_one_iff _ (right_inj p)]
 
 /-- Paired one-place Haar measures giving the trace ratios and transported
 by the one-place restrictions of all allowed outside maps. -/

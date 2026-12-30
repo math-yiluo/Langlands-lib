@@ -132,20 +132,6 @@ theorem conjugate_over (hB : IsConnectedReductive B)
     MatrixRepresentation.affineMatrix_naturality] at h
   exact congrArg Units.val h
 
-private theorem specialize_conjugate [NumberField F] (e : overClosure B ≅ overClosure H)
-    (p : Place F) (z : WidePoints H) (g : AdelicGroupPoints F B) (f : AdelicGroupPoints F H)
-    (hg : extend H f = z * transport e (GeomAdeles F) (extend B g) * z⁻¹) :
-    let j : placeCompletion F p →ₐ[F] K ⊗[F] (placeCompletion F p) :=
-      Algebra.TensorProduct.includeRight
-    let w := Lie.affineMap H ((specialize p).restrictScalars F) z
-    Lie.affineMap H j (AdelicGroupPoints.atPlace F H p f) =
-      w * transport e _ (Lie.affineMap B j (AdelicGroupPoints.atPlace F B p g)) * w⁻¹ := by
-  intro j w
-  have ht := congrArg (Lie.affineMap H ((specialize p).restrictScalars F)) hg
-  rw [map_mul, map_mul, map_inv, ← transport_natural e (specialize p),
-    specialize_extend p f, specialize_extend p g] at ht
-  exact ht
-
 end GeometricTransport
 
 namespace Enlargement.Inner
@@ -169,15 +155,12 @@ theorem Matched.conjugate_at_place {ρ : MatrixRepresentation Y.B (Fin n)}
         (τ.affineMatrix (CommAlgCat.of F (placeCompletion F p))
           (AdelicGroupPoints.atPlace F P.H p (e g).val)).val) := by
   obtain ⟨_, _, A, hA⟩ := h
-  obtain ⟨y, hy⟩ := he
-  let z := wideMap P.i y * x
+  obtain ⟨z, hz⟩ := he.local_formula p
   let j : placeCompletion F p →ₐ[F] K ⊗[F] (placeCompletion F p) :=
     Algebra.TensorProduct.includeRight
-  exact conjugate_over (I := outside (Y.stabilizer x) s) Y.reductive Y.e ρ τ A hA j
-    (Lie.affineMap P.H ((specialize p).restrictScalars F) z)
+  exact conjugate_over (I := outside (Y.stabilizer x) s) Y.reductive Y.e ρ τ A hA j z
     (fun g => AdelicGroupPoints.atPlace F Y.B p g.val)
-    (fun g => AdelicGroupPoints.atPlace F P.H p (e g).val)
-    (fun g => specialize_conjugate Y.e p z g.val (e g).val (hy g))
+    (fun g => AdelicGroupPoints.atPlace F P.H p (e g).val) hz
 
 end Enlargement.Inner
 

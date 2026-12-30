@@ -72,6 +72,38 @@ def box (s : Finset (Place F)) (D : Set B) (U : Place F → ℝ → Set B) (r : 
 
 end TraceDensity
 
+namespace GeometricTransport
+
+open TensorProduct
+
+variable {F : Type u} [Field F] [NumberField F]
+  {I H : GroupScheme (Spec (CommRingCat.of F))}
+
+local notation "K" => AlgebraicClosure F
+
+/-- A geometric adele specialized to a completion, retaining geometric coefficients. -/
+def specialize (p : Place F) : GeomAdeles F →ₐ[K] (K ⊗[F] (placeCompletion F p)) :=
+  Algebra.TensorProduct.map (AlgHom.id K K) (adeleProjection F p)
+
+/-- The geometric coefficient ring at one place, with no choice of embedding. -/
+abbrev LocalCoefficients (p : Place F) := K ⊗[F] (placeCompletion F p)
+
+/-- Evaluate the adelic coordinates at one place, retaining the geometric factor. -/
+def specializePoint (H : GroupScheme (Spec (CommRingCat.of F))) (p : Place F) :
+    WidePoints H →* Lie.AffinePoints H (LocalCoefficients p) :=
+  Lie.affineMap H ((specialize p).restrictScalars F)
+
+/-- The map on points with geometric local coefficients. -/
+def localMap (i : I ⟶ H) (p : Place F) :
+    Lie.AffinePoints I (LocalCoefficients p) →* Lie.AffinePoints H (LocalCoefficients p) :=
+  I.affinePointsTarget i (CommAlgCat.of F (LocalCoefficients p))
+
+theorem specializePoint_wideMap (i : I ⟶ H) (p : Place F) (y : WidePoints I) :
+    specializePoint H p (wideMap i y) = localMap i p (specializePoint I p y) :=
+  (Category.assoc _ y i.hom.hom).symm
+
+end GeometricTransport
+
 namespace Enlargement
 
 variable {F : Type u} [Field F] [NumberField F]
@@ -118,13 +150,36 @@ def Matched {n : ℕ} (ρ : MatrixRepresentation Y.B (Fin n))
       A * ρ.affineMatrix (CommAlgCat.of F (AlgebraicClosure F)) g * A⁻¹ =
         τ.affineMatrix (CommAlgCat.of F (AlgebraicClosure F)) (geomIso Y.e g)
 
-/-- Off `s`, the identification of stabilizers must come from the inner
-twist by `x`, corrected by a geometric adelic point of the stabilizer. -/
-def OutsideMap (x : WidePoints P.H) (s : Finset (Place F))
+open GeometricTransport
+
+/-- The stronger condition that a single geometric adelic correction works
+at all places outside the exceptional set. -/
+def GlobalOutsideMap (x : WidePoints P.H) (s : Finset (Place F))
     (e : outside (Y.stabilizer x) s ≃ₜ outside (adelicImage P.i) s) : Prop :=
   ∃ y : WidePoints P.I, ∀ g : outside (Y.stabilizer x) s,
     extend P.H (e g).val = (wideMap P.i y * x) * Y.wide (extend Y.B g.val) *
       (wideMap P.i y * x)⁻¹
+
+/-- One adelic homeomorphism realized at each place outside `s` by a
+geometric local correction of the inner isomorphism. The correction at a
+place works for all elements of the outside subgroup. -/
+def OutsideMap (x : WidePoints P.H) (s : Finset (Place F))
+    (e : outside (Y.stabilizer x) s ≃ₜ outside (adelicImage P.i) s) : Prop :=
+  ∀ p ∉ s, ∃ y : Lie.AffinePoints P.I (LocalCoefficients p),
+    ∀ g : outside (Y.stabilizer x) s,
+      specializePoint P.H p (extend P.H (e g).val) =
+        (localMap P.i p y * specializePoint P.H p x) *
+          specializePoint P.H p (Y.wide (extend Y.B g.val)) *
+          (localMap P.i p y * specializePoint P.H p x)⁻¹
+
+/-- Specializing a uniform correction gives the placewise formula. -/
+theorem GlobalOutsideMap.outsideMap {Y : P.Inner D} {x : WidePoints P.H}
+    {s : Finset (Place F)} {e : outside (Y.stabilizer x) s ≃ₜ outside (adelicImage P.i) s}
+    (h : Y.GlobalOutsideMap x s e) : Y.OutsideMap x s e := by
+  obtain ⟨y, hy⟩ := h
+  intro p _
+  refine ⟨specializePoint P.I p y, fun g => ?_⟩
+  rw [hy, map_mul, map_mul, map_inv, map_mul, specializePoint_wideMap]
 
 /-- Compare the measure of shrinking boxes with that for the rational model.
 The factor away from the exceptional places is identified by inner conjugation. -/

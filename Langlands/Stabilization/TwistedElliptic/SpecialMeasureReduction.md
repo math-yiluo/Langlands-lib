@@ -70,8 +70,9 @@ mass must be
 \]
 Here `RatioAt` uses the two trace Gram matrices of matched local charts,
 with multiplicity one at finite places and the place multiplicity at
-infinity. `OutsideMap` specifies the correction by a geometric stabilizer
-point off the exceptional set. The requested conclusion is equality of
+infinity. `OutsideMap` requires a single adelic homeomorphism and a
+geometric stabilizer correction at each place off the exceptional set,
+valid for every element of the outside subgroup. The requested conclusion is equality of
 the two measures pushed into \(B(\mathbb A)\), from the stabilizer and
 from \(A(\mathbb A)\). This is the inner-form normalization needed in the
 rational comparison. When the stabilizer is the entire ambient group,

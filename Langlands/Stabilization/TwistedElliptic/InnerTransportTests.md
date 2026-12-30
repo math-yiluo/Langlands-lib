@@ -24,8 +24,9 @@ embedding \(i=P.i\) in the rational enlargement.
   closure under the inner identification.
 * For a finite set \(s\) of places, the homeomorphism \(e\) from the
   part of \(S\) supported outside \(s\) to the corresponding part of the
-  adelic image of \(i\) satisfies `Y.OutsideMap x s e`. This requires a
-  single correcting geometric adelic point of \(I\).
+  adelic image of \(i\) satisfies `Y.OutsideMap x s e`. The same adelic
+  homeomorphism must admit a geometric local correction at each place
+  outside \(s\), fixed for every input at that place.
 * The families \(U,V,a\) satisfy `TraceDensity.RatioAt` at each
   \(p\in s\). Thus the two local tubes come from charts of equal
   dimension with nonsingular trace Gram matrices, and \(a_p\) is the

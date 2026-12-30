@@ -1,0 +1,9 @@
+# A multipliable wall from a map of the special unitary rank-one group
+
+This is an internal sufficient condition for using the special unitary matrix calculation in the same-Levi integral of AGIKMS, arXiv 2410.13504v3, Appendix A.6, p. 151. It identifies the group inputs to `HeisenbergRootData`.
+
+For a lift $w$ represented by one, `Realization` takes a continuous homomorphism from `SU21.group ℝ ℂ` to the ambient group. It requires the compact block to land in the chosen maximal compact. For two frames it identifies the images of `lowerMatrix` and `upperMatrix` with their exponential representatives at every plane and center coordinate, using the target and source labels respectively. It maps `splitMatrix t` to the exponential at $tJ$. The image of `phaseMatrix δ` must be compact and represented by an element $j$ of the source zero Levi, with $\sigma(j^{-1})$ acting by $e^{im\delta}$ on the whole inducing space.
+
+`compactMap` restricts the homomorphism to the compact block. `source` maps `lower_factor` into the ambient group. Its final upper factor becomes the upper frame representative. For `target`, the identity representative and the split conjugation formula identify the negative split step with the target exponential at $t(-w.\mathrm{split}^{-1}J)$. Transporting $j$ by the inverse Levi equivalence leaves its ambient element unchanged, and the transported representation has the same phase action. Mapping `upper_factor` then supplies the opposite factorization. `dilates` maps `splitMatrix_dilates` at the single split step one.
+
+For positive integral grade $n$, parity $e$ with $m+1-e$ even, and spectrum `Heisenberg.spectrum n m e`, `rootData` uses this construction at $J=2nH$. The resulting data can be used in `HeisenbergRootData.tests` and `HeisenbergRootData.normalize` with their additional hypotheses. Existence of the ambient realization and agreement of the spectrum with a tempered parameter are left to the group application.
