@@ -1,0 +1,9 @@
+# Localized transfer on the constant terms of a K-space
+
+Mœglin–Waldspurger, volume I, §5.8 (p. 137), explains the use of Fourier inversion outside the elliptic set by passing to a Levi in which the element is elliptic. Section 5.9 (p. 139) uses the corresponding implication for infinitesimal expansions. This module gives the passage to a proper Levi under comparison of constant terms and the matrix hypotheses of `KMatrixRay`.
+
+For a system of layers `G` and a proper Levi index `p`, `Z.leviDiagram G p` uses the K-space and component data of that Levi. Its elliptic indices are the extended pairs labeled by `p`, with their stable spaces and actions. It records just this family of rows, with empty lists of further restrictions. `leviTransfer` reads the linear maps of the layers, and `Fibers.leviLocus` takes the corresponding supports from the original extended family.
+
+Suppose the extended transfer compares with the constant terms, each pair has an occurrence, and the supports are compatible with restriction and the pair actions. For a global test whose elliptic transfers vanish after localization, `Fibers.extended_zero` shows that every extended coordinate vanishes after localization. Indeed the extended transfer satisfies the simultaneous equations. Any occurrence therefore reads its coordinate from the elliptic tuple. The occurrence map commutes with localization and sends zero to zero. This works separately for every pair, including a pair occurring several times in one datum.
+
+`MatrixRay.flat` uses the bounded weights and the regular matching formula to deduce vanishing of all source Taylor coefficients from the localized vanishing of the target classes. The transfer maps in this argument need only be linear on classes. Applying this result on the proper Levi and identifying each target class by the comparison of constant terms gives `Fibers.constant_flat`. A matrix ray and the matching equations on that Levi are hypotheses.

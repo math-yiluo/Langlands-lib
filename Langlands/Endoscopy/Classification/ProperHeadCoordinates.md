@@ -1,0 +1,9 @@
+# Common matrix coordinates for centered quotients
+
+The general linear strings in the ordered induction of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §§1.6 and 1.10 give rise to two descriptions of block representations. `GeneralLinear.FromRows` allows one group isomorphism for each quotient of a centered string. `GeneralLinear.HeadModels` uses a fixed family of matrix coordinates by degree to compare the assigned representations with the Langlands heads. The distinction matters when comparing two blocks with the same dimension.
+
+Fix topological group isomorphisms $\iota_n$ to the matrix groups. `atDegree` uses the indicated equality of sizes to express $\iota_n$ at the degree of a centered string. `CoherentRows` requires witnesses for `FromRows` with the additional condition that each witnessing isomorphism agrees with the corresponding $\iota_n$ up to an inner automorphism, with the conjugating matrix allowed to vary by block. Forgetting the additional condition gives `FromRows`.
+
+Under supercuspidal determinant compatibility, `coherentRows_iff` proves equivalence with `HeadModels` in these fixed coordinates. Given a coherent quotient, `WeilRow.spehHead` identifies its Langlands label. If $g a(x)=\iota_n(x)g$, the operator of $g$ in the quotient representation intertwines its pullbacks by $a$ and $\iota_n$, with inverse the operator of $g^{-1}$. This yields the required head comparison.
+
+Conversely, uniqueness of Langlands heads of a given multisegment identifies the head in the comparison with every matching quotient at the same degree. `HeadModels.quotient` gives the resulting pullback equivalence. Existence of a matching special representation and the discrete series calculation of `BlockStringsProof` allow the use of Speh existence. The rank and length give the size equality, and the pullback equivalence supplies witnesses with conjugating matrix equal to the identity.

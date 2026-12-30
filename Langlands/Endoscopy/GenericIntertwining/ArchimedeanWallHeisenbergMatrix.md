@@ -1,0 +1,9 @@
+# Matrix coordinates for a multipliable real wall
+
+The same-Levi integral in AGIKMS, arXiv 2410.13504v3, Appendix A.6, p. 151 motivates the calculation. These internal matrix lemmas provide two ingredients for factoring its rank-one representatives. They use the Hermitian form and coordinates of `Langlands.Endoscopy.SU21.Coordinates` over ℂ/ℝ. The form has anti-diagonal entries $1,-1,1$. Uniqueness of the nonidentity automorphism of the quadratic extension identifies the involution with ordinary complex conjugation, since conjugation moves $i$.
+
+`upper_of_column` identifies any group element with first column $e_0$ as $n(b,c)$ for some complex $b$ and trace-zero $c$. The first row of the preservation equation identifies the last row of the element with $(0,0,1)$. Expanding the determinant then gives middle entry one, so `SU21.upper_iff` applies. In `factor_of_column`, equality of the first columns of $g,k$ gives this hypothesis for $k^{-1}g$, hence $g=k n(b,c)$.
+
+`negativeBlock` fixes $(e_0+e_2)/\sqrt 2$ and acts by a two by two matrix on the ordered pair $((e_0-e_2)/\sqrt 2,e_1)$. Direct expansion gives multiplicativity, preservation of determinant and compatibility with conjugate transpose. The resulting matrix commutes with the form matrix, which acts by $-1$ on the negative plane. Thus on $\mathrm{SU}(2)$ the block preserves the form. `compactBlock` is the corresponding continuous homomorphism to $\mathrm{SU}(2,1)$. Continuity holds entry by entry for the matrix and follows for the inverse by precomposition with inversion. `compactBlock_commute` gives commutation with the pinned Weyl representative, the same form matrix.
+
+These results concern the rank-one matrix group. The identification of a radical in an ambient group and the matching of the inducing representation require additional data.

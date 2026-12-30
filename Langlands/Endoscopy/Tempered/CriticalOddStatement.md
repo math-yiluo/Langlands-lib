@@ -1,0 +1,7 @@
+# The determinant obstruction at the opposite singleton site
+
+In Arthur §4.5, pp. 207–208, and §6.4, pp. 330–332, the use of a companion of the first critical case requires a reflection of the orthogonal plane. `CriticalOddStatement` gives the sign test in the local data of the restricted comparison. The same calculation includes Mok's sign rule, which has no special orthogonal constraint.
+
+Suppose the block set is a singleton with pattern `symplecticDouble`. At the given site every raw determinant bit vanishes. Take any distinct site with the same character in `SiteParity.Data`, assuming the target sign of the given site agrees with the local data. At this opposite site the sign pattern is regular. A raw reflection exists exactly when `LocalData.OddOrthogonal` fails. This predicate specifies the Arthur series, negative target sign at the given site and odd standard dimension of the unique block. When a reflection exists and the opposite group has a special determinant condition, the block dimension is even.
+
+In the obstructed case the opposite target is positive and its determinant condition is special. All raw bits vanish there too. `CriticalTrace.ConnectedSigns` includes both the vanishing and its consequences for every parameter with the indicated `Determinants` model. Its full matrix centralizer is connected and its component group modulo fixed scalars is trivial. These are statements about the determinant model. They do not construct a second site or a global lift.
