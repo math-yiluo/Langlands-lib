@@ -1,0 +1,11 @@
+# Regularity from the rational stabilizer of a toral vector
+
+Let $G$ be connected reductive over a nonarchimedean local field $F$ of characteristic zero. `AbelianToral x` says that the rational adjoint stabilizer of $x$ is commutative and that $x$ comes from the Lie algebra of a maximal torus defined over $F$. Together `AbelianToral.regular` and `RegularTorus.abelianToral` identify this condition with `RationalLie.RegularTorus x`, which includes the discriminant test and a description of the full scheme centralizer.
+
+This is a criterion derived for the Lie vectors in the centralizers of Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, pp. 152–154. Its proof uses the following facts about algebraic groups.
+
+* `centralizer_of_toral` works before any regularity test. Use the pinning over a separable closure attached to the given maximal torus by `LieKernel.RegularCartan.pinning`. In these coordinates `toralVector_pinning` identifies the scalar extension of the vector. The Weyl group order is a unit in characteristic zero. Hence `toralLieCentralizer` gives connected reductivity after extension, and field descent gives it over $F$.
+* `mem_maximal_of_commute` uses density of rational points in the torus. If conjugation by a rational element is the identity on these points, it fixes the inclusion as a morphism. A maximal torus is its own scheme centralizer, so the element belongs to the torus.
+* The torus fixes its tangent vector. If the rational stabilizer is commutative, its elements therefore commute with every rational point of the torus. This gives containment of rational points in the reverse direction. The full centralizer is smooth, affine and connected by the first step, so `SubgroupFunctor.range_le_of_localField_points` gives the reverse scheme containment. `RegularCartan.rootValue_ne_zero` and `RegularCartan.lieDiscriminant_ne_zero` now give the discriminant assertion.
+
+Conversely, if the maximal torus represents the full centralizer then it accounts for the rational stabilizer and this stabilizer is commutative. Every Lie vector lies in the Lie algebra of its own centralizer by `Lie.mem_elementCentralizerLie_self`, giving the required toral lift.

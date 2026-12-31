@@ -1,0 +1,9 @@
+# Joint normalized existence from adjacent entries
+
+This is a compact-picture reduction for the normalizations in AGIKMS v3, §1.7, Theorem 1.8.1 and §§2.1–2.3. The normalized family has the form $r^{-1}J$ of Arthur (2013), §2.3, (2.3.8). The argument for existence uses length-additive composition. It requires neither a reverse composition law nor a local coefficient identity from revised §2.6.
+
+`regularFilter t` consists of sets containing an open set whose closure is a neighborhood of $t$. The finite-intersection proof uses `mem_closure_inter_of_subset_closure` at all points sufficiently near $t$. `LeviParabolic.RegularEntry` requires a representative by intertwining maps that agrees with the given entry on such a set and has a finite flat expansion with coefficients analytic at $t$ on every flat input. The expansion equality holds on a neighborhood of $t$, which may depend on the input.
+
+`RegularEntry.comp` expands the first image and then expands the second operator on each of the finitely many output families. It intersects the corresponding neighborhoods and reindexes the resulting double sum. `regularEntries_of_adjacent` inducts on chamber distance. On the diagonal the representative is the identity. At positive distance a first adjacent step decreases the remaining distance by one. Composition gives a regular entry for the whole segment because the unnormalized products agree generically near the center and the scalar factors multiply on these splits.
+
+`exists_iff_regularEntries` shows that on a finite chamber set regularity of all the individual normalized entries is equivalent to existence of `SameLeviFamily.IsNormalizedValue`. In the reverse construction the representatives are selected independently, extended by zero off the chamber set and compared with the normalized family on one common open set obtained by finite intersection. This leaves the joint regularity of adjacent operators to be supplied separately.

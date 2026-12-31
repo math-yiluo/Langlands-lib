@@ -1,0 +1,11 @@
+# Prescribing a supplementary tuple from local packet pairings
+
+The choice of supplementary members models the step after (7.4.12) in Arthur, *The Endoscopic Classification of Representations*, §7.4, p. 421. The argument uses `SimpleLifts.Places` and the full local component quotients.
+
+For each place, `pullback` keeps the actual local packet occurrences and irreducible labels, and composes the pairing with the localization map. Given multiplicity freedom and a tuple of occurrences, `supplement` uses the table's full test spaces and ordinary irreducible traces with scalar one. Independence is `localIndependence.2`, and each chosen label identifies a unique occurrence by multiplicity freedom.
+
+`AuxiliaryPlace.packetFactor` is the local packet distribution at a replicated representative times the local index. The Arthur lengths of every constituent agree with the corresponding parent lengths, so replicating the global Arthur vector gives the local Arthur vector. `packetFactor_eq` uses this identity and cancels the index with the normalization in `ECR.Spectrum.distribution`. For any global representative $a$, `supplement_value` identifies the supplementary value at the class of $a$ shifted by the global Arthur class with the product of these factors. This product uses every packet member and is independent of which tuple will be selected.
+
+`prescribe` first uses `split_character` to write a given global character as a product of local pullbacks. Surjectivity of the local packet pairings supplies the corresponding tuple. For dual rows, `DualRow.packet_free` transports multiplicity freedom of the tempered sources through the Aubert construction and the occurrence equivalence in `Assigned`. Under `DualRow.Full`, `prescribe_dual` now realizes any character by a tuple in the designated positive sets. In particular one can use the prescribed supplementary character of `PlaceMatch.discreteLocalization`.
+
+The ordinary trace convention assigns every occurrence scalar one. In the dual-row application all occurrences are in the positive set by the `Full` hypothesis. There is no claim for a packet with arbitrary varying signs. Neither the global lifts and places nor the dual row hypotheses or a global spectral equality are constructed here.

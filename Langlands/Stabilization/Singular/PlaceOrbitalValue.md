@@ -1,0 +1,9 @@
+# Orbital coefficients on the classes of a completion
+
+`PlaceOrbitalValueStatement` treats the local class coefficients used in Kottwitz, *Stable trace formula: elliptic singular terms* (1986), Corollary 7.3 on p. 387, Proposition 8.2 on pp. 390–391 and equation (9.3.1) on p. 393. It works in a fixed geometric class admitting an adelic representative.
+
+Let $F$ be a number field, $G$ affine and locally of finite type, and $r$ a `SemisimpleDatum`. This includes connected reductive inner forms $J,G$ with represented derived groups, the target derived group simply connected, and a section of $J$ whose full centralizer is represented by a connected reductive group and whose centralizer in the derived group is also represented. Fix an adelic point $x$ matching the transported geometric point and any place $v$. The locus `placeLocus` consists of points over the completion whose ordinary classes satisfy `MatchesAt`. Only finitely many such classes meet any compact subset of the local group in the topology of evaluation of regular functions.
+
+Use local Haar measure and a family `RegularOrbitalMeasures` on this locus, with right invariant centralizer Haar measures transported by conjugation and compatible quotient measures. `placeOrbitalValue` takes the integral for a chosen representative of each matching class and is zero elsewhere. It agrees with the integral at every representative. For any compactly supported complex function the resulting class function has finite support.
+
+For a finite level $S$ and local subgroups $U_w$ satisfying `IntegralClassCondition` at $x$, take $v\notin S$ with $U_v$ compact open. Assume $x_v$ belongs to the locus and normalize $U_v$ and its intersection with the centralizer of $x_v$ to have volume one in the respective measures. Then the coefficient of the indicator of $U_v$ is one at the ordinary class of $x_v$ and zero at every other class.
