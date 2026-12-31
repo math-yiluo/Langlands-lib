@@ -1,0 +1,7 @@
+# The central torus model and its Lie lattice
+
+`StableCenterModelStatement` identifies the central lattice in the final Lie algebra comparison of Waldspurger, *L’endoscopie tordue n’est pas si tordue*, §5.4, pp. 60–63. Take a simply connected derived cover $H\to G$, with compatible reductive models $N,M$ over the integers of a nonarchimedean local field of characteristic zero. Compatibility asks for an extension of the map to the models and the full inverse image condition on integral points. Assume the Waldspurger group bound for $G$.
+
+One can choose a central product reduction `A` with a central torus model $O$ embedded as a closed subgroup of $M$. Write $C$ for the differential of the central inclusion and $L$ for the differential from $H$. For every $z$ in the Lie algebra of the central torus, $z$ belongs to the lattice of $O$ exactly when $Cz$ belongs to the lattice of $M$. The sum $(z,X)\mapsto LX+Cz$ is a bijection on rational Lie algebras. Whenever the sum is topologically nilpotent its membership in the lattice of $M$ is equivalent to the two lattice tests on $z$ and $X$ for $O$ and $N$.
+
+This is a structural consequence of the integral central product construction. Keeping the closed immersion of the relative central torus gives the first lattice criterion by testing dual numbers. The projection along the Lie centre identifies the derived coordinate and detects integrality on the topologically nilpotent cone. Subtracting the image of an integral derived coordinate then gives the central test in the torus model itself.
