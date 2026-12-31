@@ -1,0 +1,18 @@
+# Pinned representatives in the coordinates of a parabolic model
+
+`MixedPinnedLiftStatement` gives the representative and the Levi action needed before applying the residual shift. It is a matrix consequence of `ClassicalTits.BC.ActionStatement`, `ClassicalTits.Unitary.ActionStatement`, `ClassicalTits.Even.ActionStatement` and `ClassicalTits.Even.ExtendedActionStatement`. The motivation is the choice of Tits representatives in AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, §1.7, p. 24, and the Weyl element preserving the inducing Levi in Appendix D.2, pp. 181–182.
+
+## Coordinates and conclusion
+
+`MixedPinned.Realizes` works with a parabolic model $P$ of $G$ with Levi $X\times R$. It assumes an ambient group isomorphism $\gamma:G\to H$, a continuous group isomorphism $\alpha$ from $X$ to the product of the matrix groups $\mathrm{GL}_{d(i)}(E)$, a map from $R$ into the residual coordinates and a bijection $\rho$ from flag endpoints to slots with the indicated widths. The coordinate equation reads the image of the given section `P.lift` under $j\circ\gamma$ as the specified matrix function $L$ of the GL and residual coordinates. In the even orthogonal case $j$ includes the full group into the general linear group. In the other cases it is the identity.
+
+`reorder` writes the matrices in flag order. `relabel` writes the signed permutation $D$ in that order, so the output at endpoint $i$ reads the input at $\rho^{-1}(D.\mathrm{perm}(\rho(i)))$. The sum of the dimensions of the flipped blocks modulo two is unchanged. For every such $D$ the statement gives a `ParabolicModel.Lift` with the specified matrix condition $W$ and a continuous automorphism $\theta$ of $X$. Its action sends $(x,y)$ to $(\theta(x),y)$. The matrix at slot $i$ of $\alpha(\theta(x))$ is read from slot $D.\mathrm{perm}(i)$ of $\alpha(x)$ and acted on by `glTwist` precisely when the sign at $i$ is nonzero. The formula uses `permuteBlocks`, as in `MixedBlockChartStatement`.
+
+## Matrix conditions
+
+* For split symplectic and odd special orthogonal groups the Levi coordinates are `SplitBC.LeviBlocks.leviEquiv`. The representative reads as the pinned matrix of a corresponding signed permutation.
+* For the quasi-split unitary groups the statement supplies simultaneous Levi charts reading the initial and middle submatrices. The absolute permutation pairs the two halves of the basis. The GL twist uses the quadratic conjugation.
+* For full even orthogonal groups the representative reads as a type D matrix with residual sign zero. It belongs to the special subgroup exactly when the GL parity is zero. For a flag with no wing or with last cut $m$ in dimension $2m+2$, the block chart uses a residual special element followed by an optional reflection $\epsilon$. The reflection is specified by `epsilonMatrix`. In particular the action fixes both coordinates in this chart, including the component of a residual $O_2$. The matrix is read over any indicated splitting field with a chosen square root of the discriminant.
+* For a split wing with last cut strictly below $m$, the final pair is included in the completed GL blocks. The chart has a one-point residual coordinate and the frame uses the root of the chosen wing. In this case the section equation forces the residual group to be trivial by injectivity of `P.lift`.
+
+The statement is conditional on the section equation and the displayed chart data. It supplies the action with residual factor fixed. The choice of a residual shift, its effect on the component and the comparison of normalized operators are separate issues.

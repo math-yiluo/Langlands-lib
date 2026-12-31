@@ -1,0 +1,11 @@
+# Compact diagonal coordinates for the short unitary roots
+
+This is an internal reduction of the signed realization criterion `PinnedPath.unitary_mixed` from `ArchimedeanWallHeisenbergMatch`. It separates the geometry of the rank-one chart from a condition on the action of the original inducing representation.
+
+For a unit complex number $z$, `compactCoordinate i z` evaluates the sum of the two coordinate cocharacters at $i$ and its reverse. Thus it puts $z$ at each endpoint of a nontrivial orbit and $z^2$ at a fixed point. `CoordinateAction` asks, for each orbit representative in the first half including the middle, for an element of the zero Levi in the maximal compact with that matrix. Its action must be scalar with value the corresponding diagonal entry of the parameter at the complex Weil element $z$.
+
+`CoordinateChart` specifies a continuous rank-one map from the real quasi-split special unitary group in three variables. It records compact-block containment, agreement with the two exponential frames, the indicated split exponential and the ambient matrix of the compact diagonal. For a pair $i<j$ with $j$ fixed by reversal, this last matrix is the product of the coordinate at $i$ on $z$ and that at $j$ on $z^{-1}$, giving the entries $z,z^{-2},z$ on the three positions.
+
+By faithfulness, `CoordinateAction.pair` identifies the element with this matrix with the product of the two compact Levi elements. Composition of their actions and the parameter inversion law on the complex Weil subgroup give the product of the first diagonal entry with the inverse parameter's middle entry. For a lift represented by one, `CoordinateChart.action` transports this calculation through the Levi equivalence and identifies the scalar by `angular_weight` on the unit circle. `CoordinateChart.realization` uses `TorusAction.phase` to include the full phase condition when the ratio representative is also one.
+
+For a bounded parameter and an injective unitary level, `PinnedPath.unitary_mixed_of_chart` applies that realization to the two chamber labels. The signed split vector and the ray must have matching signs. Both signs use the same coordinate condition. This leaves the chart and the individual compact coordinate actions as hypotheses.

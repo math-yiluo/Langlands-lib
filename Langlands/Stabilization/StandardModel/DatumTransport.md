@@ -1,0 +1,7 @@
+# Transport of ordinary endoscopic indices between dual models
+
+`Langlands.Stabilization.StandardModel.DatumTransportStatement` is a change of model lemma for the centre and outer orders used in comparing ordinary endoscopic weights in Arthur, *The Endoscopic Classification of Representations*, §4.4, pp. 191–196, and Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv:1206.0882v5, §5.6, pp. 123–127. The embedded datum from the parameter and the class representative in a global expansion may use different matrix realizations and different groups over which the extensions are defined.
+
+For an ordinary datum $D$ define `Related D x y` on the ambient dual group by the existence of an element of the endoscopic extension conjugating $x$ to $y$. Define `Acts D x y` by $s_D x = y s_D$. For two such data $D,E$, `Compatible` asks that an isomorphism of the ambient dual groups identify the two endoscopic dual subgroups and preserve and reflect each of these two relations.
+
+Under this hypothesis the isomorphism identifies the ambient and endoscopic fixed centres, the automorphism subgroups and the kernels of the actions modulo inner automorphisms. In particular the two barred centre orders agree and the two outer automorphism groups have equal cardinalities. The conclusion uses `Nat.card` and relative index, with no finiteness assumption. This internal lemma leaves the construction of the isomorphism and the verification of compatibility to the application.
