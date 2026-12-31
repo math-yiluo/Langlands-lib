@@ -9,11 +9,9 @@ V.1.11, pp. 489–490, with this global representative on the invariant side.
 
 ## Classes and local representatives
 
-The composition law for the frame maps makes each diagonal map an
-idempotent equivalence, hence the identity. The composition law for
-the shifts then forces the diagonal shift to be one. This proves
-self-conjugacy. Every strongly regular point is semisimple and belongs
-to the fibre over its own stable class, with unipotent factor one.
+Reflexivity of geometric conjugacy follows from the first part of `MW.kStable`.
+Every strongly regular point is semisimple and belongs
+to the fibre over its own geometric class, with unipotent factor one.
 Since the regular set of indices here is the whole index type, vanishing
 there implies vanishing in every germ. This proves `all_regular_cover`.
 

@@ -1,0 +1,9 @@
+# Determination of a section by its value at a regular mark
+
+`Langlands.Ngo.Hitchin.RelativeMarkedEvaluationStatement` concerns a smooth proper geometrically connected curve $X$ over a field $k$. Take a $k$-scheme $A$, a coefficient scheme $C$ over $X$, a parameter $a\colon A\times_k X\to C$ over $X$ and a mark $x\colon A\to X$ over $k$. The graph of $x$ maps by $a$ into the specified regular open of $C$.
+
+Let $T\to C$ be finite, flat and surjective, étale over the regular open. Let $P\to X$ be finite étale and surjective. Take an affine, flat, locally finitely presented commutative group scheme $J$ over $C$. For an additive abelian group $M$, assume a `TorusEvaluation` along $a$ agreeing with a `RegularTorusChart`. This gives compatible character evaluations in all frames of the two covers, including frames over the complement of the regular open. The chart identifies the group with the functor of homomorphisms from $M$ to units on regular frames.
+
+For every $R\to A$, two sections of the pullback of $J$ on $R\times_k X$ are equal if they agree along the pulled-back mark. The second conclusion gives the same assertion for a commutative group scheme $J'$ over $C$ admitting a monomorphism of underlying $C$-schemes into $J$. This applies to the open inclusion of the relative identity component.
+
+This is a derived uniqueness assertion for the rigidification of Ngô, *Le lemme fondamental pour les algèbres de Lie* (2010), §4.5.6 and Proposition 4.5.7, pp. 62–63. The two groups arise together in §5.5, p. 98. The fixed-parameter calculation `TorusEvaluation.field_injective` suggests testing the morphism of evaluation on each fibre of the scheme of sections. The assertion allows varying parameters and arbitrary test schemes, including nonreduced ones. By `rigidified_thin_iff` it supplies uniqueness of framed arrows for flat locally finitely presented groups. Existence of a smooth scheme representing framed classes is a separate question.

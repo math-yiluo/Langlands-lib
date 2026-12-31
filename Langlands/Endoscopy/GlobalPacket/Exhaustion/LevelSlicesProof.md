@@ -1,0 +1,7 @@
+# Proof of the common level and bound for separated approximants
+
+`levelSlices` first reduces the outside central translate to the ordinary indicator. The central subgroup is trivial, so its only possible shift is the identity, of character value one. The finite weight depends only on the coordinates at $S$ and membership in the prescribed subgroups outside $S$. It is invariant under splicing an infinite coordinate. Left and right multiplication by an outside element preserve those data by subgroup cancellation. Since the twist is the identity, any symmetric test given by this weight times a function of the infinite part therefore belongs to the required level.
+
+The infinite projections of two adelic points coincide if all their infinite coordinates agree. Indeed their quotient then comes from the finite part. This verifies the dependence hypothesis in `BoundedSlicesStatement` for the joint infinite test. Conversely, a separated product of the infinite coordinates depends only on the infinite projection, so the same level argument applies to every generator.
+
+Apply bounded approximation at an initial Hecke bound for the test. Take the sum of the two finite-dimensional coefficient spaces, retaining the initial finite level, which agrees with the one furnished by approximation. Both bounds imply this enlarged bound. Monotonicity of the span now gives the asserted approximation with a common bound.

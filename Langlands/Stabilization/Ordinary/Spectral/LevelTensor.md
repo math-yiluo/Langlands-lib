@@ -1,0 +1,9 @@
+# Tensor representations on the level domain
+
+The height condition in Arthur, *A stable trace formula I*, §3, pp. 38–39, couples the places of a level. To compare ordinary characters as in §6, pp. 88–89, (6.6), one can still compress an operator one place at a time. This file derives the compression from `TensorCompression` and `CompactContractions` for the fibre measures of `HeightFibreTrace`.
+
+`LevelTensor π τ` specifies a continuous multilinear map into the model of the level class π from the spaces of local classes τᵥ. Inner products of pure vectors multiply, their linear span is dense and the map is equivariant for the level domain. Its existence is an assumption. Equivariance outside that domain is unnecessary.
+
+`Factors.includeCompact` embeds a single local compact group by filling the other coordinates with identities. The inserted element has zero height by `LocalHeightProduct.compact_le`. The embedding is continuous. With the other vectors held fixed, the partial tensor map intertwines this action. Its adjoint intertwines in the opposite direction by unitarity (`LevelTensor.contract`).
+
+For an outer kernel f, `LevelTensor.image` is the space obtained by evaluating all local intertwiners from the restricted orbit span at f. It is finite dimensional when f is left finite under the product compact and the restricted local representation is admissible (`image_finite`). By `mem_localImage` and left invariance of the fibre measure, each partial contraction of the output of the integrated operator of $(f*b)*f^*$ belongs to this space (`supported`). This holds for every height and every compactly supported continuous b. With finite dimensionality and orthonormal bases of these spaces, `trace_grid` applies `PureFamily.trace` to give trace class and the diagonal sum over all tuples of basis indices. There is no factorization assumption on the convolution kernel.

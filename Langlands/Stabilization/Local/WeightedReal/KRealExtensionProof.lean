@@ -47,7 +47,8 @@ private theorem agree_of_germs (hF : kRepresents C O v F) (hG : kRepresents C O 
     exact congrArg₂ (· + ·) h₁ h₂
 
 private theorem read_regular (S : Set K.points) (p : Σ i, Regular (K.θ i))
-    (hs : S = stableClass K ⟨p.1, p.2.val⟩) (hp : (⟨p.1, p.2.val⟩ : K.points) ∈ locus S)
+    (hs : S = geometricSemisimpleClass K ⟨p.1, p.2.val⟩)
+    (hp : (⟨p.1, p.2.val⟩ : K.points) ∈ locus S)
     (δ : geomOver C S) (he : δ.val.toLinearMap = (invariant C).tests.eval p)
     (f : KOrbital.I C ⊗[ℂ] Mes C) (hf : v - kRegularValues C f ∈ kRegularNull C S) :
     kLocalPairing C S (δ ⊗ₜ[ℂ] (coord C).toLinearMap) f = v p := by
@@ -129,7 +130,7 @@ theorem kRealExtension : KRealExtensionStatement := by
       regular_determination C O hR⟩
     refine iSup_le fun p => iSup_le fun hp => ?_
     obtain ⟨i, hi, -⟩ := hR.1 p hp
-    change geomOver C (stableClass K ⟨p.1, p.2.val⟩) ≤ kGeomFamily C O
+    change geomOver C (geometricSemisimpleClass K ⟨p.1, p.2.val⟩) ≤ kGeomFamily C O
     rw [← hi]
     exact le_iSup (fun j => geomOver C (O j)) i
   · intro h

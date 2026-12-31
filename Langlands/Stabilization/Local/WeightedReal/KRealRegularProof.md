@@ -49,16 +49,15 @@ support on the rational orbit. The orbit lies in the orbit union over the
 single point \(\langle i, p\rangle\), which gives the finite-union
 condition of `geometric`.
 
-To locate the orbit in the stable semisimple fibre (`regular_locus`),
-`transport_refl` derives the identity transport on one component from the
-composition laws of the K-space maps: the transport along the identity
-fixes every point and the shift on the diagonal is one. For an orbit
-point \(y = x^{-1} p\,\theta(x)\), conjugation transports the regularity
-witness of \(p\), so \(y\) is twisted semisimple. The inverse constant
-point of \(x\) witnesses the conjugacy of \(p\) and \(y\) in the K-space,
-so \(y\) lies in `stableClass`. The unit element is the unipotent part
+To locate the orbit in the geometric semisimple fibre (`regular_locus`),
+consider an orbit point \(y = x^{-1} p\,\theta(x)\).
+Conjugation transports the regularity
+witness of \(p\), so \(y\) is twisted semisimple. By `KOrbital.stable_conj`
+the rational conjugator gives stable conjugacy under (st1).
+Then `stableSemisimpleClass_subset_geometric` places \(y\) in `geometricSemisimpleClass`.
+The unit element is the unipotent part
 required by `overSemisimple`. Hence the orbit lies in `locus`, and
-monotonicity of support gives membership in `geomOver` of the stable
+monotonicity of support gives membership in `geomOver` of the geometric
 class.
 
 ## Measured pairing and span
@@ -67,5 +66,5 @@ In the measured pairing, the local pairing of \(\delta \otimes m\) with
 the measured test is \(m(v)\,\delta\) evaluated at the test coordinate,
 where \(v\) is the vector of the chosen component measures; this equals
 \(m(v)\) times the regular value. Finally each generator of
-`kRegularSpan C R` lies in the summand `atClass` of its own index, so the
+`kRegularSpan C R` lies in the summand `atGeometricClass` of its own index, so the
 span lies in the supremum over \(R\).

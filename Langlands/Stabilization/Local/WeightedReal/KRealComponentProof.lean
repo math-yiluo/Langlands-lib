@@ -115,7 +115,8 @@ theorem kRealComponent : KRealComponentStatement := by
   · intro s d
     rw [project_coord, split_apply]
     change (distCoord C ↥(kFullGeom C) (kGeomInclude C (kFullClasses K) s d)).val.comp (inject C i) = _
-    rw [fibre_coord]
+    rw [fibre_coord C s (show geomOver C {t | K.Semisimple t ∧ K.Conjugate s.val t} ⊗[ℂ]
+      DualMes C from d)]
   · intro f
     have hf : equiv C (testCoord C _ (kExtendTest C i f)) =
         Pi.single i (kComponentTestCoord C i f) := by

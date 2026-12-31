@@ -35,9 +35,11 @@ coordinates the final equality is the definition of precomposition with
 
 The assertions of `KRealComponentStatement` are thus obtained as follows.
 Bijectivity of the simultaneous projection is `project_bijective`.
-Agreement with `KOrbital.split` on the fibre of a stable semisimple class
-combines `project_coord`, `KOrbital.split_apply` and `fibre_coord`. The
-component values of an extended test, its own coordinate in component
+Agreement with `KOrbital.split` on the fibre of a geometric semisimple class
+combines `project_coord`, `KOrbital.split_apply` and `fibre_coord`.
+In this last rewrite the domain is explicitly the measured fibre over
+all semisimple \(t\) with `K.Conjugate s.val t`, by unfolding `kFullClasses`.
+The component values of an extended test, its own coordinate in component
 \(i\) and zero in every other component, follow from `extend_coord`,
 because `KOrbital.equiv` sends `KOrbital.inject` of a component vector to
 the tuple with that single entry. The invariant identity for an arbitrary

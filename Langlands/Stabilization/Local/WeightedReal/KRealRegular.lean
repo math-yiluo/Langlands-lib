@@ -1,3 +1,4 @@
+import Langlands.Endoscopy.GeometricTransfer.KStableSupport
 import Langlands.Stabilization.Local.WeightedReal.KRealGerms
 
 /-! # Strongly regular orbital distributions on a real K-space -/
@@ -24,12 +25,12 @@ def kRegularSpan (R : Set (Σ i, Regular (K.θ i))) : Submodule ℂ (KOrbital.I 
   Submodule.span ℂ {δ | ∃ p ∈ R, δ.toLinearMap = (invariant C).tests.eval p}
 
 /-- The regular orbital values are continuous distributions supported on
-one rational class, lying over the corresponding stable semisimple class.
+one rational class, lying over the corresponding geometric semisimple class.
 Pairing after insertion of a dual Haar factor recovers the measured value. -/
 def KRealRegularStatement : Prop :=
   ∀ (K : MW.KSpace) (C : KOrbital.Data K),
     (∀ (i : K.family.Index) (p : Regular (K.θ i)),
-      let O := stableClass K ⟨i, p.val⟩
+      let O := geometricSemisimpleClass K ⟨i, p.val⟩
       (∃! δ : KOrbital.I C →L[ℂ] ℂ, δ.toLinearMap = (invariant C).tests.eval ⟨i, p⟩) ∧
       (∀ (δ : KOrbital.I C →L[ℂ] ℂ), δ.toLinearMap = (invariant C).tests.eval ⟨i, p⟩ →
         δ ∈ (invariant C).supported (kRegularOrbit C i p) ∧ δ ∈ geomOver C O) ∧
@@ -37,6 +38,6 @@ def KRealRegularStatement : Prop :=
         ∀ (m : DualMes C) (f : KOrbital.I C ⊗[ℂ] Mes C),
           kLocalPairing C O (δ ⊗ₜ[ℂ] m) f = m (vector C) * kRegularValues C f ⟨i, p⟩) ∧
     ∀ R : Set (Σ i, Regular (K.θ i)),
-      kRegularSpan C R ≤ ⨆ p ∈ R, atClass C ⟨p.1, p.2.val⟩
+      kRegularSpan C R ≤ ⨆ p ∈ R, atGeometricClass C ⟨p.1, p.2.val⟩
 
 end Langlands.Stabilization.Local.WeightedReal

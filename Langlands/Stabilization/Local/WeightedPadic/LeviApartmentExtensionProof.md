@@ -1,0 +1,5 @@
+# A fixed regular direction for the ambient group
+
+Take the invariant central cocharacter of the Levi supplied by `LeviCoordinates.exists_invariantCocharacter`. It factors through the chosen maximal split torus, giving a cocharacter $ζ$. Centrality makes the inner correction act trivially on its image. Cancellation of the torus embedding proves that $ζ$ is fixed. Its ambient centralizer represents the Levi. Since the torus centralizer lies in this centralizer, maximal splitness in the Levi implies maximal splitness in the whole group.
+
+The twisted Levi square transports the correcting point, preserving the given action on the torus. To obtain a fixed generic cocharacter, let $ν$ be the one in the Levi and choose a positive integer $n$ greater than all absolute pairings of ambient roots with $ν$. This is possible by finiteness. Roots vanishing on $ζ$ are Levi roots by `relativeRoots_centralizer_factor`, hence pair nontrivially with $ν$. Every other root has absolute pairing at least one with $ζ$, so its pairing with $nζ+ν$ cannot vanish either. Both summands are fixed.

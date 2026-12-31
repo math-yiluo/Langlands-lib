@@ -13,7 +13,12 @@ The first sentence of V.1.10, p. 489, applies this construction to
 K-spaces. The comparison by regular generators below specializes the
 argument of V.1.11, pp. 489–490, equations (1)–(4).
 
-`kFullClasses` ranges over the stable classes of all semisimple points.
+`kFullClasses` ranges over the geometric classes of all semisimple points.
+By definition, `mem_kFullClasses` tests semisimplicity and `K.Conjugate`
+across the K-space. This is a choice of support for the full-Levi
+evaluation argument, which works on an entire geometric class even
+when it contains several classes for (st1). The finer distribution
+space of each representative embeds by `KOrbital.atStableClass_le_atGeometricClass`.
 A class may occur several times. `kFullGeom` is the span of the spaces of
 geometric distributions over these classes. For the full Levi each
 centralizer agrees with its ambient counterpart, so there is no further

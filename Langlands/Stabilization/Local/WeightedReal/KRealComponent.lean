@@ -16,7 +16,7 @@ namespace Langlands.Stabilization.Local.WeightedReal
 
 variable {K : MW.KSpace} (C : KOrbital.Data K) (i : K.family.Index)
 
-/-- The span of the intersections of the stable semisimple fibres with one component. -/
+/-- The span of the fibres over geometric semisimple classes intersected with one component. -/
 def kComponentGeom := ⨆ s, (C i).geomOver (part (kFullClasses K s) i)
 
 /-- Restriction of a full-Levi distribution to the component quotient. -/
@@ -64,8 +64,9 @@ def kComponentInvariant : kComponentDists C i →ₗ[ℂ] Module.Dual ℂ (kComp
   exact HaarLine.pairing (D := ↥(kComponentGeom C i)) (V := (C i).orbital.Q)
     (C i).D.dg ((C i).orbital.pairMap (kComponentGeom C i))
 
-/-- Distributions decompose independently over the components. Their values on
-extended tests recover precisely the separate component pairings. -/
+/-- Distributions decompose independently over the components. The fibre formula
+ranges over the entire geometric class, including at singular semisimple points.
+Values on extended tests recover precisely the separate component pairings. -/
 def KRealComponentStatement : Prop :=
   ∀ (K : MW.KSpace) (C : KOrbital.Data K),
     Function.Bijective (fun d : kFullGeom C ⊗[ℂ] DualMes C => fun i => kProjectDist C i d) ∧

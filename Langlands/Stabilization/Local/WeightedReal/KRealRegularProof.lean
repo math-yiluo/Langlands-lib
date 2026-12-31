@@ -101,32 +101,17 @@ private theorem continuous_component {G : GroupScheme (Spec (CommRingCat.of ℝ)
 
 variable {K : MW.KSpace} (C : KOrbital.Data K) (i : K.family.Index) (p : Regular (K.θ i))
 
-private theorem transport_refl (x : Geometric.barSpec ℝ ⟶ (K.family.component i).G.X) :
-    K.maps.transport i i (𝟙 _) x = x := by
-  have h (y : Geometric.barSpec ℝ ⟶ (K.family.component i).G.X) :
-      (K.frame.ψ i i).toFun (𝟙 _) y = y :=
-    ((K.frame.ψ i i).toFun (𝟙 _)).injective (K.frame.comp i i i (𝟙 _) y).symm
-  have he := K.maps.compose i i i
-  rw [h] at he
-  have hs : K.maps.shift i i = 1 :=
-    mul_right_cancel (he.symm.trans (one_mul _).symm)
-  change (K.frame.ψ i i).toFun (𝟙 _) x * (𝟙 _ ≫ K.maps.shift i i) = x
-  rw [h, Category.id_comp, hs, mul_one]
-
 private theorem regular_locus :
-    kRegularOrbit C i p ⊆ locus (stableClass K ⟨i, p.val⟩) := by
+    kRegularOrbit C i p ⊆ locus (geometricSemisimpleClass K ⟨i, p.val⟩) := by
   rintro _ ⟨_, ⟨x, _, rfl⟩, rfl⟩
   let G := (K.family.component i).G
   let y := (rationalTwist (K.θ i)).conj x p.val
   have hy : TwistedSemisimple (K.θ i) y :=
     (p.property.some.transport (G.innerIso x) (adjointAt_conj _ _ _)).semisimple
-  have hc : K.Conjugate ⟨i, p.val⟩ ⟨i, y⟩ := by
-    refine ⟨(G.constantPoint x _)⁻¹, ?_⟩
-    change K.maps.transport i i (𝟙 _) (G.constantPoint (x⁻¹ * p.val *
-      (x ≫ (K.θ i).hom.hom.hom)) _) = _
-    rw [transport_refl, constantPoint_mul, constantPoint_mul, constantPoint_inv,
-      ← constantPoint_comp, GrpObj.inv_comp, inv_inv]
-  refine ⟨y, ⟨hy, hc⟩, hy, 1, Subgroup.one_mem _, ?_, one_mul _⟩
+  have hc : K.Stable ⟨i, p.val⟩ ⟨i, y⟩ := KOrbital.stable_conj i p.val x
+  have hg : (⟨i, y⟩ : K.points) ∈ geometricSemisimpleClass K ⟨i, p.val⟩ :=
+    stableSemisimpleClass_subset_geometric (K := K) ⟨i, p.val⟩ ⟨hy, hc⟩
+  refine ⟨y, hg, hy, 1, Subgroup.one_mem _, ?_, one_mul _⟩
   intro n ρ
   rw [map_one]
   change IsNilpotent ((1 : Matrix (Fin n) (Fin n) ℝ) - 1)
@@ -136,7 +121,7 @@ private theorem regular_locus :
 private theorem regular_support (δ : KOrbital.I C →L[ℂ] ℂ)
     (he : δ.toLinearMap = (invariant C).tests.eval ⟨i, p⟩) :
     δ ∈ (invariant C).supported (kRegularOrbit C i p) ∧
-      δ ∈ atClass C ⟨i, p.val⟩ := by
+      δ ∈ atGeometricClass C ⟨i, p.val⟩ := by
   have hs : δ ∈ (invariant C).supported (kRegularOrbit C i p) := by
     let _ := (C i).affine
     let _ := (C i).affineHom
@@ -179,7 +164,7 @@ theorem kRealRegular : KRealRegularStatement := by
   · intro R
     apply Submodule.span_le.mpr
     rintro δ ⟨⟨i, p⟩, hp, he⟩
-    exact le_iSup₂ (f := fun q (_ : q ∈ R) => atClass C ⟨q.1, q.2.val⟩) ⟨i, p⟩ hp
+    exact le_iSup₂ (f := fun q (_ : q ∈ R) => atGeometricClass C ⟨q.1, q.2.val⟩) ⟨i, p⟩ hp
       (regular_support C i p δ he).2
 
 end Langlands.Stabilization.Local.WeightedReal

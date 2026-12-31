@@ -19,27 +19,13 @@ namespace Langlands.Stabilization.Local.WeightedReal
 
 variable {K : MW.KSpace} (C : KOrbital.Data K)
 
-private lemma self_conjugate (x : K.points) : K.Conjugate x x := by
-  obtain ⟨i, x⟩ := x
-  have h (y : Geometric.barSpec ℝ ⟶ (K.family.component i).G.X) :
-      (K.frame.ψ i i).toFun (𝟙 _) y = y :=
-    ((K.frame.ψ i i).toFun (𝟙 _)).injective (K.frame.comp i i i (𝟙 _) y).symm
-  have he := K.maps.compose i i i
-  rw [h] at he
-  have hs : K.maps.shift i i = 1 :=
-    mul_right_cancel (he.symm.trans (one_mul _).symm)
-  refine ⟨1, ?_⟩
-  let y := (K.family.component i).G.constantPoint x (Geometric.barSpec ℝ)
-  change (K.frame.ψ i i).toFun (𝟙 _) y * (𝟙 _ ≫ K.maps.shift i i) =
-    1 * y * (1 ≫ (K.θ i).hom.hom.hom)⁻¹
-  rw [h, Category.id_comp, hs, MonObj.one_comp, inv_one, one_mul]
-
 private lemma all_regular_cover : kRegularCover C (kFullClasses K) Set.univ := by
   constructor
   · rintro ⟨i, p⟩ _
     have hp := p.property.some.semisimple
     let s : {x : K.points // K.Semisimple x} := ⟨⟨i, p.val⟩, hp⟩
-    refine ⟨s, rfl, p.val, ⟨hp, self_conjugate s.val⟩, hp, 1, Subgroup.one_mem _, ?_, one_mul _⟩
+    refine ⟨s, rfl, p.val, ⟨hp, (MW.kStable K).1.refl s.val⟩, hp, 1,
+      Subgroup.one_mem _, ?_, one_mul _⟩
     intro n ρ
     rw [map_one]
     change IsNilpotent ((1 : Matrix (Fin n) (Fin n) ℝ) - 1)

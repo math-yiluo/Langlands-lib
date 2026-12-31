@@ -12,8 +12,8 @@ every geometric \(\gamma\) over the class.
 
 `KRealExtensionStatement` isolates the extension and uniqueness argument
 for locally represented values. Let \(O_j\) be a family of subsets of
-the real K-space, intended to be the stable semisimple classes under
-consideration. Write \(D_j=\mathrm{geomOver}(C,O_j)\),
+the real K-space, for instance the geometric semisimple classes in
+`KRealFull`. Write \(D_j=\mathrm{geomOver}(C,O_j)\),
 \(D=\sum_j D_j\), and \(L=\mathrm{Mes}(C)\) for the common Haar line.
 The map \(\iota_j\) is inclusion on distributions tensored with the
 identity of \(L^*\).
@@ -35,7 +35,7 @@ identity of \(L^*\).
   evaluations use the neutral centralizer normalization of
   `KOrbital.eval_proj`, including the index relative to the full centralizer.
 * `kRegularCover` requires each selected index \(p\in R\) to lie over
-  a member equal to its stable semisimple class, and every family
+  a member equal to its geometric semisimple class, and every family
   vanishing on \(R\) to be null near every \(O_j\). The latter holds,
   for instance, if \(R\) contains the regular indices in one such
   neighborhood of each class.

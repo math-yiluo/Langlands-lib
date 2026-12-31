@@ -28,10 +28,10 @@ def kRepresents (v : (Σ i, Regular (K.θ i)) → ℂ)
     v - kRegularValues C f ∈ kRegularNull C (O j) ∧
       ∀ d, F (kGeomInclude C O j d) = kLocalPairing C (O j) d f
 
-/-- The selected regular indices belong to classes of the family, and
+/-- The family contains the geometric semisimple class of each selected regular index, and
 restriction to them detects the regular germs at every member. -/
 def kRegularCover (R : Set (Σ i, Regular (K.θ i))) : Prop :=
-  (∀ p ∈ R, ∃ j, O j = stableClass K ⟨p.1, p.2.val⟩ ∧
+  (∀ p ∈ R, ∃ j, O j = geometricSemisimpleClass K ⟨p.1, p.2.val⟩ ∧
     (⟨p.1, p.2.val⟩ : K.points) ∈ locus (O j)) ∧
   ∀ j (v : (Σ i, Regular (K.θ i)) → ℂ), (∀ p ∈ R, v p = 0) → v ∈ kRegularNull C (O j)
 

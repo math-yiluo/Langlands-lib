@@ -8,7 +8,7 @@ equations (1)–(4). The extension uses the prescription in V.1.3, p. 475.
 ## Recovering values
 
 For a selected regular index \(p\), `kRegularCover` gives a member
-\(O_i\) equal to its stable semisimple class, with \(p\) in the
+\(O_i\) equal to its geometric semisimple class, with \(p\) in the
 corresponding locus. `kRealRegular` gives a continuous distribution
 \(\delta_p\) in the summand over \(O_i\) realizing the regular evaluation.
 The same result gives the span inclusion by taking the supremum over

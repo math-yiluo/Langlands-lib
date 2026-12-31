@@ -30,13 +30,14 @@ compact sets at fixed support.
 
 The statement asserts that evaluation defines a unique continuous linear
 functional on `KOrbital.I C`, supported on the rational orbit `kRegularOrbit`
-and geometric over the stable semisimple class of the point. With $v$ the
+and geometric over `geometricSemisimpleClass`, the semisimple points
+geometrically conjugate to the given strongly regular point. With $v$ the
 vector of chosen component measures, pairing $d_p\otimes m$ with a measured
 test $f$ gives $m(v)$ times `kRegularValues C f` at the index. In particular,
 the coordinate dual to $v$ recovers the regular value.
 
 For every set of indices $R$, `kRegularSpan C R` lies in the sum of the
-geometric spaces for the corresponding stable semisimple classes. This
+spaces `atGeometricClass` for these geometric classes. This
 allows a subsequent restriction to indices regular in an ambient space.
 The statement does not characterize all orbital distributions, impose the
 ambient condition or assert a density theorem for regular points.

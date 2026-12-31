@@ -16,9 +16,12 @@ set_option maxHeartbeats 1000000
 
 namespace Langlands.Stabilization.Local.WeightedReal
 
-/-- All semisimple stable classes, indexed by their points to avoid choosing representatives. -/
+/-- All geometric semisimple classes, indexed by their points to avoid choosing representatives. -/
 def kFullClasses (K : MW.KSpace) (s : {x : K.points // K.Semisimple x}) : Set K.points :=
-  stableClass K s.val
+  geometricSemisimpleClass K s.val
+
+theorem mem_kFullClasses {K : MW.KSpace} (s : {x : K.points // K.Semisimple x}) (t : K.points) :
+    t ∈ kFullClasses K s ↔ K.Semisimple t ∧ K.Conjugate s.val t := Iff.rfl
 
 variable {K : MW.KSpace} (C : KOrbital.Data K)
 
