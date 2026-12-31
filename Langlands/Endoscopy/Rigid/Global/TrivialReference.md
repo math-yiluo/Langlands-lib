@@ -1,0 +1,7 @@
+# The reference calculation for the identity twist
+
+This is the trivial rigidification in the reference calculation of Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations* (2018), proof of Proposition 4.4.1. Take the identity isomorphism and the unit global cocycle, with any family of localizing maps. The resulting twist at each place is the trivial twist by `CoverDiagram.localTwist_trivialFamily`.
+
+`trivialReference` uses the identity conjugator and unit torus cocycle at the same point on both sides. Localization and the map from the covering torus take its class to the unit class. `projectedPairing_unit` evaluates the local pairing there by applying the completed cocharacter formula at zero. Thus `referenceValue_trivial` gives the input quasi-split value itself. Separately, the correction is one by `correctionAt_trivial`, since the global lift in the simply connected group is the unit cocycle.
+
+`RefinedFamily.trivial_reference` combines these identities with the local rigid factor predicate. For a matched rational torus point satisfying the geometric centralizer bound and a `FactorInput`, the quasi-split evaluation is a rigid value for every local adjustment and factorization. In particular, when the input is the Whittaker-normalized quasi-split factor, this evaluation retains that normalization. No product or global torus duality hypothesis is needed for this pointwise calculation. The result exhibits a value at this pair and does not assert uniqueness for an arbitrary input function.

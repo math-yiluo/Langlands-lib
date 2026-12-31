@@ -1,0 +1,3 @@
+# The four kinds of pairs in a disjoint union
+
+A `Piece` is a test point factoring through a specified summand. `Bridge.mixed` uses the transition on that summand for a pair in the same piece and the mixed transition or its inverse for a pair from different pieces. The prescription on the reduction and the image holds by the individual solutions, the mixed transition and `Fits.inv`. For the cocycle law, split into the eight possible triples of summands. The two unmixed cases follow from the given laws. The six other cases use the left and right mixed identities, with inversion and group cancellation for reversed directions.

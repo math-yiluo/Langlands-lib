@@ -1,0 +1,5 @@
+# Equations evaluated at three points
+
+Consider three maps $f,g,h:V\to U$ over an affine scheme $W$. The equation of `Operation.solve` compares natural operations evaluated at a point $t$ of $V$ and at the values of an unknown map $x:U\to X$ on $tf,tg,th$. This form accommodates the three edges of a cocycle. A parameter map from $W$ specifies where the reduction of $x$ is fixed.
+
+Naturality makes an operation a morphism from the product of $V$ with three copies of $X$, by evaluation on the projections. Hence precomposition, pairing, and postcomposition show that both sides preserve affine combinations with coefficients on the base. After adjoining an index in a flat surjective affine cover of $W$, each of the three maps keeps that index fixed. The pulled back operations again preserve combinations, and agree with the original operations on pulled back inputs by naturality. The hypotheses supply the reduced equation and a solution with the given reduction after adjoining the index. `Param.solve` now gives the equation at the identity of $V$, which implies the equation at all points by naturality.

@@ -1,0 +1,5 @@
+# Equations over an affine base
+
+Let $U,V$ be affine schemes over an affine scheme $W$, all over a common scheme $S$. Also fix a map from $W$ to the affine parameter scheme. The equation in `Param.solve` compares two operations from maps $U\to X$ over $S$ to maps $V\to Y$ over $S$, with $X$ and $Y$ smooth over $S$. It assumes that these operations preserve affine combinations with coefficients on $W$, and that compatible operations after a flat surjective affine cover have the corresponding property there. A map satisfying the equation on the closed parameters can be corrected without changing its reduction if such a correction exists after the cover.
+
+To prove this, take global sections of the two pullback squares and use the resulting pushouts. Flatness and surjectivity give a faithfully flat ring map, and both projections are flat. In the affine presentations the extended parameter ideals match by `Param.change`. Compatibility and preservation of combinations pass through the presentation isomorphisms. Apply `Test.solve` and transport the solution back, using `Param.agree_iff_same` to interpret the prescribed reduction.

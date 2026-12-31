@@ -1,0 +1,5 @@
+# Correction over a finite union of opens
+
+`Problem.On` records a solution on an affine refinement which is flat and locally of finite presentation, with image a specified open. Over an affine open, use the pullback of the initial cover. For two opens with affine intersection, the product of their refinements over the ambient scheme is affine by separatedness. Its image is the intersection, and the induced morphism to this intersection is faithfully flat. Thus `Problem.bridge` supplies mixed transitions. The disjoint union of the two refinements is affine, and `Partition.solve_union` supplies its corrected cocycle.
+
+`Problem.solve` applies compact open induction on the base of an affine morphism. At each step the intersection with the new affine open is assumed affine. Pullback preserves the affineness of these opens, so the two-open construction applies at each step. The result is a refinement covering the entire ambient scheme. The intended base is a proper smooth curve and the affine morphism is projection from the product with an affine parameter scheme.

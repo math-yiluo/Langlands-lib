@@ -1,0 +1,7 @@
+# Equations on lifts of maps into smooth schemes
+
+`Test.solve` treats an equation $F(x)=G(x)$ for a map $x$ from an affine test scheme $U$ into a smooth scheme over $S$. Both values are maps from a second affine test scheme $V$ into another smooth scheme over $S$. The two operations preserve affine combinations with coefficients in a common ring $R$. Each has a compatible operation over a faithfully flat extension $B$ preserving combinations with coefficients in $B$. Both test rings extend by pushout and both square-zero ideals extend by image. Given a map $e$ with equality after reduction, the theorem descends existence of a solution with the same reduction as $e$.
+
+The argument uses the flat base change theorem for `LiftModule`. `Change.module` identifies the transported reduction and origin with the ones obtained by precomposition. This yields base change for the modules of lifts over the two test rings. `Change.baseChange` then restricts scalars using the pushout. In particular the maps on modules have the required pointwise interpretation.
+
+Preserving affine combinations implies preserving equality on the closed subschemes, and the coordinate form of the combination law gives the affine formula for each operation with target origin $G(e)$. Taking their difference gives a single affine map whose zeros are the desired solutions. Compatibility with projection gives the commutation formula on coordinates, so `solve_affine` applies. This is an internal reduction of the scheme equation to faithfully flat descent of a linear equation.

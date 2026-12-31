@@ -1,0 +1,5 @@
+# Affine intersections on smooth curves
+
+On a separated integral Noetherian scheme of dimension at most one, an open $A$ is locally affine in the following sense. Every point has an affine neighborhood $V$ with $A\cap V$ affine. For points in $A$ take $V$ inside $A$. Outside a nonempty $A$, take a nonempty affine open $W\subseteq A$. Each point of the complement of $W$ is closed, and the complement is finite. Shrink $V$ around the given point to avoid $A\setminus W$. Then $A\cap V=W\cap V$ is affine by separatedness. The empty case is immediate.
+
+This proves that an open immersion into such a scheme is affine by the local criterion on the target. On a smooth curve over a field, use the cover by connected components. These are integral by smoothness and connectedness, and their dimension is at most one by smooth relative dimension. Affineness of the open immersion follows locally on this cover. Pulling back an affine open along the inclusion of $A$ gives `curve_intersection` without any connectedness assumption on the curve.
