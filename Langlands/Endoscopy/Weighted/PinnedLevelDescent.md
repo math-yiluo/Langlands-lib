@@ -1,0 +1,9 @@
+# Choosing a descent with simultaneous integral levels
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §4.3, pp. 142–143, chooses a torus in hyperspecial position and a Levi containing it. In §5.4, p. 153 before (3), the transporter is adjusted when identifying the smaller Levi. `exists_levelDescent` proves an existence assertion for the integral levels of `PinnedFrameTorus`. Given a compact family, a surviving index and the root norm hypothesis, one can choose a descent at that index and common covers with a level at every survivor.
+
+Start with a descent and pull the torus in the model of the reference survivor back along the inverse integral comparison. This gives `exists_integral`, a maximally split maximal torus whose inclusion into the diagram group extends integrally. Extend the split direction defining the smaller Levi to a maximal split torus. Rational conjugacy takes it to a maximal split torus inside the integral torus. Thus the inverse conjugate of the integral torus centralizes the original direction and factors through the smaller Levi.
+
+`Descent.reposition` precomposes the reference embedding with this inner automorphism. By `DiagramFrameReposition` the rational orbit and the value of its chosen member are unchanged in the abstract group. The original smaller Levi and vector therefore satisfy the placement conditions for the new embedding. In `exists_reposition` the inner automorphism cancels the inverse conjugation of the torus in the composite to the diagram group. This supplies a `FrameTorus` using the original integral map. Applying `covers_with_levels` proves `exists_levels` for this choice of coordinates.
+
+The root norm hypothesis supplies the bound used to construct the initial descent and rebuild the integral comparisons. The assertion allows the descent and attached models to be chosen. It does not place an arbitrary fixed family of covers, nor does it identify a pinned shift.

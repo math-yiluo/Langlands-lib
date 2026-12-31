@@ -1,0 +1,13 @@
+# Rigidity of a marked point with bounded generic character powers
+
+This is a criterion for eliminating an automorphism described by a point of the regular centralizer on a bundle of frames. The point must be invariant under changing the frame. The bounds on its generic characters are hypotheses.
+
+Let $G$ be a smooth separated commutative group scheme over $S$. On a connected $S$-scheme $T$, let $y$ be a $G$-point killed by $m$ with $m$ invertible in $\Gamma(S,\mathcal O_S)$. If $y$ becomes the unit along a map $W\to T$ from a nonempty $S$-scheme, `eq_one_of_marked_torsion` gives $y=1$.
+
+The proof extends the clopen argument of `Langlands.GroupScheme.eq_one_of_pow_eq_one_of_connected_test`. Lift $y$ to $G[m]$. This group is étale over $S$, and separated because its inclusion into $G$ is a closed immersion. Its unit section is therefore both open and closed. The lift is the unit after pullback to $W$ by monicity of the inclusion. Any point of $W$ now witnesses nonemptiness of the inverse image in $T$ of the unit section. By connectedness this inverse image is all of $T$. The open immersion of the unit section gives equality as morphisms.
+
+For `eq_one_of_invariant`, let $T\to R$ be flat over an $S$-scheme $R$, and let $D\to R$ be quasi-compact and schematically dominant with a lift $f:D\to T$. Assume `FrameInvariant b y`, where $b:R\to S$ is the structure map. This means the two restrictions of $y$ along any pair of $R$-maps $Z\rightrightarrows T$ agree. If $f^*y=1$, then $y=1$. Indeed, on $T\times_R D$ compare the first projection with $f$ after the second projection. The first projection is schematically dominant by flat base change, so `SchematicHomEquality.over_hom_ext` applies by separatedness of $G$ over $S$. This part needs neither smoothness nor connectedness.
+
+Finally, suppose $k$ is finite with a ring map to $\Gamma(S,\mathcal O_S)$ and $L/k$ has transcendence degree at most one. Assume $T$ connected, $W$ nonempty, $W\to T$ a map over $R$ trivializing $y$, and the flatness, schematic dominance, quasi-compactness, lift and invariance above. Suppose $G(D)$ admits an injective homomorphism into a finite product of copies of $L^\times$ and every coordinate of $f^*y$ satisfies `BoundedPowers k`. Thus each valuation ring containing $k$ admits a nonzero common denominator for all nonnegative powers of that coordinate.
+
+`eq_one_of_marked_bounded` uses `exists_exponent` to kill $f^*y$ by an exponent invertible in $k$, hence also invertible on $S$. The same power of $y$ remains invariant and is trivial by the preceding detection argument. Marked torsion rigidity then gives $y=1$.

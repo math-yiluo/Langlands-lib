@@ -1,6 +1,6 @@
 import Langlands.Endoscopy.GeometricTransfer.ArchJordan
 
-/-! # Transfer over a geometric class parameter -/
+/-! # Transfer over a semisimple class parameter -/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry MeasureTheory Set
@@ -33,9 +33,11 @@ variable {F : Type u} [RCLike F] {G H J : GroupScheme (Spec (CommRingCat.of F))}
   [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
 /-- A source parameter and its full norm fiber on realized semisimple target classes.
-There need not be a rational source point with this parameter. -/
+There need not be a rational source point with this parameter. The relation `rel`
+specifies the target classes, independently of the strongly regular rows. -/
 structure ClassFiber (C : Parameters N E V W P Q) (O : Set (rationalPoints G))
-    (U : Set (rationalPoints H)) where
+    (U : Set (rationalPoints H))
+    (rel : rationalPoints H → rationalPoints H → Prop := geometricConjugate θ) where
   value : P
   source : JordanParameter α C.src
   target : JordanParameter θ C.tgt
@@ -43,14 +45,15 @@ structure ClassFiber (C : Parameters N E V W P Q) (O : Set (rationalPoints G))
   target_iff : ∀ t, t ∈ U ↔ TwistedSemisimple θ t ∧ C.norm (C.tgt t) = value
   finite : (C.norm ⁻¹' {value} ∩ C.tgt '' {t | TwistedSemisimple θ t}).Finite
   classes : ∀ t u, TwistedSemisimple θ t → TwistedSemisimple θ u →
-    (geometricConjugate θ t u ↔ C.tgt t = C.tgt u)
+    (rel t u ↔ C.tgt t = C.tgt u)
 
 namespace ClassFiber
 variable {C : Parameters N E V W P Q} {O : Set (rationalPoints G)} {U : Set (rationalPoints H)}
-  (A : C.ClassFiber O U)
+  {rel : rationalPoints H → rationalPoints H → Prop} (A : C.ClassFiber O U rel)
 
 section
 omit [LieGroup 𝓘(ℝ, V) ∞ (rationalPoints G)] [LieGroup 𝓘(ℝ, W) ∞ (rationalPoints J)]
+omit [LocallyOfFiniteType G.X.hom] [LocallyOfFiniteType H.X.hom] [LocallyOfFiniteType J.X.hom]
 
 theorem image : C.tgt '' U = C.norm ⁻¹' {A.value} ∩ C.tgt '' {t | TwistedSemisimple θ t} := by
   ext q
@@ -66,7 +69,7 @@ theorem finite_image : (C.tgt '' U).Finite := A.image.symm ▸ A.finite
 
 include A in
 theorem finite_classes : ∃ R ⊆ U, R.Finite ∧ ∀ t,
-    t ∈ U ↔ TwistedSemisimple θ t ∧ ∃ r ∈ R, geometricConjugate θ r t := by
+    t ∈ U ↔ TwistedSemisimple θ t ∧ ∃ r ∈ R, rel r t := by
   obtain ⟨R, hR, hfin, he⟩ := (Set.exists_subset_image_finite_and
     (f := C.tgt) (s := U) (p := fun Y => Y = C.tgt '' U)).mp
       ⟨_, Set.Subset.rfl, A.finite_image, rfl⟩
