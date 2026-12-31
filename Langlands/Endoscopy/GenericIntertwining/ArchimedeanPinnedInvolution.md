@@ -1,0 +1,7 @@
+# The signed inverse transpose on complete flags
+
+AGIKMS v3 defines the group involution in the subsection “Arthur's extension of conjugate-self-dual representations” and uses it in Theorem 1.8.1(ii). Here `σ` is an involutive real algebra automorphism of the ground field. The identity gives the ordinary inverse transpose with the pinning signs. Complex conjugation gives the conjugate version for the complex extension of the reals.
+
+`LinearPinning.adjoint` transposes, applies `σ`, reverses both indices, and inserts the signs from conjugation by the alternating antidiagonal. With indices starting at zero the sign at `(i,j)` is the product of the powers of minus one at `i` and `j`. Reindexing the multiplication sum by reversal cancels the two intermediate signs and proves reversal of products. Each reversed pair of signs multiplies to the same scalar, whose square is one. This proves involutivity. `twist` takes the inverse on units. `twist_upper` verifies the pinning directly on a simple upper root, where the minus from inversion cancels the adjacent signs and the parameter becomes `σ x`.
+
+In a full linear group with star involution, each element of the complete split part is diagonal with real entries. Negative adjoint therefore sends this split part to itself and its square is the identity. Since the centered labels change sign under reversal, this linear equivalence fixes the regular element. `inverseTwist` records the units, split and chamber conditions for the twisted Weyl action.

@@ -1,0 +1,9 @@
+# Bounded rows and the ordered scalar application
+
+`StarCoveredFamilyApplicationStatement` is a conditional form of the passage from the one-factor calculation to the scalar relation of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3, Corollary 6.5.2, §§7.2–7.6 and Theorem 1.10.5(2). It uses the ordered Aubert, criteria, connected, orbital and matching results. The common field and Aubert models are taken before restricting to the ambient degree. The ordered operator data, preservation of reflections and selected tests refer to the restricted table.
+
+Given the bounded component inputs, require coverage for each in-range realized presentation with one GL block. The ordinary alternative includes `StarOneDiagram` and the family hypotheses needed for `StarFamilyCoverage`. They include measure regularity, sign compatibility, cuspidal trace, Weil boundedness, coverage of full tempered irreducibles, standard Levi data, `InitialMVW.Inputs`, admissibility and `StarFamilyReduction.Data`. The component alternative is `ComponentOneDiagram` with the equation on the selected component-tempered rows as an input. Only the ordinary alternative requires the MVW hypothesis.
+
+The ordinary alternative still requires full temperedness for **every** good-parity tempered packet occurrence on the bounded table, through `InitialMVW.Inputs.tempered`. A single occurrence failing this test rules out that alternative at all counts on this table. In particular, a split-plane character as in AGIKMS Example 4.4.7(1), p. 92, can force the component alternative throughout. The statement does not construct those component diagrams.
+
+The conclusions on the original table are `CoveredStarTestsAt` and `StarDistinguishedAt` in range and the scalar relation for every co-tempered parameter at the ambient group. The tests can be ordinary or component tests separately for each realized count.

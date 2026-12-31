@@ -1,0 +1,7 @@
+# Parabolic cells for a strictly positive direction
+
+These lemmas specialize the group theoretic contraction argument to the Iwahori–Weyl group of the chart. The hypotheses include the two dynamical properties of the parabolic and the product rules for the Bruhat labels.
+
+For the covering, write each motion as a translation followed on the right by a spherical element. Choose its representative as a translation lift in the parabolic times an inverse spherical lift. Powers of the contracting element lift the inverse powers of the positive translation. Products of lifts are lifts, so the label of the product with any chosen representative is the product of the two labels. The compactness argument of `Labels.cover` now gives the asserted parabolic cells.
+
+For uniqueness, a minimal Levi translation commutes with the contracting translation as a permutation of the apartment. A compact label is spherical. Inversion converts the length comparison for contracting powers times spherical labels to additivity for spherical labels followed by dominant translations. A spherical translation must be trivial because it fixes the special point. Finally, the inverse of a contracting power times any fixed translation is eventually dominant. Additivity of lengths of dominant translations, followed by inversion, supplies the second length comparison. `Labels.translation_unique` then gives both required subgroup memberships.

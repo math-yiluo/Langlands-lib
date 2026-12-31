@@ -1,0 +1,5 @@
+# Minimality from the centralizer of the cocharacter
+
+`isMinimalParabolicSubgroup_of_centralizer` supplies a minimality criterion for the parabolic used in the Bernstein realization. Let $G$ be connected reductive over a field, let $a:T\to G$ be a maximal split torus and let $\chi:\mathbb G_m\to G$ have the same centralizer as $a$. The canonical closed representative of $P_G(\chi)$ is a minimal rational parabolic subgroup.
+
+The argument deduces the criterion from the generic cocharacter theorem `genericMinimalParabolic`. The image of $\chi$ lies in its own centralizer, so it commutes with $T$ on every test scheme. By `IsMaximalSplitTorus.exists_factor_of_commute`, the cocharacter factors through $T$. The centralizer hypothesis now implies genericity for that cocharacter of $T$ by `RationalCocharacter.isGenericCocharacter_of_centralizer_eq_torusCentralizer`. The generic cocharacter theorem gives minimality for the subgroup functor. The canonical affine representative is parabolic by `parabolicDynamic`, and rewriting its range as the dynamic subgroup functor transfers the minimality assertion to this representative.

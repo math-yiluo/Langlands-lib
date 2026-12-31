@@ -3,10 +3,11 @@
 The module states two statements about realizations of cell targets
 (`CellTarget.Realizes`, module `FacetNormalizerCells`) by elements of the
 normalizer of a maximal split torus. Together they imply
-`Facet.PairedRealizationStatement` (module `FacetCellCovering`). They follow
-the proof of Lemma 3.11 and §§3.8–3.9 of Waldspurger, *Endoscopie et
+`Facet.PairedRealizationStatement` (module `FacetCellCovering`). They are
+motivated by Lemma 3.11, §§3.8–3.9 and the Lie algebra comparisons in
+§§5.2–5.3 and 6.9 of Waldspurger, *Endoscopie et
 changement de caractéristique : intégrales orbitales pondérées*, Ann. Inst.
-Fourier 59 (2009), pp. 1772–1775. The module defines one predicate, states
+Fourier 59 (2009). The module defines one predicate, states
 the two statements and does not prove them.
 
 - `Facet.Chart.NormalizesSplitTorus`: a rational point normalizes the
@@ -70,42 +71,55 @@ gives the transfer from \(F'\) to \(F\).
 
 ## Relation to the source
 
-In Waldspurger's notation (§3.8, p. 1772), \(T_{d,F}\) is the maximal
+Waldspurger's \(G_d\) is an inner form of \(G\). The isomorphism
+\(\xi_d:G_d\to G\) is defined over \(F^{\mathrm{nr}}\) (§3.3,
+pp. 1767–1768). In §3.8 (p. 1772), \(T_{d,F}\) is the maximal
 \(F\)-split subtorus of \(T_d\), \(N_{d,F}\) is its normalizer in
-\(G_d=G(F)\), and \(V^d\) is the apartment of \(T_{d,F}\).
-`Chart.NormalizesSplitTorus` says that \(g\) lies in \(N_{d,F}\) for a
-maximal split torus in the chart torus. Realizations of cell targets are
-integral points, as are the representatives \(\mu_F\in K_d\) of
-Lemma 3.11.
+\(G_d\), and \(V^d\) is its apartment. `Chart.NormalizesSplitTorus`
+expresses the corresponding normalizer condition on rational points.
+The inclusion of charts in the statements models the role of a Levi
+\(L_d\) inside \(G_d\) in §5.3 (pp. 1787–1788). The hypotheses allow
+general chart inclusions satisfying `Inherited.At.Inclusion`.
 
-- `Facet.NormalizerRealizationStatement` is the classical bijection quoted
-  in the proof of Lemma 3.11 (p. 1775): the map
+- `Facet.NormalizerRealizationStatement` uses the existence part of the
+  classical bijection quoted in the proof of Lemma 3.11 (p. 1775). The map
   \(n\mapsto Q_d\,n\,G_{d,v}\) on \(N_{d,F}\) induces a bijection of
   \(N^L_{d,F}\backslash N_{d,F}/(N_{d,F}\cap G_{d,v})\) with
   \(Q_d\backslash G_d/G_{d,v}\). In particular every double coset
   \(Q_d\,g\,G_{d,v}\) meets \(N_{d,F}\). By Lemma 3.11 it contains
   \(\mu_F\) for some \(\mu\) in the set \(M\subset N^{d,0}_{\mathrm{red},v_d}\),
-  and \(\mu_F\in K_d\) (p. 1775). The element \(\mu_F\) moves \(v\) to
-  \(\mu_R(v)\) and induces the map \(\operatorname{Ad}\circ\pi_N(\mu)\) of
-  reductive quotients (diagram 3.9(4), p. 1774). These data form the cell
-  target \(c'\).
-- `Facet.NormalizerTransferStatement` is the comparison of fields through
+  and \(\mu_F\in K_d\) (§3.10, p. 1775). The element \(\mu_F\) moves \(v\)
+  to \(\mu_R(v)\). The chart statement also asks for the Lie grade maps of
+  this move in both charts, as part of realizing \(c'\).
+- `Facet.NormalizerTransferStatement` models the comparison of fields through
   \(n\mapsto n_F\). By Proposition 3.8 (pp. 1772–1773) the inclusion of
   \(N_d\) induces a bijection \(N_d/T_{d,+}\to N_{d,F}/R_{d,c,+}\), where
   \(R_{d,c,+}\) acts trivially on \(V^d\). So by §3.9 (p. 1773) an element
   of \(N_{d,F}\) is \(\mu_F\,r\) with \(\mu\in N^d_{\mathrm{red}}\) and
   \(r\in R_{d,c,+}\). The map \(n\mapsto n_F\) is compatible with the
-  actions on the apartment; \(\mu\in N^d_{\mathrm{red},v}\) exactly when
+  actions on the apartment. For \(v\in V^d_{(p)}\),
+  \(\mu\in N^d_{\mathrm{red},v}\) exactly when
   \(\mu_F\in G_{d,v}\), and \(\mu\in N^d_{\mathrm{red},v_d}\) exactly when
-  \(\mu_F\in K_d\). Diagram 3.9(4) gives maps of reductive quotients that
-  depend on \(\mu\) only, not on the field. The element \(\mu_{F'}\) of
-  \(N_{d,F'}\) therefore has the same target and the same grade maps as
-  \(\mu_F\). The factor \(r\) fixes \(V^d\). It lies in
-  \(R_{d,c,+}\), the largest normal pro-\(p\) subgroup of the fixer
-  \(R_{d,c}\) (§3.3, p. 1768), and the argument also uses that \(r\) has
-  trivial image in the reductive quotients, which the source does not
-  state. Then \(\mu_F\,r\) and \(\mu_F\) have the same target and grade
-  maps.
+  \(\mu_F\in K_d\). This suggests choosing the lift \(\mu_{F'}\) for
+  the second field.
+
+Diagram 3.9(4) (p. 1774) describes conjugation on the **group** fixers and
+their reductive quotients. The maps in a `CellTarget` act on **Lie algebra**
+grades. For \((v,s)\in V^d_{(p)}\times\mathbb Z_{(p)}\), §5.2 (p. 1785)
+defines the Lie reduction \(\pi_{d,v,s}\) with kernel the strict-depth
+lattice. In the proof of §5.3(4) (p. 1788), Waldspurger uses both the
+group diagram and a separate diagram comparing the Levi Lie reductions
+\(\pi^L_{d,v,s}\) and \(\pi^L_{d,\mu_R(v),s}\) under the action of
+\(\mu_F\). Section 6.9 (p. 1805) also invokes a Lie analogue of 3.9(4).
+
+The chart formulation requires a common action in both charts at **every**
+rational depth and at the positions allowed by the statements. The group
+diagram alone cannot give these comparisons. Moreover, the transfer starts
+with an arbitrary normalizer realization. To use the lift \(\mu_{F'}\) for
+\(\mu_F r\), one must also control \(r\in R_{d,c,+}\) (§3.3, pp. 1768–1769).
+It fixes the apartment because it lies in \(R_{d,c}\) (§3.8), but this
+argument would also require its action on the relevant Lie grades to be
+trivial. These extra requirements are part of the derived problem.
 
 ## The reduction to these statements
 
