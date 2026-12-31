@@ -1,0 +1,7 @@
+# Integral charts on the whole support grades
+
+For a positive ambient rank and a self-dual Haar measure, `GLComplex.Columns.orbitalChart` constructs a `RowIntegralChart` at a whole cell of a support order. Applying this construction at every such cell gives `hasRowCharts`, the chart input to `sortedIntegrals_of_charts` in [ChartComparison](ChartComparison.md) for the geometric comparison of AGIKMS §4.3.
+
+Fix the row assignment $x$ of the cell. Use one choice of `x.orbitData` for the sorted induction isomorphism, the linear map `rowReadout` on the Levi grade and the integral formula. The compatibility with evaluation at one and separation by compact Levi translates follow from [ChartReadout](ChartReadout.md).
+
+The scalar $c$ given by `orbitValue_integral` in [RowIntegral](RowIntegral.md) is nonzero and works for every section and every compact Levi translate. Use it as the unit `factor`. For an upper-step section `a`, `rowReadout_orbit` gives a single orbital representative $g$ whose orbital value at each Levi translate computes the translated readout of the class of `a`. Apply the integral formula to the original external tensor and to $g$. The evaluation identity for $g$ and `kernelPoint_val` identify the integrand pointwise with `orbitIntegrand` at the Levi embedding of the translate. This uses the inverse of the plain permutation representative on the left. The resulting weak integral is $c$ times the translated readout, as required.
