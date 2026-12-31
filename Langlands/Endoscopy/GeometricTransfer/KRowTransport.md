@@ -1,0 +1,9 @@
+# Transport of real K-space transfer under changes of coordinates
+
+This is a sufficient criterion for compatibility of transfers with changes of coordinates, as needed in the Weyl group argument of Mœglin–Waldspurger, volume 1, I.4.12, p. 97, carried over to real K-spaces at the start of I.4.13, p. 101. The calculation uses the fixed Haar coordinates and normalized matching rows of `KRegularRows`, based on I.2.3.
+
+For a regular row, `mem_row_support` identifies its coefficient support with the chosen rational representatives in the various components. Indeed `row_coefficient` gives zero off those transversals and gives `rowWeight` on them. The latter is the product of the positive determinant root, the nonzero transfer factor and the reciprocal of the positive centralizer index. `supportEquiv` is the resulting identity on underlying columns.
+
+`ColumnChange` compares two regular rows in possibly different K-spaces. It requires a bijection on the selected representatives. For each representative, evaluation after the source map must be a scalar times the old evaluation. The new weight times that scalar must equal the old weight times a common row multiplier. Composing the support equivalences with the given bijection allows reindexing the finite sums in the two matching equations. Each summand then changes by the common multiplier. This includes the case of two empty rows.
+
+`RowTransport` asks for closed stable zero sets in the receiving space and a dense set of receiving regular points admitting such a comparison, with evaluation after the target map changing by that same multiplier. `RowTransport.commute` applies the sum identity to matching transfers and separates the resulting stable classes by dense evaluation. No existence of changes of representatives, automorphism actions or transfers is asserted by this criterion.

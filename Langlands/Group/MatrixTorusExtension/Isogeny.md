@@ -1,0 +1,7 @@
+# Central isogeny criterion on weights
+
+This internal criterion combines finite-order reflection uniqueness with split central isogeny existence. The weight map $F$ goes from the target to the source. Assume it is injective, contains a nonzero integral multiple of the entire source lattice in its image, maps the roots bijectively, and intertwines each target normalizer action with some source normalizer action.
+
+`rootHom` uses the perfect pairings to transpose $F$. The multiple contained in its image makes this transpose injective. For a target root, reflect along it using the functional pulled back from the matching source coroot. This is a reflection because the value on the root is two. Under $F$ it intertwines with the matching source reflection. Its product with the target reflection therefore intertwines with a product in the finite source Weyl image. By injectivity, `finiteOrder_of_intertwine` makes the product on the target lattice finite order as well. The integral reflection uniqueness lemma identifies the two functionals. Thus the transpose carries the source coroot to the target coroot.
+
+`centralIsogenyOfWeights` chooses actual root data and uses their normalizing points to apply the lattice argument. The resulting morphism of root pairings satisfies the two injectivity requirements of `splitCentralIsogenyExistence`, which yields the isogeny and its prescribed torus pullback.
