@@ -15,11 +15,16 @@ J_{P'|P}(\pi_\lambda)\) (2.3.8). C. P. Mok, *Endoscopic classification of
 representations of quasi-split unitary groups*, arXiv:1206.0882v5, §3.3
 ("Normalization of local intertwining operators"), pp. 50–51, (3.3.1)–(3.3.4),
 normalizes the local intertwining operators of quasi-split unitary groups in
-the same way. Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local
-intertwining relations and co-tempered A-packets of classical groups*,
-arXiv:2410.13504v3, §A.6, p. 151, move such an operator past the left
-translation \(\ell(w_1, \pi_\lambda)\) in the proof of Lemma A.6.1. That needs
-the compatibility \(L(\tilde x) \circ R_{Q'|Q}(\pi) =
+the same way.
+
+See Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining
+relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3,
+§A.6, pp. 151–152, proof of Proposition 1.7.2. In the second equality on
+p. 152 the authors move the normalized same-Levi operator \(R\) past
+\(\ell(w_1, \pi_\lambda)\), a scalar multiple of left translation. In the next
+equality they use Lemma A.6.1 to combine the two \(\ell\) factors. Moving
+\(R\) past \(\ell\) requires the compatibility
+\(L(\tilde x) \circ R_{Q'|Q}(\pi) =
 R_{\tilde x Q'\tilde x^{-1}|\tilde x Q\tilde x^{-1}}(x\pi) \circ L(\tilde x)\)
 for representatives \(\tilde x\) of Weyl elements. This file states it for the
 quasi-split unitary groups, for Arthur's measures and normalizing factors, and

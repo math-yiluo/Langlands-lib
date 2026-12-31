@@ -126,7 +126,8 @@ private theorem measures : SourceRestriction (coordinates X) X.D X.D where
   radical := bot_le
   common := fun _ => ⟨.refl _,fun _ => rfl,MeasurePreserving.id _⟩
 
-private def levi : SourceLevi X X := ⟨coordinates X, measures X⟩
+/-- The measured full-group chart, with both embeddings the identity. -/
+def levi : SourceLevi X X := ⟨coordinates X, measures X⟩
 
 variable {X} {E : Type} [AddCommGroup E] [Module ℝ E] {Λ : AddSubgroup E}
   (d : Weighted.HeightImage X.α ≃+ Λ) (τ : TemperedOmega.{u} X)
@@ -146,7 +147,8 @@ private theorem determined (f : sections (levi X) d τ 0) (g : G₀) :
   change f.val (g * 1 * 1) = _ at h
   simpa only [mul_one] using h
 
-private def evaluation : sections (levi X) d τ 0 ≃ₗ[ℂ] τ.π where
+/-- Evaluation at one on the common model for full-group induction. -/
+def evaluation : sections (levi X) d τ 0 ≃ₗ[ℂ] τ.π where
   toFun f := f.val 1
   map_add' _ _ := rfl
   map_smul' _ _ := rfl

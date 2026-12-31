@@ -1,0 +1,9 @@
+# Continuity of Weil identifications
+
+The tensor models for the nonarchimedean local parameter comparisons in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §§1.5–1.6 identify the Weil group of an index with the group on which the blocks are realized. The [degree-two tests](ProperLineCoverage.md) pull back a character along this identification. The semisimplicity argument uses the inverse direction. Here one continuity assumption suffices for both.
+
+`Index.weilSigmaCompact` chooses a lift of each integer degree. The right translates of compact inertia by these lifts cover the local Weil group, proving σ-compactness. Local compactness and Hausdorffness come from `Weil.Local.AssemblyProof`. In the unitary family the group at an index is the closed kernel of a continuous quadratic character, so it retains all three properties. In the other families it is the original Weil group.
+
+`Index.continuous_weil_iff` uses `MonoidHom.isOpenMap_of_sigmaCompact` in each direction. The target in either direction is a locally compact Hausdorff group and hence a Baire space. For an algebraic group isomorphism from the group at any index to the local Weil group of another p-adic field, continuity of the map is therefore equivalent to continuity of its inverse. `continuous_weil_iff_along` transports this result by a topological group isomorphism, for example to the realization of the second Weil group as a subgroup in a common closure.
+
+`Index.weilEquiv` bundles the original algebraic identification with the two continuity proofs. `TensorCatalog.lines_of_inverse` applies the equivalence at the test index. Given inverse continuity there and trace presentations at all keys, bounded continuous characters occur as the determinants of degree-one blocks. This uses the irreducibility supplied by the tensor catalogue.

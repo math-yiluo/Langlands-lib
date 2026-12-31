@@ -1,0 +1,13 @@
+# The joint comparison reduced to adjacent regularity
+
+This is the common-Levi reduction for the joint normalized operator of AGIKMS v3, §1.7 and Theorem 1.8.1, following the factorization of §§2.1–2.3. The same-Levi scalar is the one of Appendix A.6, in the framework of Arthur (2013), §2.3, (2.3.8)–(2.3.10) and Proposition 2.3.1 under its induction hypotheses.
+
+`RegularWalls` asks for a holomorphic representative at zero of the normalized entry for each **ordered** pair at chamber distance one, with its own open set dense in a neighborhood. `UnramifiedGallery.exists_joint_iff` proves equivalence with existence of a joint normalized value when the chamber set is finite and the measured gallery is given.
+
+* `AlongCurve.generic_eq` uses the two ambient denominators to select a dense open subset of the full parameter space. At every point of that set both expansions work on the constant curve through the point. Applying `AlongCurve.agree` to this curve continues the equality from its original neighborhood to the chosen point.
+* `CurveEntries.joint_of_adjacent` applies this to the diagonal and to the product identities from local integral calculations. The normalized regularity induction uses only the split through the first neighbor of a minimal gallery.
+* For the given weight partition, `WeightPartition.between` puts the weights positive at both ends in the middle chamber. `SignedChamber.product` therefore partitions the rank-one factors without cancellation. The scalar identity holds for every parameter, and the empty diagonal product equals one. The finite intersection argument of `AdjacentSpecialization` now applies. Conversely a joint family supplies each adjacent representative.
+
+`joint_ordinary` proves $\Omega_w\circ R=\Omega$ and `joint_exceptional` proves $\Omega_w\circ R=\Omega_\varepsilon\circ L(\varepsilon)$ under these adjacent regularity hypotheses, the transport and inversion data, the standard source Levi and the two volume and seed checks of `WindowChange.Matches`. They use `JointGallery` at the full chosen value. In the determinant-minus-one case the lift is the original self-lift, and the residual Jacquet source is on the conjugated parabolic.
+
+The measured gallery still requires the geometric rank-one reductions and convergence data. The earlier scalar calculations use `IsSystem` with (S1′) of revised §2.6, with opposite character in both the inverse Weyl constant and the gamma factors. (S2′) would retain the original character in the inverse constant. The half-shift epsilon ratio of the same-Levi factor is canceled by the translation correction. The adjacent regularity argument itself uses no additional local coefficient comparison.

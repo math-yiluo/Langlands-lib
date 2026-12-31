@@ -1,0 +1,9 @@
+# Coherent inducing labels in fixed coordinates
+
+The two-string construction used for general linear blocks in the local parameter comparisons of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §§1.5, 1.6 and 1.10 gives labels on the matrix groups. Here the underlying groups at every size may be specified in advance, with fixed topological isomorphisms to the corresponding matrix groups over the p-adic field. The result concerns isomorphism classes of admissible irreducible representations.
+
+`LocalGroup.pullLabel` takes the smooth pullback along a topological group isomorphism. Irreducibility is preserved, and admissibility passes first to the pullback and then to the chosen representative of its class. `model_pullLabel` supplies the equivalence of that representative with the pullback. The construction does not require compatibility of the two Haar measures or distinguished open subgroups.
+
+Fix the supercuspidal map, reciprocity candidate and Weil rows, and assume supercuspidal determinant compatibility. `GeneralLinear.headLabels` pulls the classes supplied by [the matrix construction](ProperTwistHeads.md) back in each dimension. Composing the model equivalences gives `headLabels_head`, which realizes every prescribed Langlands head in the fixed coordinates.
+
+`HeadAt.unique` uses the uniqueness of a Langlands head for the same multisegment. Pulling back its isomorphism and composing the model equivalences identifies the two irreducible classes. By the [criterion for centered quotients](ProperHeadCoordinates.md), `coherent_iff_labels` therefore identifies coherence of an existing assignment with equality to `headLabels`. In particular `existsUnique_coherent` gives exactly one such assignment. This uniqueness holds for the fixed coordinates and says nothing about uniqueness of the intertwining maps.

@@ -11,11 +11,16 @@ absolute value of the invariant form given by the Chevalley basis of the standar
 splitting, together with the Haar measure on \(F\) that is self-dual for
 \(\psi_F\). The normalized operator is
 \(R_{P'|P}(\pi_\lambda, \psi_\lambda) = r_{P'|P}(\psi_\lambda)^{-1}
-J_{P'|P}(\pi_\lambda)\) (2.3.8). Atobe, Gan, Ichino, Kaletha, Mínguez and
-Shin, *Local intertwining relations and co-tempered A-packets of classical
-groups*, arXiv:2410.13504v3, §A.6, p. 151, move such an operator past the left
-translation \(\ell(w_1, \pi_\lambda)\) in the proof of Lemma A.6.1. That
-needs the compatibility \(L(\tilde x) \circ R_{Q'|Q}(\pi) =
+J_{P'|P}(\pi_\lambda)\) (2.3.8).
+
+See Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining
+relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3,
+§A.6, pp. 151–152, proof of Proposition 1.7.2. In the second equality on
+p. 152 the authors move the normalized same-Levi operator \(R\) past
+\(\ell(w_1, \pi_\lambda)\), a scalar multiple of left translation. In the next
+equality they use Lemma A.6.1 to combine the two \(\ell\) factors. Moving
+\(R\) past \(\ell\) requires the compatibility
+\(L(\tilde x) \circ R_{Q'|Q}(\pi) =
 R_{\tilde x Q'\tilde x^{-1}|\tilde x Q\tilde x^{-1}}(x\pi) \circ L(\tilde x)\)
 for representatives \(\tilde x\) of Weyl elements. This file states it for the
 quasi-split special orthogonal group `SO_{2m+2}` of the quadratic form of

@@ -16,7 +16,8 @@ points the radical and the auxiliary compact subgroup are both trivial. Each
 has the Dirac measure at one. The modulus square root is constant one, and
 pushing the product of the given Haar measure and the two point masses along
 the chart just projects to the first coordinate. Hence the given measure and
-character satisfy `SourceRestriction` for this chart.
+character satisfy `SourceRestriction` for this chart, denoted by
+`Generation.FullGroup.levi`.
 
 ## Evaluation of sections
 
@@ -25,6 +26,9 @@ Choose lattice coordinates by `hasLatticeCoordinates` and use
 zero the phase and modulus factor are one. Section covariance therefore gives
 $f(g)=\pi(g)f(1)$. Evaluation at one is a linear equivalence whose inverse
 sends a vector to its orbit map. This map is locally constant by smoothness.
+The equivalence `Generation.FullGroup.evaluation` works for any choice of
+lattice coordinates. Under `SameRestriction`, transport to any parameter
+preserves the value at one since one belongs to the compact subgroup.
 
 Compose the model identification at zero with evaluation. The translation
 law in `Induces` makes this a representation equivalence. Applying the

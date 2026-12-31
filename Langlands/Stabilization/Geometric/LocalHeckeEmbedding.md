@@ -1,0 +1,9 @@
+# Compact local Hecke functions as measured tests
+
+In the local factors of Arthur, *A stable trace formula III. Proof of the main theorems*, §3, pp. 39–40, the ordinary compact tests must also be usable as almost compact tests. The comparison here is an equality of spaces of functions on the local multiple group. The central character is unitary as in `LeviPlaceTests`.
+
+For a reductive component over a nonarchimedean local field of characteristic zero, `Component.padicChart_kernel` identifies the logarithmic height kernel with the common norm kernel of rational characters. Indeed the local height uses the rational norm logarithm multiplied by $-\log q$, where $q>1$. Thus `Component.compact_central_fibre` follows from compactness of the central part of the common norm kernel. The proof uses the kernel computation in valuation coordinates in `CentralValuationFibres` and translates the kernel to every nonempty fibre. The local image of the central torus is closed by the closed immersion on points.
+
+`LeviPlaceTests.ordinary_eq` is immediate at an infinite place. At a finite place the forward inclusion uses the compact component conditions and `LocalLeviTests.hecke`. Conversely a locally constant equivariant function compactly supported modulo the central image has a uniform level by `level_of_scalar_translates`. Compactness of the central height fibres puts it in the almost compact space by `exists_mem_centralCompact`. The transported character on the image has the required value by `imageCharacter_apply`. Assembling the functions componentwise gives a preimage in the compact part of the measured tests.
+
+`localHecke_le_range` and faithfulness give the linear inclusion `fromHecke`. The identity `embed_fromHecke` proves that it preserves the function on all points. In particular this inclusion is independent of the left inverse used to define it.
