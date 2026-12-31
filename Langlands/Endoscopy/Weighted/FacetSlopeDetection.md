@@ -1,0 +1,7 @@
+# Preserving slopes implies fixing the next point
+
+Let $v$ be on the open segment from $p$ to $q$ and suppose there is no reversal of strict grid comparisons between $v$ and $q$. By `NoCrossing.exists_cut` and `Gridded.detect` in `FacetFixerSteps`, a lattice at $q$ is obtained inside a lattice at $v$ by requiring vanishing of the leading coefficients on the coordinates whose cuts increase. `cut_fiber` shows that this set of coordinates is a union of entire slopes toward $p$.
+
+The projection onto that set is defined over the base field because the set is stable under the transport. `allowed_iff_project_zero` descends the projection and identifies vanishing of the selected leading coefficients with vanishing of the projected geometric class. Consequently an adjoint action preserving slopes carries each lattice at $q$ into itself.
+
+For two elements of the full fixer intersection with identical samples from `FacetSlopeWeights`, both relative elements preserve slopes. Their valuation heights already vanish. Applying `FixesRational.fixesRational` gives membership of the relative element in the full fixer of $q$. Thus choosing one representative of each left coset and recording its rational leading coefficient from `FacetSlopeDescent` gives an injection into the finite set of increasing depth-zero coordinates. `fixerStepBound_of_lattice` uses `LatticeStepStatement` to express this cardinality as the lattice index.

@@ -1,0 +1,9 @@
+# Assembly of regular stable classes from finite local fibres
+
+Arthur, *A stable trace formula III. Proof of the main theorems*, §3, pp. 39–41, uses products of local data on the global Levi. This module proves a criterion for using regular stable sums on the height domain in such products. For a tuple of finite measured local fibres, `jointFibre_iff_height` says that a single global regular stable class contains all the specified points in its respective projections exactly when the tuple of points belongs to the height domain. The set of places contains every infinite place.
+
+For an ordinary class and a point in it, `Fibre.hits_iff` tests whether its local projection meets the list of representatives. A meeting gives geometric conjugacy up to a central shift. Conversely shift the local point to the geometric class of the fibre's base point. `RegularAt.of_related` transports strong regularity and freeness under geometric central translations, so the list covers this shifted point up to rational conjugacy.
+
+`fibreOrbits` collects all ordinary classes passing this test everywhere. Assign to each class a choice of representative index at every place. Two classes with the same choices have equal projections and therefore coincide by the product description of the ordinary orbit. This proves finiteness. On the height domain the base tuple itself gives an ordinary class. The local test and symmetry and transitivity of stable conjugacy modulo the centre now give regularity, mutual relatedness, and completeness. These are the fields of `assembleFibre`.
+
+In particular, `eventually_jointFibre_of_level` gives the occurrence hypothesis of `fibreGerm_restrict` when each local filter eventually preserves the corresponding projected height of a fixed base tuple up to stable conjugacy modulo the centre. This uses `fibre_domain` to sum the local height equalities. Finiteness and coverage of the local lists are part of the input fibres.

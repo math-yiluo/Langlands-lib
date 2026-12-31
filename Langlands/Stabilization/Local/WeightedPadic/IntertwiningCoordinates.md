@@ -1,0 +1,7 @@
+# Realizing a Levi chart by a cocharacter
+
+`StandardChart.exists_presentation` starts with a cocharacter realizing the given parabolic. The rational Levi theorem moves it into the center of the specified Levi, preserving the parabolic. The centralizer then equals the given Levi image. Reductivity of this centralizer identifies the image of the specified geometric unipotent radical with the contracted subgroup functor. Thus all three images agree on every test scheme. The common Levi condition makes the two centralizers equal.
+
+On rational points, `leviEquiv` uses the closed immersion of the Levi to identify the original group with its image as topological groups, as in the radical identification of `RadicalChart`. The chart's radical agrees with the corresponding dynamic radical. Every open subgroup containing the chart compact subgroup gives an Iwasawa factorization by `StandardChart.decompose`, since both the Levi and the radical lie in the parabolic.
+
+For `radical_measure`, every element of the target radical belongs to a compact open subgroup by compact containment for contracted radicals. Consequently Haar measures of the radical and of the closed subgroup given by its intersection with the source radical are right invariant. The quotient integration theorem now provides a compatible quotient measure for the specified target Haar measure and a Haar measure on the intersection.

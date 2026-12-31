@@ -1,0 +1,9 @@
+# The fibre of a short unitary root
+
+Take a pinned path with linear dual group, unitary twist and injective initial level. Suppose reversal fixes $j$ and $i<j$. Write $\beta$ for the restriction of the $i$th coordinate to the split center, extended by zero. `PinnedPath.unitaryAxisRay` reads its direction $\alpha$ in the initial split part. The positive weight fibre of $\alpha$ in the path grading is exactly $\{\beta,2\beta\}$, and the degrees are $d$ and $2d$ for $d=\operatorname{levelDegree}(\beta)$.
+
+The coordinate at $j$ vanishes and the coordinate at the reverse of $i$ restricts to $-\beta$. Subtracting these coordinates in turn from the one at $i$ gives the two positive weights. Positivity on the standard level gives the degree identity. The degree times the ray evaluated on each integral split cocharacter equals the corresponding weight value. These cocharacters span, so the two weights have the same direction.
+
+For the converse, the chamber sign in the grading puts every member $\gamma$ of this fibre among the positive weights. On $y=e_i-e_{i^{\mathrm{rev}}}$, the weight $\beta$ takes value one, so $\gamma(y)$ is the positive ratio of the degrees. It is integral and at most two since every linear root is a difference of two coordinates. Applying the degree identity to all split cocharacters gives $\gamma=\gamma(y)\beta$ there. Both sides vanish off the center.
+
+For a bounded parameter, `unitary_axis_blocks` applies [the two-weight spectrum formulas](ArchimedeanWallHeisenbergRay.md) to [the diagonal chain](ArchimedeanWallHeisenbergSupport.md). The spectra at $\alpha$ and $-\alpha$ are `spectrum d m ε` and `spectrum d (-m) ε`, with $m$ the angular weight of the plane character and $\varepsilon$ the parity of the central character. This is an internal calculation of adjoint constituents for the normalization in AGIKMS, Appendix A.6, p. 151. It concerns the fine angular spectrum and does not assert a formula for intertwining integrals.
