@@ -48,8 +48,8 @@ namespace KDiagram.Fibers.Matching
 open SimultaneousTransfer RealCusp ArchOrbital.Chamber
 open scoped RealStable ArchOrbital.Chamber
 attribute [local instance] KDiagram.finiteAut
-variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points}
-  {F : Z.Fibers s} {L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI} (H : F.Matching L)
+variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points} {O : Set K.points}
+  {F : Z.Fibers s O} {L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI} (H : F.Matching L)
 
 /-- Geometric inputs on one source ray, using the very rows in the support data. -/
 structure Paths (v : (KOrbital.invariant C).Ray) where
@@ -77,12 +77,12 @@ variable {D : Type} [Finite D] {charts : D → (KOrbital.invariant C).Chamber}
   {P : E →L[ℂ] KOrbital.I C} {ι : Type*} [Fintype ι] {k : ι → ℕ}
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {r : Column K → ι → V} (atlas : Atlas charts P r k)
-  (param : (KOrbital.invariant C).SmoothParameter (KOrbital.locus (KOrbital.stableClass K s)) r)
+  (param : (KOrbital.invariant C).SmoothParameter (KOrbital.locus O) r)
   (paths : ∀ p : SampleIndex charts, H.Paths ((charts p.2.1).ray p.2.2.val))
 
 /-- A separating system of inversion directions on the prescribed class. -/
 def directions (atlas : Atlas charts P r k)
-    (param : (KOrbital.invariant C).SmoothParameter (KOrbital.locus (KOrbital.stableClass K s)) r)
+    (param : (KOrbital.invariant C).SmoothParameter (KOrbital.locus O) r)
     (paths : ∀ p : SampleIndex charts, H.Paths ((charts p.2.1).ray p.2.2.val)) : F.Directions L :=
   (atlas.stage param).directions param.cut (atlas.ray_over param)
     (fun p => (paths p).ray.inversion L H.isTransfer)

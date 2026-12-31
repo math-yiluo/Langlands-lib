@@ -142,7 +142,8 @@ end Langlands.Endoscopy.GeometricTransfer.KOrbital
 namespace Langlands.Endoscopy.GeometricTransfer.KDiagram.Fibers.Matching
 open SimultaneousTransfer Filter Asymptotics
 open scoped _root_.Topology RealStable
-variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points} {F : Z.Fibers s}
+variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points}
+  {O : Set K.points} {F : Z.Fibers s O}
   {L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI} {H : F.Matching L}
   {G : Layers Z.diagram} {v : (KOrbital.invariant C).Ray}
 

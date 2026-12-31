@@ -12,14 +12,14 @@ set_option autoImplicit false
 namespace Langlands.Endoscopy.GeometricTransfer.KDiagram.Fibers
 open scoped RealStable
 
-variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points}
-  (F : Z.Fibers s) (L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI) (H : F.Matching L)
+variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points} {O : Set K.points}
+  (F : Z.Fibers s O) (L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI) (H : F.Matching L)
 
 /-- Regular inversion in directions separating the K-space localization.
 The target supports are taken upstairs in the auxiliary groups. -/
 abbrev Directions :=
   ArchOrbital.Ray.Directions (A := KOrbital.invariant C) (B := fun e => (Z.upper e).orbital)
-    (KOrbital.locus (KOrbital.stableClass K s))
+    (KOrbital.locus O)
     (fun e => (Z.upper e).locus (F.U (Z.top e))) L
 
 variable (P : F.Directions L)
@@ -76,7 +76,7 @@ private def byRelations {X Y : Type*} [AddCommGroup X] [Module ℂ X] [AddCommGr
   (Submodule.quotEquivOfEq _ _ hk.symm).trans (T.quotKerEquivOfSurjective hs)
 
 /-- The quotient by the relations maps isomorphically to the measured
-geometric distributions over the source class. -/
+geometric distributions over the source support. -/
 def quotientEquiv :=
   byRelations (Z.diagram.ellipticDist (W := F.extended) F.extendedDist) F.sourceDist
     (F.transferGeom L H) (F.relations h) (F.transferGeom_kernel L H h fil cov image)

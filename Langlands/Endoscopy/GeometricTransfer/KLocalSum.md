@@ -2,7 +2,7 @@
 
 The map of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.5.7, pp. 134–135, is a transpose with a finite direct sum on the distribution side. This module identifies the local transpose in `KLocal` with the sum of the geometric transfers of `KTranspose`. All the identities use the coefficient models and the matching and support data of `KDiagram.Fibers` and `Fibers.Matching`. They do not require an image theorem.
 
-For each elliptic index $e$, `Fibers.individual` maps the stable distribution space on the specified set $U_{\mathrm{top}(e)}$, tensored with the dual Haar line downstairs, into the geometric space over the given source class with the dual common Haar line. `transferGeom_sum` proves
+For each elliptic index $e$, `Fibers.individual` maps the stable distribution space on the specified set $U_{\mathrm{top}(e)}$, tensored with the dual Haar line downstairs, into the geometric space over the support $O$ of `Z.Fibers s O` with the dual common Haar line. `transferGeom_sum` proves
 $$
 T(d) = \sum_e T_e(d_e).
 $$

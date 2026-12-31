@@ -1,6 +1,6 @@
 # Testing the localized transfer by elliptic inversion on Levis
 
-The reduction in Mœglin–Waldspurger, volume I, §§5.8–9 (pp. 137 and 139), uses elliptic inversion on a suitable Levi for a nonelliptic element. This module formulates a sufficient criterion for that argument at the real localized test quotient. The system of matching data and the support fiber are fixed.
+The reduction in Mœglin–Waldspurger, volume I, §§5.8–9 (pp. 137 and 139), uses elliptic inversion on a suitable Levi for a nonelliptic element. This module formulates a sufficient criterion for that argument at the real localized test quotient. The system of matching data and `Z.Fibers s O` are fixed. Both the cutoffs and the source rays use `KOrbital.locus O`.
 
 `RayJet.flat_of_frequently` proves that a smooth extension has zero Taylor series if it agrees arbitrarily close to zero from the right with a function smaller than every power of the parameter. Indeed, the first nonzero coefficient would give a nonzero leading term, contradicting the little-o bound at points of agreement. The second function needs no smoothness.
 

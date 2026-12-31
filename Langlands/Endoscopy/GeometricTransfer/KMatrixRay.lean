@@ -100,10 +100,10 @@ end MatrixRay
 
 namespace Fibers
 open scoped ArchOrbital.Chamber
-variable {s : K.points} (F : Z.Fibers s) {A : Type} (charts : A → (KOrbital.invariant C).Chamber)
-  (hS : ∀ a (u : (charts a).Ω), ((charts a).ray u).Over (KOrbital.locus (KOrbital.stableClass K s)))
+variable {s : K.points} {O : Set K.points} (F : Z.Fibers s O) {A : Type} (charts : A → (KOrbital.invariant C).Chamber)
+  (hS : ∀ a (u : (charts a).Ω), ((charts a).ray u).Over (KOrbital.locus O))
   (full : ∀ x, (∀ a n, RayJet.homogeneous ((charts a).extend x) n = 0) →
-    (KOrbital.invariant C).localize (KOrbital.locus (KOrbital.stableClass K s)) x = 0)
+    (KOrbital.invariant C).localize (KOrbital.locus O) x = 0)
   (data : ∀ a (u : (charts a).Ω), Z.MatrixRay R (fun e => (Z.upper e).locus (F.U (Z.top e)))
     ((charts a).ray u))
 

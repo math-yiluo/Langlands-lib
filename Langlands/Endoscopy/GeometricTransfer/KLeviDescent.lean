@@ -67,7 +67,7 @@ theorem eval_zero {p : Column K} (h : ¬allowed C p) (x : KOrbital.I C) :
   rw [hz, mul_zero]
 
 namespace Fibers.Matching
-variable {C} {Z : KDiagram C} {s : K.points} {F : Z.Fibers s}
+variable {C} {Z : KDiagram C} {s : K.points} {O : Set K.points} {F : Z.Fibers s O}
   {L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI} (H : F.Matching L)
   (G : Layers Z.diagram) (v : (KOrbital.invariant C).Ray)
 
@@ -117,8 +117,8 @@ variable {D : Type} [Finite D] {charts : D → (KOrbital.invariant C).Chamber}
   {E : Type*} [AddCommGroup E] [Module ℂ E] [UniformSpace E]
   {P : E →L[ℂ] KOrbital.I C} {f : Filter (Column K)}
   (stage : Stage charts P f)
-  (cut : (KOrbital.invariant C).Cutoffs (KOrbital.locus (KOrbital.stableClass K s)) f)
-  (hS : ∀ d (u : (charts d).Ω), ((charts d).ray u).Over (KOrbital.locus (KOrbital.stableClass K s)))
+  (cut : (KOrbital.invariant C).Cutoffs (KOrbital.locus O) f)
+  (hS : ∀ d (u : (charts d).Ω), ((charts d).ray u).Over (KOrbital.locus O))
   (reduce : ∀ i : SampleIndex charts,
     (∀ᶠ t in 𝓝[>] (0 : ℝ), allowed C (((charts i.2.1).ray i.2.2.val).point t)) →
     H.Reduction G ((charts i.2.1).ray i.2.2.val))

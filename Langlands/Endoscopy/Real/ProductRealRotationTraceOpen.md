@@ -1,0 +1,9 @@
+# Open elliptic patches and continuity of the intrinsic entries
+
+Fix plane signs $t$ and a subset $U$ of the simple twisted coordinates. The set `regularPatch d t U` consists of elements of the determinant minus one coset admitting parameters in $U$ in some chart of signs $t$. This definition keeps the signs and allows the chart to vary.
+
+Suppose a rotation model identifies the norm-one subgroup bicontinuously with the special orthogonal group. Assume its connected-real-points and compact Cartan conditions, preconnectedness of the Cartan, linear independence of the frame forms and a Cartan positive system. Under these hypotheses `isOpen_regularPatch` proves openness whenever $U$ is open in the simple coordinates.
+
+At a point with such a chart the signature formula ensures that its positive plane count agrees with the model. Reorder the model chart to give the prescribed signs, and conjugate the point to this chart by the transport isometry. The transport can belong to the full orthogonal group. The simple rotation neighborhood theorem gives a neighborhood at the transported point by special orthogonal conjugation of the indicated parameter patch, since the simple locus is itself open. Pull this neighborhood back by conjugation and use invariance of `RegularCoordinates` under full orthogonal conjugation.
+
+The preimage of the union of the unrestricted patches under the negative coset homeomorphism is the regular elliptic locus on the norm-one subgroup. It is open by `isOpen_regularLocus`. For weights zero on the distinguished plane, `continuousAt_regularSlice` gives continuity of each intrinsic entry at every point of this locus. Indeed, the preimage of an open scalar neighborhood under the continuous coordinate formula gives an open patch. On this patch `regularEntry_eq` identifies the intrinsic value with that formula. This proves continuity on the locus and openness of the nonzero slice. No continuity at the boundary is asserted.

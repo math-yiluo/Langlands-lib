@@ -18,20 +18,21 @@ variable {K : MW.KSpace} {C : KOrbital.Data K} (Z : KDiagram C)
 def action (i : Z.Plus) (g : Z.aut i) : (Z.stable i).SI →L[ℂ] (Z.stable i).SI :=
   ⟨g.val.toLinearMap, Z.cont i g⟩
 
-/-- Closed coefficient systems for one source class and the prescribed stable sets
-for the extended pairs and the irrelevant restrictions. -/
-structure Fibers (s : K.points) where
+/-- Closed coefficient systems for a prescribed source support and the stable sets
+for the extended pairs and the irrelevant restrictions. The default support is
+the geometric semisimple class, expressed by `KOrbital.stableClass`. -/
+structure Fibers (s : K.points) (O : Set K.points := KOrbital.stableClass K s) where
   U : ∀ i, Set (Z.stable i).points
   V : ∀ e r, Set (Z.auxiliary e r).points
-  reps : ∀ i, OrbitRepresentatives (K.θ i) (KOrbital.part (KOrbital.stableClass K s) i)
+  reps : ∀ i, OrbitRepresentatives (K.θ i) (KOrbital.part O i)
   source : ArchOrbital.Coefficients.{0,0,0,0} (KOrbital.invariant C)
-    (KOrbital.locus (KOrbital.stableClass K s))
+    (KOrbital.locus O)
   stable : ∀ i, ArchOrbital.Coefficients.{0,0,0,0} (Z.stable i).orbital ((Z.stable i).locus (U i))
   aux : ∀ e r, ArchOrbital.Coefficients.{0,0,0,0} (Z.auxiliary e r).orbital
     ((Z.auxiliary e r).locus (V e r))
 
 namespace Fibers
-variable {Z} {s : K.points} (F : Z.Fibers s)
+variable {Z} {s : K.points} {O : Set K.points} (F : Z.Fibers s O)
 
 abbrev extended (i : Z.diagram.Plus) : JetModel (Z.diagram.stable i).Q := (F.stable i).model
 abbrev irrelevant (e : Z.diagram.E) (r : Z.diagram.Irrelevant e) :
@@ -45,7 +46,7 @@ abbrev irrelevantDist (e : Z.diagram.E) (r : Z.diagram.Irrelevant e) :
   KOrbital.stableDist (F.V e r) (F.aux e r) (Z.auxiliary e r).dh
 
 abbrev sourceDist : F.source.model.Distributions :=
-  KOrbital.sourceDist C (KOrbital.stableClass K s) F.reps F.source
+  KOrbital.sourceDist C O F.reps F.source
 
 /-- Induction and changes of identification preserve the indicated supports. -/
 structure Compatible : Prop where
@@ -72,14 +73,14 @@ variable (L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI)
 structure Matching where
   continuous : ∀ e g, Continuous (fun p => ArchIntegrals.stable (Z.upper e).S (Z.upper e).W
     (Z.upper e).k (Z.upper e).T p g)
-  component : ∀ e i, (C i).supportData (KOrbital.part (KOrbital.stableClass K s) i)
+  component : ∀ e i, (C i).supportData (KOrbital.part O i)
     (F.U (Z.top e)) ((L e).comp (KOrbital.inject C i))
 
 variable (H : F.Matching L)
 
 /-- Local test transfer assembled on the elliptic coordinates. -/
 def localTests : F.source.model.Space →L[ℂ] (∀ e, (F.extended (Z.top e)).Space) :=
-  ContinuousLinearMap.pi fun e => KOrbital.jetTransfer C (KOrbital.stableClass K s)
+  ContinuousLinearMap.pi fun e => KOrbital.jetTransfer C O
     (F.U (Z.top e)) (F.stable (Z.top e)) (L e) (H.continuous e) (H.component e)
 
 theorem tests_commute (x : KOrbital.I C) :
@@ -92,14 +93,14 @@ variable [Fintype Z.E]
 set_option maxHeartbeats 1300000
 set_option synthInstance.maxHeartbeats 150000
 
-/-- The measured transfer over a single stable semisimple class. -/
+/-- The measured transfer over the prescribed source support. -/
 def transferGeom :=
   Z.diagram.jetSum (W := F.extended) (P := F.source.model) F.extendedDist F.sourceDist
     (F.localTests L H)
 
 omit [Fintype Z.E] in
 theorem source_eval (d : F.sourceDist.Space) (x : KOrbital.I C) :
-    F.sourceDist.eval d x = (KOrbital.distCoord C ↥(KOrbital.atClass C s) d).val x := rfl
+    F.sourceDist.eval d x = (KOrbital.distCoord C ↥(KOrbital.geomOver C O) d).val x := rfl
 
 omit [Fintype Z.E] in
 theorem extended_eval (i : Z.Plus) (d : (F.extendedDist i).Space) (x : (Z.stable i).SI) :

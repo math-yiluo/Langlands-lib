@@ -53,8 +53,8 @@ end KOrbital.Component
 
 namespace KDiagram.Fibers.Matching
 attribute [local instance] KOrbital.indexFintype
-variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points}
-  {F : Z.Fibers s} {L L' : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI} (H : F.Matching L)
+variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points} {O : Set K.points}
+  {F : Z.Fibers s O} {L L' : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI} (H : F.Matching L)
 
 def rows (e : Z.E) (i : K.family.Index) : (C i).Rows (Z.upper e).E :=
   KOrbital.Component.supportRows (Z.upper e) (C i) (H.component e i)
@@ -73,7 +73,7 @@ theorem isTransfer (e : Z.E) : (Z.rows H.rows e).IsTransfer (L e).toLinearMap :=
     apply ContinuousLinearMap.ext
     intro x
     exact (KOrbital.sumTests_apply C T x).trans (sum e x)
-  have ht := KOrbital.sumTests_isTransfer C (KOrbital.stableClass K s)
+  have ht := KOrbital.sumTests_isTransfer C O
     (F.U (Z.top e)) T (H.component e)
   rw [he] at ht
   exact ht

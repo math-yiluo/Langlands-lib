@@ -1,6 +1,6 @@
 # Component rows and the transfer on supported distributions
 
-The component matching equations of Mœglin–Waldspurger, volume I, §§2.3–4, enter the transfer of §5.7 both on regular points and in support localization. This derived result relates those uses on a fixed real K-space diagram and a fixed system of support fibers.
+The component matching equations of Mœglin–Waldspurger, volume I, §§2.3–4, enter the transfer of §5.7 both on regular points and in support localization. This derived result relates those uses on a fixed real K-space diagram and a fixed system `Z.Fibers s O` of support fibers. The component equations use the intersections of $O$ with the components. Summing them uses the same $O$ in `KOrbital.sumTests_isTransfer`.
 
 For `H : F.Matching L`, `H.rows` extracts the norm charts, rational representatives and transfer factors of `H.component`. For each elliptic datum, `Matching.isTransfer` proves the matching equations for the whole transfer on the common regular set. Indeed, every element of the invariant quotient is the sum of its components under the component inclusions, so the transfer equals the sum of its restrictions. The component matching equations then add by `KOrbital.sumTests_isTransfer`.
 

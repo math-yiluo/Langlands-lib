@@ -64,7 +64,7 @@ abbrev leviTransfer (i : (Z.leviDiagram G p).E) :
   G.transfer p i.val i.property
 
 namespace Fibers
-variable {Z G p} {s : K.points} (F : Z.Fibers s)
+variable {Z G p} {s : K.points} {O : Set K.points} (F : Z.Fibers s O)
   {L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI} (H : F.Matching L) (h : F.Compatible)
   {U : Z.diagram.source.Q →ₗ[ℂ] Z.diagram.Extended}
   (comp : G.Comparison (Z.tests L).toLinearMap U) (covered : Z.diagram.Covered)

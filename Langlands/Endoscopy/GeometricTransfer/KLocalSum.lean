@@ -46,25 +46,25 @@ end JetModel.Distributions
 
 namespace KDiagram.Fibers
 open scoped CategoryTheory.MonObj SimultaneousTransfer.PointInstances Transfer.Archimedean RealStable
-variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points}
-  (F : Z.Fibers s) (L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI) (H : F.Matching L)
+variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points} {O : Set K.points}
+  (F : Z.Fibers s O) (L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI) (H : F.Matching L)
 
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 150000
 
 /-- The individual transfer at the top index `e`. -/
 def individual (e : Z.E) : (F.extendedDist (Z.top e)).Space →ₗ[ℂ] F.sourceDist.Space :=
-  KOrbital.transferGeom C (KOrbital.stableClass K s)
+  KOrbital.transferGeom C O
     (F.U (Z.top e)) (L e) (H.continuous e) (H.component e) (Z.upper e).dh
 
 abbrev localComponent (e : Z.E) : F.source.model.Space →L[ℂ] (F.extended (Z.top e)).Space :=
-  KOrbital.jetTransfer C (KOrbital.stableClass K s)
+  KOrbital.jetTransfer C O
     (F.U (Z.top e)) (F.stable (Z.top e)) (L e) (H.continuous e) (H.component e)
 
 theorem transpose_component (e : Z.E) (d : (F.extendedDist (Z.top e)).Space) :
     F.sourceDist.transpose (Q := F.extended (Z.top e)) (F.extendedDist (Z.top e))
       (F.localComponent L H e) d = F.individual L H e d :=
-  DFunLike.congr_fun (KOrbital.transpose_jetTransfer C (KOrbital.stableClass K s) F.reps F.source
+  DFunLike.congr_fun (KOrbital.transpose_jetTransfer C O F.reps F.source
     (F.U (Z.top e)) (F.stable (Z.top e)) (L e) (H.continuous e) (H.component e) (Z.upper e).dh) d
 
 variable [Fintype Z.E]
@@ -78,10 +78,10 @@ theorem transferGeom_sum (d : ∀ e, (F.extendedDist (Z.top e)).Space) :
   intro e _
   exact F.transpose_component L H e (d e)
 
-/-- Evaluation of a measured distribution over the source class. -/
+/-- Evaluation of a measured distribution over the source support. -/
 def sourcePair : F.sourceDist.Space →ₗ[ℂ] Module.Dual ℂ (KOrbital.I C ⊗[ℂ] KOrbital.Mes C) :=
-  KOrbital.pairing C (D := ↥(KOrbital.atClass C s)) (V := KOrbital.I C)
-    ((KOrbital.invariant C).pairMap (KOrbital.atClass C s))
+  KOrbital.pairing C (D := ↥(KOrbital.geomOver C O)) (V := KOrbital.I C)
+    ((KOrbital.invariant C).pairMap (KOrbital.geomOver C O))
 
 /-- Evaluation with the Haar line of the endoscopic group downstairs. -/
 def stablePair (e : Z.E) :

@@ -12,8 +12,8 @@ namespace Langlands.Endoscopy.GeometricTransfer.KDiagram.Fibers
 open SimultaneousTransfer
 open scoped RealStable
 
-variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points}
-  (F : Z.Fibers s) (R : ∀ e i, (C i).Rows (Z.upper e).E)
+variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points} {O : Set K.points}
+  (F : Z.Fibers s O) (R : ∀ e i, (C i).Rows (Z.upper e).E)
 
 /-- Regular matching data along one positive source ray. The transversals,
 normalizations and translations need only agree for small positive parameters. -/
@@ -97,7 +97,7 @@ def inversion (ht : ∀ e, (Z.rows R e).IsTransfer (L e).toLinearMap) :
 end RayData
 
 variable (F R) {A : Type} (rays : A → (KOrbital.invariant C).Ray)
-  («over» : ∀ a, (rays a).Over (KOrbital.locus (KOrbital.stableClass K s)))
+  («over» : ∀ a, (rays a).Over (KOrbital.locus O))
   (separates : Function.Injective (ArchOrbital.Ray.coordinates rays «over»))
   (data : ∀ a, F.RayData R (rays a))
 

@@ -6,7 +6,7 @@ This module combines the real inversion and descent arguments of Mœglin–Walds
 
 `MeasuredImage` gives injectivity on tests with Haar lines. An elliptic tuple lies in the image precisely when it has a unique simultaneous extension to the additional Levi coordinates. The cuspidal image is the product of the automorphism-fixed stable cuspidal spaces with their Haar lines.
 
-For a fixed source fiber and its prescribed stable fibers, `Decomposition` gives surjectivity of geometric transfer and describes its kernel as `inducedRelations`. The latter is the sum of the following spaces in the product over the finite set of elliptic data.
+For a fixed source support $O$ in `Z.Fibers s O` and the prescribed stable target fibers, `Decomposition` gives surjectivity of geometric transfer and describes its kernel as `inducedRelations`. The latter is the sum of the following spaces in the product over the finite set of elliptic data.
 
 * The images of induction from irrelevant restrictions.
 * For each occurrence of a relevant datum, the image of induction on distributions of automorphism average zero.
@@ -18,6 +18,8 @@ $$\langle \operatorname{transfer}_{\mathrm{geom}}(a),x\rangle
  = \sum_e \langle a_e, (\operatorname{transfer}(x))_e\rangle.$$
 
 ## Inputs and proof
+
+The chart rays and the detection of vanishing are both relative to `KOrbital.locus O`. The same proof applies to the geometric semisimple class and to a specified (st1) class when the hypotheses hold over that support.
 
 The hypotheses include a K-space diagram with compatible fiber restrictions and localization of the maps $L_e$, and a matching formula for each $L_e$ on regular rows. The proof uses this formula twice.
 

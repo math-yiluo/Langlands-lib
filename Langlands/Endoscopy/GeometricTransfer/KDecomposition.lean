@@ -10,8 +10,8 @@ namespace Langlands.Endoscopy.GeometricTransfer.KDiagram.Fibers
 open SimultaneousTransfer RealCusp
 open scoped RealStable ArchOrbital.Chamber
 
-variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points}
-  (F : Z.Fibers s) (L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI) (H : F.Matching L)
+variable {K : MW.KSpace} {C : KOrbital.Data K} {Z : KDiagram C} {s : K.points} {O : Set K.points}
+  (F : Z.Fibers s O) (L : ∀ e, KOrbital.I C →L[ℂ] (Z.upper e).SI) (H : F.Matching L)
   (h : F.Compatible)
 
 set_option maxHeartbeats 1800000
@@ -37,9 +37,9 @@ def Decomposition [Fintype Z.E] : Prop :=
 
 variable {R : ∀ e i, (C i).Rows (Z.upper e).E}
   {D : Type} (charts : D → (KOrbital.invariant C).Chamber)
-  (hS : ∀ d (v : (charts d).Ω), ((charts d).ray v).Over (KOrbital.locus (KOrbital.stableClass K s)))
+  (hS : ∀ d (v : (charts d).Ω), ((charts d).ray v).Over (KOrbital.locus O))
   (full : ∀ x, (∀ d n, RayJet.homogeneous ((charts d).extend x) n = 0) →
-    (KOrbital.invariant C).localize (KOrbital.locus (KOrbital.stableClass K s)) x = 0)
+    (KOrbital.invariant C).localize (KOrbital.locus O) x = 0)
   (data : ∀ d (v : (charts d).Ω), F.RayData R ((charts d).ray v))
 
 /-- Directions detecting the local jet, using regular representatives only on
