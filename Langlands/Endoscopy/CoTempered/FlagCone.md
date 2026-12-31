@@ -1,0 +1,9 @@
+# Mixed coordinates in the open intertwining cone
+
+The diagram of AGIKMS, Theorem 6.5.1, p. 114, uses block twists on a common Levi. To continue other same-Levi integrals in the same parameters one needs points in their convergence regions. This argument uses the rational root cone and compact rationality of `BlockOrders.rationalRegion`, which applies the conditional parabolic intertwining theorem of Waldspurger IV.1.1 in the Library.
+
+Suppose the designated cocharacters \(y_i\) span the split component's cocharacter lattice up to finite index, and the restrictions of the block characters have pairings \(\langle\delta_d,y_i\rangle=m_i\mathbf 1_{i=d}\) with every \(m_i\ne0\). For any unramified character \(\chi\), `Valuations.realCoordinates` takes the normalized logarithmic modulus on the uniformizer section at \(y_i\) and divides it by \(m_i\). These real numbers are viewed as complex parameters.
+
+`sectionLog_axis` computes the mixed twist's logarithmic modulus on \(y_i\) as \(m_i\operatorname{Re} x_i\) using the exponential norm formula. Thus the two additive logarithms agree on all axes. For any lattice vector they agree on some nonzero integer multiple of it, so cancellation in the reals gives equality on the whole lattice. Transport through the perfect pairing gives `matching_realPart`. This argument compares only real parts. It makes no assertion of surjectivity on unitary characters.
+
+The threshold inequalities use only this real part, so `meets_cone` gives membership in the same region. `BlockOrders.mixedRegion` applies this to a point of the nonempty open convergence cone for a pair of rational parabolics with common Levi, with the specified Iwasawa and measure data and an admissible finite-length inducing representation. It preserves the full convergence and compact rationality on that cone and supplies a mixed point in it. No prescribed order change between the two parabolics is required.

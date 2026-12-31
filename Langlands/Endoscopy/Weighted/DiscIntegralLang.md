@@ -1,0 +1,9 @@
+# The Lang equation on a single geometric disc
+
+Let $K$ be finite, let $\Omega$ be an algebraic closure of $K$, and let $G$ be a smooth affine group scheme over $K[[t]]$. Denote its fibre under the constant coefficient map by `CyclicDisc.origin`. If this fibre is connected, `residue_lang` shows that $b\mapsto b^{-1}\sigma_K(b)$ is onto $G(\Omega[[t]])$, where geometric Frobenius acts on the coefficients and fixes $t$.
+
+The proof first adapts the adic Lang lifting criterion in `GroupScheme.Lie` to a specified surjective algebra map $q:A\to B$ with principal kernel $(\pi)$. Suppose $A$ is complete for this kernel, the endomorphism of $A$ fixes $\pi$, and it induces $s$ on $B$. With Lang surjectivity on the $B$-points and surjectivity of $s-1$ on $B$, `liftLang` gives Lang surjectivity on the $A$-points. It identifies the quotient by the kernel with $B$, conjugates $s$ to the quotient and transports both surjectivity properties across the resulting isomorphisms.
+
+Take $q$ to be constant coefficient on $\Omega[[t]]$ and the endomorphism to be arithmetic Frobenius on coefficients. The kernel is $(t)$ by the divisibility criterion for power series. The additive equation $z^{|K|}-z=b$ has a root in $\Omega$ since the polynomial has positive degree. On group points, apply the finite field Lang theorem to the connected special fibre. Naturality of the base change equivalence gives precisely the action required on the $\Omega$-points of $G$. Lifting gives `arithmetic_lang`.
+
+Finally, if $b^{-1}F(b)=a^{-1}$ for arithmetic Frobenius $F$, then $c=F(b)$ satisfies $c^{-1}\sigma_K(c)=a$. The proof uses the identity on the coefficient algebra before passing to positive loops. Together with the cyclic product calculation this handles the integral Lang equation on family discs with connected special fibre.
