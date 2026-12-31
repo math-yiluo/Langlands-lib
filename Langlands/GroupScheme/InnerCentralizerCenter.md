@@ -1,0 +1,7 @@
+# A common central summand under an inner twist
+
+`Langlands.GroupScheme.innerCentralizerCenter` proves `InnerCentralizerCenterStatement`. It identifies the centers of two corresponding centralizers over the ground field and compares the ambient Killing forms there. These centers supply the common parameter space in the comparison of commuting factors.
+
+First, `LocalGroupIso.preserves_torusCentralizer` and `LocalGroupIso.exists_restriction` give a local isomorphism $\psi:M\to N$ intertwining $i,j$ with the ambient family $\varphi$. For each Galois automorphism the discrepancy of $\varphi$ comes from a point of the centralizer of $\nu$. In `LocalGroupIso.discrepancy_on_restriction`, represent that point by a point of $M$. Postcompose the desired conjugation formula with $j$. The commuting square and multiplicativity of $i$ turn this into precisely the ambient discrepancy formula, and $j$ is monic. This argument works for any pair of represented subgroups with the indicated compatibility.
+
+The resulting discrepancies for $\psi$ are inner, so `LocalGroupIso.exists_center_iso` gives a global isomorphism $d:Z\to W$ whose local values are compatible with $z,w$ and $\psi$. Composing the two pointwise squares shows that $\varphi$ matches $iz$ with $jwd$. Apply `LocalGroupIso.killing_of_match` to these two maps. Their differentials into the ambient Lie algebras give equal pairings on any two tangent vectors of $Z$. The argument uses no choice of complement to the center.

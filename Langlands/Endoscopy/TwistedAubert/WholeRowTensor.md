@@ -1,0 +1,7 @@
+# The graded representation of a whole cell
+
+For a row assignment $x$ of entire source blocks to target rows, `whole_grade_tensor` identifies the actual grade of the support filtration with a tensor of normalized inductions. It supplies a refinement of the target shape whose row function is exactly $x$. The support order and the position of the cell in that order are inputs.
+
+The source refinement flattens to the original shape, so its refined Levi is the full Levi. The target refinement flattens to the original shape permuted by the stable sort of $x$, by [RowDirection](RowDirection.md). The Weyl representative acts by that block permutation. `sorted_tensor` uses the block permutation equivalence to transport the original inducing tensor. The flattened index of each inner block then specifies an original column. `fromFlatten_row` checks its label by evaluating the block index on an actual coordinate of the inner block.
+
+`regroup_tensor` uses the flattened tensor equivalence and composes the two rank transports on each factor. `whole_piece_tensor` applies the full-source geometric piece formula, changes the inducing representation by this equivalence and uses the tensor formula for refined induction. Finally the geometric lemma for the chosen support order identifies the support grade with that piece, after transporting the filtration by the given column chart. This is an internal calculation for the geometric comparison in AGIKMS §4.3.

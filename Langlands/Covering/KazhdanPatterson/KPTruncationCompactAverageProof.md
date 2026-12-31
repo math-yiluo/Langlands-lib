@@ -1,0 +1,9 @@
+# Compact averaging through the truncation sum
+
+`kpTruncationCompactAverage` proves `KPTruncationCompactAverageStatement`. First `isAdelicTestFunction_leftCompactKernelAverage` preserves the test class. For a finite weight, `isInfiniteSubgroupFiniteFunction_leftCompactKernelAverage_inv` bounds the right translate span after inversion. Precomposing with inversion again maps this span onto a space containing all the desired left translates. This gives the left finiteness condition, with continuity, compact support and finite-adelic invariance inherited from the test class.
+
+The proof of the integral identity starts with `rightConvolution_leftCompactKernelAverage`. This turns the averaged convolution into an average of right translates of the original convolution, which is continuous and left rational-invariant. Write $f$ for that convolution.
+
+For each standard parabolic, `constant_average` descends $f(nxj(k))$ in the unipotent variable $n$ to the compact rational quotient. The quotient map is open, giving joint continuity in the quotient and compact variables. Thus the constant term varies continuously in $k$. Fubini on the product of compact spaces moves the weighted average through the constant term.
+
+The minimal-parabolic Iwasawa height is invariant under right multiplication by $j(k)$. In `truncation_average` this makes the cutoff at each coset independent of $k$. By `truncationFiniteness`, only finitely many cosets have nonzero cutoff at the fixed evaluation point. The same finite set works for the average and for all translates. Moving the integral through these sums and the outer sum over parabolics proves the formula. The continuous dependence on the compact variable follows from the same sums. This adapts the compact integration argument of `AdelicWavePacketTruncationIntegral` to compact translates.

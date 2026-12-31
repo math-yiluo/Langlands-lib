@@ -1,0 +1,9 @@
+# The absolute dual word for a pinned Weil section
+
+`AbsoluteWord.TitsAction.Dual.absolute` constructs the dual normalizer word of the absolute transfer calculation from `DualTits.TwistData` in a matrix realization. Its value at \(w\) is exactly the Tits representative `H.lift w`. The Weil section matrix \(s(w)\) acts on the coefficients by conjugation.
+
+Write \(\delta(q(w))=\omega_w\sigma_w\), with \(\omega_w\) the Weyl twist and \(\sigma_w\) the automorphism through which the pinned section acts on the dual torus. The twist cocycle law makes \(w\mapsto\sigma_w\) a homomorphism. The simple root homomorphisms are permuted by the pinning, so the action preserves the base in both directions. Uniqueness of the based representative identifies \(\sigma_w\) with the based projection of \(\delta(q(w))\). This identifies the Weyl component with the original twist.
+
+The construction uses the group of compatible pairs from `ReferenceGaloisLifts` with second component in the Weil group. Conjugation on the torus and the simple root homomorphisms supplies the hypotheses of `ReferencePinnedLifts.dual`. `absolute_law` gives the signed section law with labels \(\beta(-1)\) for the roots of the original datum, and `absolute_tits` gives the data yielding inversion length.
+
+The sign convention matters for the normalizer terms in Mœglin–Waldspurger I.6.3 (13). `defect_eq` compares the section product with the product of the matrices \(H.\mathrm{lift}(w)s(w)\). Cancelling the common factor and using injectivity of the torus embedding gives equality in the dual torus. By `defect_roots` the defect at \((u,v)\) is the product of the labels at positive roots that become negative under \(\delta(q(u))^{-1}\) and positive under \(\delta(q(u)q(v))^{-1}\). The signed section therefore uses exactly the dual Tits product on the prescribed action.
