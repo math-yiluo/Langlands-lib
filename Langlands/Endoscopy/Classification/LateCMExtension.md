@@ -1,0 +1,7 @@
+# CM character extension at nonsplit finite places
+
+`LateCMExtensionStatement` is a criterion for forming the rank-one global characters used in the unitary globalization of Mok, *Endoscopic classification of representations of quasi-split unitary groups*, Proposition 8.3.1(ii), p. 237. Let $c$ denote CM conjugation. A continuous complex character $\psi$ of the ideles must kill every $x c(x)$ and the principal ideles of every element fixed by $c$. The latter condition is a product condition on the local data over the real subfield.
+
+The resulting Hecke character is conjugate-inverse. It retains the whole local component of $\psi$ at each finite place fixed by $c$, and its restriction to the local integral units at every finite place. This preserves unramifiedness wherever the original local component was unramified. At infinity one may choose a place $\tau$ for a correction by a fixed nonnegative power of $z_\tau/\overline{z_\tau}$. After this correction the powers of $z_v/\overline{z_v}$ may be shifted independently by any integral multiples of the number of roots of unity of the field.
+
+The criterion is derived from the integral conjugation ratio calculation in `CMHalfWeight.exists_torsion_of_integral_conjugationRatio` and extension of complex characters along open maps. A principal idele whose ratio to its conjugate is integral has a root of unity as ratio. One archimedean coordinate detects this finite cyclic obstruction. The statement leaves verification of the two compatibility conditions for any particular set of local data to the application.

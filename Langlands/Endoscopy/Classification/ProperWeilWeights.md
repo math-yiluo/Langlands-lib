@@ -1,0 +1,9 @@
+# Determinant weights from Weil characters
+
+The determinant twist in the [ordered orbital formulas](ProperPairCoordinates.md) is a twist of a test function on a general linear group. For the local comparisons of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §§1.5–1.6, the following calculation expresses this twist in terms of rank-one reciprocity. It is an internal change of coordinates.
+
+`WeilWeights E C` assigns a continuous Weil character to each character specified by the catalogue. `pull` obtains this assignment from a homomorphism $q:W_E\to U$ when each required composite is continuous. For an identification $j:X\simeq\mathrm{GL}_n(E)$, `determinant` evaluates the field character associated to $\chi$ on $\det j(x)$. The resulting character is locally constant by openness of the kernel of the field character. Its value is $\chi(z)$ whenever the reciprocity map sends $z$ to $\det j(x)$, by the rank-one inverse law (`eval`).
+
+For a unit chart realizing $q$, lift each determinant through reciprocity. The evaluation formula identifies the weight for $\eta\circ q$ with the chart's determinant twist (`det_eq`). `FactorPair.weilWeight` transports a test through the two single-block charts and multiplies it by the Weil-derived weight between them, using equality of the two block sizes. Extensionality and `det_eq` give equality of the resulting linear maps in `weilWeight_eq`.
+
+`LineDeterminants.pull_eq` gives independence of the map $q$ under additional hypotheses. Suppose $q,q'$ give the same prescribed line determinants, $q$ is surjective, the bounded lines cover the required characters as in `BoundedLines`, and the specified pullbacks along both maps are continuous. For every $z$, the ratio $q(z)/q'(z)$ lies in the common line kernel. By the [line quotient calculation](ProperLineQuotient.md), every specified character kills this kernel. Thus the pullbacks coincide even when the common kernel is nontrivial.

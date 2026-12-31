@@ -1,0 +1,7 @@
+# Measures and scalars on the six arrows
+
+For the two paths of AGIKMS, Theorem 6.5.1, p. 114, `Calibrated` records the compact orbit normalization of an integral and the function giving its scalar on the common parameters. The assertion includes the compact open coverings for both radicals. Changing a character chart at the source or target preserves this information by substitution.
+
+`OrderedEdge.calibrated` reads the measure from the ordered integral construction and the scalar from its numerator and denominator. `Rectangle.sixMeasures` applies this calculation to the six edges of a rational flag rectangle. The sorted horizontal arrow uses a target chart change and the next reordering uses the corresponding source chart change. Each ratio is evaluated in the chart where its scale was defined.
+
+For an arrow with this calibration, `Calibrated.first` and `Calibrated.later` use the quotient measure comparison to give the initial entry for the normalized same-Levi family. They require the raw integral formula in the original Levi coordinates and agreement of the scalar function with the left factor times the reciprocal of the same-Levi factor near the initial point. The later step also uses compactness of the preceding lift in the sense that its representative belongs to the fixed compact open subgroup. The local integral formula and identification of the factors with the prescribed root data remain separate hypotheses.

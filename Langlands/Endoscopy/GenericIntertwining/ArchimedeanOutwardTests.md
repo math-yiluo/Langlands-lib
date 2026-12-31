@@ -1,0 +1,9 @@
+# Two-sided line tests from outward split charts
+
+This module derives the analytic wall hypotheses used for a split archimedean reduction of AGIKMS, Theorem 1.8.1 and §§2.1–2.3. The operator tests concern both orientations. The comparison of Jacquet integrals uses a character on an oriented root group, so the argument keeps that extra condition on outward steps alone.
+
+`RootSpectrum.OutwardWalls` records the outward split steps with the quotient measures and the scalars for these measures. For an irreducible unitary representation and a nonzero form, `OutwardSteps.walls` obtains these steps from the weighted charts. `RealizedAt.volumeScale_eq` identifies their scalars with the ones defined by the root volumes. `OutwardWalls.realized` uses the existence of a chamber adjacency for every positive direction.
+
+`RayChart.turn` conjugates the rank-one homomorphism by its compact Weyl element. This exchanges the unipotent images and inverts the diagonal, so the split axis changes sign and the compact parameter is inverted. `SplitRay.turn` takes the dual block, keeping the factor of two in the complex split coordinate. Applying this to the realization on the positive ray supplies the reverse ray in `OutwardWalls.splitRay`. It gives no assertion about the Whittaker character on the reverse step.
+
+`OutwardSteps.unitRays` uses dilation on positive directions and Cartan pairing on their negatives. For unit ray volumes, `OutwardWalls.scale_one` identifies every outward quotient scalar with one. `Detected.traceAxes` obtains the trace-dual directions from the phases, with nonvanishing from the axis condition. Finally `OutwardWalls.wallTests` transports the rays and volumes to the chamber labels and applies the real and complex coefficient tests through `ChamberRay.tests`, assuming minimality, unitary irreducibility, a nonzero continuous form, the trace axes and unit volumes.
