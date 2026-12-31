@@ -1,0 +1,7 @@
+# Proof of orbital Poisson summation
+
+`orbitalExpansion` treats a single Schwartz–Bruhat function under the integrability hypothesis on its absolute theta sum. The equivalence relation `rationalLieOrbits` identifies two Lie vectors when a rational group element carries the first to the second. A covering family maps injectively into the quotient by this relation. Extend the given representatives along this injection by using `Quotient.out` on the remaining classes. The extended family is a section of the quotient map.
+
+Apply `lieOrbit` to this section. It gives an integrable summand on each principal stabilizer quotient and a sum of these integrals equal to the theta integral. Outside the image of the given family the integrand vanishes at every point, since a nonzero value would put its class in the image by coverage. Thus `Function.Injective.hasSum_iff` restricts the sum to the given indices. On each retained class `lieOrbital` identifies the integral with the stabilizer covolume times the orbital integral, proves orbital integrability and gives finiteness of the covolume for a nonzero value.
+
+Finally `orbitalPoisson` uses `integratedPoisson` to obtain integrability for both tests and equality of the two theta integrals. `lieSchwartz` supplies the Schwartz–Bruhat property on the Fourier side, so the preceding expansion applies on each side. This implements the orbital form of Waldspurger (1997), §§10.9 and 10.11, pp. 223 and 230.

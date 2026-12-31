@@ -1,0 +1,9 @@
+# A single-block vector for each discrete constituent
+
+`CriticalMainBlockStatement` concerns the discrete summand in the twisted comparison of `CriticalMWStatement`. It applies to any `HeckeLevi` on the given stage, in particular to `levi U.chart U.model U.reference` and the joint labels of each display in `CriticalTrace.atTwist`.
+
+The general linear input `BlockVectors H Φ` uses the **normalized** right action `H.B.action`, including its character twist. For every irreducible subrepresentation it requires a single block of degree \(N\) and one nonzero vector in the subrepresentation fixed outside some finite set. At almost all good places the sums on this vector over representatives of the local double cosets must have eigenvalues given by a Frobenius class. For each place of the extension above such a place, the specified standard submatrix of the inertia-degree power of every lift has the block polynomial, and the cuspidal label is unramified. There is no requirement of self-duality on the block. The vector and level are independent of any choice of joint display.
+
+The conclusion gives `DiscreteBlocks` on every joint display. Assuming rigidity of finite-place block descriptions, the main isotypic selection is empty for every pair of the class of the assembled critical parameter. The main trace sum on this class vanishes at every radius and for every level test.
+
+This is an internal consequence of the outside Hecke character theory in `OutsideLabel` and `OutsideCommutativity`, Satake separation in `HeckeClass`, and the nonsimple parameter criterion in `HeckeParameterSplit`. The repeated block in the critical seed gives nonsimplicity as in `criticalMW`. Both the single-block description of the discrete spectrum and rigidity are hypotheses. No vanishing is asserted for the proper Levi terms.

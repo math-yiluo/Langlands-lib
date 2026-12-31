@@ -1,0 +1,9 @@
+# Torsion on the pinned geometric torus
+
+For a shifted class and its pinned transfer chart `P`, the character map of the chart already determines a geometric torus isomorphism `P.firstIso`. It goes from the chart torus to the pinned torus of the first group, both over the separable closure. The construction composes the character coordinates with scalar extension from the splitting field and uses the character equivalence for split tori contravariantly. `firstIso_pull` gives its pullback on every character.
+
+Transport the chart point `P.m.ε` along this isomorphism to obtain `P.torsionImage`. The value of a character there is the image of its finite chart value under the field embedding (`torsionImage_value`). In particular, the test for value one is unchanged. If a `FirstRealization` is given, character separation identifies the isomorphisms and hence the two points (`firstIso_eq`, `torsionImage_eq`).
+
+For a map `k` from the first group to the endoscopic group, `P.endoscopicTorsion k` is the image of this point under the pinned inclusion followed by `k`. Assume a `ReferenceTorus` for `k`, that `k` exhibits the connected fixed group of an automorphism, and that on geometric points the automorphism acts by conjugation by `P.endoscopicTorsion k`. Then `first_root_iff` identifies the first roots with the characters which give ambient roots in the reference coordinates and take value one on the finite chart point. The proof applies `DiagramPinned.ReferenceTorus.root_iff` from `PinnedCentralizerCut` and the character value calculation. Thus the hypothesis on the ambient point only uses its adjoint action.
+
+These are internal consequences of the pinned chart, scalar extension of characters, and the ordinary centralizer root criterion, for comparing the two root systems in Waldspurger's descent in §5.4.

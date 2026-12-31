@@ -1,0 +1,9 @@
+# Linear choices for restriction and transfer
+
+The regular transfer and Levi comparisons of Arthur, *A stable trace formula I*, §4 p. 64 and §10 pp. 139–140, involve tests specified by their orbital pairings. To compare both orders of these operations on a spanning family, one may choose representatives linearly.
+
+`RealizedTransfer.linear_pairs` projects the span of pure matching pairs at the original set of places to the geometric source test space. The projection is surjective by local transfer and surjectivity of the source map. A linear right inverse provides both tensors at once. `linear_match` applies the target map, giving a transfer on all geometric tests. For a pure input `linear_match_pure` allows any locally matching factors in place of that choice, modulo the stably null space. This uses uniqueness of transfer in the target quotient. It requires no matching of units at places outside the original set.
+
+`LeviInduction.adjointPairs` is the intersection of the kernels of the differences of the invariant pairings. Each induced coordinate has finite support in the parts. `mem_adjointPairs` uses this support to identify the finite sums with the adjoint formulas. Existence of a constant term and its invariant evaluations give surjectivity onto the source space. `linear_term` takes a linear section and uses saturation under equality of the invariant evaluations to verify the constant term relation. Saturation is an explicit hypothesis for this construction.
+
+`Restriction` collects constant term maps and includes the identity at the top Levi. `restrictionOfSaturated` constructs it from the preceding argument. `LinearTests.matched` uses the base restrictions and, for each auxiliary, the transfer followed by the auxiliary restrictions. Its output is a matched family on the original places for each input. There is no assertion of continuity of the chosen sections.

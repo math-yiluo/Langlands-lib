@@ -1,0 +1,9 @@
+# Geometric norm chambers for a mixed source
+
+`MixedSourceGeometryStatement` specializes the [source principal comparison](MixedSourcePrincipal.md) for [AGIKMS §7.6, step (c)](https://arxiv.org/abs/2410.13504v3) to a rational norm datum. It adapts [the norm chamber argument](../Classification/AubertNormDescent.md) to the complex of a change of keys with arbitrary input. The norm datum is over a nonarchimedean local field of characteristic zero. The matrix group in the complex may be over a different field in the same universe.
+
+Take charts giving the source principal matching relation by that datum, with second countable ambient groups. Assume that the ordinary algebraic group is connected reductive and that the twisted automorphism at the source is involutive. Then twisted Levi charts exist at all reflection-stable cuts. For any such charts and component-zero cuts with relabelled rows, assume the induction, finite length and orientation hypotheses of `MixedSourcePrincipalStatement`, reductive realizations of the ordinary Levis at standard labels over the base field, and `RationalRays`.
+
+The ray hypothesis asks for levels with compact Levi preimages and a scalar for each relevant Weyl label. For any tuple of tests and all sufficiently large common exponents the translated supports must lie in chambers satisfying `OnRay`. These chambers must be rational parts of geometric Levi chambers with the prescribed norm comparison and uniqueness of the ordinary label. Each pair must also support the measured central motion and factor data of `CentralRay` for the chosen levels and scalar. This hypothesis concerns the geometry and measures of translated supports. It does not assume matching of the resulting test functions.
+
+The conclusions are the six source Levi properties for the model duality and the principal Aubert identity for the distribution of the key change.

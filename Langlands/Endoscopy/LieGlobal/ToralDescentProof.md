@@ -1,0 +1,7 @@
+# Proof of descent for a projected torus centralizer
+
+`toralCentralizer_of_extension` chooses a closed representative of the rational centralizer. Its scalar extension represents the centralizer of the extended Lie vector by `Lie.elementCentralizer_isRepresentedBy_baseChange`. If an automorphism carries that vector to one with torus centralizer, compose the torus inclusion with the inverse automorphism. The identity `Lie.elementCentralizer_comap_iso` shows that this composite represents the same centralizer as the extended representative. Uniqueness of representatives yields an isomorphism, and `IsTorus.of_baseChange` descends the torus property.
+
+In `toralDescent`, the automorphism is conjugation by the projection of the adelic group element. The differential of this inner automorphism acts by the adjoint action. Naturality of the adjoint action, first for the coefficient map and then for the canonical comparison after base change, identifies its value on the extended vector with `projectedConjugate`.
+
+Finally `HasToralCentralizer.commute` interprets the adjoint fixed-point equation as membership in the centralizer functor on the adele algebra. Two stabilizer elements therefore lift to adelic points of the torus. Those points commute and the inclusion preserves multiplication. The result supplies the commutativity needed for orbital measures in the regular elliptic setting of Waldspurger (1997), §§10.8–10.9.

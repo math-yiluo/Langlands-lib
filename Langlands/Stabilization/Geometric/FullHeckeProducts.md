@@ -1,0 +1,11 @@
+# The unstable intersection on products of local Hecke functions
+
+Arthur, *A stable trace formula III. Proof of the main theorems*, §3, pp. 39–40, uses a span of products with two cuspidal places, local vanishing constraints, and an unstable factor. The ambient space in this construction is the algebraic product span of the local Hecke spaces. Its restriction to the central height domain takes values in `GeometricTests.hecke`.
+
+`Factors` uses the local Hecke space with the prescribed archimedean compact types and compact support modulo the local central image. `localProduct` evaluates a product on the height domain. For each component, the projection of a point of the closed support lies in the closed support of each factor, by continuity of the projection and the product formula for values. Choose compact representatives locally and assemble the central translations. Since the embedded centre is in the height subgroup, the tuple of representatives lies there as well. The preimage of the compact box under the closed inclusion is compact. Taking the finite union over components proves `localProduct_support`.
+
+The local character laws multiply to the global law. Smoothness and finiteness under compact translates follow from the corresponding pullback and multiplication lemmas. This proves `localProduct_mem` and supplies all the data of `heckeProducts`, including the restriction map on the span.
+
+For a unitary character `stableIntegrals` reads every tuple of finite regular geometric fibres equipped with quotient measures compatible with the chosen Haar family. The function-preserving inclusion `fromHecke` and `fibreValues_product` compute these readings as products of the local stable sums. Hence the readings are independent of the coordinate frames for the Haar lines. By `fibreValues_integral` they are also sums of the convergent integrals for the product measures.
+
+`unstable_intersection` identifies the intersection with the kernel of these readings as the span of products satisfying both local constraints and `unstableAt` at some place. This holds for arbitrary local submodules for the two-place and vanishing conditions. The result concerns the full product and all finite fibre presentations of `FullStableFibres`. It makes no assertion that every tuple can be reached on the height domain.

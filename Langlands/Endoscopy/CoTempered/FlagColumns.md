@@ -1,0 +1,9 @@
+# The two rational long images with common evaluation
+
+This applies the tensor quotient construction to both sides of the rational rectangle of AGIKMS, Theorem 6.5.1, p. 114. Fix the maximal inducing representation $\sigma$, the common refined representation $\pi$, a tensor model of $\sigma$, and projections $q$ and $p$ on the two factors. `TensorData` uses the two actual middle refinements of `middleFlags`. It requires factor coordinates, surjectivity of the projections, the identification on the GL factor at zero, equality of the residual actions there, and the two tests of the long operators at one on pure slices. A single linear map $\sigma\to\pi$ occurs in both tests. Its Levi translates must separate vectors.
+
+`TensorData.columns` forms both equivariant quotients by inducing $q\otimes p$ and constructs the two inclusions by descent. Separation on the translated side follows by the Levi isomorphism. `common` identifies the values of the two embeddings. `first_slice` and `second_slice` compute the two quotient maps at any parameter and any group element. At zero `middle_slice` proves that the induced identification applies the given GL operator and the identity on the residual factor.
+
+`rebase` retains exactly these maps when the scalar fraction of the bottom edge is replaced. `tensorAtZero` then applies `specializedAtZero` with the common evaluation. It gives bijectivity of the maximal operator at zero and, for a natural identification with a nonzero test, the paired equation with the Arthur-over-Langlands quotient and the inverse scalar on the image. The continuation uses the bottom operator of the rescaled rectangle.
+
+The local product and reflection hypotheses, refined scalar fraction, presentations, compact and residual conditions of `specializedAtZero` remain explicit. The pure-slice tests and the packet-specific realization of the tensor data are separate from this implication.

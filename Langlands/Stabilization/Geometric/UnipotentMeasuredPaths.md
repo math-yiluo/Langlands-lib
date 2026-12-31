@@ -1,0 +1,9 @@
+# Assembling the parabolic comparisons on a represented component
+
+Arthur, *A stable trace formula I*, §1 pp. 17–21, §4 p. 64 and §10 pp. 139–140, motivates comparing two regular transfer sums via one ambient test. The ambient row and test in `Ambient` have a finite entry at each finite place in the set and a single joint entry at infinity.
+
+`FiniteDescent` and `JointDescent` record parabolic orbit maps with measures, source constant terms, local matching, changes of transfer factors, and identifications of the target points and functions. The measure hypotheses compare ambient Haar measures and images of centralizer measures. The data at infinity also require continuity of the ambient test on each component. They allow a joint function with no factorization by infinite place.
+
+`MeasuredDescent.finitePath` applies the measured constant term and transfer calculation at the finite place after using `TargetMeasures.factor` to identify the quotient normalization. The proof relabels the selected place by the equality supplied by the ambient data. `jointPath` uses the joint calculation on the chosen component cut, which preserves the specified target identity on that component. This constructs both paths for arbitrary common local arguments over the two prescribed points.
+
+`Balanced` compares the products of local weights for matching points with conjugate ambient lifts. It makes no reference to the choices of representatives used for integrating. The row changes in the constructed paths are exactly those entering this product, so `pairedAt` gives the component comparison. `paired` uses the points of the original regular lifts and a permutation of their represented components to obtain the comparison for a full row. The normalization on those lifts, the measured descent inputs, the permutation and the transfer product law are hypotheses.

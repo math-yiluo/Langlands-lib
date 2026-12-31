@@ -1,0 +1,15 @@
+# Ramified cancellation from adjoint torsion and simple orbit sums
+
+`PinnedLevi.GeometricTarget.AdjointJordan` gives sufficient comparison data for the ramified case of Waldspurger §5.4, p. 155. Fix a surviving exponential class and its full transfer. Use a pinning of the connected endoscopic centralizer at a rational representative, a reference torus there, and an identification of the two original root pairings intertwining their twists. Three comparisons are required.
+
+* On the fixed cocharacters, projecting to the first torus and using its reference isomorphism agrees with the geometric quotient map in the original coordinates.
+* The image of the chart torsion in the ambient endoscopic group and the conjugated Jordan part differ by a central element.
+* The reference dual parameter, transported to the original cocharacters of the chart, takes the same values as the ambient Levi parameter of the transfer reading on the sums of simple coroots over their individual twist orbits.
+
+`JordanChart.adjoint` obtains these data from a `JordanChart`. Perfectness of the reference torus pairing converts the character projection equality into equality on cocharacters. The geometric point from `PinnedTorsionImage` agrees with the one from the given realization. The parameter comparison follows by restricting to the simple roots and using the parameter identity of the Levi reading.
+
+For the converse direction needed in the root calculation, `AdjointJordan.parameter` uses `DiagramParameter.norm_iff`. The central correction vanishes on the coroot lattice and a twist coboundary vanishes on fixed vectors. Every coroot orbit sum has both properties. Thus the parameters agree on all such sums. By `TwistEquiv.quotientIso_eq_iff` the quotient comparison extends to the entire torus. Central discrepancy gives equality of conjugations, so `PinnedChart.first_root_iff` and `OrbitCoordinates.firstRoots` give the first roots at the finite chart point. The chart already supplies the twisted centralizer roots there. Under `ReferenceEndoscopy`, `AdjointJordan.neutral_iff` now identifies triviality of the dual value on each Lie coroot with existence of a matching root.
+
+For a row with these data at every surviving class, `adjoint_ramified` assumes ramification of each first torus and proves vanishing of the transferred sum together with nontriviality of each compact character and `CompactCovariance`. The latter uses the same permutation of rational representatives for the Lie factor and the weighted group factor, allowing independent diagram representatives and transporters. The proof uses `zero_of_inertia`, `detects` and `compactCovariance`. Under the root bounds and the torsion coordinate statement, `adjoint_cancellation` deduces ramification from absence of an integral position. Each surviving class supplies a regular fibre through its source placement, so `ramified_of_no_position` applies.
+
+These are internal consequences of the indicated torus, root and inertia results. The row theorems use the pinning, transfer and comparison data as hypotheses.
