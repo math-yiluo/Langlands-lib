@@ -1,0 +1,7 @@
+# Proof of Poisson summation over stable and rational classes
+
+First `regular_of_stable` transfers regularity along geometric conjugacy. Turn the conjugator over the extension field into a point of the base-changed group and use the differential of its inner automorphism. Equivariance of the Lie base-change comparison identifies the resulting vector with the extension of the second endpoint. The two directions of `toralRegularity` now give regularity there and descend it.
+
+For a test with an elliptic projection, `HasEllipticProjection.toral` gives a torus centralizer at each contributing vector. Thus these vectors are regular. Finite rational coordinates give countability, so `stableClasses` supplies the bases. For any larger regular set and its chosen bases, the same theorem shows that the dependent pairs of indices give a rational transversal covering the contributing set. Each endpoint is regular by the first step. Its torus centralizer makes the adelic stabilizer commutative, giving compatible measures by `lieOrbital`.
+
+Use `orbitalPoisson` with the spectral hypotheses obtained from the two projections. On either side its universal expansion applies to the transversal and to every choice of compatible measures. Nonzero compatible stabilizer quotient measure and the finiteness for a contributing endpoint give strict positivity of its real volume. For each fixed stable index, `Summable.sigma_factor` gives summability over the rational class index. Finally `HasSum.sigma` regroups the dependent sum without changing its value.

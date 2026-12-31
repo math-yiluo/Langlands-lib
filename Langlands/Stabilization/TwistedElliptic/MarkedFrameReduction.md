@@ -6,6 +6,8 @@ assumptions on endoscopic pairs and transport. This is the step from a
 geometric marking to a comparison with the prescribed character on fixed
 cocharacters in the marked-torus assertion of Labesse IV.3.2.
 
+For a fixed embedding `markedIndexOfFrame` uses the geometric clause of
+`EndoscopicPairStatement`, transport, and a witness of `A.HasMarkedFrame i`.
 Choose the frame, the rational identification with the prescribed torus,
 and the conjugating point in the original group. `MarkedDescent` puts the
 Galois discrepancy in the original endoscopic Weyl group, proves that the

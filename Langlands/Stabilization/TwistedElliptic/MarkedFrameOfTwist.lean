@@ -80,15 +80,16 @@ theorem endoscopic_discrepancy (A : EllipticEndoscopy L) (i : U.toGrp ⟶ A.M.gr
 end MarkedIndex
 
 open MarkedIndex in
-theorem markedFrameOfTwist : MarkedFrameOfTwistStatement.{u} := by
-  intro htw ht F _ _ L A U i hi
+theorem markedFrameOfData (htw : AdmissibleWeylTwistStatement.{u}) (ht : TorusData L)
+    (A : EllipticEndoscopy L) (i : U.toGrp ⟶ A.M.group) (hi : A.EllipticTorus i) :
+    A.HasMarkedFrame i := by
   obtain ⟨u,y,hy⟩ := endoscopic_conjugate A i hi.1
   have hr := endoscopic_discrepancy A i (points u) y⁻¹ (at_conjugate A i u y hy)
   obtain ⟨x,hx,hw⟩ := htw A.I.T A.geometric U hi.1.1 u hr
-  obtain ⟨T,B,hc⟩ := ambient_frame (S := A.I.T) ht x hx (fun σ => by
+  obtain ⟨T,B,hc⟩ := ambient_frame_of_data (S := A.I.T) ht x hx (fun σ => by
     obtain ⟨r,hr,_⟩ := hw σ
     exact ⟨r,hr⟩)
-  obtain ⟨f,hf⟩ := comparison_iso hi.1.1 ((ht L).2.1 T) A.geometric u x hw B.e hc
+  obtain ⟨f,hf⟩ := comparison_iso hi.1.1 (ht.2 T) A.geometric u x hw B.e hc
   have he : (GroupScheme.baseChange (toAlgebraicClosure F)).map (f.hom ≫ i) ≫ (inner y).hom =
       CommGroupScheme.groupHom B.e.hom ≫
         (GroupScheme.baseChange (toAlgebraicClosure F)).map A.H.i := by
@@ -97,5 +98,9 @@ theorem markedFrameOfTwist : MarkedFrameOfTwistStatement.{u} := by
   exact ⟨T,B,points B.e,f,fun _ => rfl,⟨_,hc⟩,
     pairs_iff A.M.reductive (f.hom ≫ i) A.H.i B.e (inner y) he,
     y⁻¹,at_conjugate A (f.hom ≫ i) B.e y he⟩
+
+theorem markedFrameOfTwist : MarkedFrameOfTwistStatement.{u} := by
+  intro htw ht F _ _ L A U i hi
+  exact markedFrameOfData htw (MarkedIndex.torusData_of_pair ht) A i hi
 
 end Langlands.Stabilization.TwistedElliptic

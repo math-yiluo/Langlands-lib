@@ -1,0 +1,7 @@
+# Idelic characters with a prescribed restriction to the base field
+
+`LateCMSeedStatement` is an arithmetic ingredient for the finite and infinite conditions on the unitary lines in Mok, *Endoscopic classification of representations of quasi-split unitary groups*, Proposition 8.3.1(ii), p. 237. In the CM application the restriction to the totally real field controls the sign of a line. The construction at the level of ideles works for any extension of number fields.
+
+Let \(\eta\) be a Hecke character of \(K\) unramified outside a finite set \(S\) of finite places. Choose one place \(w(p)\) of \(E\) over each \(p\in S\). Prescribe continuous characters there and on the infinite factor of \(E\), requiring that each restrict to the corresponding component of \(\eta\). There exists a continuous character of the ideles of \(E\) with the prescribed components and restriction to the ideles of \(K\). It is trivial on the local units at every other finite place of \(E\).
+
+The reason the conditions suffice is that the product of the prescribed characters accounts for the restriction on all base ideles integral and invertible away from \(S\). The remaining quotient character extends across the discrete group of upper ideles modulo those integral and invertible away from the selected places, by divisibility of the complex units. Descent through principal ideles of \(E\) is a separate issue addressed under CM hypotheses by `LateCMExtensionStatement`.

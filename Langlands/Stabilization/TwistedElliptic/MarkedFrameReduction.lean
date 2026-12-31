@@ -1,4 +1,5 @@
 import Langlands.Stabilization.TwistedElliptic.MarkedDescent
+import Langlands.Stabilization.TwistedElliptic.MarkingData
 
 /-! # Construction of the elliptic index from a geometric marking -/
 
@@ -87,15 +88,17 @@ end MarkedIndex
 
 open MarkedIndex
 
-theorem markedFrameReduction : MarkedFrameReductionStatement.{u} := by
-  intro hm ht he F _ _ L A U i hi
-  obtain ⟨T,B,w,f,hw,hx,hp,y,hy⟩ := hm ht A U i hi
+theorem markedIndexOfFrame [NumberField F] (hgT : ∀ T : EndoscopicTorus L, T.Geometric)
+    (he : EndoscopicTransportStatement.{u}) (A : EllipticEndoscopy L)
+    {U : CommGroupScheme (Spec (CommRingCat.of F))} (i : U.toGrp ⟶ A.M.group)
+    (hi : A.EllipticTorus i) (hm : A.HasMarkedFrame i) : A.HasMarkedIndex i := by
+  obtain ⟨T,B,w,f,hw,hx,hp,y,hy⟩ := hm
   have hd : ∀ σ, delta T A.I.T w σ ∈ A.I.Weyl := delta_weyl (i := i) (f := f) hy
   have ha : T.Elliptic := elliptic B hw hi hy
   obtain ⟨κ,hκ⟩ := dual B w hw A.system.1 hd
   obtain ⟨P⟩ := (T.preTorus_properties κ endoscopicRoots preTorus ha).1
   let I : PreIndex L := ⟨T,κ,P⟩
-  have hg : I.Good := ⟨ha,(ht L).2.1 T,(endoscopicRoots T).1,(endoscopicRoots T).2 κ⟩
+  have hg : I.Good := ⟨ha,hgT T,(endoscopicRoots T).1,(endoscopicRoots T).2 κ⟩
   have hr : I.Related A.I w := ⟨hx,⟨B.e, hw, B.endoPairs κ A.I.κ hκ⟩,hd⟩
   obtain ⟨C,hC⟩ := ((he I hg).2 A.I A.good).1 w hr
   obtain ⟨b⟩ := hC.1
@@ -105,5 +108,9 @@ theorem markedFrameReduction : MarkedFrameReductionStatement.{u} := by
   intro p
   rw [hp, A.H.roots]
   exact (B.endoPairs κ A.I.κ hκ p).symm
+
+theorem markedFrameReduction : MarkedFrameReductionStatement.{u} := by
+  intro hm ht he F _ _ L A U i hi
+  exact markedIndexOfFrame (ht L).2.1 he A i hi (hm ht A U i hi)
 
 end Langlands.Stabilization.TwistedElliptic

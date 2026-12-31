@@ -6,7 +6,9 @@
 Let $i:U\to H$ be the prescribed elliptic maximal torus of the realization of
 $A$. Apply `MarkedIndexStatement` with the pair and transport hypotheses to
 obtain a good index $I$, a comparison $w$ with $J=A.I$, a lift, and a marking
-$f:S_I\simeq U$, where $S_I$ is the coinvariant torus. Functoriality in
+$f:S_I\simeq U$, where $S_I$ is the coinvariant torus. These are the data
+of `A.HasMarkedIndex i`. The rest of the argument, `occursOfMarkedIndex`,
+uses this witness for the given embedding. Functoriality in
 `EndoscopicTransportStatement` supplies the continuous canonical isomorphism
 $C$ of degree zero pre-endoscopic cohomology groups for $w$.
 

@@ -1,0 +1,9 @@
+# Laurent coefficients along a ray
+
+This module supplies an algebraic form of the Taylor extraction used in `AnalyticWeightProof` for Arthur, *Canonical normalization of weighted characters and a transfer conjecture*, Proposition 2.3. It keeps track of a Laurent denominator on the unitary torus while the auxiliary displacement varies on a real ray.
+
+`RayPoly` consists of finite sums of functions of the form $\chi_s(x)a(t)v$, where $x$ is a lattice point, $s$ is the torus parameter, $a$ is scalar and real analytic at $t=0$, and $v$ is a fixed vector. Bilinear operations preserve this class by addition of frequencies. Evaluation at zero gives a Laurent polynomial. The degree $k$ Taylor coefficient after application of any continuous complex linear functional is given by the same functional applied to a single Laurent polynomial. Indeed one replaces $a$ in each term by $a^{(k)}(0)/k!$.
+
+A `RayFraction` presents $f(s,t)$ by $p(s,t)=q(s,t)f(s,t)$ for $s\in S$ and $t$ near zero. Both sides of the fraction have the finite form above, with scalar $q$ and $q(s,0)\ne 0$ for **all** $s$. These presentations are closed under finite sums and bilinear operations by multiplying denominators. If $S$ is open, translating a `PoleFreeOn` presentation by a displacement tending to zero with analytic phases gives a `RayFraction` by multiplication of characters.
+
+`RayFraction.extract` assumes $t^{-k}L(f(s,t))\to L(z(s))$ for every $s\in S$ and continuous complex linear functional $L$. After multiplying by $q$, the limit is $q(s,0)L(z(s))$. By `coefficient_of_tendsto` this is the degree $k$ Taylor coefficient of $L(p(s,t))$. The common Laurent polynomial for this coefficient and separation by continuous linear functionals give a vector numerator for $z$ with denominator $q(s,0)$. Applying the result at degree zero also shows that `PoleFreeOn` on an open set is closed under finite sums.

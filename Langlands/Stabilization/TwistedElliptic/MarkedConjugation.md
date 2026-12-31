@@ -18,6 +18,7 @@ $$ \sigma(x s x^{-1}) = x\,(x^{-1}\sigma(x))\,\sigma(s)\,(x^{-1}\sigma(x))^{-1} 
 The middle conjugation stays on the old torus. Smoothness gives reducedness
 over the algebraic closure, so the pointwise criterion for invariant closed
 subgroups gives the overlap equality needed to descend the maximal torus.
-The preserved pair then proves admissibility. `obtain_torus` applies the
-construction clause of `EndoscopicPairStatement` and compares the closed
+The preserved pair then proves admissibility. `obtain_torus_of_data` applies
+the construction clause of `TorusData` and compares the closed
 embeddings with equal geometric range to recover the full torus isomorphism.
+`obtain_torus` takes this clause from `EndoscopicPairStatement`.

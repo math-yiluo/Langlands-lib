@@ -1,4 +1,4 @@
-import Langlands.Stabilization.TwistedElliptic.MarkedFrame
+import Langlands.Stabilization.TwistedElliptic.MarkingData
 import Langlands.Stabilization.TwistedElliptic.EndoscopicWeylProof
 import Langlands.Stabilization.TwistedElliptic.WeylComparisonProof
 import Langlands.Stabilization.TwistedElliptic.SemiSpecialDescentProof
@@ -143,12 +143,12 @@ theorem descends (x : Geom L.group) (hx : geomAut L.twist x = x)
   unfold j
   rw [SubgroupFunctor.range_comp_iso, SubgroupFunctor.range_comp_iso P.t, hP]
 
-theorem obtain_torus (ht : EndoscopicPairStatement.{u}) (x : Geom L.group)
+theorem obtain_torus_of_data (ht : TorusData L) (x : Geom L.group)
     (hx : geomAut L.twist x = x) (hw : ∀ σ : Gal F, ∃ r, S.Carries S (x⁻¹ * σ • x) r) :
     ∃ (T : EndoscopicTorus L) (t : geometric T.R.T ≅ geometric S.R.T),
       T.geomT = CommGroupScheme.groupHom t.hom ≫ S.geomT ≫ (inner x).hom := by
   obtain ⟨U,i,hi,he⟩ := descends x hx hw
-  obtain ⟨T,hT⟩ := (ht L).1 U i hi
+  obtain ⟨T,hT⟩ := ht.1 U i hi
   have h : SubgroupFunctor.range T.geomT = SubgroupFunctor.range (S.geomT ≫ (inner x).hom) := by
     rw [← he, EndoscopicTorus.geomT, SubgroupFunctor.range_baseChangeHom,
       SubgroupFunctor.range_baseChangeHom, hT]
@@ -156,5 +156,11 @@ theorem obtain_torus (ht : EndoscopicPairStatement.{u}) (x : Geom L.group)
   have hb := S.isMaximalTorus_geomT.2.1.comp_iso (inner x)
   exact ⟨T,CommGroupScheme.isoOfGroupIso (ha.sourceIsoOfRangeEq hb h),
     (ha.sourceIsoOfRangeEq_hom_comp hb h).symm⟩
+
+theorem obtain_torus (ht : EndoscopicPairStatement.{u}) (x : Geom L.group)
+    (hx : geomAut L.twist x = x) (hw : ∀ σ : Gal F, ∃ r, S.Carries S (x⁻¹ * σ • x) r) :
+    ∃ (T : EndoscopicTorus L) (t : geometric T.R.T ≅ geometric S.R.T),
+      T.geomT = CommGroupScheme.groupHom t.hom ≫ S.geomT ≫ (inner x).hom :=
+  obtain_torus_of_data (torusData_of_pair ht) x hx hw
 
 end Langlands.Stabilization.TwistedElliptic.MarkedIndex

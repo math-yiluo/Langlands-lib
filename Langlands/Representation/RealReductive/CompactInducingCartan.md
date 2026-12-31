@@ -1,0 +1,7 @@
+# Compact and split directions of an inducing Cartan
+
+`CompactInducingCartan` packages the part of the Cartan data of `InducedInfinitesimalCharacterStatement` needed for the compact comparison. It assumes a real subalgebra $U$ presented by addition of the split component and a subalgebra $T$ in the compact directions of the zero Levi. The complexification $K$ of $U$ is required to be a split Cartan. Write $H$ for its intersection with the complexified compact algebra.
+
+`gen` maps a pair $(a,t)$ to $1\otimes(a+t)$ in $K$. By the real and imaginary tensor decomposition from `ComplexifiedPositiveAdjointForm`, every element of $K$ is the sum of such a generator and $i$ times another. Conjugation fixes these generators. The Cartan involution negates their split summands and fixes their compact summands. These calculations give stability under the two involutions. Averaging with the Cartan involution gives the expansion of a compact element in `exists_fixed_parts`. A real element negated by the Cartan involution is a single split generator by `exists_split`.
+
+For a compatible complex structure $J$, `ComplexCompactCartan` now gives the diagonal coordinates and the split Cartan property of $H$. If $u\in H$ satisfies $\bar u=-u$, the antidiagonal pair $(u,-u)$ corresponds to $iJu$. This element is real and negated by the Cartan involution. Hence a parameter imaginary on the real split component takes imaginary values on all such antidiagonal pairs (`anti_imaginary`).

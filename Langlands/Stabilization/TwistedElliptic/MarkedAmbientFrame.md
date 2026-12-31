@@ -12,9 +12,10 @@ commutative squares on points. They supply the equations needed for
 `Frame.carries` in one direction. Surjectivity on full torus points gives
 the reverse direction by cancellation.
 
-`ambient_frame` starts with the torus obtained by conjugating the old
+`ambient_frame_of_data` starts with the torus obtained by conjugating the old
 one by $x$. The map from this new full torus back to the old one is
 therefore induced by $x^{-1}$. It intertwines the twists, so `norm_iso`
 produces the quotient isomorphism. The comparison of absolute pairs by
 `pairs_iff` completes the frame and `Frame.carries` identifies its action
-on the quotient.
+on the quotient. The construction uses the model and geometry clauses of
+`TorusData`. In `ambient_frame` these come from `EndoscopicPairStatement`.

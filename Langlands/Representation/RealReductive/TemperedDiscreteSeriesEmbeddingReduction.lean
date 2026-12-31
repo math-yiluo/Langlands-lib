@@ -42,13 +42,31 @@ def TemperedDiscreteSeriesEmbeddingReductionStatement : Prop :=
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 3200000 in
-theorem temperedDiscreteSeriesEmbeddingReduction :
-    TemperedDiscreteSeriesEmbeddingReductionStatement.{u, v, w} := by
-  intro hExist 𝔸 _ _ _ _ _ G _ _ _ R _ _ μ _ π hconn hirr hu htemp
+/-- For an inner-type group and a chosen minimal pair, the inducing parabolic
+can be taken opposite to a standard face of that pair. The discrete-series
+criterion is used only on the zero Levi of this face. -/
+theorem temperedDiscreteSeriesEmbeddingAt
+    (hExist : ∀ (𝔸 : Type u) [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸] [TopologicalSpace 𝔸]
+    [IsModuleTopology ℝ 𝔸] (M : Type v) [Group M] [TopologicalSpace M] [IsTopologicalGroup M]
+    (S : RealReductiveGroup 𝔸 M) (hS : S.IsInnerType),
+      (∀ [MeasurableSpace S.zeroGroup] [BorelSpace S.zeroGroup],
+        DiscreteSeriesExistenceStatement.{u, v, w} S) ∨
+      (DiscreteCoefficientCuspidalityStatement.{u, v, w} (S.zeroReductive hS) ∧
+        CuspidalVanishingStatement (S.zeroReductive hS)))
+    {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸] [TopologicalSpace 𝔸]
+    [IsModuleTopology ℝ 𝔸] {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {R : RealReductiveGroup 𝔸 G} (P₀ : ParabolicPair R) (hmin : P₀.IsMinimal)
+    [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup] (μ : Measure R.zeroGroup)
+    [μ.IsHaarMeasure] (π : HilbertRepresentation.{v, w} G) (hR : R.IsInnerType)
+    (hirr : π.IsIrreducible) (hu : π.IsUnitary) (htemp : IsTempered R π μ) :
+    ∃ (P : ParabolicPair R) (_ : P₀.StandardFace P)
+      (σ : HilbertRepresentation.{v, w} P.opposite.zeroLeviSubgroup) (ν : P.opposite.ComplexDual),
+      P.opposite.IsCuspidal ∧ P.opposite.zeroLevi.IsIrreducibleDiscreteSeries σ ∧
+      σ.IsUnitary ∧ (∀ a : P.opposite.splitPart, (ν a).re = 0) ∧
+      let induced := P.opposite.normalizedInduction σ ν
+      ∃ e : π.Space →ₗᵢ[ℂ] induced.Space, ∀ g x, e (π.action g x) = induced.action g (e x) := by
   have hAsym := coefficientAsymptotics.{u, v}
-  have hR := connectedRealPointsInnerType 𝔸 G R hconn
   have ha := R.isAdmissible_of_isIrreducible_isUnitary π hirr hu
-  obtain ⟨P₀, hmin⟩ := exists_minimalParabolicPair R
   obtain ⟨H₀, hH₀, E, hle, hstrict, x, y₀, hne⟩ :=
     temperedCommonFaceData P₀ hAsym hR hmin μ inferInstance π hirr hu htemp
   let P := P₀.chamberPointParabolic hmin H₀
@@ -166,6 +184,15 @@ theorem temperedDiscreteSeriesEmbeddingReduction :
   obtain ⟨δ, hCuspidal, hδ, hUδ, e, he⟩ :=
     P'.discreteSeriesFromFaceCoefficient hAsym hR hM hExistM μM π hirr hu Q hQ ν hν χ hχ F hF
       (fun a => hCL a k₁ 1) hK hD hS hN hleft htrans
-  exact ⟨P', δ, ν, hCuspidal, hδ, hUδ, hν, e, he⟩
+  exact ⟨P, h, δ, ν, hCuspidal, hδ, hUδ, hν, e, he⟩
+
+theorem temperedDiscreteSeriesEmbeddingReduction :
+    TemperedDiscreteSeriesEmbeddingReductionStatement.{u, v, w} := by
+  intro hExist 𝔸 _ _ _ _ _ G _ _ _ R _ _ μ _ π hconn hirr hu htemp
+  have hR := connectedRealPointsInnerType 𝔸 G R hconn
+  obtain ⟨P₀, hmin⟩ := exists_minimalParabolicPair R
+  obtain ⟨P, _, δ, ν, h⟩ :=
+    temperedDiscreteSeriesEmbeddingAt hExist P₀ hmin μ π hR hirr hu htemp
+  exact ⟨P.opposite, δ, ν, h⟩
 
 end Langlands.RealReductive

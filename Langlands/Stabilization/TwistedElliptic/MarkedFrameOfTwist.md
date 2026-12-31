@@ -1,7 +1,9 @@
 # Geometric marking from realization of a Weyl twist
 
 `markedFrameOfTwist` proves `MarkedFrameOfTwistStatement`. Assume the
-Weyl twist realization property and `EndoscopicPairStatement`. Write $S$
+Weyl twist realization property and `EndoscopicPairStatement`. The proof
+extracts `MarkedIndex.TorusData` for the given chart and applies
+`markedFrameOfData` to the prescribed embedding. Write $S$
 for the original endoscopic torus, $j$ for its marking in the endoscopic
 group and $i$ for the prescribed maximal torus embedding.
 
@@ -15,7 +17,7 @@ group and $i$ for the prescribed maximal torus embedding.
    marking. `EndoscopicTorus.comparison` puts $r$ in the endoscopic Weyl
    group and then in the ambient one.
 3. Apply `AdmissibleWeylTwistStatement` to get $x$ with these actions
-   induced by $x^{-1}\sigma(x)$. `ambient_frame` gives a new torus and
+   induced by $x^{-1}\sigma(x)$. `ambient_frame_of_data` gives a new torus and
    a frame whose quotient isomorphism $e$ is carried by $x^{-1}$.
    `comparison_iso` gives an isomorphism $f$ over the base field with
    $uf=e$ over the algebraic closure.

@@ -24,3 +24,9 @@ criterion on this particular zero Levi.
 The resulting irreducible discrete-series constituent of the zero Levi
 gives the isometric embedding into normalized induction. The
 discrete-series existence criterion supplies cuspidality.
+
+The stronger form `temperedDiscreteSeriesEmbeddingAt` keeps the initial
+minimal pair fixed and assumes inner type directly. It records that the
+chosen parabolic is opposite to a standard face of this pair. Choosing
+any minimal pair and applying `connectedRealPointsInnerType` gives the
+reduction above.

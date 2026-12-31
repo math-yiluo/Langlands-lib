@@ -62,10 +62,10 @@ theorem Frame.carries (B : Frame T S) (x : Geom L.group)
     · rw [← B.twist_at, ← hc]; group
     · rw [← B.norm_at, MulEquiv.symm_apply_apply]
 
-theorem ambient_frame [NumberField F] (ht : EndoscopicPairStatement.{u}) (x : Geom L.group)
+theorem ambient_frame_of_data [NumberField F] (ht : TorusData L) (x : Geom L.group)
     (hx : geomAut L.twist x = x) (hw : ∀ σ : Gal F, ∃ r, S.Carries S (x⁻¹ * σ • x) r) :
     ∃ (T : EndoscopicTorus L) (B : Frame T S), T.Carries S x⁻¹ (points B.e) := by
-  obtain ⟨T,t,htor⟩ := obtain_torus ht x hx hw
+  obtain ⟨T,t,htor⟩ := obtain_torus_of_data ht x hx hw
   have hc : ∀ a, x⁻¹ * T.incl a * (x⁻¹)⁻¹ = S.incl (points t a) := by
     intro a
     have h : T.incl a = x * S.incl (points t a) * x⁻¹ := by
@@ -74,12 +74,17 @@ theorem ambient_frame [NumberField F] (ht : EndoscopicPairStatement.{u}) (x : Ge
       change atGeom T.geomT a = x * atGeom S.geomT (points t a) * x⁻¹
       rw [htor,WeylPoints.atGeom_comp',WeylPoints.atGeom_comp',inner_apply,points_apply]
     rw [h]; group
-  have htw := twist_conjugate ((ht L).2.1 T) ((ht L).2.1 S) x⁻¹ (by rw [map_inv,hx]) t hc
+  have htw := twist_conjugate (ht.2 T) (ht.2 S) x⁻¹ (by rw [map_inv,hx]) t hc
   obtain ⟨e,he⟩ := norm_iso t htw
   have hr : T.geomT ≫ (inner x).inv = CommGroupScheme.groupHom t.hom ≫ S.geomT := by
     rw [Iso.comp_inv_eq,Category.assoc,htor]
   let B : Frame T S := ⟨t,e,htw,he,pairs_iff L.quasiSplit.isConnectedReductive T.R.t S.R.t t
     (inner x).symm hr⟩
   exact ⟨T,B,B.carries _ hc⟩
+
+theorem ambient_frame [NumberField F] (ht : EndoscopicPairStatement.{u}) (x : Geom L.group)
+    (hx : geomAut L.twist x = x) (hw : ∀ σ : Gal F, ∃ r, S.Carries S (x⁻¹ * σ • x) r) :
+    ∃ (T : EndoscopicTorus L) (B : Frame T S), T.Carries S x⁻¹ (points B.e) :=
+  ambient_frame_of_data (torusData_of_pair ht) x hx hw
 
 end Langlands.Stabilization.TwistedElliptic.MarkedIndex

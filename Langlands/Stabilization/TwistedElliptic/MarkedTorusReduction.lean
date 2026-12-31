@@ -1,4 +1,4 @@
-import Langlands.Stabilization.TwistedElliptic.MarkedTorusSteps
+import Langlands.Stabilization.TwistedElliptic.MarkingData
 import Langlands.Stabilization.TwistedElliptic.PreTorusProof
 import Langlands.GroupScheme.Torus.MaximalTransport
 
@@ -49,9 +49,12 @@ end EllipticEndoscopy
 
 /-- Use the pullback of the character on the pre-endoscopic complex and realize the new
 pair in the same group with the prescribed embedding. -/
-theorem markedTorusReduction : MarkedTorusReductionStatement.{u} := by
-  intro ht hc hp he hm hf F _ _ L A U i hi
-  obtain ⟨I,w,hI,hw,⟨b,hb⟩,f,hr,y,hy⟩ := hm ht he A U i hi
+theorem occursOfMarkedIndex (hc : GeometricCharacterStatement.{u})
+    (hp : PreCharacterStatement.{u}) (he : EndoscopicTransportStatement.{u})
+    (hf : FixedTateTransportStatement.{u}) (A : EllipticEndoscopy L)
+    {U : CommGroupScheme (Spec (CommRingCat.of F))} (i : U.toGrp ⟶ A.M.group)
+    (hi : A.EllipticTorus i) (hm : A.HasMarkedIndex i) : A.Occurs i := by
+  obtain ⟨I,w,hI,hw,⟨b,hb⟩,f,hr,y,hy⟩ := hm
   obtain ⟨C,hC⟩ := ((he I hI).2 A.I A.good).1 w hw
   let ψ : PreDual I.P :=
     { toMonoidHom := A.D.character.toMonoidHom.comp C.toMulEquiv.toMonoidHom
@@ -88,5 +91,9 @@ theorem markedTorusReduction : MarkedTorusReductionStatement.{u} := by
   · intro a
     exact (Category.comp_id (B.M.incl a)).trans (hy a)
   · exact Category.comp_id (f.hom ≫ i)
+
+theorem markedTorusReduction : MarkedTorusReductionStatement.{u} := by
+  intro ht hc hp he hm hf F _ _ L A U i hi
+  exact occursOfMarkedIndex hc hp he hf A i hi (hm ht he A U i hi)
 
 end Langlands.Stabilization.TwistedElliptic
