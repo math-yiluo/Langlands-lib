@@ -1,0 +1,7 @@
+# Characters at the inert auxiliary places
+
+`LateCMCharactersStatement` gives the field characters corresponding to the line formula in `LateLinesStatement`. The setting is a degree-two extension of completions with the Weil identifications and geometric upper reciprocity of `Late.InertAt`. The index-two subgroup is cut out by even degree. The residue prime is $p$, and the given tame cocycle $C$ has exponent $n$ coprime to $p$. The motivating exponent is the size of the lower residue field plus one.
+
+For $m\le n$ and any signs $s_a$ the theorem produces continuous characters of the upper multiplicative group. Their pullbacks under geometric reciprocity have values $C(jy)^a s_a^{d(jy)/2}$, where $j$ identifies the upper Weil group with the quadratic kernel and $d$ denotes the lower integer degree. A single upper unit separates all characters. The characters are trivial on principal units and their restrictions to all integral units have exponent dividing $n$. On a lower element of even order they take value one, and on a lower element of odd order they take value $s_a$. Here order means the normalized additive valuation.
+
+This is a local construction for the tame auxiliary characters in Mok, *Endoscopic classification of representations of quasi-split unitary groups*, Proposition 8.3.1(ii)(b), p. 237. It derives the field-side version by abelianized reciprocity and the quadratic transfer calculation in `LateCMRestrictionStatement`. It does not assert extension to global Hecke characters.

@@ -1,0 +1,9 @@
+# Connected constituents of a determinant-invariant representation
+
+Arthur, *The Endoscopic Classification of Representations*, §7.4, p. 423, uses two-element orbits at supplementary places to show that a global sum of multiplicities is even. This module gives a sufficient local criterion in the full-group convention of `PacketTable`. It uses the determinant action and separation by pairings.
+
+`LocalGroup.SignInvariant` means that the full irreducible representation is equivalent to its twist by the character that is one on the identity subgroup and minus one off it. Fix a reflection `D` and assume the subgroup has index two. For any `ConnectedMember M`, `proper_of_sign` proves that its embedding cannot be surjective. Otherwise the restricted representation would be irreducible, and it is admissible by `Tempered.residualSplitting`. The self-twist intertwiner commutes with the subgroup, so Schur's lemma makes it scalar. It also anticommutes with the reflection. Since both operators are invertible and the representation is nonzero, this is impossible.
+
+`pieces_of_sign` applies `GenericIntertwining.Component.Reflection.pieces` to the nonzero proper image of the embedding. The linear equivalence of the constituent with its image transports the direct sum decomposition back to the given embedding. `moved_of_sign` then applies `ConnectedMember.moved` to show inequivalence with the conjugate constituent.
+
+For an even orthogonal key, `EvenAction.signInvariant` treats the case in which every local good block has even dimension and the packet pairing is injective. The determinant vanishes on every representative. Its action preserves the pairing and thus fixes each occurrence. The model equivalences in `EvenAction` give `SignInvariant` at each full label. These conditions concern the local blocks and the actual packet. Global block parity alone is insufficient for this argument.

@@ -1,0 +1,7 @@
+# First return for a pinned automorphism
+
+`SignedRoot.pinnedTwist` equips the root datum of a split pinning `p` with the permutation of a pinned automorphism and the induced isomorphisms on both lattices. The sum of positive coroots specifies the chamber. Pairing with this sum gives twice a root's height, and the automorphism preserves the sum. Thus this construction supplies the regularity and sign invariance required by `RootOrbit.Twist`.
+
+`pinned_nonlong` proves that on every root outside `long`, the differential raised to the orbit period is the identity on the root space. A simple pinned vector is carried to the next pinned vector, so the first return fixes it. One-dimensionality gives the assertion on its line. For induction by `induction_nonlong`, consider the product of reflections of an orthogonal orbit. This product commutes with the index permutation and preserves periods. Its pinned Weyl representative is fixed by the automorphism. Conjugation by this representative therefore commutes with the automorphism, and its differential is injective and carries the original root space into the reflected one. The first return identity on the reflected line consequently gives the same identity on the original line.
+
+In characteristic zero `pinned_sign` combines this with `long_return`. On a long orbit the first return reverses a nonzero bracket of two adjacent root vectors and hence has sign −1. On the other orbits the sign is 1.

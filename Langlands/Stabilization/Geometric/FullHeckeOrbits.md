@@ -1,0 +1,11 @@
+# Measured classes of the Hecke product span and restriction of stable readings
+
+Arthur, *A stable trace formula III. Proof of the main theorems*, §3, pp. 39–41, passes from unstable products to evaluations on the central height domain. The following comparison applies to arbitrary finite sums of compact-modulo-centre products, including groups with several components.
+
+For a single product `compact_component` assembles a compact box of local representatives on a component of the unrestricted group. In `almostCompact_hecke`, a continuous lift of the central height corrects the representatives over compact sets of heights. The remaining translations have height zero. Product regularity at infinity, uniform levels at finite places and equivariance are obtained factorwise. The submodule argument `hecke_support` extends this to the product span.
+
+For a system `D` of measured places, `heckeFull` regroups the points and embeds this span into `D.fullSpace`. The convergence condition follows from `measuredValues_integral` and the inclusions `fromHecke`. Regrouping is injective and restriction is the original pointwise restriction. `heckeFull_values` identifies the measured class evaluations with the unrestricted orbital integrals.
+
+Given coverage of regular points, `heckeRows` takes the tensor rows indexed by the projected local stable classes, including combinations with no global lift. Assume a regular normalization of the distribution basis and compatibility of the Haar family on its lifts. `heckeRows_components` identifies the row at the projections of a class $\delta$ with the regular stable sum of the restricted function multiplied by the unit `multiplier`. The proof applies `regularRows_stableSum` to `heckeFull`, uses the product measure ratios from `HaarFamily.factors`, and identifies each row with the one indexed by the projection.
+
+Therefore `restrict_stablyNull_iff` requires vanishing exactly on the tuples satisfying `Joint`. Each such tuple comes from a regular stable class, and every regular stable class contributes one of these tuples. Cancellation of the nonzero multiplier and the kernel clause of the normalization give the equivalence. This result does not infer vanishing off the joint height domain.

@@ -1,0 +1,11 @@
+# Norm parameters along a regular source slice
+
+For a geometric norm chart $N$, `NormChart.pinnedNorm` embeds the set `Langlands.Stabilization.Descent.normParameters` in the target group via the pinned torus. Thus $b$ is in the set at $p$ if $b=Q(\xi(t))$ and $p$ is twisted conjugate to $P(t)e$, where $P,Q$ denote the two torus inclusions. The target origin $e'$ has been removed. This is a tool for controlling support in Mœglin–Waldspurger I.4.11(i).
+
+The set depends only on the source class. Over an algebraically closed field of characteristic zero it is finite for finite outer order by `normParametersFinite`. Under Weyl compatibility, any ordinary conjugate of $b$ in the pinned target torus belongs to the same set. Indeed a torus normalizer element realizes this conjugation on $b$, and the lifted action on the source preserves the class.
+
+For `compact_pinnedNorm` give the field a Hausdorff ring topology, take affine groups locally of finite type and assume Weyl compatibility. Let $p$ be regular with finite parameter set. Let $U$ be a compact part of the full twisted stabilizer at $p$ such that $up$ and $p$ have the same stabilizer on points for all $u\in U$. The parameters of **regular** translates $up$ lie in one compact set $C$ such that $de'$ is strong for every $d\in C$.
+
+To see this, fix a diagram $(t,x)$ for each parameter $b$ at $p$, with $x$ conjugating $P(t)e$ to $p$ in the right action convention. The conjugate $xux^{-1}$ belongs to the pinned source torus by `sourceT_of_conj`. Write it as $P(s)$. The set of all such $s$ is compact by closed immersion. Its continuous image $Q(\xi(s))b$ consists of normalized strong norms. Indeed any point fixing $P(st)e$ conjugates into the stabilizer of $up$, hence into that of $p$. Conjugating back puts that point in the pinned torus, so `regular_of_fixed` applies.
+
+Conversely, start with a diagram at a regular $up$. Remove the coordinate of $u$ in that diagram to obtain a diagram at $p$ and a parameter $b$. The removed factor is the target value of the centralizer correspondence for $(be',p,u)$. By `CentralizerPair.unique` it agrees with the factor from the chosen diagram for $b$. The finite union of the compact images therefore covers all the required parameters.

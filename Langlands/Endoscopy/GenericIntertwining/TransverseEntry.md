@@ -1,0 +1,10 @@
+# Joint regularity from a transverse section
+
+Let $p$ be a continuous complex linear weight on the parameter space, with an entire section $\gamma$. Suppose an unnormalized same-Levi family $A$ has an `AlongCurve` expansion along $\gamma$ and satisfies `LocalFibres` for $p$. Thus compact outputs on flat inputs agree at equal weights in one initial neighborhood. Let $c$ be a scalar with $c(\gamma(p(s)))=c(s)$ and $c\circ\gamma$ meromorphic at zero. For normalization one takes the reciprocal of the normalizing factor.
+
+`LocalFibres.regularEntry` deduces a `RegularEntry` at zero for $cA$ from a `RegularEntry` at zero for its restriction to $\gamma$. Both parabolics must have Iwasawa decompositions, flat extensions and regular translations. This is an internal reduction for the one-weight steps in AGIKMS §§2.1–2.3. The section need not meet the convergence neighborhood. The theorem does not assume that the weight kernel consists of characters extending to the whole group.
+
+1. On the section, the meromorphic expansion gives punctured regularity. `RegularEntry.fill_near` fills the center while leaving the prescribed operator unchanged elsewhere.
+2. `flatMove` takes the restriction to $K$ and applies a linear left inverse for restriction at the destination. By Iwasawa it carries any section to the member of its flat extension there. `transverseLift` moves the input to $\gamma(p(s))$, applies the filled map and moves the output back. This defines a linear map. For a flat input, take the expansion on the section, compose its coefficients with $p$ and extend its flat outputs from $\gamma(0)$. The resulting expansions are regular at each point near zero.
+3. `LocalFibres.project` compares the compact restrictions on an open dense set. Intersect it with $p(s)\ne 0$ to avoid the filled value. Flat extensions of arbitrary inputs and the scalar identity then identify the linear lift with $c(s)A(s)$ there.
+4. `RegularEntry.of_linear` tests composition with the two induced actions to obtain equivariance near zero and a family of actual intertwiners witnessing joint regularity.

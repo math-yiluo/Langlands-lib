@@ -1,0 +1,8 @@
+# Filling the center of a one-variable family
+
+For a maximal step in the reduction of AGIKMS §§2.1–2.3, a one-variable normalized value gives a representative with finite analytic expansions at zero and agreement with the normalized operator on an open set dense near zero. The following internal lemmas permit using a representative which retains the given family at all nonzero parameters.
+
+* `MeromorphicEntry.punctured` gives `RegularOnFlat` at all sufficiently small nonzero points for a meromorphic entry multiplied by a scalar meromorphic at zero. The common entire denominator is nonzero somewhere, so it is nonzero on a punctured disk by the identity principle. Shrink the disk to ensure the scalar is analytic there. Divide the finite expansions by the denominator and multiply by the scalar.
+* `fill` replaces just the central value. `RegularEntry.fill_near` takes this value from a regular representative. For each flat input choose its finite expansion at zero. In a neighborhood the coefficients are analytic and the expansion holds, and each nearby point belongs to the closure of the open set of agreement. At any such nonzero point, test the given family and the expansion against linear forms on the compact restrictions. Both tests are continuous and agree frequently, hence agree at the point. Separation by the linear forms and the target Iwasawa decomposition give equality of sections. This proves the expansion of the filled family at zero. At nearby nonzero points the filling has the original germ.
+
+The punctured disk of regularity works for all inputs. Neighborhoods on which a particular finite expansion holds can depend on the input.

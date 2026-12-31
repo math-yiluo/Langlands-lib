@@ -1,0 +1,7 @@
+# Transport along the isomorphism of quotient tori
+
+The transported point in the pairing calculation for Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations* (2018), proof of Proposition 4.4.1, must be the image of the local refinement under the map used in the local factor. This module verifies the corresponding `IsTransportedRefinement` predicate from `Rigid.TransferFactor`.
+
+`transported_pull` treats a commuting square of torus quotients whose map on quotient tori is an isomorphism. Compose the geometric isomorphism witnessing `IsTorusProjection` with that isomorphism after base change. The same conjugating element works for the composite inclusion, and the new projection on cocharacters is the old one precomposed with the map of quotient lattices. This gives the required equality on the generators of the local plus lattice.
+
+For a torus match, `quotientInclusion` composes the completed isomorphism of quotient tori with the inclusion into the quotient of the endoscopic group. `quotientInclusion_square` checks commutativity with the inverse torus isomorphism, which is oriented from the endoscopic side to the original group. The proof cancels the inverse after base change and uses the square of the original endoscopic torus inclusion. Applying `transported_pull` to the restricted point gives `TorusMatch.transported` and, for a refined family, `matchedPoint_transported`. The admissibility condition on the unquotiented torus isomorphism is separate from this transport calculation.

@@ -1,0 +1,11 @@
+# Constant terms on auxiliary tests
+
+This is a continuity and normalization argument for the constant term in the setting of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.3.1, pp. 56–57. We use the right radical coordinate of `Transfer.Archimedean.ParabolicChart.constant` with trivial weight on the compact subgroup. The tests transform by the inverse central character and have compact support after projection to the base group.
+
+Let $J$ and $N$ be the auxiliary groups over $H$ and $M$, respectively. In `integrable_auxTerm`, project the argument of a test on $J$ to $H$ and undo conjugation there by the projected compact element. Projection commutes with twisted conjugation and with the right action. Thus the result is the value of the closed product embedding of $M(F)\times U$ on the projected Levi variable and the original radical variable. The undoing map is continuous. The compact support argument of `integrable_parabolic` then gives absolute convergence on $U\times K$, even though the test itself may have noncompact support on $J(F)$.
+
+`AuxTerm` records a linear map on the single-datum auxiliary tests, its integral formula and the comparison of stable orbital sums under Iwasawa and common-row hypotheses. `AuxTerm.ofSmooth` extracts these data assuming `AuxiliaryParabolicStatement`, `OrbitalStatement` and `ParabolicStatement`, with compatible central characters and smoothness of both the modulus root and the joint ambient argument. These analytic statements remain inputs.
+
+`AuxTerm.raw` constructs a continuous linear map for the projected-support test topologies. It uses the completeness of both families of fixed support stages, the absolute convergence just proved and the test membership supplied by the formula, via `ArchTest.Space.integralOperator`. The identification `toAux_raw` follows by equality of the underlying functions.
+
+Finally `AuxTerm.evaluation` compares the stable forms of `ArchIntegrals` on a common pair. It assumes convergence and equality on each transversal of the projected discriminant square root with the upstairs root at the base point. Applying `stable_apply` on both sides reduces the claim to the comparison recorded in `AuxTerm`.

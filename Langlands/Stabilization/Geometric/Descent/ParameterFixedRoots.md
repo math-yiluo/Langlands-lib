@@ -1,0 +1,9 @@
+# The torus in the neutral centralizer and its roots
+
+Arthur, *A stable trace formula II. Global descent formulas*, §3, pp. 32–34, uses the roots which are trivial on a semisimple point of the common torus. This module proves the root test for the full point centralizer and constructs `neutralTorus` on the identity component in characteristic zero.
+
+Let $i:T\to G$ be a morphism from a commutative group scheme and $t$ a rational point of $T$. For an affine $G$, `weight_fixed` computes the action of $i(t)$ on a nonzero weight vector $v$ by evaluating the weight identity at $t$ over the base field. The tangent condition for the all-test centralizer of $i(t)$ says that its dual-number point commutes with the constant lift of $i(t)$. This is equivalent to $v$ being fixed by conjugation. Since $v$ is nonzero, the scalar by which conjugation acts must equal one.
+
+For an affine representative of this centralizer and a compatible factorization of $i$, `roots_full` projects nonzero weight vectors by the injective tangent map. Conversely a vector satisfying the character test is in the range of that map, and the map reflects membership in the weight space. The roots in the full centralizer are therefore precisely the roots of $G$ whose value at $t$ equals one.
+
+Now suppose $G$ is connected reductive in characteristic zero and $T$ is split toric. The map $i$ factors through `fullCentralizer` by commutativity, and then through its identity component by connectedness of $T$. The resulting `neutralTorus` composes with `neutralι` to give $i$ and is maximal whenever $i$ is maximal. Semisimplicity follows by restricting representations to the torus and descending matrix semisimplicity from the algebraic closure. The semisimple centralizer theorem gives reductivity of the neutral group. The weight equivalence for the open identity component then gives `neutralTorus_roots` with exactly the same character test.
