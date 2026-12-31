@@ -1,0 +1,7 @@
+# Bounded poles and finite dimension
+
+Fix a finite cover by irreducible affine charts $U_j$ of a proper smooth curve, an index $i$, and nonzero functions $d_j$ on the respective charts. `Charts.bounded` consists of functions $x$ on $U_i$ such that $d_j x$ on $U_i \cap U_j$ extends to $U_j$ for every $j$. `Charts.finite_bounded` proves that this space is finite dimensional over the field.
+
+On nonempty overlaps the extended numerator is unique by injectivity of restriction. Use a linear left inverse of restriction to define the numerator linearly on the entire space of functions on $U_i$. Reduce each numerator modulo $d_j$. The resulting map lands in a finite product of finite dimensional spaces by `finite_principal`.
+
+For a bounded function in the kernel, each numerator on a chart meeting $U_i$ is divisible by $d_j$. Cancellation on the overlap gives an extension of $x$ to that chart. Choose zero on the charts disjoint from $U_i$. The extensions agree on all pairwise overlaps. Indeed, if one chart meets $U_i$ and the overlap is nonempty, the triple overlap is nonempty by irreducibility. There both extensions agree with $x$, so injectivity of restriction gives equality on the pairwise overlap. Otherwise agreement follows from the zero choice or emptiness. Sheaf gluing therefore puts the kernel inside the image of global functions. These are finite dimensional by `finite_global`, giving the desired finiteness from that of the image and kernel.

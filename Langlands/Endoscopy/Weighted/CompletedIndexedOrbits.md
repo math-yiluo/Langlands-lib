@@ -1,0 +1,7 @@
+# Ordinary Lie cells at a closed point
+
+Fix an ordinary torus chart $A$ for a local Lie family $U$ at a regular parameter $b$ and a lift of geometric Frobenius. `indexedOrbits` supplies the data for the return map in `RestrictedOrbitIndex`. The orbit list is `completedOrbits`, with coefficient Frobenius on the completed centralizing torus. The additive group is the Galois coinvariant group of its cocharacters, and the value of $(c,d)$ is the ordinary index of the Levi class $c$. The required sign follows from `completedOrbits_index`.
+
+For $n+1$ geometric factors use the cycle of this indexed list. Its full test `indexedCycleTest` applies the completed Lie lattice test on all factors. The ordinary index is unchanged by `indexedCycle_value`. In particular the class contribution at a closed point appears once.
+
+The common compact is the diagonal of the extended rational common norm kernel. Under the standard normalization the stabilizer of each representative lies in this compact by `indexedCycle_level_le`. Composing `completedLabels` with the diagonal quotient equivalence `cycleLabels` gives `indexedCycleLabels`. Taking cardinalities and using the local label volume formula gives `indexedCycle_volume`. The relative index is nonzero by the diagonal index formula and `geometric_index_ne_zero` for the completed transport, using the embedding of rational points and descent of fixed points.

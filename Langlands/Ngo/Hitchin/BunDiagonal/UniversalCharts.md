@@ -1,0 +1,7 @@
+# Universal tuple of local sections
+
+Given finitely many chart rings and finite dimensional spaces of possible coefficients, `ChartRing.universal` constructs a finitely presented parameter algebra and a tuple of points over it. The specialization map on tuples is injective for maps over the original parameter ring. Every tuple satisfying the specified bounds has a classifying map. This formulation allows the equations for compatibility on intersections to be imposed separately.
+
+For each chart choose a finite polynomial presentation. Introduce a variable for each basis coordinate of the space attached to each generator, across all charts. The resulting universal tensors are the tentative images of the generators. Take the quotient of the polynomial algebra by the sum of the finitely generated ideals from `Presentation.equations`. The quotient map kills each ideal, so the tentative images specialize to actual points.
+
+For uniqueness, equality on the points gives equality of all generator images. Injectivity of `combine` recovers the variable values, which together with the base ring determine the map on the quotient. For existence, use `exists_combine` to assign variable values from a bounded tuple. Each relation ideal vanishes because the given tuple consists of points. Evaluation thus descends to the quotient and equality on generators gives the required specialization on each chart.

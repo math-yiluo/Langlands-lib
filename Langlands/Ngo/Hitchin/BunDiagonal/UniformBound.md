@@ -1,0 +1,5 @@
+# Bounds independent of a section
+
+Let $f:Y\to X$ be affine, with $X$ a smooth proper curve over a field. `SectionsOver f U` is the ring of functions on the preimage of $U$. A `Projection f` assigns to such functions on affine opens of the curve functions on those opens, commuting with restriction and with multiplication by functions on the base. These properties are designed for pulling back along a family of sections and applying a linear functional to the parameter coefficients.
+
+`Charts.uniform_bound` gives, for a fixed function on the preimage of a chart, a single finite dimensional space containing its images under every such projection. For each chart that meets the given one, take a nonempty principal open inside the intersection. Its preimage is principal in an affine scheme. By localization a power of the defining function clears the denominator of the given function on this preimage. The projection identities transfer that equation to the principal open of the curve. Injectivity of restriction on the irreducible overlap gives the same equation on the whole overlap. For a disjoint chart take the denominator one. Now apply `Charts.finite_bounded`.

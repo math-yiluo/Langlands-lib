@@ -1,0 +1,7 @@
+# The orbit diagram of an embedded standard datum
+
+`Langlands.Stabilization.StandardModel.EmbeddedOrbitStatement` derives the group diagram for the stabilizer calculation in Arthur, *The Endoscopic Classification of Representations*, §4.4, pp. 194–196, (4.4.5)–(4.4.8), and Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv:1206.0882v5, §5.6, pp. 126–127, (5.6.17)–(5.6.23).
+
+Assume `DatumStabilizerStatement`. Work in a reductive matrix model with a parameter whose projection is surjective and a realization $B$ of its centralizer modulo the fixed centre. Suppose the parameter lands in a standard datum $D$ with defining element $s_\psi t$, and the image of $t$ in $B$ is elliptic. Let $K$ be the full centralizer of this image in $B$. Write $J$ for the image in $B$ of the intersection of the parameter centralizer with the endoscopic dual group and $Z$ for the corresponding image for the fixed endoscopic centre.
+
+`EmbeddedOrbit.Realization` retains the stabilizer projection from $K$ to the actual finite outer automorphism group of $D$. It supplies $K^\circ\le J$, reductivity of $J$, and a barred realization of $J/Z$ with finite projection kernel. `EmbeddedOrbit.toOrbitDatum` places these objects in the format used for component counts. The projection to the outer group has image the stabilizer of the lifted parameter, which can be smaller than the whole outer group.

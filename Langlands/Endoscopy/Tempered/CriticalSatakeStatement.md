@@ -1,0 +1,10 @@
+# Local Satake inputs for a single block on the main group
+
+`CriticalSatakeStatement` links `CriticalStringStatement` to the input `BlockVectors` of `CriticalMainBlockStatement`. It is an internal reduction for a Hecke parameter of degree \(r+1\) over \(K/F\), where the degree of the field extension is one or two. Assume compactness of the additive adele quotient of \(K\) and `GeneralLinearCuspidalDatumGramClassStatement` as in `CriticalStringStatement`.
+
+For a unit \(a\) and a multiset \(t\) of complex units, `satakeProduct` is \(\prod_{u\in t}(X-au)\), counting repetitions. Both comparison hypotheses use the same freely specified family \(\tau_w\) of units.
+
+* `StandardCharts` compares each irreducible subrepresentation of the normalized action on the main group with some irreducible subrepresentation of canonical \(\mathrm{GL}_{r+1}\) over \(K\). It supplies a nonzero vector in the former, fixed outside a finite level. At almost every good \(p\) of \(F\), take any family \(t_w\) realizing the standard scalars of spherical Hecke characters of the latter for all \(w\mid p\). One Frobenius class gives the double coset eigenvalues on that vector. For every lift, the power given by the residue degree on the specified standard coordinates has characteristic polynomial `satakeProduct` of \(\tau_w,t_w\).
+* `CuspidalPolynomials` concerns cuspidal operator realizations trivial on the split centre in ranks dividing \(r+1\). Each spectral presentation has a single label of its rank. At almost all places of \(K\) outside the exceptional set of the presentation, this label is unramified and its Weil Frobenius polynomial equals `satakeProduct` of \(\tau_w\) and the cuspidal spectrum there.
+
+The conclusion gives one global block and a vector for each irreducible of the normalized action. Neither input specifies the length of the block or the full shifted polynomial. The length and shifts come from the canonical string. In particular the hypotheses keep the identification of the normalized action and the labeling of cuspidal representations explicit.
