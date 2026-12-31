@@ -1,0 +1,9 @@
+# Row criteria for automorphisms and Levi occurrences on real K-spaces
+
+The three equations of Mœglin–Waldspurger, volume 1, I.4.11, pp. 95–96, motivate the following sufficient criteria in fixed measure coordinates. `KOrbital.stableRows` denotes the matching equations for one real stable quotient. The criteria apply to any linear maps of the quotients satisfying those equations.
+
+* `InvariantRows` requires closed stable orbital zero sets and a dense set of regular rows for each automorphism. Evaluation after the automorphism at such a row is a scalar times evaluation at a second regular row, and the two matching sums are related by the same scalar. Lifting a source class to a test and applying matching twice shows equality of the stable evaluations of the transformed and original transfers. Closedness extends equality over the regular locus. The row hypothesis follows from the same comparison for the contribution of each component by distributing the scalar over their finite sum.
+* `RelevantRows` requires the given two restriction maps to be the descents of the source and auxiliary integrals of `KSourceTerms`, with aligned component charts and the indicated density and closedness hypotheses. The parabolic statements are inputs, in the conventions described in `SimultaneousTransfer.ParabolicIntegral` for the comparison of I.3.1, pp. 56–57. `RelevantRows.apply` substitutes those maps and uses `Terms.Comparison.commute` to identify the restricted transfer with the lower transfer of the constant term.
+* `IrrelevantRows` requires an auxiliary restriction as in `KStableTerms` with dense linked rows having empty rational matching loci in every component and closed stable zero sets below. `LeviTerm.irrelevant` then gives zero on transfers.
+
+The criteria leave verification of the required geometric and analytic data for particular indices open. No continuity of the individual lower transfer is used.

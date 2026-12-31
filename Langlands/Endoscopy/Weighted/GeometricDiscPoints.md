@@ -1,0 +1,7 @@
+# Closed points of the geometric curve via residue embeddings
+
+Let $X$ be separated and locally of finite type over a field $k$, and put $\Omega=\overline{k}$. `CurveFrame.geometricPlaces` identifies pairs $(x,\varphi)$ consisting of a closed point of $X$ and a $k$-embedding $\kappa(x)\to\Omega$ with the closed points of $X_\Omega$. The image is the mark of the geometric point obtained by composing $\operatorname{Spec}\varphi$ with the residue morphism of $x$. This decomposition supplies the indices for comparing the geometric discs with the branches of a disc over $k$.
+
+First `residuePointsEquiv` identifies the pairs with $\Omega$-points over $k$. Evaluating such a point recovers $x$. Since the residue morphism at a closed point is a closed immersion, cancellation and faithfulness of $\operatorname{Spec}$ recover $\varphi$. Conversely, factor a geometric point through the residue field of its image. The map to $X$ is integral because its composite to $\operatorname{Spec} k$ is integral and $X$ is separated over $k$. Consequently its image is closed. Compatibility of the composite with the structure map makes the residue homomorphism a $k$-algebra map.
+
+Finally the mark construction from `KernelGluingPoints` is injective and takes values in closed points. Every closed point of the base change is rational over $\Omega$ by local finite type and algebraic closedness. Its section over $\Omega$ gives the required inverse image under the mark map.

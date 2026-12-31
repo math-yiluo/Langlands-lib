@@ -1,0 +1,9 @@
+# Galois transport on a common torus
+
+The component factor in James Arthur, *A stable trace formula II. Global descent formulas*, §3, pp. 40–41, Proposition 3.1(iii), involves the rational structure of a geometric quotient. This module derives the two transport identities needed to compare the action on a common torus with the one on a rational centralizer.
+
+Let $c:C\to H$ be a homomorphism over $F$ with $C$ smooth and affine. For a geometric homomorphism $j:T_K\to H_K$, `DescendsModuloNeutral` requires that each coefficient conjugate of $j$ can be carried back to $j$ by conjugation by $c(u)$ for some $u\in C^\circ(K)$. The condition makes sense over an arbitrary field extension $K/F$. For a homomorphism over $F$, the identity works by naturality of the canonical descent isomorphism. No compatibility among the choices of $u$ is required.
+
+Suppose $x$ in a component $q$ induces a torus automorphism $d$ through $c$. Pull back its normalizer equation along the base automorphism and transport it using the canonical descent maps, followed in $H$ by conjugation by $c(u)$. The new representative is $u\sigma(x)u^{-1}$ by naturality of coefficient conjugation. Its class equals $\sigma(q)$ because $u$ projects to the identity. This proves `DescendsModuloNeutral.transport` for `ComponentAction`.
+
+On the dual side `transport_inv` computes the transport of a cocharacter followed by $d^{-1}$ by cancelling the two intermediate descent maps. Over the algebraic closure, evaluate the dual torus equality at $\sigma(z)$ and $\sigma(\nu)$ for a dual point and a cocharacter. The matrix action commutes with simultaneous transport, and the cocharacter calculation reduces the result to the original equality at $z$ and $\nu$. This gives `ActsOnTorus.conjugate` with exactly the same transported automorphism.
