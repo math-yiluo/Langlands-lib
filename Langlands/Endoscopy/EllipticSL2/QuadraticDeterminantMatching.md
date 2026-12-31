@@ -1,0 +1,11 @@
+# Determinant sums on the adelic elliptic trace fibres of SL₂
+
+Fix a number field $K$, presentations $p$ of the quadratic fields, a trace index $T$ and orbital data $M$ for an adelic volume. For a quadratic field $E$ and regular norm-one element $z$, `fibre` labels the adelic classes at $T.\mathrm{tr}(E,z)$ by the idèle norm quotient of the chosen presentation. It composes `TraceIndex.atPoint` with the adelic equivalence of `Labels`. Existence follows from `labels_nonempty` applied to `adelicTrace`. By `labels_subsingleton` every allowed labelling gives exactly the same map (`fibre_eq`).
+
+`total` sums the orbital values of a function $f$ with either the trivial weight or the determinant sign. Its two cases have the following uses.
+
+* `total_false` gives the stable sum at the corresponding trace.
+* `matchesTori_iff` identifies `OrbitalData.MatchesTori` with equality between torus evaluation and `total` with the determinant sign at every $E,z$. The equivalence uses uniqueness of the labelling inside the sum.
+* For representatives and a family of characters satisfying `IsObstructionFamily`, `matchesByObstruction_iff` identifies `MatchesByObstruction` with the same torus equalities together with agreement of the trivial-weight totals for $f_0$ and $f$. This applies the Library's `matching` theorem with `globalTorusTateNakayama`. The pointwise stable equalities cover all traces because `TraceIndex.above` supplies a point over each trace.
+
+The equivalences use the Library's total sums. For compactly supported $f$, `value_finite` pulls back the finite support from `OrbitalData.value_support_finite` along the injection of one trace fibre. Thus the sums can be regrouped. For a finite selection of places, `entry` reads the actual orbital value in the coordinates of `Selection.assemble`. Under a finite expansion of these entries in products of local pairs, `total_expansion` substitutes products of differences for the determinant sign and products of sums for the trivial character. `total_tensor` gives the single product case with a common local family. Both follow from `QuadraticDeterminantSums` and retain the weight on the complementary subgroup. The expansion of the orbital values is a hypothesis in these last formulas.

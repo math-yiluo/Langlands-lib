@@ -1,0 +1,7 @@
+# Small invariant charts around unipotent elements
+
+`Langlands.Endoscopy.Transfer.Exponential.SmallInvariantChartStatement` concerns a closed immersion \(j:J\hookrightarrow G\) of affine groups locally of finite type over a nonarchimedean local field of characteristic zero, with \(J\) connected reductive. Assume that \(J\) admits an ordinary `Chart` as in `ExponentialOrbital`. This is a homeomorphism between invariant clopen neighborhoods of zero and the identity satisfying the matrix exponential relation and conjugation equivariance.
+
+For every neighborhood \(W\) of the identity in \(J(F)\), the assertion gives such a chart with target contained in the union of the \(J(F)\)-conjugates of \(W\). For every \(z\in J(F)\) such that \(j(z)\) is unipotent in all matrix representations of \(G\), the chart takes some \(v\) in its source to \(z\). This \(v\) lies in the first derived algebra and is a `LieTrace.NullDirection`, meaning that all continuous \(F\)-valued invariants of rational conjugation agree on \(v\) and zero.
+
+This is an internal refinement of the chart existence property in `InvariantChartStatement`. It combines the need to meet an arbitrarily prescribed local slice with the nilpotent logarithm property of `TraceFormula.Local.RaoLogarithmStatement`. Its use of the ambient group allows one to test unipotence before passing to a closed centralizer subgroup. The chart may depend on \(W\) and must work for every such \(z\) at once.

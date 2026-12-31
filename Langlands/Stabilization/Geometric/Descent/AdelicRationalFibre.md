@@ -1,0 +1,9 @@
+# Rational classes in an adelic orbit
+
+Arthur, *A stable trace formula II. Global descent formulas*, §1 (1.4) and §6 (6.6)–(6.9), uses rational conjugacy classes in the descent sum and compares the classes within one adelic orbit. This module identifies the indices in one such orbit with `GroupScheme.AdelicallyConjugateClasses`, the rational quotient used in the cohomological parametrization. It treats the entire localization fibre before restricting to nonzero weights.
+
+For `d : RationalFibre q c`, the value `d.adelicClass` consists of a global component and the conjugacy class of the diagonal image of a representative. Its fibre `d.AdelicBlock` therefore keeps the global component fixed, even if several components have the same localization. The equivalence `d.adelicBlockEquiv` maps a rational class represented by $y$ in the geometric and adelic orbit of the representative of $d$ to the index defined by $y$.
+
+To construct the map, `RationalSS.diagonal_conj_iff` and `geometric_conj_iff` identify the tests on sections with conjugacy of points. Evaluating the adelic conjugator at each place of the specified finite set proves the required equality of localized classes. Evaluating at one infinite place also detects geometric conjugacy by `geometric_conjugacy_of_local`, independently of the finite set. Over the algebraic closure conjugation preserves semisimplicity, which gives the rational semisimplicity test by base change of each representation.
+
+Two such sections give equal indices exactly when they are rationally conjugate, so the map descends to an injection on the quotient. Conversely equality of adelic classes identifies the components, and the chosen rational representative of any index in the block passes both conjugacy tests. This gives surjectivity without a connectedness assumption on the centralizer. The identification does not assert finiteness of the block or equality of the coefficients within it.

@@ -1,0 +1,9 @@
+# Stable component factors for matched pairs
+
+For James Arthur, *A stable trace formula II. Global descent formulas*, Proposition 3.1(iii), §3, pp. 40–41, and the weight in (6.4), the component factor can be written using the actual rational points of a quotient group scheme. This calculation applies to a `MatchedPair` together with a `PointModel` of its upper point. The model specifies an ambient geometric isomorphism taking a rational point $y$ of $Q$ to the image of the original torus section. The pulled back torus embedding descends up to conjugation by the neutral centralizer of $y$.
+
+The key equality `components_conjugate` compares two Galois actions. Lift a geometric component to the intersection of Weyl groups by `componentMap_surjective`. Its action on the common torus is realized both by a matrix Weyl element and a representative in the full geometric centralizer. By `ActsOnTorus.conjugate` and `RationalRepresentative.conjugate` the transported torus automorphisms agree. Uniqueness of the component matched to a Weyl element then identifies the actions.
+
+`stableEquiv` uses descent of points of the quotient scheme from `ComponentDescent`, followed by restriction of the comparison to fixed points. `stableWeylEquiv` identifies this set with the Weyl quotient by `fixedEquiv`. No lift of a fixed component to a rational point of the full centralizer is required.
+
+`order_stable` and `weight_stable` substitute these equivalences into the order and reciprocal weight identities for the matched pair. In particular, the order of the outer group of the descendant datum is the product of the number of shifts, the number of ambient outer classes admitting representatives in the specified Weyl subgroup, and the order of the stable component group of $y$. The model is an input to these identities.
