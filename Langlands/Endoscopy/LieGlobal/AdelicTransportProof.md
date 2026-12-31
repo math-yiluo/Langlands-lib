@@ -1,0 +1,7 @@
+# Restricting centralizer transport to norm-one points
+
+`adelicTransport` applies `stableTransport` to get the isomorphism \(e\). The closed subgroups are affine, and \(j\circ e\) represents the same centralizer as \(j\). Thus we can use two closed embeddings of the same group \(T\). For every rational character of \(G\) their pullbacks agree. `characterNorm_comp` then shows that their inverse images of \(G(\mathbb A_k)^1\) agree.
+
+Representability and `Lie.mem_elementCentralizer_adjoint_iff` identify the stabilizer with the image on the appropriate coefficient points, both over \(k\) and over \(\mathbb A_k\). Lift each adelic stabilizer point along the first embedding and send its lift along the second. A closed immersion induces a topological embedding on these coefficient points. This ensures continuity of the lift and makes it unique. Lifting back recovers the same point of \(T(\mathbb A_k)\), so switching the embeddings gives a continuous inverse. Injectivity also gives multiplicativity by comparing the lifts of products.
+
+By naturality of the diagonal map and injectivity of the embedding on adelic points, a stabilizer point is principal exactly when its lift lies in the diagonal image of \(T(k)\). This proves the equivalence for the principal subgroups. `adelicTransport_of_regular` specializes the result to the maximal tori supplied by `Weighted.RationalLie.RegularTorus` and retains just the topological isomorphism of the two pairs.

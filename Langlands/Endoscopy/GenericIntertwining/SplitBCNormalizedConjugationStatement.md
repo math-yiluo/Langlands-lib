@@ -87,22 +87,24 @@ values at `s₀` of `r_s⁻¹ J_s` and `r'_s⁻¹ J'_s` on `S` and `S'`, extende
 
 ## Notes
 
-- Why the statement holds. The Tits matrix of a signed permutation has entries
-  `0` and `±1` and permutes the root subgroups of the standard splitting. So
-  `SplitBCArthurMeasureTransportStatement` (hypothesis 1) shows that conjugation
+- Why the statement holds. By `SplitBCArthurMeasureTransportStatement`
+  (hypothesis 1), conjugation
   by `x̃` carries Arthur's measure for `Q, Q'` to that for `Q₁, Q₁'`. Hence
   `L(x̃) ∘ (J_s)_{Q'|Q} = (J'_s)_{Q₁'|Q₁} ∘ L(x̃)` wherever the transported integral
-  realizes both sides. The integrals converge absolutely on a convex set of
-  parameters containing the open sets of hypotheses 6 and 7. The identity theorem
-  for the meromorphic families of hypotheses 6 and 7 extends the equality to all
-  `s`. `FrameWeightTransportStatement` (hypotheses 1 and 2) shows that
+  realizes both sides. For each pair, continuation compares
+  the two meromorphic families on the dense open set where both denominators are
+  nonzero. It gives no pointwise assertion about arbitrary assignments on
+  their zero sets. `FrameWeightTransportStatement` (hypotheses 1 and 2) shows that
   `weightTransport a` carries the weights of `M` cut out by `Q, Q'` onto those of
   `M'` cut out by `Q₁, Q₁'`, and `blockExponent (a ∘ wt) (weightTransport a β) =
   blockExponent wt β`, so `r s Q Q' = r' s Q₁ Q₁'`. Since `K` is compact and `H`
   takes values in the torsion-free discrete group `ℤ^k`, `H` is trivial on the
   Levi components of `Q.P ∩ K`. So `UnramifiedFlatStatement` gives
-  `Q.HasFlatExtensions K π_·`. `NormalizedValueConjugationStatement` then gives
-  the conclusion.
+  `Q.HasFlatExtensions K π_·`. `NormalizedValueConjugationStatement` applies to
+  `J` and its literal conjugate `x.conjFamily J`, for which the intertwining
+  identity holds at every parameter. The comparison
+  `SameLeviFamily.normalizedValue_eq_of_realizesOn` identifies the selected
+  normalized value of this conjugate with that of `J'`.
 - The statement holds for arbitrary block characters `wt` and pairs `pair`. It
   does not assume that `wt` matches the block valuation (`ExponentsMatch`) or
   that the pairs come from a parameter. Only the transport of the data between

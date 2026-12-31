@@ -1,0 +1,7 @@
+# The ambient lift on the coroot lattice
+
+For a shifted pinned chart, `lowerConjugator` is the image of the upper splitting element in the lower Levi over the separable closure. The ambient torus coordinates `a` include a lattice lift from the stabilizer. `AmbientCoordinates.lower_lift` describes its effect on the coroot lattice of the barred ambient group by an equality of group scheme maps.
+
+Write `g` for the inclusion of the barred lattice in the diagram and `inner` for the torus identification with the lower Levi. For a coroot lattice element `z`, including `a.l (g z)` in the ambient group gives the pinned cocharacter `inner z` conjugated by the inverse of `lowerConjugator` in the lower Levi and then included in the ambient group. This comparison is independent of any choice of a preimage of `z`.
+
+The proof uses `DiagramAmbient.cover` to write `z = e y` and `DiagramAmbient.lift` to identify `g z` with `f y` in the diagram. The lift equation for `a`, followed by the defining squares `intoTorus_comp` and `differential_comp`, computes the first map through the actual upper stabilizer. `LiePinnedSplitting.upper_square`, naturality of conjugation and `DiagramShiftData.torus` compute the same map in the lower pinning after conjugation. Cancelling this conjugation gives the result. The lift argument uses only the coroot lattice and makes no assertion on the remaining central directions.

@@ -1,0 +1,9 @@
+# The integral Lang equation for geometric curve frames
+
+Let $X$ be a smooth separated curve over a finite field $k$, with integral geometric base change having Noetherian underlying space. Fix formal coordinates at its closed points. Let $H$ be a smooth affine group scheme on $X$ with geometrically connected fibres.
+
+For a closed point $x$, `CurveFrame.discImage` is the image of the disc sections in the sections on the puncture of the geometric family disc. Write $\sigma$ for the action of geometric Frobenius on these sections. `scalar_lang` proves that every $a$ in this image admits a solution $b$ in the same image to $a\sigma(b)=b$.
+
+First, `CyclicDisc.tensor_lang` treats a group on a disc over a finite extension $K/k$. Choose an embedding of $K$ into the algebraic closure of $k$. Geometric connectedness gives connectedness at the origin, so the positive loop Lang theorem applies over a single geometric branch. The cyclic product argument for the tensor $K\otimes_k\bar k$ then gives the result on the integral image. Apply this with $K=\kappa(x)$, which is finite because $x$ is closed, and the pullback of $H$ along the formal coordinate. The loop comparison identifies extension over the family disc with membership in the integral image and matches the coefficient changes. It therefore transports the solution to the required $b$.
+
+For commutative $H$, `level_lang` transports this assertion through any local frame coordinates to the exact level of the restricted centralizer at every place. Finally `connectedQuotient` uses this result in the geometric Picard presentation for the curve, given an unframed Picard representation, a torus as geometric generic fibre, and the degree subgroup containing principal elements with fixed representatives for each degree. No separate Lang assumption is needed for this connected model.

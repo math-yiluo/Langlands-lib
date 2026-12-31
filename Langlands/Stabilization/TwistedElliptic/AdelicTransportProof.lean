@@ -1,0 +1,14 @@
+import Langlands.Stabilization.TwistedElliptic.AdelicTransportReductionProof
+import Langlands.Stabilization.TwistedElliptic.AdelicTransportExistsProof
+import Langlands.Stabilization.TwistedElliptic.AdelicChainProof
+import Langlands.Stabilization.TwistedElliptic.AdelicTubeRatioProof
+import Langlands.Stabilization.TwistedElliptic.ConnectedTamagawaProof
+
+namespace Langlands.Stabilization.TwistedElliptic
+
+universe u
+
+theorem adelicTransport : AdelicTransportStatement.{u} :=
+  adelicTransportReduction.{u} connectedTamagawa adelicTransportExists adelicChain adelicTubeRatio
+
+end Langlands.Stabilization.TwistedElliptic
