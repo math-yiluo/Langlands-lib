@@ -1,0 +1,9 @@
+# Cartan subgroups and character matching for an abelian Levi
+
+Let $P$ be a parabolic pair with abelian Levi subgroup $L$. The auxiliary Lie subalgebra `leviCartanAlgebra` is the centralizer of the split part of $P$ in the ambient Lie algebra, expressed by pulling back `P.leviLie`.
+
+Every element of $L$ is central in $L$. Its Levi adjoint is therefore the identity and its Levi Weyl discriminant equals the value at $1$. Differentiating the constant adjoint action along the exponential of any Levi Lie algebra element gives zero bracket. This proves commutativity of the Levi Lie algebra inside the ambient associative algebra.
+
+The centralizer algebra is stable under the dagger involution, hence also under the Lie Cartan involution. Extend it to a Cartan algebra using `exists_cartan_of_abelian_of_dagger_stable`. Since this extension contains the split part, every element of the extension centralizes the split part and belongs to the original algebra. This gives `thetaStable_abelianLevi`. The self-adjoint part of the algebra is precisely the split part by the maximality condition in the parabolic pair, giving `split_abelianLevi`. Finally an element of $L$ in the ambient zero group fixes this Cartan algebra pointwise under the adjoint action, proving `mem_cartanSubgroup_abelianLevi`.
+
+The independent lemma `exists_matching_character` compares two sums indexed by the same nonempty finite set. It regards the multiplicative characters into $\mathbb C$ as functions on the group and each sum as the linear combination associated to a finitely supported multiplicity function. By `linearIndependent_monoidHom` the multiplicity functions agree. A character chosen from the first sum has strictly positive integral multiplicity, which is nonzero in $\mathbb C$, so it occurs in the second. This argument allows repetitions.

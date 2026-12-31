@@ -1,0 +1,7 @@
+# Multipliable support on the unitary diagonal Levi
+
+Suppose the dual group is linear, the Galois generator acts by negative reversal, and the Levi level has distinct entries. For a nonfixed index $i$ and a reversal-fixed middle index $j$, write $k=i^{\mathrm{rev}}$ and let $\beta$ be the restriction of the $i$th coordinate to the split center. `diagonalChain` proves that the positions of weight $\beta$ are precisely $(i,j),(j,k)$ and the sole position of weight $2\beta$ is $(i,k)$. The construction allows either orientation of the endpoint pair.
+
+This calculation of the support of the adjoint factors for AGIKMS, Appendix A.6 uses the signed lattice model. Distinct level entries exclude all positive Levi roots. Hence the cocharacters $y_a=e_a-e_{a^{\mathrm{rev}}}$ belong to the split center by negative reversal. The restricted coordinates at reversed indices are negatives of one another. The middle coordinate vanishes, and every nonfixed coordinate takes value one on its own test cocharacter. This characterizes the middle coordinate by vanishing.
+
+On $y_i$ the coordinate values are $1$ at $i$, $-1$ at $k$, and zero elsewhere. An entry of weight $\beta$ must have row $i$ or column $k$. The weight identity on the full center then forces the other coordinate to vanish. A difference of two on this same test forces the endpoint pair. Conversely, reversal and the vanishing middle coordinate give all three required identities.

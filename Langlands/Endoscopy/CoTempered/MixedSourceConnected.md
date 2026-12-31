@@ -1,0 +1,7 @@
+# Ordered cuts on a connected rational group
+
+For the source comparison of [AGIKMS §7.6, step (c), pp. 132–136](https://arxiv.org/abs/2410.13504v3), `MixedSourceConnectedStatement` specializes the ordinary side of the [charted comparison](MixedSourceCharted.md) to the [connected rational operator](../Classification/LocalAubertOperators.md). The local field and the packet group are in the same universe.
+
+Suppose the distinguished open subgroup is the whole group. Choose an isomorphism of topological groups from a [rational chart](../Classification/LocalRationalAubert.md) to the packet group, and take the Aubert model on this group to be the transport of the chart model. Fix ordered cuts at zero and a relabeling by packet rows. Match the standard labels bijectively with simple-root subsets $I$ of this chart. The split rank at the label must equal $z+|\Delta|-|I|$, where $z$ is the split central rank and $\Delta$ the set of simple roots. Require `OnChart` at each label, meaning that the isomorphism carries the standard parabolic, Levi and radical to the three subgroups of the ordinary cut.
+
+Then the component-zero distribution agrees with the ordered alternating sum on the prescribed tests. The same coordinates give [standard cuts](MixedSourceStandard.md), and the whole-group case of the [orientation criterion](MixedSourceConjugation.md) holds for every standard label. The index-two calculation uses [removed roots](MixedSourceExtension.md), whereas $I$ here indexes the roots retained in the Levi.

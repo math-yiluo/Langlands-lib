@@ -1,0 +1,7 @@
+# Integrating the weighted Weyl diagonal
+
+`WeylDifference.limit` proves the first assertion of `KPRankTwoWeylDifferenceStatement`. The operation `insertAt` takes a linear combination of the values on three words. By `word_weight` its effect on a single eigenvalue pair is multiplication by the square of $\operatorname{tr}^2/\det-4$. The lemma `weighted_sum` carries this identity through the series of integrals, using absolute convergence for each of the three words. This also transports the error tending to zero in `KPWeylLineExpansion`.
+
+`WeylDifference.crossed` gives absolute integrability summed over the lines for both weighted oscillatory coefficients. Removing these terms from the weighted whole diagonal leaves an affine expression in $R$. Its difference at two sufficiently large radii a unit apart gives the weighted slope. Subtraction then gives the weighted constant. Both coefficients have the same absolute integrability. Multiplication by any word preserves these bounds by `SeriesIntegrable.word_mul`.
+
+For each crossed term with coefficient $p_i(t)$ including the word, its integral is the real Fourier transform of $p_i$ at $-R/\pi$ or $R/\pi$. The Riemann–Lebesgue lemma gives convergence to zero along either direction. The integrals of the norms of the $p_i$ give a summable majorant, so `oscillation` obtains the same limit after summing. Removing the linear divergence thus gives precisely the word integrals against the weighted constant. This common density supplies a `LineTrace`.

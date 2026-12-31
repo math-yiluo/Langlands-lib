@@ -1,0 +1,15 @@
+# Simultaneous transfer on the domain of elliptic matching
+
+Mœglin and Waldspurger, *Stabilisation de la formule des traces tordue*, vol. I, I.4.11(i), pp. 95–96, relate elliptic transfer to a family indexed also by proper pairs. The construction below concerns the forward direction for a `LocalFamily` in characteristic zero over a nonarchimedean local field. It takes `RowLaws` and `LocalFamily.Compatible`. The latter includes compatibility of normalizations, the Levi and symmetry data for the relevant occurrences, and emptiness on the specified irrelevant ones.
+
+## Domain and map
+
+`LocalFamily.transferDomain` is the submodule of source orbital classes $x$ for which each elliptic matching system separately admits a stable class solving all its equations. Closure under addition and scalar multiplication follows from linearity of each equation. `domainTransfer` sends such an $x$ linearly to the unique simultaneous class solving the elliptic equations. Thus `mem_transferDomain_iff` characterizes the maximal domain for simultaneous solutions. The construction uses no assumption of transfer on arbitrary tests of proper Levis.
+
+To construct the family, choose a solution at each elliptic coordinate. At a proper coordinate, take one occurrence given by coverage, and restrict an elliptic solution along it. By `pair_generic` even the image of this restriction under any allowed symmetry solves the lower equations on a dense open set for the specified source constant term. Here the identity element of the symmetry group recovers the restriction itself. All occurrences at the same coordinate use the same lower matching system, so uniqueness of generic solutions identifies their restrictions and proves invariance. At an elliptic coordinate, `Solves.compare` and normalization give invariance directly. The empty restriction formula `Solves.vanish` gives zero for each irrelevant occurrence. These are exactly the simultaneous conditions.
+
+Elliptic solutions are unique by determination of their stable classes. Coverage makes the projection to these coordinates injective, proving uniqueness of the entire family. Applying this uniqueness to sums and scalar multiples proves linearity. `topExists_iff_simultaneous` specializes to the whole source and equates separate elliptic existence with existence of a unique linear simultaneous solution map.
+
+## Regular support and proper equations
+
+`simultaneous_regular` gives a unique simultaneous solution for every Schwartz–Bruhat test supported on points admitting a `RegularModel`, assuming `SliceVariation` on the elliptic systems. Indeed, `transfer_regular` produces all the separate solutions. For any source class and simultaneous solution, `simultaneous_generic` proves generic matching at each proper pair. `simultaneous_lower` upgrades this to all the allowed rows of that pair under `SliceVariation` there. No claim of injectivity on source classes or surjectivity onto simultaneous families follows from this construction alone.

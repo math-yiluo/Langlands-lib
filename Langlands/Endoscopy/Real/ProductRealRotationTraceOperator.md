@@ -1,0 +1,7 @@
+# A commuting deformation of the square
+
+Let $x$ be a real isometry of the standard even orthogonal space and let $c$ be real. `AdmitsShift` says that the two matrices $A=x+cI$ and $B=x^{-1}+cI$ are invertible. On this domain `orthogonalPerturbation` is $AB^{-1}$. It is defined to be the identity elsewhere. The construction is an internal tool for studying centralizers near twisted rotations.
+
+For the defining form, the two pullbacks by $A$ and $B$ coincide. Expanding both pairings gives the same constant and quadratic terms since $x$ and $x^{-1}$ are isometries. In the mixed terms one moves $x$ to the other argument as $x^{-1}$. Thus the quotient preserves the form. Its action on $Bv$ is $Av$, and surjectivity of $B$ makes this property unique. Applying $x$ to these vectors proves commutation.
+
+`eventually_admitsShift` proves admissibility for all sufficiently small shifts at a fixed isometry. For fixed admissible $c$, admissibility persists for nearby isometries. The proof uses that units in the real matrix algebra form an open set and inclusion of the unit group is an embedding in the operator norm topology. Locally the shifts therefore lift continuously to the general linear group. Their quotient is continuous, giving `continuousAt_orthogonalPerturbation` for the induced orthogonal group topology. Finally the determinant of an isometry is $1$ or $-1$, so continuity of the matrix determinant keeps a special orthogonal output special on a neighborhood.

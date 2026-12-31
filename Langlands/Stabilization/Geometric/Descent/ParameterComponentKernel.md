@@ -1,0 +1,7 @@
+# Weyl cosets of geometric components
+
+James Arthur, *A stable trace formula II. Global descent formulas*, §3, pp. 40–41, Proposition 3.1(iii), uses the component factor in the comparison of outer orders. In the setting of `ParameterComponentMap`, `MatchedPair.componentEquiv` identifies the geometric component set with the left cosets of the connected endoscopic descendant Weyl group in the intersection of the original centralizer and ambient endoscopic Weyl groups. The comparison is over the algebraic closure.
+
+`neutral_iff` uses `TorusMatch.centralizer` to identify the lower endoscopic group with the neutral centralizer over the common torus. A normalizer in the neutral component acts already on that torus inside the neutral group by cancellation along its closed inclusion. Transport along the inverse isomorphism gives a normalizer in the lower group. In the reverse direction the composite of the isomorphism and the neutral inclusion carries a lower normalizer to the required representative.
+
+The dual inner Weyl criterion now gives `matches_one_iff`. Uniqueness of the component implies `componentMap_eq_one`, hence `componentMap_ker`. Testing an inverse times another element gives `componentMap_eq_iff`. Normality of the kernel proves `intersection_normalizes`. Finally `componentEquiv` uses the quotient by the kernel of the surjection, viewed as a bijection of coset spaces, and `componentEquiv_mk` computes its value on every representative. No passage to fixed points is made in this module.

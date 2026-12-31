@@ -1,0 +1,9 @@
+# The two identifications in packet coordinates
+
+`PacketSeries.Realization.TensorCharts` places the two inner tensor inductions of the long factorizations in the coordinates of the same packet realization. These are the two columns in the comparison of AGIKMS, Theorem 6.5.1 (p. 114). The GL projection is the specified projection from the standard module, and the second projection has target the representation selected by the key. `slices` retains the two quotient values and the middle extension in these coordinates.
+
+For `quotient`, apply the packet extension to the projected pure tensor. The block, reflection and multiplicity hypotheses give `outer_chart`, which moves the action to the standard GL tensor factor. Extending by linearity and using the middle slice identity proves the equality of smooth sections on the entire translated middle induction. For `value`, evaluate the unprojected slices at the inner identity and use the given pure tensor identity there. `natural` combines the two computations with continuation of the reordering square.
+
+`equation` obtains the residual duality from the ordinary parameter of the mark and complete reducibility. Applying the comparison of the two normalizations to the resulting identification gives `WeylDiagram.UnitEquation` for the prescribed bottom family. The paired relation uses the Arthur multiplier divided by the Langlands multiplier in the convention of `StarFactors.ratio`, and the reverse relation uses the reciprocal of its extended value. The scalar conclusion in `UnitEquation` still needs nonvanishing on a vector.
+
+This is conditional on the tensor and packet coordinates, the indicated packet and reflection facts, the joint reordering inputs, regular presentations, generic products, comparison of the maximal and refined integrals, and bijectivity of the maximal arrow. No arithmetic value is assigned to the extended scalar.
