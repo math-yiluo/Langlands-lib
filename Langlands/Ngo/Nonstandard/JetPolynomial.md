@@ -1,0 +1,9 @@
+# Polynomiality of jets on a prescribed affine fibre
+
+The approximation argument of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.6.6, uses an affine space of sections with fixed local restrictions. The following auxiliary result lets one use linear coordinates verified over the algebraic closure at the geometric generic point of that space.
+
+Let $F$ be a `LinearJetFiber` over $k$, with affine ambient space representing the section functor. Take marked discs and trivializations over a field extension $K/k$. Each jet coefficient on the parametrized fibre is a polynomial in the free parameters with coefficients in $K$, valid for all further field extensions. To prove `LinearJetFiber.polynomial`, first lift the affine parametrization to the base change of the ambient space to $K$. The two pullback projections identify its value at any extension point (`overConstants_apply`). Compose with the jet evaluation morphism from `JetFlat.exists_map` and pull back the target coordinates. The field point formula `JetFlat.map_field` computes the evaluations of these polynomials.
+
+Suppose $K$ is infinite and the jet tuples of all $K$-valued parameters agree with those of one reference section over $K$. Polynomial extensionality identifies each coefficient polynomial with a constant. Every vector satisfying the prescribed linear equations over an extension comes from a free parameter, so `LinearJetFiber.reference` gives the same jet tuple after scalar extension.
+
+For `CameralJetCoordinates` take $K=\bar k$. `Compatible` asks that the representing isomorphism send each geometric vector over $\bar k$ to the same section as the coordinate identification `sections`. Under this hypothesis `hasReference` uses the section at free parameter zero. The linear restriction formula `prescribed_iff` gives the required agreement on all $\bar k$-valued parameters. No identification of section coordinates over transcendental extensions is assumed.

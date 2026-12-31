@@ -1,0 +1,11 @@
+# Ordinary rows with all distinguished extensions
+
+This reduction concerns the even orthogonal case of `ProjectedProducts` in which every global block has even degree. It combines the supplementary support result in `ProductSupport` with the action of a character trivial on the identity subgroup. It is a sufficient criterion on an enumeration of full labels. It does not require that every enumeration arising from connected tests have this property.
+
+`ExtensionRows` specifies an equivalence relation on the rows. The weight, auxiliary label and supplementary labels are constant in each class. A distinguished full label occurs at most once in a class. For a positive-weight row whose supplementary labels belong to the packets, the class must contain every full label with restriction equivalent to that of the row. Distinct classes may give repeated occurrences. This condition permits either a reducible or an irreducible restriction.
+
+For positive degree the identity subgroup has index two. The sign of the component is a character by the index-two multiplication rule. With regular Haar measure, `Tempered.residualSpectrum` supplies a determinant twist of the distinguished spectrum and model equivalences. Restricting those equivalences to the identity subgroup removes the scalar character. This argument is independent of a packet assignment at the distinguished place.
+
+`ExtensionRows.permutation` gets positive degree from the nonempty global block family. Given `Connected`, it recovers the supplementary tuple for each positive-weight row by `Connected.members`. The completeness condition therefore supplies the row with twisted distinguished label. Fix the zero-weight rows. Applying this assignment twice preserves the class and returns the same label by involutivity of the determinant twist. Uniqueness in the class returns the original row.
+
+`outer_zero` reindexes the spectral sum by this permutation. Each term changes sign on a test supported on component one, so the sum is zero. `projected` combines that vanishing with `Connected` when all block degrees are even. For an odd block, the projected comparison instead involves a translated sum, which is outside this criterion.

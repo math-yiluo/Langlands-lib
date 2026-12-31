@@ -1,0 +1,11 @@
+# Evaluation of the centralizer in one Higgs frame
+
+Take a curve family $F=X\times_B S$, a parameter $a$ with values in $C$ over $X$, and a Higgs pair $P$ over $F$ of characteristic $a$. Write $G$ for the acting group over $X$, $V$ for its space with invariant map $\chi:V\to C$, and $J$ for a commutative group scheme over $C$ with stabilizer evaluation $E$. Write $A=G_F$ and $H=J_a$. The following construction turns the evaluation on points of `HiggsFiber` into a group scheme homomorphism, for use in bounding the powers of framed automorphisms.
+
+For a test $W\to F$ and a frame $r$ of the bundle on $W$, `frameEvaluation` is a homomorphism $H_W\to A_W$. On a further test $T\to W$, identify both groups of points with the corresponding points of $H$ and $A$ over $F$. In these coordinates the homomorphism sends $j$ to the evaluation of $j$ at the field of $P$ in the frame pulled back from $r$. This rule is multiplicative by the definition of `HiggsFiber.evaluate`. Its naturality follows from the naturality of evaluation and the pullback point equivalences. `homOfPoints` therefore represents the rule, giving `frameEvaluation_spec`.
+
+For $W$ given by a map $x:D\to F$, `frameEvaluation_fst` describes a section $z$ of $H_W$ over $D$. Projecting its image to $A$ gives the evaluation in $r$ of the corresponding $H$-point `baseChangeBasePointsEquiv x H z`. This follows by applying the rule to the identity test of $D$ and using the first projection descriptions of both point comparisons.
+
+Suppose now $E$ identifies the parameter group with the stabilizer on all tests landing in an open $U$ of $V$, and the field in $r$ lands in $U$. Then `evaluate_injective_of_regular` follows from uniqueness in that identification after transporting points through the base change equivalences. Every further pulled-back frame still has field in $U$. Applying injectivity on each test gives `frameEvaluation_mono`.
+
+Finally suppose $J$ and $G$ are affine over their bases, $G$ is locally of finite type, $D$ is the spectrum of a field and $H_D$ is a torus. `frameEvaluation_closed` applies `IsTorus.isClosedSubgroup_of_mono` over this field. Affineness and local finite type for the required groups follow by the successive base changes. In particular the underlying evaluation morphism is a closed immersion.

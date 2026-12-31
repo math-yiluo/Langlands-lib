@@ -1,0 +1,7 @@
+# Whittaker positions for the complete linear chambers
+
+This gives the geometric part of the split archimedean reduction in AGIKMS v3, Theorem 1.8.1, §1.7 and §§2.1–2.3, for the complete flags of real and complex general linear groups. The ground parameter is a nonzero real scalar. In the complex case its image under `realToComplex` specifies the character.
+
+`LinearDirections.RefinedStep` permits the rank one step at a different parabolic pair with an identity representative preserving all root signs. Its ambient representative must still be the specified simple lift. In `positions_of_refined`, each outward wall is a length-increasing left swap. Composing both endpoint lifts with the identity representative preserves their chambers, by transporting each root and checking its sign. It preserves their actual representatives too. Thus the long representatives are the given base element, and the ratio equals the simple step by multiplicativity on ascents and uniqueness of a lift with fixed representative.
+
+`glReal_positions` and `glComplex_positions` construct these positions for every rank. They use the generic lower character at the identity, the refinement through each merged block, `refineLift_positive` for the incidence of the chamber and `reflection_rep` for the signed Tits lift. The root character tests come from `real_position` and `complex_position`. No geometric hypotheses about the gallery remain in these two results. They concern positions and characters, independently of the analytic inputs to the intertwining comparison.
