@@ -42,7 +42,7 @@ functoriality and the group law on cohomology. -/
 def ReductivePairingStatement : Prop :=
   ∀ (F K W : Type u) [Field F] [Field K] [Algebra F K] [IsSepClosure F K] [Group W]
     (σ : W →* (K ≃ₐ[F] K)) (art : Subgroup W → W → Kˣ) (P : TorusPairingFamily F K W),
-    IsTorusCorrespondence F K σ art P →
+    Toral.IsTorusCorrespondence F K σ art P →
     ∀ (G : GroupScheme (Spec (CommRingCat.of F))) (hG : IsConnectedReductive G),
     (∀ (a : Cochain K W hG), Cocycle σ hG a → ∃! χ, Pairs σ P hG a χ) ∧
     (∀ (a : Cochain K W hG) (χ : rationalPoints G →* ℂˣ) (z : ZExtension G),

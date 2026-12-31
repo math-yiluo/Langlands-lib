@@ -5,7 +5,12 @@ import Langlands.Endoscopy.SimultaneousTransfer.WeilDual
 
 The relative part combines the Tate pairings of the two splitting classes with the
 pairing of the third term on a product of complexes. The absolute part combines
-`RawStatement`, `FactorLawsStatement` and `TwistedNormalizationStatement`. -/
+`RawStatement`, `FactorLawsStatement` and `TwistedNormalizationStatement`.
+
+The application of the factor laws uses the same geometric datum with its
+torus correspondence as the raw comparison. The construction of the
+product pairing uses only the relative terms.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

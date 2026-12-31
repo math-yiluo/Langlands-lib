@@ -1,5 +1,7 @@
 # The type 3 correction on the unramified reference diagram
 
+`TypeThreeStatement` ranges over geometric data with the [torus correspondence](../../TransferFactor/ToralRelativeStatements.md). Its reference hypothesis uses the terms for that same datum, while the correction itself is defined on root products.
+
 Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue I*,
 I.2.2, p. 33, case (c), includes $\chi(z+1)$ in the product over orbits of
 indivisible restricted roots. Here $z$ denotes the root norm and this case

@@ -1,0 +1,7 @@
+# Unscaled entries for the compact orbit measures
+
+This is an intermediate construction for the standard integrals of AGIKMS, Theorem 6.5.1, p. 114. For each calibrated arrow assume that its scalar admits a `ScalarRatio`, so both entire factors are nonzero somewhere. `Scale.scalarRatio` obtains this for an ordered flag scale from one nonzero value of its ratio. The denominator comes with the scale, and the two regular functions pull back to entire functions by the rational character valuations. The formulas apply to the actual arrow before the final left translation.
+
+`Calibrated.raw_first` gives a meromorphic family on the initial pair. At every parameter whose character belongs to the initial set it realizes the integral with the measure `pairVolume` of the given mass. Indeed the pushforward to the Weyl quotient is `arrowVolume` by `firstVolume`, which identifies the original measure by the quotient homeomorphism.
+
+`rawAlong` returns the unscaled arrow to the original coordinates by the partial lift. For a compact partial lift, `Calibrated.raw_later` gives meromorphy and the integral formula on the two successive pulled-back parabolics. The composite change of coordinates in `laterVolume` factors into the partial lift and the final Weyl quotient map. Cancelling the latter identifies the measure needed for `pullEntry_realizes`. The result gives individual ordered pairs. It does not assert that different choices of an arrow for the same pair give identical operators.

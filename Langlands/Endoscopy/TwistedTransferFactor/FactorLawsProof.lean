@@ -3,7 +3,12 @@ import Langlands.Endoscopy.TwistedTransferFactor.OrbitChangeProof
 import Langlands.Endoscopy.TwistedTransferFactor.CovarianceProof
 import Langlands.Endoscopy.TwistedTransferFactor.RawProof
 
-/-! # From comparisons of the factors to stable and rational variation -/
+/-! # From comparisons of the factors to stable and rational variation
+
+With `TransferFactor.Toral.IsTorusCorrespondence` in the geometric datum, the rational
+calculation applies the normalized orbit change. The result therefore uses the same two
+characters as the multiplier of that datum.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

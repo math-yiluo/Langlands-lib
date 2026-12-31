@@ -1,5 +1,7 @@
 # The character on a reductive group
 
+The [torus correspondence](../TransferFactor/ToralRelativeStatements.md) enters the multiplication and boundary arguments on the presenting torus. Its `IsTorus` witness supplies the pairing laws in each argument.
+
 `reductivePairing` proves [ReductivePairingStatement](ReductivePairing.md). It uses the [independence of torus presentations](CocenterPairingProof.md) on groups with simply connected derived subgroup.
 
 ## Descent

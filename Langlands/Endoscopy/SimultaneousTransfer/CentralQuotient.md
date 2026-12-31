@@ -1,5 +1,7 @@
 # Which components distinguish rational classes?
 
+The `AtCycle` condition in `RowAt.ProjectsTo` includes row diagrams for a geometric datum with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). This hypothesis enters the component criteria through the cycle label.
+
 This computes the finite dual group used for regular inversion in the torus
 case of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*,
 vol. 1, I.4.9, pp. 91–92, (4)–(5). It gives a criterion for the occurrence of

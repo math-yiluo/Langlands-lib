@@ -1,0 +1,7 @@
+# Extracting the spherical string from the canonical action
+
+`criticalString` separates the cases according to containment of the given irreducible subrepresentation \(P\) in the full almost-everywhere cuspidal submodule.
+
+In the cuspidal case `generalLinearCanonicalCuspidalSummandRealization` gives a cuspidal realization with an injective map into the canonical space and image dense in \(P\). Positive descent of the form classes gives triviality on the positive split centre. Choose an irreducible admissible finite slice and its spectral presentation. At each unramified place the local component embeds in \(P\) by composing its inclusion with the realization map. Its nonzero spherical vector gives one in \(P\), so `generalLinearL2SphericalHeckeCharacter` applies. `standardHeckeElement_eq_of_intertwining` identifies the character on the standard elements with the prescribed Satake scalars. The sum for \(m=1\) has exponent zero and scale one.
+
+For the residual case `residual_string` applies `generalLinearCuspidalDatumIntervalComponent_of_gramClass` to the hypothesis. Cuspidal datum detection yields the residual interval component and hence the Speh shape of the cuspidal datum. The support reduction and canonical summand realization give the Speh local constituents. The Hecke data reduction with `generalLinearL2SphericalHeckeCharacter` gives precisely the desired spherical character and scaled multiset, with the stronger length bound \(m>1\).

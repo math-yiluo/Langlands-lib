@@ -1,5 +1,7 @@
 # Quotients of normalized factors on rational conjugacy classes
 
+The results using `CycleLabel` or `HasRowDiagrams` require witnesses with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). In `shift_iff_classRatio` each of the two rows has its own diagram hypothesis.
+
 The regular inversion in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.9 pp. 91–92, compares different rows over a single geometric source class. The character law in I.2.1 p. 28 and the matching rows in I.2.4 pp. 34–35 matter when changing rational representatives. This module derives a function on rational classes from that law.
 
 Fix a regular source point \(p\) and two matching rows \(r,b\) through it. Put \(R_r(q)=\Delta_r(q)/\Delta_r(p)\). For a point \(q\) on the common matching locus, define

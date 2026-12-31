@@ -1,5 +1,7 @@
 # Proof of the stable and rational change formulas
 
+With the [torus correspondence](../TransferFactor/ToralRelativeStatements.md) in the geometric datum, the rational calculation applies the normalized orbit change. The result therefore uses the same two characters as the multiplier of that datum.
+
 `factorLaws` proves [FactorLawsStatement](FactorLaws.md). The proof uses `AlongOrbits` throughout the comparison of relative products and uses the additional torus normalization for the rational conclusions.
 
 For corresponding root terms, transport the argument of the character across the field isomorphism. It preserves the two branches of `rootArgument`, including the power of the dual norm. The compatibility of the characters and reindexing the finite product give equality of the second terms. The splitting terms agree by hypothesis.

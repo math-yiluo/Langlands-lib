@@ -1,6 +1,10 @@
 import Langlands.Endoscopy.SimultaneousTransfer.RowOrbits
 import Langlands.Endoscopy.SimultaneousTransfer.CycleLabels
 
+/-! The ratio and orbit invariance results for `CycleLabel` use row diagrams witnessed by a geometric
+datum with `TransferFactor.Toral.IsTorusCorrespondence`. The definition of the relative
+factor on the orbit quotient is independent of that witness. -/
+
 noncomputable section
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

@@ -1,0 +1,9 @@
+# Periodicity on the Lie center
+
+Let $G$ be a connected reductive group over a characteristic-zero field $F$. For a group scheme automorphism $\beta$ of finite geometric outer order, `Specialization.periodic_center` shows that each central vector $x$ of the rational Lie algebra satisfies $(d\beta)^n x=x$ for some $n>0$.
+
+The proof first adapts the full-centralizer argument in `Langlands.GroupScheme.Lie.SemisimpleLieAlgebraCharZeroProof`. For every tangent vector $y$, the differential of the adjoint action on $x$ is $[y,x]=0$. The coordinate description of the Lie algebra of the element centralizer therefore gives the whole tangent space. The centralizer is represented by a closed subgroup, smooth by Cartier's theorem in characteristic zero. Since the ambient group is smooth and connected, `RelativeRoot.eq_top_of_smooth_closed_of_tangentSubmodule_eq_top` makes this centralizer the full subgroup functor.
+
+The functorial conclusion applies to coefficient points over any extension $K/F$. In `extended_fixed`, the differential of conjugation by a point of $G_K(K)$ is identified with its adjoint action. The comparison `kernelBaseChangeLinearEquiv_adjoint` transports this to the action of a $K$-valued point of $G$ on the coefficient extension of $x$. Membership in the full element centralizer gives the required fixed-vector equality.
+
+Finally `extend_iterate` uses naturality of `kernelFieldExtension` and the composition rule for differentials. It identifies the extension of $(d\beta)^n x$ with the differential of the iterated base-changed automorphism applied to the extended vector. Take $K$ to be an algebraic closure and use the positive exponent from `FiniteGeometricOuterOrder`. This iterate is inner, so the preceding equality for inner automorphisms applies. Injectivity of the tangent field-extension map descends the equality to $F$.

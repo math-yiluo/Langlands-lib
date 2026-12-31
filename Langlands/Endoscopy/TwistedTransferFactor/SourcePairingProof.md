@@ -1,5 +1,7 @@
 # Proof of the rational source pairing formula
 
+The geometric datum provides the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). In `Tested.evaluate`, the test provides a torus with a proof of `IsTorus`, so uniqueness of the character from torus presentations applies to the chosen z-extension.
+
 `sourcePairing` proves [SourcePairingStatement](SourcePairing.md). The characterization of the two characters in `geometricDatum` produces a representative of the endoscopic cocycle. Injectivity of the centre chart identifies any such representative with `aPrime`. The chart embedding reflects continuity. Evaluation at each cocharacter now gives the continuity required by `sourceParameter`.
 
 For fixed $q$, two source invariants differ by a boundary by `sourceInvariant`. Descent of the pairing in its first variable gives equality of values against the cycle $\kappa$.

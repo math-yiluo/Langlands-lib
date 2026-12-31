@@ -10,6 +10,8 @@ Dual pullbacks here use the maps of algebraic fundamental groups.
 
 For any cochain representing the endoscopic conjugation cocycle $a'$ under $e$, its restriction along $j\circ f$ is the boundary of $\widehat f(q(s)^{-1})$, with boundary $t\mapsto(w\mapsto w(t)t^{-1})$. Given a torus correspondence, every character corresponding under `Omega` to the original parameter $a$ is therefore trivial after precomposition with the map on rational points. This applies to the connected fixed torus when it is supplied with its inclusion. The statement does not construct the identification with the connected twisted centralizer or the compatible dual coordinates.
 
+The correspondence hypothesis is [the torus version](../TransferFactor/ToralRelativeStatements.md), which requires `IsTorus` for each group scheme in the pairing, naturality and orbit laws.
+
 ## Sources
 
 - `kottwitz-shelstad-1999-foundations-twisted-endoscopy`, SHA-256 `1363bde68b000fe9dbd8677e6da5cc65cf28449abb4f026b34dbde8c3068d6f3`, §4.4 pp. 45–46, (4.4.2) and Lemma 4.4.C. The argument for the identity component works along any torus morphism fixed by the automorphism. The explicit boundary uses the convention of `CentralPairing`.

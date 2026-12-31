@@ -1,5 +1,7 @@
 # Relative characters and the regular target orbits
 
+`RelativeLabel.byCharacter` and `fullVariation_of_relativeLabels` use row diagrams witnessed by geometric data with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). The definition of `RelativeLabel` itself is an equality of values on classes.
+
 This is a criterion for the regular inversion of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.9 pp. 91–92, in the local argument for I.4.11(i) and I.4.12 pp. 95–101. Fix a regular source point \(p\) and an anchor row \(b\) through it. Write \(S\) for the group of rational classes in the geometric class of \(p\). The construction uses the full twisted centralizer and does not require triviality of the source character.
 
 `RowAt.RelativeLabel r b χ` means that the quotient of the two normalized factors on each class \(a\) equals \(\chi(a)\). Here \(\chi\) multiplies the factor of the anchor row. This convention agrees with `ByCharacter` and `ChangesBy`. The label restricts the character of the full cohomology group to \(S\). With row diagrams, a character extending the label gives the original shift by `shift_iff_classRatio`. Extension from the finite subgroup gives all relative labels at some anchor from `FullVariation`. Conversely, a row with diagrams realizing each relative label at an anchor with diagrams suffices for `FullVariation`.

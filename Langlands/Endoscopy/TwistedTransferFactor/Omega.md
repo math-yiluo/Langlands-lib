@@ -17,6 +17,8 @@ $$ \omega_{\Delta'}(g)=\langle g,a\rangle,\qquad
 
 The assertion of continuity concerns the cocycles. The characters here are homomorphisms of abstract groups of rational points. The twisting automorphism enters the datum through the twisted dual element and is separate from the central parameter.
 
+The correspondence hypothesis is [the torus version](../TransferFactor/ToralRelativeStatements.md), which requires `IsTorus` for each group scheme in the pairing, naturality and orbit laws.
+
 ## Sources
 
 - `kottwitz-shelstad-1999-foundations-twisted-endoscopy`, SHA-256 `1363bde68b000fe9dbd8677e6da5cc65cf28449abb4f026b34dbde8c3068d6f3`, §2.1 pp. 17–18, the character attached to the central class and the cohomologous representative in (2.1.4a).

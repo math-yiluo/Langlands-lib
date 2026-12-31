@@ -2,6 +2,8 @@
 
 `SourcePairingStatement` identifies the intrinsic representative $a'$ of the endoscopic cocycle, proves independence of the geometric representative in the source pairing, and reduces its evaluation on rational conjugates to adjointness and the classical normalization at a torus through one z-extension.
 
+The quantifier in `SourcePairingStatement` ranges over geometric data with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). The cochain `aPrime` represents the central parameter of such a datum. The separate normalization test requires a torus and a comparison of pairings on complexes.
+
 ## The invariant and its sign
 
 Fix a [geometric datum](GeometricDatum.md) over a nonarchimedean local field of characteristic zero. The cochain `aPrime` in characters of the algebraic fundamental group represents `datum.cocycle` in the given matrix chart. It is continuous and corresponds to `omega` in both conventions. Thus the same representative enters [the dual source class](SourceParameter.md) and the character comparison.

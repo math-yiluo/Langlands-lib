@@ -1,5 +1,7 @@
 # Counting dual characters on the group of rational classes
 
+`AtCycle` requires row diagrams witnessed by a geometric datum with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). This existence condition passes to `CycleLabel` and the set `cycleLabels` through the witness for the cycle.
+
 Consider inversion on the regular rows in Mœglin–Waldspurger,
 *Stabilisation de la formule des traces tordue*, vol. 1, I.4.9, pp. 91–92,
 (4)–(5). A row can be labelled using maps of complexes into a single

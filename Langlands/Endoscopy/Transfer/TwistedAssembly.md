@@ -1,5 +1,7 @@
 # Joint pairing for the corrected twisted factors
 
+In `TwistedAssemblyStatement` the factor laws and the raw factor comparison concern geometric data with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). The construction for abstract relative terms in the first clause is independent of this input.
+
 `TwistedAssemblyStatement` relates two descriptions of the factor in
 nonarchimedean twisted matching. `TwistedTransferFactor.RelativeTerms`
 separates the splitting term from the relative third term.

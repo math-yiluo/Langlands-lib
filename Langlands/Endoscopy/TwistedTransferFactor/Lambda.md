@@ -19,6 +19,8 @@ $$ \lambda_{g,n}=(\varphi_n\circ i(F))\,\lambda_{f,n}. $$
 
 A coboundary has trivial character. If $\nu$ is pulled back along $p$ from a cochain for $H$, its restriction along $i$ is the identity by exactness on fundamental groups. In this second case the assertion does not require a cocycle condition on that downstairs cochain.
 
+The correspondence hypothesis is [the torus version](../TransferFactor/ToralRelativeStatements.md), which requires `IsTorus` for each group scheme in the pairing, naturality and orbit laws.
+
 ## Sources
 
 - `kottwitz-shelstad-1999-foundations-twisted-endoscopy`, SHA-256 `1363bde68b000fe9dbd8677e6da5cc65cf28449abb4f026b34dbde8c3068d6f3`, §2.2 p. 23, parameter of the auxiliary character after Lemma 2.2.A.

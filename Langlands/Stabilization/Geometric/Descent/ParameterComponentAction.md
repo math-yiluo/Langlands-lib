@@ -1,0 +1,9 @@
+# Representatives of components normalizing the torus
+
+Arthur, *A stable trace formula II. Global descent formulas*, §3, pp. 40–41, computes the component factor by first representing a geometric component by a point normalizing the torus. `ComponentAction c i q d` means that a representative of $q$ in the source of $c$ induces the torus automorphism $d$ in the ambient group with torus inclusion $i$. The component here lies in the quotient of point groups over the field of calculation.
+
+The relation respects multiplication and inversion by the formulas for inner conjugation. For the trivial component it means precisely the existence of a representative in the identity component. If the ambient group is connected reductive and the maximal torus factors through the identity component of the closed subgroup, the action determines the component. Indeed the quotient of two representatives inducing the same action centralizes the torus. It therefore belongs to the torus by the maximal torus centralizer theorem, hence comes from the identity component.
+
+Over an algebraically closed field, `exists_action` uses conjugacy of maximal tori by the identity component. Conjugate the given torus by a representative of the prescribed class, then correct the resulting torus by a point in the identity component. Left multiplication by that point preserves the class and gives a normalizing representative.
+
+For the full point centralizer in characteristic zero, `exists_component_iff` says that the automorphism must be induced by an ambient normalizer and must fix the specified section of the torus. Evaluating the conjugation identity and cancelling the torus inclusion gives precisely commutation with the ambient image. `component_unique` and `component_exists` specialize the preceding results using `neutralTorus`. For use over a number field the geometric quotient still needs the Galois fixed-point comparison.

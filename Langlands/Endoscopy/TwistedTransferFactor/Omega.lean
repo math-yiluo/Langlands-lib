@@ -61,7 +61,7 @@ of the two representatives in both conventions. -/
 def OmegaStatement : Prop :=
   ∀ (F K W : Type u) [Field F] [Field K] [Algebra F K] [IsSepClosure F K] [Group W]
     [TopologicalSpace W] (σ : W →* (K ≃ₐ[F] K)) (art : Subgroup W → W → Kˣ)
-    (P : TorusPairingFamily F K W), IsTorusCorrespondence F K σ art P →
+    (P : TorusPairingFamily F K W), Toral.IsTorusCorrespondence F K σ art P →
     ∀ (G : GroupScheme (Spec (CommRingCat.of F))) (hG : IsConnectedReductive G)
       (L : TwistedMatrixLGroup W) (e : CentreChart σ hG L) (a : W → ComplexGL L.n)
       (D : EndoscopicDatum L a),

@@ -3,7 +3,12 @@ import Langlands.Endoscopy.TwistedTransferFactor.SourceParameterProof
 import Langlands.Endoscopy.TwistedTransferFactor.SourceInvariantProof
 import Langlands.Endoscopy.TwistedTransferFactor.GeometricDatumProof
 
-/-! # Evaluating the source pairing by descent to a torus -/
+/-! # Evaluating the source pairing by descent to a torus
+
+The geometric datum provides `TransferFactor.Toral.IsTorusCorrespondence`. In
+`Tested.evaluate`, the test provides a torus with a proof of `IsTorus`, so uniqueness of the
+character from torus presentations applies to the chosen z-extension.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry
@@ -37,7 +42,7 @@ private theorem Tested.evaluate {art : Subgroup (WeilSide F) → WeilSide F → 
     {L : TorusPairingFamily F K (WeilSide F)}
     {a : Cochain K (WeilSide F) B.A.isCover.isConnectedReductive}
     {χ : rationalPoints G →* ℂˣ} (test : B.Tested P L a)
-    (hc : IsTorusCorrespondence F K (weilProjection F) art L)
+    (hc : Toral.IsTorusCorrespondence F K (weilProjection F) art L)
     (hχ : Pairs (weilProjection F) L B.A.isCover.isConnectedReductive a χ)
     (ha : B.dualAbelian.IsCycle (B.central ∘ a, 1)) (h : rationalPoints G) :
     ∃ x, B.IsAb h x ∧ P.pair x (B.central ∘ a, 1) = χ h := by

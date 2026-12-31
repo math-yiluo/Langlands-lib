@@ -1,5 +1,7 @@
 # Unit tests for toral data on twisted Levi spaces
 
+The field `ToralFrame.P` is a geometric datum with the [torus correspondence](../../TransferFactor/ToralRelativeStatements.md). Both `ToralUnits` and `ToralComparisonStatement` use these frames, including their separate unramified and reference conditions.
+
 Lemaire–Mœglin–Waldspurger §§2.1, 2.6–2.9 specify the relevance condition,
 the unramified toral data and the two convolutions. In particular §2.8,
 Theorem 1 concerns the unit. The right convolution of Theorem 2 uses

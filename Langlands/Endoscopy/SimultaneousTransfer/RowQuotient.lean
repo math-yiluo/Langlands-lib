@@ -1,7 +1,12 @@
 import Langlands.Endoscopy.SimultaneousTransfer.OrbitFactors
 import Langlands.Endoscopy.SimultaneousTransfer.OrbitSeparation
 
-/-! # Quotients of normalized factors on the rational classes -/
+/-! # Quotients of normalized factors on the rational classes
+
+The results using `CycleLabel` or `HasRowDiagrams` require witnesses with the
+torus correspondence. In `shift_iff_classRatio` each of the two rows has
+its own diagram hypothesis.
+-/
 noncomputable section
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

@@ -2,7 +2,12 @@ import Langlands.Endoscopy.SimultaneousTransfer.RowQuotient
 import Langlands.Endoscopy.SimultaneousTransfer.RegularFiber
 import Langlands.Endoscopy.SimultaneousTransfer.CentralQuotient
 
-/-! # Relative characters and the regular target orbits -/
+/-! # Relative characters and the regular target orbits
+
+`RelativeLabel.byCharacter` and `fullVariation_of_relativeLabels` use row diagrams witnessed by
+geometric data with `TransferFactor.Toral.IsTorusCorrespondence`. The definition of
+`RelativeLabel` itself is an equality of values on classes.
+-/
 noncomputable section
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

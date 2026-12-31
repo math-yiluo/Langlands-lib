@@ -1,6 +1,12 @@
 import Langlands.Endoscopy.TwistedTransferFactor.SourceParameter
 
-/-! # The stable source pairing and the rational character -/
+/-! # The stable source pairing and the rational character
+
+The quantifier in `SourcePairingStatement` ranges over geometric data with the
+torus correspondence. The cochain `aPrime` represents the central
+parameter of such a datum. The separate normalization test requires a torus and a comparison of
+pairings on complexes.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

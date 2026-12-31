@@ -2,7 +2,12 @@ import Langlands.Endoscopy.TwistedTransferFactor.GeometricTerms
 import Langlands.Endoscopy.TwistedTransferFactor.CanonicalFirst
 import Langlands.Endoscopy.TwistedTransferFactor.DualIntertwining
 
-/-! # Descent of the splitting term along a geometric diagram -/
+/-! # Descent of the splitting term along a geometric diagram
+
+Both `NormalizerAction` and `DiagramFirstStatement` use geometric data with the
+torus correspondence. The normalizer condition involves the matrix datum
+and the dual chart, so it remains a separate hypothesis.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

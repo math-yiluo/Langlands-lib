@@ -1,7 +1,12 @@
 import Langlands.Endoscopy.Transfer.TwistedNormalization
 import Langlands.Endoscopy.TwistedTransferFactor.FactorLaws
 
-/-! # Assembly of corrected twisted factors for simultaneous transfer -/
+/-! # Assembly of corrected twisted factors for simultaneous transfer
+
+In `TwistedAssemblyStatement` the factor laws and the raw factor comparison concern geometric
+data with `TransferFactor.Toral.IsTorusCorrespondence`. The construction for abstract
+relative terms in the first clause is independent of this input.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

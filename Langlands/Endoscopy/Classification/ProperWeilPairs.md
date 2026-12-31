@@ -1,0 +1,9 @@
+# Ordered orbital identities in Weil characters
+
+`WeilPairs` rewrites the [matrix comparison](ProperPairCoordinates.md) used in the proper case of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin §§1.6 and 1.10. For each representative whose sides fail `SimpleSides`, choose a one-block presentation, an index and a side. The two entries have to lie together on that side, and the cuts have to satisfy `PairAlignment`. Every compatible factor pair on that side must satisfy `TopTests` and admit `WeilIntegrals`.
+
+These data specify ambient and factor charts, both single-block normalizations, the upper and lower ordered cuts, descent for the upper cuts, and realization for both sets of cuts. The [two orbital identities](ProperPairOrbits.md) in `orbits` use [the Weil character weight](ProperWeilWeights.md) of the factor pair on the general linear tests. This definition makes sense for an arbitrary assignment of continuous Weil characters.
+
+Suppose now that a unit chart realizes $q:W_E\to U$ through the chosen reciprocity map. `UnitChart.Realizes.characters` proves continuity of each required pullback by identifying it with the Weil character of the corresponding field character. `WeilIntegrals.nonempty_iff` transports witnesses in both directions using `FactorPair.weilWeight_eq` in the orbital formulas. All choices and normalizations are preserved. Substituting this equivalence under the placement quantifiers proves `WeilPairs.iff_matrix` for weights pulled back by $q$.
+
+Independently of the existence of such a chart, `WeilPairs.iff_of_lines` compares the conditions for two Weil maps giving the same line determinants. It uses coverage by bounded lines, surjectivity of the first map and continuity of both families of pullbacks to apply `LineDeterminants.pull_eq`. Neither comparison supplies the orbital identities themselves.

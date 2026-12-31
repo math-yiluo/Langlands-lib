@@ -1,5 +1,7 @@
 # Relative transfer factors on orbits of rows
 
+The ratio and orbit invariance results for `CycleLabel` use row diagrams witnessed by a geometric datum with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). The definition of the relative factor on the orbit quotient is independent of that witness.
+
 This construction compares [changes of regular row](RowOrbits.md) with the [cycle characters](CycleLabels.md) used for the inversion calculation of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, I.4.9, pp. 91–92. It uses the compatibility of the top symmetries with the normalized transfer factors. The argument does not require existence of orbital transfers.
 
 `Auxiliary.geometric_project` projects a geometric twisted conjugator by the auxiliary homomorphism over the algebraic closure. `NormData.strong_geometric` transports the target conjugator in a norm chart, keeping the source point fixed. Thus the intermediate lift in a `RowMove` is strongly regular relative to the source whenever the final row is. Indeed, the central translation disappears under projection.

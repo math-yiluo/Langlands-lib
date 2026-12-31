@@ -1,7 +1,12 @@
 import Langlands.Endoscopy.TwistedTransferFactor.Omega
 import Langlands.Endoscopy.TwistedTransferFactor.ReductivePairingProof
 
-/-! # The central representative and normalization of the twisting character -/
+/-! # The central representative and normalization of the twisting character
+
+The normalized character laws use `TransferFactor.Toral.IsTorusCorrespondence` through the
+descended reductive pairing. Inverting the character in the renormalized convention requires no
+extra pairing hypothesis.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry Topology
@@ -52,7 +57,7 @@ section Pairing
 
 variable [IsSepClosure F K]
 
-theorem corresponds_unique (hP : IsTorusCorrespondence F K σ art P) (n : Convention)
+theorem corresponds_unique (hP : Toral.IsTorusCorrespondence F K σ art P) (n : Convention)
     (hb : Cocycle σ hG b) : ∃! χ, Corresponds σ P n hG b χ := by
   obtain ⟨φ, hφ, hu⟩ := pairs_unique hP hb
   refine ⟨n.normalize φ, ?_, fun χ hχ => ?_⟩
@@ -60,26 +65,26 @@ theorem corresponds_unique (hP : IsTorusCorrespondence F K σ art P) (n : Conven
     rwa [Convention.normalize_twice]
   · rw [← hu _ hχ, Convention.normalize_twice]
 
-theorem corresponds_mul (hP : IsTorusCorrespondence F K σ art P)
+theorem corresponds_mul (hP : Toral.IsTorusCorrespondence F K σ art P)
     (h : Corresponds σ P n hG b χ) (k : Corresponds σ P n hG c ψ) :
     Corresponds σ P n hG (b * c) (χ * ψ) := by
   rw [Corresponds, Convention.normalize_mul]
   exact pairs_mul hP h k
 
-theorem corresponds_pull (hP : IsTorusCorrespondence F K σ art P)
+theorem corresponds_pull (hP : Toral.IsTorusCorrespondence F K σ art P)
     (hH : IsConnectedReductive H) (f : H ⟶ G) (h : Corresponds σ P n hG b χ) :
     Corresponds σ P n hH (restrict hH hG f b) (χ.comp (rationalPoints.map f)) := by
   rw [Corresponds, Convention.normalize_comp]
   exact pairs_pull hP hH hG f h
 
-theorem corresponds_boundary (hP : IsTorusCorrespondence F K σ art P)
+theorem corresponds_boundary (hP : Toral.IsTorusCorrespondence F K σ art P)
     (n : Convention) (hG : IsConnectedReductive G) (t : Points (fundamentalGroup F G K hG)) :
     Corresponds σ P n hG (boundary σ hG t) 1 := by
   rw [Corresponds, Convention.normalize_one]
   exact pairs_boundary hP hG t
 
 /-- The same character works for both cohomologous representatives. -/
-theorem corresponds_change (hP : IsTorusCorrespondence F K σ art P) (hc : Cocycle σ hG c)
+theorem corresponds_change (hP : Toral.IsTorusCorrespondence F K σ art P) (hc : Cocycle σ hG c)
     (t : Points (fundamentalGroup F G K hG)) :
     Corresponds σ P n hG (c * boundary σ hG t) χ ↔ Corresponds σ P n hG c χ := by
   have add : ∀ φ, Corresponds σ P n hG c φ → Corresponds σ P n hG (c * boundary σ hG t) φ := by

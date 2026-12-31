@@ -2,6 +2,8 @@
 
 `FactorLawsStatement` derives the corrected geometric and rational change formulas from transport of the splitting and root data and a comparison of the pairing cycles. It includes the inverse source pairing for the prime factor, the two character laws on all regular pairs, and triviality of the twisting character on rational twisted stabilizers of matching points.
 
+The geometric data quantified over in `FactorLawsStatement` carry the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). `AlongOrbits` relates the terms and source data for the same datum. The rational law also requires the stated normalization tests.
+
 ## Hypotheses on matches
 
 Use [geometric terms](GeometricTerms.md) over a nonarchimedean local field of characteristic zero with the local finiteness hypotheses for the discriminants. Fix [source data](OrbitChange.md) at each match $y=(\gamma_1,p)$. For another match $x=(\epsilon,q)$ with $\epsilon$ geometrically conjugate to $c\gamma_1$ for an auxiliary kernel point $c$, and $q$ geometrically twisted conjugate to $p$, `AlongOrbits` requires the following.

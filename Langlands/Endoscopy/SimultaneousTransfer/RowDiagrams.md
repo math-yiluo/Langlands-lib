@@ -1,5 +1,7 @@
 # Common matching diagrams on a regular row
 
+`HasRowDiagrams` asks for a geometric datum with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md) and a system of terms realizing the root products. Transport preserves the datum, so every target class uses the same correspondence.
+
 The inversion in Mœglin–Waldspurger, *Stabilisation de la formule des traces
 tordue*, vol. 1, I.4.9, pp. 91–92 compares terms at rational classes in one
 geometric class. Here is a way to arrange cancellation of the root terms in

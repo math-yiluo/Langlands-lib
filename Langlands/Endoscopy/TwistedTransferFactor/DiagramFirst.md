@@ -2,6 +2,8 @@
 
 `DiagramFirstStatement` constructs the unique improved first term from a splitting frame in a simply connected group, a transfer of its torus to a geometric diagram and normalizer representatives for the Weil action. The pullback of the chart coordinate has Galois-stable twisted conjugacy class. The term is unchanged by change of frame, any other extension of the same map on the fixed subgroup, and conjugation of the aligned endoscopic element by the dual torus.
 
+Both `NormalizerAction` and `DiagramFirstStatement` use geometric data with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). The normalizer condition involves the matrix datum and the dual chart, so it remains a separate hypothesis.
+
 ## Input maps
 
 For the splitting frame $X$ write $T$ for its torus, $S=\ker(\theta-1)$ and $j_S:S\to T$ for the inclusion. Write $P$ for the source torus of the pinned geometric chart. The diagram $A$ comes with a torus $A.T$ presenting the connected twisted centralizer and a map $A.j$ into $P$ over the algebraic closure. A `SplittingTransfer` consists of a geometric map $f:T_{\bar F}\to P$ intertwining the twists and a ground-field map $r:S\to A.T$ with $f\circ j_S=A.j\circ r$ after base change. It also includes a bijection of the absolute root indices matching pullback of roots and pushforward of coroots and matching the $a$-values on the restrictions in the diagram's finite root set.

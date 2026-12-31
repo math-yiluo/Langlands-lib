@@ -2,7 +2,12 @@ import Langlands.Endoscopy.Transfer.UnitLemma.Levi
 import Langlands.Endoscopy.Transfer.UnitLemma.Reference
 import Langlands.Endoscopy.TwistedTransferFactor.FactorLaws
 
-/-! # Toral unit tests on the relevant twisted Levi spaces -/
+/-! # Toral unit tests on the relevant twisted Levi spaces
+
+The field `ToralFrame.P` is a geometric datum with the
+torus correspondence. Both `ToralUnits` and `ToralComparisonStatement`
+use these frames, including their separate unramified and reference conditions.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry MeasureTheory

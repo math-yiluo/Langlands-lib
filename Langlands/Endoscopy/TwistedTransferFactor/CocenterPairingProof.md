@@ -1,5 +1,7 @@
 # Independence of the torus presentation
 
+In `torus_natural` the source and target of the morphism both carry proofs of `IsTorus`. These supply the two hypotheses of naturality in the [torus correspondence](../TransferFactor/ToralRelativeStatements.md).
+
 `cocenterPairing` proves [CocenterPairingStatement](CocenterPairing.md). The proof derives the result from the torus correspondence by comparing presentations through the quotient by the derived subgroup.
 
 ## Pullback and lifting

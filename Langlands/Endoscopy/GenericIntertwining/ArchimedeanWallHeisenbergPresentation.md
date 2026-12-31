@@ -1,0 +1,7 @@
+# Compatible real presentations at all multipliable unitary weights
+
+`Heisenberg.presentations` chooses a real Weil presentation at every weight of a bounded unitary twisted parameter. Its `weightObject` is the continuous constituent used by `ClassicalAdjoint.Parameter.toClassical`. Wherever a `WeightChain` exists, the construction uses the induced plane, including for a reducible induction. Elsewhere it uses existence of presentations for representations with relatively compact image. `blocks` bundles this family with the unitarity of its exponents.
+
+The choice works simultaneously because a chain at a given weight is unique. The position at twice the weight fixes the endpoints. The position with the first endpoint as row then fixes the middle index. Thus `blocks_plane` holds for any specified chain. The rank-one argument for `blocks_center` applies to any presentation selected at twice the weight.
+
+`familyBracket` gives the exponent and parity rules for the resulting blocks. At the angular restriction, `angular_spectrum` identifies the list in degrees $d,2d$ with the standard Heisenberg spectrum, with the plane first. `spectrum_dual` computes its dual by inverting the two characters. The plane weight changes sign and the central parity stays fixed. These are internal consequences of the matrix calculations for the adjoint factors of AGIKMS, Appendix A.6. The hypotheses on the two weight spaces are explicit, and the spectrum formula concerns the indicated ordered pair of terms.

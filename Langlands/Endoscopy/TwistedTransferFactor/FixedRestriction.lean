@@ -41,7 +41,7 @@ def FixedRestrictionStatement : Prop :=
     (∀ c, Represents e D.cocycle c → restrict hI hG (f ≫ j) c =
       boundary σ hI (pull (fundamentalGroupMap F K _ _ hI hT f) (q s)⁻¹)) ∧
     ∀ (art : Subgroup W → W → Kˣ) (P : TorusPairingFamily F K W),
-    IsTorusCorrespondence F K σ art P → ∀ n χ, Omega P n e a χ →
+    Toral.IsTorusCorrespondence F K σ art P → ∀ n χ, Omega P n e a χ →
       χ.comp (rationalPoints.map (f ≫ j)) = 1
 
 end Langlands.Endoscopy.TwistedTransferFactor

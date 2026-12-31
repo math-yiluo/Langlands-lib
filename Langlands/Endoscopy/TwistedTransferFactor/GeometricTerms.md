@@ -2,6 +2,8 @@
 
 `GeometricTermsStatement` expresses the second factor of `GeometricDatum.Terms.relativeTerms` at a match as a product of χ-values computed from absolute roots. For a realized diagram, absolute roots lifting the chosen indivisible orbit representatives exist. Every such system of lifts gives the same product, even after changing the torus point over a fixed quotient point and conjugating the dual representative by the dual torus.
 
+The diagram itself is independent of the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). `Diagram.Realizes`, `Terms` and `GeometricTermsStatement` use a geometric datum with this correspondence, and the root comparison uses its dual chart.
+
 ## Restriction
 
 Work over a nonarchimedean local field $F$ of characteristic zero. Take a [geometric datum](GeometricDatum.md) and a matching pair $p=(\gamma_1,\delta)$. A `Diagram` specifies $t$ on the pinned torus and geometric conjugators exhibiting the match between $\delta$ and the projection of $\gamma_1$. It identifies an $F$-group $T$ with the neutral component of the twisted centralizer of $\delta$ in a regular model. The map $j$ from $T_{\bar F}$ to the pinned torus has composite into $G_{\bar F}$ given by the centralizer inclusion followed by the change of coordinates in `square`. This square uses the source conjugator from the matching equation.

@@ -1,5 +1,7 @@
 # Reference value of the unramified transfer factor
 
+`Reference` and `UnramifiedParameters` take geometric data with the [torus correspondence](../../TransferFactor/ToralRelativeStatements.md). The inertia conditions are separate. `ReferenceStatement` itself works with abstract relative terms and does not quantify over geometric data.
+
 Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue* I.6.2–I.6.3,
 pp. 158–164, construct a match in the hyperspecial sets. For the diagram and
 choices there, the extra factor is one. The absolute factor **without** the

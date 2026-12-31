@@ -2,7 +2,12 @@ import Langlands.Endoscopy.TwistedTransferFactor.Lambda
 import Langlands.Endoscopy.TwistedTransferFactor.OmegaProof
 import Langlands.Endoscopy.TwistedTransferFactor.ZTwistProof
 
-/-! # Restriction of the twisting cocycle and the auxiliary character -/
+/-! # Restriction of the twisting cocycle and the auxiliary character
+
+The auxiliary kernel is an induced torus. The torus correspondence
+therefore applies to the kernel, and restriction of a reductive character uses the pullback law
+obtained by descent.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry
@@ -19,7 +24,7 @@ namespace CentralPairing
 /-- The normalized pairing on a torus is obtained by normalizing the torus character. -/
 theorem corresponds_torus {F K W : Type u} [Field F] [Field K] [Algebra F K]
     [IsSepClosure F K] [Group W] {σ : W →* (K ≃ₐ[F] K)} {art : Subgroup W → W → Kˣ}
-    {P : TorusPairingFamily F K W} (hP : IsTorusCorrespondence F K σ art P)
+    {P : TorusPairingFamily F K W} (hP : Toral.IsTorusCorrespondence F K σ art P)
     {T : CommGroupScheme (Spec (CommRingCat.of F))} (hT : IsTorus T.toGrp)
     {c : Cochain K W hT.isConnectedReductive_of_fieldSplitting}
     (hc : Cocycle σ hT.isConnectedReductive_of_fieldSplitting c) (n : Convention)

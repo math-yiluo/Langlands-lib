@@ -1,0 +1,11 @@
+# Ordinary induction in a twisted compact picture
+
+This module relates the normalized sections of `WeightedPadic.TwistedInduction` to ordinary induction from a rational parabolic. It derives the comparison from the two definitions, with no choice of an extension of a section from the compact subgroup.
+
+Write $r(m)$ for the twisted chart root. The chart identity for the pushforward of Haar measure gives $r(m)^2$ as the Haar character of the action on the radical. Indeed, multiply the pushforward formula by the Haar character and cancel the measure by taking its Haar scalar factor. The action at $m$ is the action at $1$ followed by conjugation by the image of $m$. Multiplicativity and positivity identify $r(m)/r(1)$ with the positive half modulus on the ordinary Levi. The radical is unimodular, so the ordinary inducing character factors through the Levi projection.
+
+The remaining scalar in the section transformation is the character of the imaginary twist. Thus each reconstructed section satisfies the covariance for the represented parabolic's normalized induction functor. The right translation identity transports an open stabilizer of each vector to its reconstructed function. This gives the injective intertwiner `InducedSections.embed` by evaluation of the reconstructed section, with injectivity following from the linear equivalence in the compact picture.
+
+The finite length of the inducing representation survives a scalar twist. `InducedSections.length` applies finite length of ordinary induction and restricts it to the image of the intertwiner. `InducedSections.normalized` gives the corresponding implication for normalized Jacquet exponent temperedness using the ordinary induction and subrepresentation theorems. Its premise concerns the twisted Levi representation.
+
+Separately, `InducedSections.twist_tempered` proves analytic temperedness of all irreducible smooth subquotients on that Levi. Twisting a witness for a subquotient by the inverse character preserves injectivity, surjectivity and irreducibility. Apply the given analytic condition and twist back by the original unitary character. The comparison between this analytic property and the exponent criterion is a separate input.

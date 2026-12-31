@@ -50,7 +50,7 @@ structure GeometricDatum where
   zPair : ZPair.Hom dual
   art : Subgroup (WeilSide F) → WeilSide F → (AlgebraicClosure F)ˣ
   pairing : TorusPairingFamily F (AlgebraicClosure F) (WeilSide F)
-  correspondence : IsTorusCorrespondence F (AlgebraicClosure F) (weilProjection F) art pairing
+  correspondence : Toral.IsTorusCorrespondence F (AlgebraicClosure F) (weilProjection F) art pairing
 
 namespace GeometricDatum
 

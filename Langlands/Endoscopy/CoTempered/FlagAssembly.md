@@ -1,0 +1,7 @@
+# A common unnormalized family for a finite diagram
+
+The two paths of AGIKMS, Theorem 6.5.1 (p. 114), give individual initial integrals. The same-Levi laws use a family indexed by ordered pairs of parabolics. `InitialPair.assemble` constructs a family with the initial formulas of all the given arrows, including repeated pairs.
+
+An `InitialPair` specifies the two parabolics, a measure on the quotient, a set of parameters containing a neighborhood of a specified point and existence of a meromorphic operator realizing the integral on the set. Assume that the Levi is closed, the inducing representations are smooth, every source has flat extensions and every target admits Iwasawa decomposition. Fix one measure per ordered pair agreeing with the given measures. In each nonempty fiber over a pair, `Overlaps` requires an initial set meeting each of the others on a set with nonempty interior.
+
+On such a fiber, choose witnesses and apply `MeromorphicPair.glue`. The interior of any one of the initial sets witnesses the open-set condition of `SameLeviFamily.RealizesOn`. On the remaining ordered pairs in the ambient set, `Remaining` supplies one meromorphic entry per pair with its own nonempty open set of integral values. The construction uses zero on unused pairs outside the ambient square. The resulting family satisfies `MeromorphicOn` and `RealizesOn` on the ambient set and `Fits` for each given arrow on its full initial set. Normalizing factors and imaginary-axis identities are separate inputs to the product calculation.

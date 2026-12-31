@@ -15,6 +15,8 @@ $$
 $$
 For the character assertions the action on the dual centre must agree with the given Galois action and a torus correspondence is supplied. If $u$ is a coboundary, $\rho\circ b$ corresponds to $\lambda_{H,n}^{-1}$ and $\rho\circ b^{-1}$ corresponds to $\lambda_{H,n}$, with $\lambda_{H,n}$ as in [Lambda](Lambda.md). The statement leaves the coboundary condition on the section explicit. It concerns restriction of the torus parameter alone.
 
+The correspondence hypothesis is [the torus version](../TransferFactor/ToralRelativeStatements.md), which requires `IsTorus` for each group scheme in the pairing, naturality and orbit laws.
+
 ## Sources
 
 - `kottwitz-shelstad-1999-foundations-twisted-endoscopy`, SHA-256 `1363bde68b000fe9dbd8677e6da5cc65cf28449abb4f026b34dbde8c3068d6f3`, §2.2 pp. 21–23 for the dual projection and auxiliary character, §4.4 p. 45 for the representatives of the comparison cocycle. The formula with the section term is obtained by applying the projection to the first coordinate.

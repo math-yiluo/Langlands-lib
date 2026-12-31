@@ -35,7 +35,7 @@ def LambdaStatement : Prop :=
   ∀ (F K W : Type u) [Field F] [Field K] [Algebra F K] [IsSepClosure F K]
     [Group W] [TopologicalSpace W] [IsTopologicalGroup W]
     (σ : W →* (K ≃ₐ[F] K)) (art : Subgroup W → W → Kˣ) (P : TorusPairingFamily F K W),
-    IsTorusCorrespondence F K σ art P →
+    Toral.IsTorusCorrespondence F K σ art P →
     ∀ {L : TwistedMatrixLGroup W} {a : W → ComplexGL L.n} (D : EndoscopicDatum L a)
       (H : GroupScheme (Spec (CommRingCat.of F))) (z : ZExtension H)
       (J : MatrixLGroup W) (d : DualRealization D K z J),

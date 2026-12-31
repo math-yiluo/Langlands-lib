@@ -1,0 +1,7 @@
+# Two-weight rays of the angular unitary parameter
+
+`Heisenberg.fineSpectrum` applies a relative grading to the real presentations of the angular unitary parameter at the standard additive character and unit scale. It puts the smaller degree first in each two-term list. The resulting spectrum has the same trace axes as the original grading.
+
+For a base-positive direction $\alpha$, suppose its weight fibre consists of $\beta,2\beta$, the second degree is twice the first, and a `WeightChain` describes the corresponding matrix positions. `WeightChain.fine_positive` identifies the block list with `Heisenberg.spectrum` at the degree of $\beta$, with the plane weight and central parity from the angular parameter. `fine_negative` gives the opposite list, negating the weight and retaining the parity.
+
+This is an internal step in matching the graded adjoint factors of AGIKMS, Appendix A.6 with the Heisenberg calculation. Finite sets supply a list only up to permutation. `WallSpectrum.orderPair` changes just a decreasing pair, and commutes with duality because duality preserves degrees. The permutation proof gives equality of the density and both Arthur multiplier functions. The chain rules out $\beta=2\beta$ by the distinct support positions. Thus the fibre list is a permutation of the two weights. Positivity of the lower degree makes the order strict, so `WeightChain.angular_spectrum` applies in its stated order. Duality supplies the formula on the negative ray.

@@ -1,0 +1,7 @@
+# Projections of idèles onto the chosen places
+
+`proj` reads the coordinate at the chosen place and inserts it back there, putting the multiplicative identity elsewhere. It is idempotent. At finite places the image of the decomposition group is characterized by `Index.toGal_range`. At infinity `arch_range` identifies the image with the stabilizer. Indeed any nonidentity element of the stabilizer must act by complex conjugation above a real place and thus comes from the conjugation of the algebraic closure of the real completion.
+
+Both coordinate reading and single-coordinate insertion intertwine the stabilizer actions, so `proj` commutes with the decomposition group. Reading a translated single coordinate gives zero in additive notation unless the base places coincide and the translating element belongs to that group. This follows from the action on places, with translations preserving the distinction between finite and infinite places.
+
+`component` sums the translated projections over the cosets for one base place. This commutes with the full action by reindexing. At a chosen coordinate only the identity coset contributes, and only for the same base place. The module reindexes the restricted product of semilocal representations from `IdeleDecomposition` by `Place F`. Equality after the semilocal projection `pr` amounts to equality at the chosen coordinate after every translate. Hence `pr_component` identifies the component with the input in its own block and zero in all other blocks.

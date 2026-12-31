@@ -1,5 +1,7 @@
 # Comparing the two twisting parameters
 
+The normalized character laws use the [torus correspondence](../TransferFactor/ToralRelativeStatements.md) through the descended reductive pairing. Inverting the character in the renormalized convention requires no extra pairing hypothesis.
+
 `omegaCharacter` proves [OmegaStatement](Omega.md). The argument transports the conjugation cocycle first and then recovers the specified parameter from it.
 
 ## The central correction

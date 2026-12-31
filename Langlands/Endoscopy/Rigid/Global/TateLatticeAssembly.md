@@ -1,0 +1,7 @@
+# Assembly of the expression with idèle coefficients
+
+This is the middle term of Tate's diagram for the degree-two lattice calculation. We use additive notation for idèles and write $\partial$ for the inhomogeneous differential. The finite and infinite place calculations give an expression for the restriction of $z$ projected onto the chosen place above $v$. It is an invariant integral form times the local fundamental cocycle, plus a coboundary.
+
+For each orbit, `orbit` applies `induce` to transport this expression to the other places. The transported form $d_w$ is obtained by precomposition with the inverse representative at $w$. If the desired cocycle differs from the induced cocycle by $\partial t$, we subtract $d_w t_w$ from the induced primitive. Equivariance of $d$ ensures the correction has the required differential. Summing over the orbit commutes with the differential by reindexing the translated term.
+
+At a place in the finite set, `compare` constructs $t$ for the entries of the supplied fundamental cocycle. It adds the adjustment from `adjustEntry_spec` to the cochain induced from equality of the local cohomology classes. Outside the set, `at_good` applies the same orbit argument with zero cocycle using the unit calculation. Finally `assemble` adds the primitive for the complement from `glue` to the finite sum of the orbit primitives. The result expresses $z$ as a weighted sum of the entries and a coboundary. The weights still have unrestricted total degree.

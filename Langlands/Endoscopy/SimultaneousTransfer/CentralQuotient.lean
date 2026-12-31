@@ -1,6 +1,10 @@
 import Langlands.Endoscopy.SimultaneousTransfer.CycleLabels
 import Langlands.Endoscopy.LocalDuality.ComponentsProof
 
+/-! The `AtCycle` condition in `RowAt.ProjectsTo` includes row diagrams for a geometric datum with
+`TransferFactor.Toral.IsTorusCorrespondence`. This hypothesis enters the component criteria
+through the cycle label. -/
+
 noncomputable section
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

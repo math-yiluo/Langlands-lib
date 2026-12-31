@@ -1,6 +1,11 @@
 import Langlands.Endoscopy.TwistedTransferFactor.SourcePairing
 
-/-! # The two simultaneous changes of the third term -/
+/-! # The two simultaneous changes of the third term
+
+The datum indexing `SourceData` in `OrbitChangeStatement` carries the
+torus correspondence. The normalization test uses its pairing family, and
+the kernel pairing in `OrbitChange` uses the torus structure of the induced kernel.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

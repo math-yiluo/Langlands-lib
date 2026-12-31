@@ -2,7 +2,12 @@ import Langlands.Endoscopy.Transfer.UnitLemma.Toral
 import Langlands.Endoscopy.Transfer.EllipticComparison
 import Langlands.Endoscopy.SimultaneousTransfer.RegularDetection
 
-/-! # From toral units to the spherical spectral comparison -/
+/-! # From toral units to the spherical spectral comparison
+
+Each frame in the family for `ToralOrigin`, `ToralSystem` and `ToralReductionStatement` contains
+a geometric datum with `TransferFactor.Toral.IsTorusCorrespondence`. The unit equalities
+remain hypotheses on the family.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

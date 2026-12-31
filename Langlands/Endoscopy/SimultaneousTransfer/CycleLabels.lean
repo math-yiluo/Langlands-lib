@@ -1,6 +1,10 @@
 import Langlands.Endoscopy.SimultaneousTransfer.RowDiagrams
 import Langlands.Endoscopy.SimultaneousTransfer.WeilDual
 
+/-! `AtCycle` requires row diagrams witnessed by a geometric datum with the
+torus correspondence. This existence condition passes to `CycleLabel` and
+the set `cycleLabels` through the witness for the cycle. -/
+
 noncomputable section
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

@@ -1,0 +1,5 @@
+# Local expressions at the finite places
+
+At a finite place the decomposition quotient identifies with the Galois group of the completed extension by `Index.finiteDecomposition`. Coordinate reading and insertion are equivariant in these coordinates. The chosen completed fundamental cocycle represents a Tate class by `localTateTransport` applied to the identity and the relative class formation of the Brauer invariant family. The theorem `finite_expression` applies `resolve` directly to these maps. The returned factor set is precisely `Index.tateFinite`.
+
+For `good_expression`, insert a retraction onto valuation units and the inclusion from valuation units before returning to idèles. Use an invariant uniformizer, available by unramifiedness. The integral block hypothesis, evaluated at the identity, says the modification leaves the projected cocycle entries unchanged. On the other hand, the second cohomology of the valuation units vanishes. Applying `retract_boundary` gives a primitive for the retracted fundamental cocycle, so `resolve` gives an expression with zero factor set.

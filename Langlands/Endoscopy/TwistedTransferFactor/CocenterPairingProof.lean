@@ -3,7 +3,11 @@ import Langlands.Endoscopy.LocalDuality.CocenterClassesProof
 import Langlands.Endoscopy.LocalDuality.TorusFundamentalProof
 import Langlands.Endoscopy.LocalDuality.CocenterInvariantProof
 
-/-! # Independence of the torus presentation of a dual central parameter -/
+/-! # Independence of the torus presentation of a dual central parameter
+
+In `torus_natural` the source and target of the morphism both carry proofs of `IsTorus`. These
+supply the two hypotheses of naturality in `TransferFactor.Toral.IsTorusCorrespondence`.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry
@@ -119,7 +123,7 @@ theorem on_lattice (hT : IsTorus T.toGrp)
     (LinearMap.congr_fun ((torusToFundamental F K T hT).isIntertwining' (σ w)⁻¹) y.toAdd).symm
 
 /-- Naturality of the torus pairing in the fundamental group model. -/
-theorem torus_natural (hP : IsTorusCorrespondence F K σ art P)
+theorem torus_natural (hP : Toral.IsTorusCorrespondence F K σ art P)
     (hT : IsTorus T.toGrp) (hU : IsTorus U.toGrp) (g : T ⟶ U)
     {b : Cochain K W hU.isConnectedReductive_of_fieldSplitting}
     (hb : Cocycle σ hU.isConnectedReductive_of_fieldSplitting b) :
@@ -139,13 +143,13 @@ theorem torus_natural (hP : IsTorusCorrespondence F K σ art P)
     rw [show (wholeTorusChoice F U hU).inclusion = 𝟙 _ from rfl, Category.comp_id] at hfac
     exact congrArg (fun x => b w (Multiplicative.ofAdd x)) hfac
   unfold torus
-  rw [hlat, hP.natural T U g c (on_lattice hU hb)]
+  rw [hlat, hP.natural T U hT hU g c (on_lattice hU hb)]
   apply MonoidHom.ext
   intro x
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, GaloisPointComparison.rationalCoeffEquiv_map]
   rfl
 
-theorem via_unique (hP : IsTorusCorrespondence F K σ art P) (hG : IsConnectedReductive G)
+theorem via_unique (hP : Toral.IsTorusCorrespondence F K σ art P) (hG : IsConnectedReductive G)
     (hs : HasSimplyConnectedDerivedGroup G) (a : Cochain K W hG) (ha : Cocycle σ hG a) :
     ∃! χ, ViaTorus σ P hG a χ := by
   obtain ⟨D, d, hd, hsc⟩ := hs
@@ -162,7 +166,7 @@ theorem via_unique (hP : IsTorusCorrespondence F K σ art P) (hG : IsConnectedRe
   intro x
   simp only [MonoidHom.comp_apply, pts_comp]
 
-theorem via_iff (hP : IsTorusCorrespondence F K σ art P) (hT : IsTorus T.toGrp)
+theorem via_iff (hP : Toral.IsTorusCorrespondence F K σ art P) (hT : IsTorus T.toGrp)
     (b : Cochain K W hT.isConnectedReductive_of_fieldSplitting) (χ : rationalPoints T.toGrp →* ℂˣ) :
     ViaTorus σ P hT.isConnectedReductive_of_fieldSplitting b χ ↔
       Cocycle σ hT.isConnectedReductive_of_fieldSplitting b ∧ χ = torus P hT b := by

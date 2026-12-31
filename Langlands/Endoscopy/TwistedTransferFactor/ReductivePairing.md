@@ -10,7 +10,7 @@ $$ ((\pi_1 p)^*a,\ \chi\circ p(F)) $$
 
 on $J$. The relation `CentralPairing.Pairs` requires that $a$ be a cocycle and that `AtExtension` hold for every z-extension. The single-extension criterion retains the cocycle hypothesis. Here $J$ has simply connected derived group, so the torus quotient by its derived group is available to construct the upstairs character. The central kernel is induced, which allows descent on rational points. Comparison uses common refinements of z-extensions.
 
-For $f:G\to H$ pullback means applying $(\pi_1 f)^*$ and precomposing the character with $f(F)$. Multiplication is pointwise on both sides. `CentralPairing.boundary` uses $w\mapsto {}^wt\,t^{-1}$ for a point $t$ of the dual centre. Together, the group law and the value on these coboundaries express dependence only on the cohomology class. The assertion is algebraic, conditional on `TransferFactor.IsTorusCorrespondence`. It makes no assertion of continuity or of a classification of all characters.
+For $f:G\to H$ pullback means applying $(\pi_1 f)^*$ and precomposing the character with $f(F)$. Multiplication is pointwise on both sides. `CentralPairing.boundary` uses $w\mapsto {}^wt\,t^{-1}$ for a point $t$ of the dual centre. Together, the group law and the value on these coboundaries express dependence only on the cohomology class. The assertion is algebraic, conditional on `TransferFactor.Toral.IsTorusCorrespondence`. It makes no assertion of continuity or of a classification of all characters.
 
 ## Sources
 

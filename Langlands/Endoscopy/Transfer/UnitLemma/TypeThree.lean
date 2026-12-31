@@ -1,6 +1,11 @@
 import Langlands.Endoscopy.Transfer.UnitLemma.Reference
 
-/-! # The type 3 correction on a geometric relative factor -/
+/-! # The type 3 correction on a geometric relative factor
+
+`TypeThreeStatement` ranges over geometric data with the
+torus correspondence. Its reference hypothesis uses the terms for that
+same datum, while the correction itself is defined on root products.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

@@ -2,6 +2,8 @@
 
 `OrbitChangeStatement` computes the effect on the pairing in $\Delta_{III}$ of multiplying a geometric cycle by the images of a source invariant and a point of the auxiliary kernel. Given adjoint maps and the stated cycle comparisons, the quotient is the source pairing times the classical auxiliary character. Applying the corrected signs gives the multiplier of the geometric datum on rational conjugates under the torus normalization hypothesis.
 
+The datum indexing `SourceData` in `OrbitChangeStatement` carries the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). The normalization test uses its pairing family, and the kernel pairing in `OrbitChange` uses the torus structure of the induced kernel.
+
 ## Comparison of representatives
 
 Use a [geometric datum](GeometricDatum.md) over a nonarchimedean local field of characteristic zero. At a rational source point $p$, `SourceData` fixes the [source torus](Transporter.md), a pairing $Q$ on its twisted complexes, and [compatible coordinates](SourceParameter.md) for $\kappa_p$. For $z$ representing $\operatorname{inv}(p,q)$ write $v=Q(z,\kappa_p)$. The assertion includes independence of $z$ for these fixed data.

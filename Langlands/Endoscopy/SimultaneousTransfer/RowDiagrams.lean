@@ -2,6 +2,10 @@ import Langlands.Endoscopy.SimultaneousTransfer.CentralizerTransport
 import Langlands.Endoscopy.SimultaneousTransfer.CycleVariation
 import Langlands.Endoscopy.TwistedTransferFactor.GeometricTerms
 
+/-! `HasRowDiagrams` asks for a geometric datum with `TransferFactor.Toral.IsTorusCorrespondence`
+and a system of terms realizing the root products. Transport preserves the datum, so every target
+class uses the same correspondence. -/
+
 noncomputable section
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

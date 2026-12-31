@@ -8,7 +8,11 @@ import Langlands.GroupScheme.ZExtensionExistenceProof
 import Langlands.GroupScheme.ZExtensionCommonDominationProof
 import Langlands.GroupScheme.ZExtensionMorphismDominationProof
 
-/-! # Descent of the reductive character and its laws -/
+/-! # Descent of the reductive character and its laws
+
+The torus correspondence enters the multiplication and boundary arguments
+on the presenting torus. Its `IsTorus` witness supplies the pairing laws in each argument.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry
@@ -64,7 +68,7 @@ theorem restrict_boundary (σ : W →* (K ≃ₐ[F] K)) (hG : IsConnectedReducti
   simp only [restrict, boundary, Function.comp_apply, map_mul, act_pull]
   rfl
 
-private theorem torus_boundary (hP : IsTorusCorrespondence F K σ art P) (hT : IsTorus T.toGrp)
+private theorem torus_boundary (hP : Toral.IsTorusCorrespondence F K σ art P) (hT : IsTorus T.toGrp)
     (t : Points (fundamentalGroup F T.toGrp K hT.isConnectedReductive_of_fieldSplitting)) :
     torus P hT (boundary σ hT.isConnectedReductive_of_fieldSplitting t) = 1 := by
   let e := (torusToFundamental F K T hT).toLinearMap
@@ -79,10 +83,10 @@ private theorem torus_boundary (hP : IsTorusCorrespondence F K σ art P) (hT : I
     exact congrArg (fun y => t (Multiplicative.ofAdd y))
       (LinearMap.congr_fun ((torusToFundamental F K T hT).isIntertwining' (σ w)⁻¹) x.toAdd).symm
   unfold torus
-  rw [he, (hP.pairing T).coboundary]
+  rw [he, (hP.pairing T hT).coboundary]
   rfl
 
-private theorem torus_mul (hP : IsTorusCorrespondence F K σ art P) (hT : IsTorus T.toGrp)
+private theorem torus_mul (hP : Toral.IsTorusCorrespondence F K σ art P) (hT : IsTorus T.toGrp)
     {c d : Cochain K W hT.isConnectedReductive_of_fieldSplitting}
     (hc : Cocycle σ hT.isConnectedReductive_of_fieldSplitting c)
     (hd : Cocycle σ hT.isConnectedReductive_of_fieldSplitting d) :
@@ -90,7 +94,7 @@ private theorem torus_mul (hP : IsTorusCorrespondence F K σ art P) (hT : IsToru
   let e := (torusToFundamental F K T hT).toLinearMap
   have he : pull e ∘ (c * d) = (pull e ∘ c) * (pull e ∘ d) := rfl
   unfold torus
-  rw [he, (hP.pairing T).map_mul _ _ (on_lattice hT hc) (on_lattice hT hd)]
+  rw [he, (hP.pairing T hT).map_mul _ _ (on_lattice hT hc) (on_lattice hT hd)]
   rfl
 
 theorem via_cocycle (h : ViaTorus σ P hG a χ) : Cocycle σ hG a := by
@@ -128,7 +132,7 @@ private theorem trivial_restriction (z : ZExtension G) (a : Cochain K W hG) :
   exact (congrArg (fun y => a w (Multiplicative.ofAdd y)) h).trans (map_one (a w))
 
 /-- The upstairs character kills the induced central kernel and descends. -/
-private theorem at_exists (hP : IsTorusCorrespondence F K σ art P)
+private theorem at_exists (hP : Toral.IsTorusCorrespondence F K σ art P)
     (ha : Cocycle σ hG a) (z : ZExtension G) : ∃ χ, AtExtension σ P hG a χ z := by
   let hJ := z.isZExtension.source_reductive
   let hZ := z.isZExtension.induced.isTorus
@@ -157,7 +161,7 @@ private theorem at_exists (hP : IsTorusCorrespondence F K σ art P)
   exact hξ
 
 /-- Compare two tests by pulling both back to a common dominating z-extension. -/
-theorem at_equal (hP : IsTorusCorrespondence F K σ art P)
+theorem at_equal (hP : Toral.IsTorusCorrespondence F K σ art P)
     (ha : Cocycle σ hG a) {z t : ZExtension G}
     (hz : AtExtension σ P hG a χ z) (ht : AtExtension σ P hG a ψ t) : χ = ψ := by
   obtain ⟨w, r, s, hr, hs⟩ := zExtensionCommonDomination F G hG z t
@@ -173,13 +177,13 @@ theorem at_equal (hP : IsTorusCorrespondence F K σ art P)
   obtain ⟨y, rfl⟩ := surj w x
   exact DFunLike.congr_fun he y
 
-theorem pairs_iff (hP : IsTorusCorrespondence F K σ art P) (z : ZExtension G) :
+theorem pairs_iff (hP : Toral.IsTorusCorrespondence F K σ art P) (z : ZExtension G) :
     Pairs σ P hG a χ ↔ Cocycle σ hG a ∧ AtExtension σ P hG a χ z := by
   refine ⟨fun h => ⟨h.1, h.2 z⟩, fun ⟨ha, hz⟩ => ⟨ha, fun t => ?_⟩⟩
   obtain ⟨φ, ht⟩ := at_exists hP ha t
   rwa [at_equal hP ha hz ht]
 
-theorem pairs_unique (hP : IsTorusCorrespondence F K σ art P) (ha : Cocycle σ hG a) :
+theorem pairs_unique (hP : Toral.IsTorusCorrespondence F K σ art P) (ha : Cocycle σ hG a) :
     ∃! χ, Pairs σ P hG a χ := by
   obtain ⟨z⟩ := zExtensionExistence F G hG
   obtain ⟨φ, hz⟩ := at_exists hP ha z
@@ -188,7 +192,7 @@ theorem pairs_unique (hP : IsTorusCorrespondence F K σ art P) (ha : Cocycle σ 
 theorem pairs_of_via (h : ViaTorus σ P hG a χ) : Pairs σ P hG a χ :=
   ⟨via_cocycle h, fun z => via_pull z.isZExtension.source_reductive hG z.p h⟩
 
-theorem pairs_pull (hP : IsTorusCorrespondence F K σ art P) (hG : IsConnectedReductive G)
+theorem pairs_pull (hP : Toral.IsTorusCorrespondence F K σ art P) (hG : IsConnectedReductive G)
     (hH : IsConnectedReductive H) (f : G ⟶ H) {c : Cochain K W hH} {φ : rationalPoints H →* ℂˣ}
     (h : Pairs σ P hH c φ) : Pairs σ P hG (restrict hG hH f c) (φ.comp (rationalPoints.map f)) := by
   obtain ⟨z⟩ := zExtensionExistence F G hG
@@ -202,7 +206,7 @@ theorem pairs_pull (hP : IsTorusCorrespondence F K σ art P) (hG : IsConnectedRe
   exact (pairs_iff hP w).mpr ⟨restrict_cocycle _ _ _ h.1, hw⟩
 
 /-- Use one and the same cocenter quotient for the two parameters. -/
-private theorem via_mul (hP : IsTorusCorrespondence F K σ art P)
+private theorem via_mul (hP : Toral.IsTorusCorrespondence F K σ art P)
     (hs : HasSimplyConnectedDerivedGroup G) (h : ViaTorus σ P hG a χ) (k : ViaTorus σ P hG b ψ) :
     ViaTorus σ P hG (a * b) (χ * ψ) := by
   obtain ⟨D, i, hi, hsc⟩ := hs
@@ -223,11 +227,11 @@ private theorem via_mul (hP : IsTorusCorrespondence F K σ art P)
   · rw [hχ, hψ, torus_mul hP hT hc hd]
     rfl
 
-theorem pairs_mul (hP : IsTorusCorrespondence F K σ art P)
+theorem pairs_mul (hP : Toral.IsTorusCorrespondence F K σ art P)
     (h : Pairs σ P hG a χ) (k : Pairs σ P hG b ψ) : Pairs σ P hG (a * b) (χ * ψ) :=
   ⟨cocycle_mul h.1 k.1, fun z => via_mul hP z.isZExtension.derived_simplyConnected (h.2 z) (k.2 z)⟩
 
-private theorem via_boundary (hP : IsTorusCorrespondence F K σ art P)
+private theorem via_boundary (hP : Toral.IsTorusCorrespondence F K σ art P)
     (hG : IsConnectedReductive G) (hs : HasSimplyConnectedDerivedGroup G)
     (t : Points (fundamentalGroup F G K hG)) : ViaTorus σ P hG (boundary σ hG t) 1 := by
   obtain ⟨D, i, hi, hsc⟩ := hs
@@ -239,7 +243,7 @@ private theorem via_boundary (hP : IsTorusCorrespondence F K σ art P)
   rw [torus_boundary hP hT]
   rfl
 
-theorem pairs_boundary (hP : IsTorusCorrespondence F K σ art P) (hG : IsConnectedReductive G)
+theorem pairs_boundary (hP : Toral.IsTorusCorrespondence F K σ art P) (hG : IsConnectedReductive G)
     (t : Points (fundamentalGroup F G K hG)) : Pairs σ P hG (boundary σ hG t) 1 := by
   refine ⟨cocycle_boundary _ _ _, fun z => ?_⟩
   unfold AtExtension

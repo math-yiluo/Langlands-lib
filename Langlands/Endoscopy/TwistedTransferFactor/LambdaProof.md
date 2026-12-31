@@ -1,5 +1,7 @@
 # The change of auxiliary character
 
+The auxiliary kernel is an induced torus. The [torus correspondence](../TransferFactor/ToralRelativeStatements.md) therefore applies to the kernel, and restriction of a reductive character uses the pullback law obtained by descent.
+
 `lambdaCharacter` proves [LambdaStatement](Lambda.md). The proof combines the [change of projected parameter](ZTwistProof.md) with the [normalized character laws](OmegaProof.md).
 
 ## Torus identification

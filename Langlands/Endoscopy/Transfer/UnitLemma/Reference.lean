@@ -3,7 +3,13 @@ import Langlands.Endoscopy.Transfer.TwistedNormalization
 import Langlands.Endoscopy.TwistedTransferFactor.GeometricTerms
 import Langlands.Endoscopy.Weighted.GeometricFixedCoset
 
-/-! # The reference match for the unramified absolute factor -/
+/-! # The reference match for the unramified absolute factor
+
+`Reference` and `UnramifiedParameters` take geometric data with the
+torus correspondence. The inertia conditions are separate.
+`ReferenceStatement` itself works with abstract relative terms and does not quantify over
+geometric data.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

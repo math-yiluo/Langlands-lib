@@ -1,7 +1,12 @@
 import Langlands.Endoscopy.TwistedTransferFactor.OrbitChange
 import Langlands.Endoscopy.TwistedTransferFactor.SourcePairingProof
 
-/-! # Separation of the two changes in the third term -/
+/-! # Separation of the two changes in the third term
+
+For a geometric datum with `TransferFactor.Toral.IsTorusCorrespondence`, the rational
+evaluation uses the source pairing formula. The cycle comparison still requires the component
+maps in the orbit change.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

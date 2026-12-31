@@ -1,7 +1,12 @@
 import Langlands.Endoscopy.TwistedTransferFactor.GeometricTerms
 import Langlands.Endoscopy.TwistedTransferFactor.DualChartProof
 
-/-! # Computing the second factor from lifts of the restricted roots -/
+/-! # Computing the second factor from lifts of the restricted roots
+
+For every geometric datum with `TransferFactor.Toral.IsTorusCorrespondence`, the proof uses
+the dual chart and the realization of the diagram. It needs no evaluation of a character on a
+group outside the class of tori.
+-/
 
 noncomputable section
 namespace Langlands.Endoscopy.TwistedTransferFactor

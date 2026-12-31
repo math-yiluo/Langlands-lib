@@ -1,5 +1,7 @@
 # Spherical matching from toral unit evaluations and elliptic comparison
 
+Each frame in the family for `ToralOrigin`, `ToralSystem` and `ToralReductionStatement` contains a geometric datum with the [torus correspondence](../TransferFactor/ToralRelativeStatements.md). The unit equalities remain hypotheses on the family.
+
 `Langlands.Endoscopy.Transfer.Spherical.ToralReductionStatement` is a
 conditional reduction for characteristic-zero nonarchimedean local fields.
 It connects [unit matching on twisted Levi spaces](UnitLemma/Toral.md)

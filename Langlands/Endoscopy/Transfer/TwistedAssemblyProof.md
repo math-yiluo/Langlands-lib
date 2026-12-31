@@ -1,5 +1,7 @@
 # Proof of the assembly of corrected twisted factors
 
+The application of the factor laws uses the same geometric datum with its [torus correspondence](../TransferFactor/ToralRelativeStatements.md) as the raw comparison. The construction of the product pairing uses only the relative terms.
+
 The theorem `twistedAssembly` proves `TwistedAssemblyStatement`. For any
 `RelativeTerms` over a nonarchimedean local field of characteristic zero,
 it constructs a relative bifactor for each corrected convention.

@@ -1,7 +1,11 @@
 import Langlands.Endoscopy.TwistedTransferFactor.GeometricDatum
 import Langlands.Endoscopy.TwistedTransferFactor.LambdaProof
 
-/-! # Identifying both characters on the auxiliary diagram -/
+/-! # Identifying both characters on the auxiliary diagram
+
+Both character comparisons and uniqueness for the central twist use the same
+torus correspondence supplied by the geometric datum.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

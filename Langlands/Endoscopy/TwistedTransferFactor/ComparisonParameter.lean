@@ -56,7 +56,7 @@ def ComparisonParameterStatement : Prop :=
         (ρ ∘ b = f.parameter⁻¹ ↔ ∀ w, (S.component w).val ∈ d.i.range) ∧
         ∀ (σ : W →* (K ≃ₐ[F] K)), RespectsGalois d σ →
         ∀ (art : Subgroup W → W → Kˣ) (P : TorusPairingFamily F K W),
-        IsTorusCorrespondence F K σ art P →
+        Toral.IsTorusCorrespondence F K σ art P →
         let hZ := z.isZExtension.induced.isTorus.isConnectedReductive_of_fieldSplitting
         (∃ t, S.sectionParameter = boundary σ hZ t) →
         ∀ n, Corresponds σ P n hZ (ρ ∘ b) (f.lambdaH P n)⁻¹ ∧

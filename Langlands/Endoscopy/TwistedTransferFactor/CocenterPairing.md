@@ -4,7 +4,7 @@
 
 ## The relation
 
-Fix a separable closure $K/F$, a group $W$ acting on it over $F$, and a family $P$ satisfying `TransferFactor.IsTorusCorrespondence` with respect to the specified reciprocity data. Write $\pi_1 G$ for the geometric algebraic fundamental group. `CentralPairing.Cochain` uses the model $\operatorname{Hom}(\pi_1 G,\mathbf C^\times)$ of the dual centre and `Cocycle` imposes the crossed homomorphism identity. `restrict` precomposes the values with the induced map on $\pi_1$.
+Fix a separable closure $K/F$, a group $W$ acting on it over $F$, and a family $P$ satisfying `TransferFactor.Toral.IsTorusCorrespondence` with respect to the specified reciprocity data. The [torus laws](../TransferFactor/ToralRelativeStatements.md) require a proof of `IsTorus` at each group scheme to which they are applied. Write $\pi_1 G$ for the geometric algebraic fundamental group. `CentralPairing.Cochain` uses the model $\operatorname{Hom}(\pi_1 G,\mathbf C^\times)$ of the dual centre and `Cocycle` imposes the crossed homomorphism identity. `restrict` precomposes the values with the induced map on $\pi_1$.
 
 For a torus $T$, `torus` transports the parameter to the cocharacter model using `LocalDuality.torusToFundamental` and evaluates $P$ on the image of rational points in the abelianization of the affine points. `ViaTorus` asks for one morphism $q:G\to T$ and one cocycle $b$ for $T$ such that
 

@@ -1,7 +1,12 @@
 import Langlands.Endoscopy.TwistedTransferFactor.GeometricDatum
 import Langlands.Endoscopy.TwistedTransferFactor.RestrictedRoots
 
-/-! # Restricted roots of the connected twisted centralizer in the relative terms -/
+/-! # Restricted roots of the connected twisted centralizer in the relative terms
+
+The diagram itself is independent of `TransferFactor.Toral.IsTorusCorrespondence`.
+`Diagram.Realizes`, `Terms` and `GeometricTermsStatement` use a geometric datum with this
+correspondence, and the root comparison uses its dual chart.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry

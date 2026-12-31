@@ -1,0 +1,5 @@
+# Restricted product gluing of primitives outside a finite set
+
+`enlarge` takes finitely many idèles, the values on a lattice basis for every pair of group elements. By the restricted product description each has nonintegral projection at only finitely many places. Adjoin all the exceptions and ramified places and complete the result to a full finite set. A basis expansion then puts every projected value in the integral block outside the enlarged set.
+
+`rest` subtracts the components on the chosen set. The hypothesis of `glue` supplies a primitive in idèles for the component at each good place. Apply the block projection and retract to the integral block. The retraction is coinduced from the one given by an invariant uniformizer in an unramified extension. The original component was integral, so the inclusion of the resulting differential recovers the component. Use zero on the chosen set. The restricted product property now furnishes an idèle at each group element and each lattice input. Testing in every block gives additivity in the input and the required differential identity for `rest`.

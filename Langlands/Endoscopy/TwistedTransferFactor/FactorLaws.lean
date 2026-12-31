@@ -2,7 +2,12 @@ import Langlands.Endoscopy.TwistedTransferFactor.OrbitChange
 import Langlands.Endoscopy.TwistedTransferFactor.GeometricTerms
 import Langlands.Endoscopy.TwistedTransferFactor.Covariance
 
-/-! # Stable and rational laws of the corrected absolute factors -/
+/-! # Stable and rational laws of the corrected absolute factors
+
+The geometric data quantified over in `FactorLawsStatement` carry the
+torus correspondence. `AlongOrbits` relates the terms and source data for
+the same datum. The rational law also requires the stated normalization tests.
+-/
 
 noncomputable section
 open CategoryTheory AlgebraicGeometry
