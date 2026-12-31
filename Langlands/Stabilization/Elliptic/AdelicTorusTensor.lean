@@ -5,6 +5,8 @@ import Langlands.Stabilization.Elliptic.AdelicTorusCoordinates
 
 noncomputable section
 
+universe u
+
 open scoped TensorProduct
 open Filter
 
@@ -16,13 +18,13 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 section
-variable {R : Type} [CommRing R]
-variable {G D I : Type} [Group G] [AddCommGroup D] [Module R D]
+variable {R : Type u} [CommRing R]
+variable {G D I : Type u} [Group G] [AddCommGroup D] [Module R D]
   [Fintype I] [DecidableEq I] (ρ : Representation R G D) (e : D ≃ₗ[R] (I → R))
 
 section
 
-variable (A : Type) [AddCommGroup A] [Module R A]
+variable (A : Type u) [AddCommGroup A] [Module R A]
 
 /-- Coordinates at a conjugate embedding use the correspondingly translated basis. -/
 def tuple (g : G) : A ⊗[R] D ≃ₗ[R] (I → A) :=
@@ -36,7 +38,7 @@ theorem tuple_tmul (g : G) (a : A) (d : D) (i : I) :
     tuple ρ e A g (a ⊗ₜ[R] d) i = e (ρ g⁻¹ d) i • a := by
   simp [tuple]
 
-variable {A} {B : Type} [AddCommGroup B] [Module R B]
+variable {A} {B : Type u} [AddCommGroup B] [Module R B]
 
 theorem tuple_map (g h : G) (f : A →ₗ[R] B) (x : A ⊗[R] D) (i : I) :
     tuple ρ e B (g * h) (TensorProduct.map f (ρ g) x) i = f (tuple ρ e A h x i) := by
@@ -54,13 +56,13 @@ end
 
 end
 
-variable {D I : Type} [AddCommGroup D]
-  [Fintype I] [DecidableEq I] (e : D ≃ₗ[Z] (I → Z))
-variable (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
+variable {D I : Type u} [AddCommGroup D]
+  [Fintype I] [DecidableEq I] (e : D ≃ₗ[Z.{u}] (I → Z.{u}))
+variable (F E : Type u) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
   [Algebra E (AlgebraicClosure F)] [IsScalarTower F E (AlgebraicClosure F)]
-  (δ : Representation Z Gal(E/F) D)
+  (δ : Representation Z.{u} Gal(E/F) D)
 
-abbrev tInc (D : Type) [AddCommGroup D] (v : FinPl F) :=
+abbrev tInc (D : Type u) [AddCommGroup D] (v : FinPl F) :=
   TensorProduct.map (uInc F E v) (LinearMap.id (M := D))
 
 abbrev tAt (p : Pl F) (g : Gal(E/F)) := TensorProduct.map (uAt F E p g) (δ g)
@@ -76,13 +78,13 @@ theorem tInc_injective (v : FinPl F) : Function.Injective (tInc F E D v) := by
   rw [← tuple_map_id, ← tuple_map_id]
   exact congrArg (fun z => tuple δ e _ 1 z i) h
 
-theorem eventually_tAt (x : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z] D) (g : Gal(E/F)) :
+theorem eventually_tAt (x : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z.{u}] D) (g : Gal(E/F)) :
     ∀ᶠ v in cofinite, tAt F E δ (.inl v) g x ∈ LinearMap.range (tInc F E D v) := by
   induction x with
   | tmul a b =>
     filter_upwards [eventually_uAt F E a g] with v hv
     obtain ⟨u, hu⟩ := hv
-    refine ⟨u ⊗ₜ[Z] δ g b, ?_⟩
+    refine ⟨u ⊗ₜ[Z.{u}] δ g b, ?_⟩
     simp only [tAt, tInc, TensorProduct.map_tmul, hu, LinearMap.id_apply]
   | add _ _ hx hy =>
     filter_upwards [hx, hy] with v h k
@@ -94,7 +96,7 @@ variable [IsGalois F E]
 abbrev tAct (p : Pl F) (τ : Γ F p) := TensorProduct.map (uAct F p τ) (δ (d F E p τ))
 
 include e in
-theorem tAt_ext {x y : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z] D}
+theorem tAt_ext {x y : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z.{u}] D}
     (h : ∀ p g, tAt F E δ p g x = tAt F E δ p g y) : x = y := by
   apply (tuple δ e _ 1).injective
   funext i
@@ -104,10 +106,10 @@ theorem tAt_ext {x y : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z] D}
   exact congrArg (fun z => tuple δ e _ g z i) (h p g)
 
 include e in
-theorem tAt_glue (f : ∀ p, Gal(E/F) → Additive (Ω F p)ˣ ⊗[Z] D)
+theorem tAt_glue (f : ∀ p, Gal(E/F) → Additive (Ω F p)ˣ ⊗[Z.{u}] D)
     (he : ∀ p (τ : Γ F p) g, tAct F E δ p τ (f p g) = f p (d F E p τ * g))
     (hi : ∀ᶠ v in cofinite, ∀ g, f (.inl v) g ∈ LinearMap.range (tInc F E D v)) :
-    ∃ x : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z] D, ∀ p g, tAt F E δ p g x = f p g := by
+    ∃ x : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z.{u}] D, ∀ p g, tAt F E δ p g x = f p g := by
   let c (i : I) (p : Pl F) (g : Gal(E/F)) := tuple δ e _ g (f p g) i
   have hc (i : I) (p : Pl F) (τ : Γ F p) (g : Gal(E/F)) :
       uAct F p τ (c i p g) = c i p (d F E p τ * g) := by

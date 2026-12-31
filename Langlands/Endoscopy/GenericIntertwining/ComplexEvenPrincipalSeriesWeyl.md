@@ -1,0 +1,9 @@
+# Weyl invariance of complex even orthogonal principal series
+
+In rank one, even parity rules out the only possible inversion. Equality of the characters gives equality of their exponents by restriction to the positive real axis. The inducing characters and exponents therefore agree.
+
+For larger ranks the split centre has zero Lie algebra. A central split element is in the split part of the Borel, hence diagonal. The orthogonal Lie algebra condition gives opposite diagonal entries at reversed indices. Since the group is connected, its elements fix the split centre. A permutation inverting any two distinct torus coordinates then forces the corresponding diagonal entries to equal their reversals, so both vanish.
+
+The Borel Levi consists of diagonal matrices. Its form equation makes each reversed entry the inverse of its partner, so it is parametrized by the first half of the entries. The diagonal character formula computes the inducing term on that torus. An even signed permutation lifts to a determinant-one conjugating element by `exists_even_semiconj`. Each inversion of a coordinate cancels the corresponding inversion of its character. The product is unchanged by permuting its factors, even for repeated or trivial characters.
+
+For the character comparison, `detOneGroup` cuts the orthogonal hull by the determinant equation. Connectedness of the complex special orthogonal group gives connected real points for this presentation. The parabolic pair and its normalized induction agree definitionally with the original ones. Both inducing characters give basic data by `isBasicData_ofCharacter`, and unitarity gives purely imaginary split exponents. The character comparison `isUnitaryEquivalent_of_conj_inducingCharacterTerm` uses the equality just established to match irreducible summands with their multiplicities and obtain a unitary intertwiner. The proof needs no irreducibility hypothesis for either induced representation.

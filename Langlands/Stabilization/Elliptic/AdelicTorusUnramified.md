@@ -23,3 +23,5 @@ witness $x$ with $z(\tau)=x(\tau x)^{-1}$.
 
 `eventually_unramified` follows by projecting the finite set of places
 of $E$ with ramification index different from one to places of $F$.
+
+The decomposition and evaluation arguments work in a common arbitrary universe for the two number fields. The degree-two version is given separately by `unramified_two` in `ToralUnramified`.

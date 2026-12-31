@@ -1,0 +1,11 @@
+# Comparing imaginary inductions by their character distributions
+
+`isUnitaryEquivalent_of_conj_inducingCharacterTerm` applies to a real reductive group with connected real points in the sense of `IsConnectedRealPoints`, zero split central Lie algebra, and a parabolic with abelian Levi. For two sets of basic data with imaginary exponents it suffices to match the inducing character terms by a fixed conjugation sending the Levi into itself. The conclusion is a surjective linear isometry intertwining the normalized inductions.
+
+The proof combines the Library's distribution form of the induced character formula (`inducedCharacterDistribution`, based on Knapp, *Representation Theory of Semisimple Groups*, §X.3) with its finite orthogonal decomposition and character comparison results.
+
+1. The exponential description makes the split component trivial. The product decomposition for inner type then identifies the norm-one subgroup with the whole group. In the finite sum defining the induced character, an abelian Levi contributes one term for every point of the conjugacy class in the Levi. Conjugation gives an injective self-map of this finite set, hence a permutation. The matching hypothesis identifies the two sums, and the branches where the formula is defined to be zero agree as well.
+2. Use a Haar measure on the norm-one subgroup and its pushforward to the group. On each global test function, change of variables identifies the two integrated operators for each representation. The distribution formula thus expresses the global character as integration against the induced character. This gives equality of the global characters.
+3. Decompose both imaginary inductions into finite orthogonal sums of irreducibles. By `IsOrthogonalSumOf.of_hasGlobalCharacterSum` the second induction also admits the first decomposition. For either realization the sum of the inclusions gives a surjective linear isometry from the same finite Hilbert direct sum. Componentwise equivariance makes the composite with the inverse of the first isometry an intertwiner.
+
+This argument does not require regular inducing parameters. The lemma `IsUnitary.of_weylRelated` from [ComplexClassicalParameterCompatibility](ComplexClassicalParameterCompatibility.md) transfers unitarity of a tuple across a signed permutation by invariance of the unit circle under inversion.

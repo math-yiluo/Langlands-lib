@@ -29,3 +29,5 @@ $$
 3. Given a finite set $S$ of finite places, local classes trivial at the finite places outside $S$, and arbitrary real classes, there is a single adelic cocycle realizing all these components.
 
 The component conditions are relations on cocycles and classes. The statement does not package the localization map as an isomorphism or separately assert existence of the local restriction of every cocycle.
+
+The local point type `LocalPoints` and its group and Galois action instances allow the ground field and extension to lie in any common universe. The first cohomology statement uses fields in `Type`.

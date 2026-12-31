@@ -1,0 +1,11 @@
+# Centralizer quotient from the geometric curve
+
+Consider a smooth separated curve over a finite field whose geometric base change is integral and Noetherian as a topological space. Fix coordinates at the closed points and a commutative group scheme on the curve, smooth and affine after geometric base change. Suppose the geometric generic fibre is a torus, and let $Q$ be an unframed Picard representation. Choose frame coordinates $E$ identifying the restricted centralizer with the group of adelic transitions.
+
+The subgroup `principal` is the inverse image under $E$ of the image of the geometric generic sections. Geometric Frobenius preserves this subgroup since its action on transitions takes a generic section to the transform of that section. Given a subgroup $Z$ containing the principal subgroup such that each coset of $Z$ has a Frobenius-fixed representative, this constructs `centralizer` with degree kernel $Z$.
+
+Write $K_i$ for the inverse image of the disc sections at $i$ and $F_i$ for the transported Frobenius. Assume that for every $a\in K_i$ the equation $aF_i(b)=b$ has a solution in $K_i$. Since $K_i$ agrees with the model subgroup cofinitely, `localFrobenius` satisfies the restricted product Lang condition. Solvability at the exceptional places remains an explicit hypothesis.
+
+`quotient` gives a `GeometricQuotient` with projection the composite of $E$ and the curve class map. Surjectivity follows from generic and disc triviality of torsors in the curve presentation. Its kernel is the product of the principal subgroup and the full product of the $K_i$. Indeed, pull back the curve kernel formula by the surjective $E$ and identify the integral image with the subgroup of everywhere extending tuples. Equivariance follows from the coefficient change formula for the class map.
+
+Finally, `localClass_eq` evaluates the induced map on a local coinvariant represented by $a$. Take any torsor with transition $E_i(a)$ at $i$ and identity elsewhere. The answer is the component of its point in $Q$, taken modulo Frobenius differences and written additively. This follows by evaluating the projection on the tuple supported at $i$ and applying the single-place formula for the obstruction. The transition convention is that the transition acts on the disc frame to give the generic frame.

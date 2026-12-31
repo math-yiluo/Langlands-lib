@@ -25,3 +25,5 @@ value at $(p,g)$. Local equivariance becomes scalar equivariance for each
 coordinate, and integral values give coordinates in the image of `uInc`.
 Interpolate these coordinates by `uAt_glue` and invert the tuple at the
 identity. The same formula then recovers the original values.
+
+The coefficient groups and the cocharacter lattice use the same universe as the fields, with scalar ring `Z` the corresponding lift of the integers.

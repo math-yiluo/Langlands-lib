@@ -11,7 +11,8 @@ The cocharacter lattice $D$ over $E$ admits integral coordinates (`coords`)
 by choosing a splitting isomorphism. `eval_map` shows that cocharacter
 evaluation intertwines a semilinear coefficient map with the tensor of its
 unit map and the action of the corresponding element of $G$. The proof
-extends `cocharacterValue_semilinear_of_eq` from pure tensors by addition.
+uses `TwistedElliptic.Coordinates.evalEquiv` and extends
+`TwistedElliptic.Coordinates.cocharacterValue_semilinear_of_eq` from pure tensors by addition.
 Using $j_p$ for the local algebra structure yields compatibility with
 conjugate projections (`eval_at`) and with local Galois action (`eval_act`).
 Directly on the coefficient algebras one gets

@@ -1,8 +1,11 @@
+import Langlands.Stabilization.TwistedElliptic.CocharacterCoordinates
 import Langlands.Stabilization.Elliptic.AdelicTorusTensor
 
 /-! # Local projections and interpolation for split torus points -/
 
 noncomputable section
+
+universe u
 
 open CategoryTheory AlgebraicGeometry Filter
 open scoped CategoryTheory.MonObj TensorProduct
@@ -17,36 +20,36 @@ set_option maxHeartbeats 800000
 
 section Evaluation
 
-variable (F E : Type) [Field F] [Field E] [Algebra F E]
+variable (F E : Type u) [Field F] [Field E] [Algebra F E]
   (T : CommGroupScheme (Spec (CommRingCat.of F)))
 
 abbrev Lat := cocharacterLattice (baseChanged F E T)
 
-abbrev action : Representation Z Gal(E/F) (Lat F E T) := (latticeRepresentation F E T).ρ
+abbrev action : Representation Z.{u} Gal(E/F) (Lat F E T) := (latticeRepresentation F E T).ρ
 
 /-- An explicit splitting trivializes the underlying lattice. -/
 theorem coords (hs : IsSplitTorus (baseChanged F E T).toGrp) :
-    ∃ I : Type, Finite I ∧ Nonempty (Lat F E T ≃ₗ[Z] (I → Z)) := by
+    ∃ I : Type u, Finite I ∧ Nonempty (Lat F E T ≃ₗ[Z.{u}] (I → Z.{u})) := by
   obtain ⟨I, hI, ⟨e⟩⟩ := hs
   exact ⟨I, hI, ⟨(TorusPointsTensor.latticeCongr
     (T := baseChanged F E T) (T' := splitTorus.commGroupScheme (Spec (CommRingCat.of E)) I)
     e).trans (TorusPointsTensor.latticeCoordinates E I)⟩⟩
 
-variable {A B : Type} [CommRing A] [CommRing B]
+variable {A B : Type u} [CommRing A] [CommRing B]
   [Algebra F A] [Algebra F B] [Algebra E A] [Algebra E B]
   [IsScalarTower F E A] [IsScalarTower F E B]
 
-private theorem tensor_eval {C C' D X Y : Type} [CommGroup C] [CommGroup C'] [AddCommGroup D]
+private theorem tensor_eval {C C' D X Y : Type u} [CommGroup C] [CommGroup C'] [AddCommGroup D]
     [CommGroup X] [CommGroup Y]
-    (l : Additive C ⊗[Z] D ≃ₗ[Z] Additive X) (r : Additive C' ⊗[Z] D ≃ₗ[Z] Additive Y)
-    (a : Additive C →ₗ[Z] Additive C') (b : D →ₗ[Z] D) (h : X →* Y)
+    (l : Additive C ⊗[Z.{u}] D ≃ₗ[Z.{u}] Additive X) (r : Additive C' ⊗[Z.{u}] D ≃ₗ[Z.{u}] Additive Y)
+    (a : Additive C →ₗ[Z.{u}] Additive C') (b : D →ₗ[Z.{u}] D) (h : X →* Y)
     (c : C → D → X) (d : C' → D → Y)
-    (hl : ∀ u v, l (Additive.ofMul u ⊗ₜ[Z] v) = Additive.ofMul (c u v))
-    (hr : ∀ u v, r (Additive.ofMul u ⊗ₜ[Z] v) = Additive.ofMul (d u v))
+    (hl : ∀ u v, l (Additive.ofMul u ⊗ₜ[Z.{u}] v) = Additive.ofMul (c u v))
+    (hr : ∀ u v, r (Additive.ofMul u ⊗ₜ[Z.{u}] v) = Additive.ofMul (d u v))
     (a' : C → C') (b' : D → D)
     (ha : ∀ u, a (Additive.ofMul u) = Additive.ofMul (a' u)) (hb : ∀ v, b v = b' v)
     (he : ∀ u v, h (c u v) = d (a' u) (b' v))
-    (x : Additive C ⊗[Z] D) :
+    (x : Additive C ⊗[Z.{u}] D) :
     r (TensorProduct.map a b x) = Additive.ofMul (h (l x).toMul) := by
   induction x with
   | tmul u v =>
@@ -62,25 +65,25 @@ private theorem value_map (σ : Gal(E/F)) (f : A →ₐ[F] B)
     (hf : ∀ x, f (algebraMap E A x) = algebraMap E B (σ x)) (u : Aˣ) (ν ν' : Lat F E T)
     (hν : cocharacterLattice.galoisRepresentation F E T σ ν = ν') :
     Lie.affineMap T.toGrp f (value F E T u ν) = value F E T (Units.map f.toMonoidHom u) ν' :=
-  cocharacterValue_semilinear_of_eq F E T σ f hf ν ν' hν u
+  TwistedElliptic.Coordinates.cocharacterValue_semilinear_of_eq F E T σ f hf ν ν' hν u
 
 theorem eval_map (hs : IsSplitTorus (baseChanged F E T).toGrp)
     (σ : Gal(E/F)) (f : A →ₐ[F] B)
     (hf : ∀ x, f (algebraMap E A x) = algebraMap E B (σ x))
-    (x : Additive Aˣ ⊗[Z] Lat F E T) :
-    evalEquiv F E T B hs (TensorProduct.map (unitLinear f.toRingHom) (action F E T σ) x) =
-      Additive.ofMul (Lie.affineMap T.toGrp f (evalEquiv F E T A hs x).toMul) := by
-  exact tensor_eval (evalEquiv F E T A hs) (evalEquiv F E T B hs) (unitLinear f.toRingHom)
+    (x : Additive Aˣ ⊗[Z.{u}] Lat F E T) :
+    TwistedElliptic.Coordinates.evalEquiv F E T B hs (TensorProduct.map (unitLinear f.toRingHom) (action F E T σ) x) =
+      Additive.ofMul (Lie.affineMap T.toGrp f (TwistedElliptic.Coordinates.evalEquiv F E T A hs x).toMul) := by
+  exact tensor_eval (TwistedElliptic.Coordinates.evalEquiv F E T A hs) (TwistedElliptic.Coordinates.evalEquiv F E T B hs) (unitLinear f.toRingHom)
     (action F E T σ) (Lie.affineMap T.toGrp f)
     (value F E T) (value F E T)
-    (evalEquiv_tmul F E T A hs) (evalEquiv_tmul F E T B hs)
+    (TwistedElliptic.Coordinates.evalEquiv_tmul F E T A hs) (TwistedElliptic.Coordinates.evalEquiv_tmul F E T B hs)
     (Units.map f.toMonoidHom) (cocharacterLattice.galoisRepresentation F E T σ)
     (fun _ => rfl) (fun _ => rfl)
     (fun u ν => value_map F E T σ f hf u ν _ rfl) x
 
 end Evaluation
 
-variable (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
+variable (F E : Type u) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
   [Algebra E (AlgebraicClosure F)] [IsScalarTower F E (AlgebraicClosure F)]
   (T : CommGroupScheme (Spec (CommRingCat.of F)))
   (hs : IsSplitTorus (baseChanged F E T).toGrp)
@@ -106,16 +109,16 @@ theorem proj_conj (p : Pl F) (g h : Gal(E/F)) (x : AP F E T) :
   exact (Lie.affineMap_comp T.toGrp _ (atPlace F E p g) x).symm.trans
     (congrArg (fun f => Lie.affineMap T.toGrp f x) he)
 
-abbrev globalEval := evalEquiv F E T (E ⊗[F] Adeles F) hs
+abbrev globalEval := TwistedElliptic.Coordinates.evalEquiv F E T (E ⊗[F] Adeles F) hs
 
-def locEval (p : Pl F) : Additive (Ω F p)ˣ ⊗[Z] Lat F E T ≃ₗ[Z] Additive (LP F T p) :=
+def locEval (p : Pl F) : Additive (Ω F p)ˣ ⊗[Z.{u}] Lat F E T ≃ₗ[Z.{u}] Additive (LP F T p) :=
   letI : Algebra E (Ω F p) := (j F E p).toAlgebra
   letI : IsScalarTower F E (Ω F p) :=
     IsScalarTower.of_algebraMap_eq fun x => ((j F E p).commutes x).symm
-  evalEquiv F E T (Ω F p) hs
+  TwistedElliptic.Coordinates.evalEquiv F E T (Ω F p) hs
 
 omit [NumberField E] in
-theorem eval_at (p : Pl F) (g : Gal(E/F)) (x : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z] Lat F E T) :
+theorem eval_at (p : Pl F) (g : Gal(E/F)) (x : Additive (E ⊗[F] Adeles F)ˣ ⊗[Z.{u}] Lat F E T) :
     locEval F E T hs p (tAt F E (action F E T) p g x) =
       Additive.ofMul (proj F E T p g (globalEval F E T hs x).toMul) := by
   let : Algebra E (Ω F p) := (j F E p).toAlgebra
@@ -126,9 +129,9 @@ theorem eval_at (p : Pl F) (g : Gal(E/F)) (x : Additive (E ⊗[F] Adeles F)ˣ �
     change atPlace F E p g (a ⊗ₜ[F] (1 : Adeles F)) = j F E p (g a)
     rw [atPlace_tmul, map_one, map_one, mul_one]) x
 
-abbrev IT (v : FinPl F) := IU F E v ⊗[Z] Lat F E T
+abbrev IT (v : FinPl F) := IU F E v ⊗[Z.{u}] Lat F E T
 
-def intEval (v : FinPl F) : IT F E T v →ₗ[Z] Additive (LP F T (.inl v)) :=
+def intEval (v : FinPl F) : IT F E T v →ₗ[Z.{u}] Additive (LP F T (.inl v)) :=
   (locEval F E T hs (.inl v)).toLinearMap ∘ₗ tInc F E (Lat F E T) v
 
 /-- The subgroup used to impose the restricted product condition. -/
@@ -154,7 +157,7 @@ theorem eventually_proj (x : AP F E T) (g : Gal(E/F)) :
 variable [IsGalois F E]
 
 omit [NumberField E] in
-theorem eval_act (p : Pl F) (τ : Γ F p) (x : Additive (Ω F p)ˣ ⊗[Z] Lat F E T) :
+theorem eval_act (p : Pl F) (τ : Γ F p) (x : Additive (Ω F p)ˣ ⊗[Z.{u}] Lat F E T) :
     locEval F E T hs p (tAct F E (action F E T) p τ x) =
       Additive.ofMul (τ • (locEval F E T hs p x).toMul) :=
   letI : Algebra E (Ω F p) := (j F E p).toAlgebra

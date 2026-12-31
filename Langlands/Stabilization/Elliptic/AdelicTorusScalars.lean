@@ -7,6 +7,8 @@ import Langlands.Global.AdelicFunctoriality.CompletedRamification
 
 noncomputable section
 
+universe u
+
 namespace Langlands.Stabilization.Elliptic.AdelicLocalization
 
 open NumberField IsDedekindDomain Filter Galois Global Global.AdelicFunctoriality
@@ -15,13 +17,13 @@ open scoped TensorProduct Global.AdelicFunctoriality.FiniteExtension
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-variable (F : Type) [Field F] [NumberField F]
+variable (F : Type u) [Field F] [NumberField F]
 
 abbrev FinPl := HeightOneSpectrum (𝓞 F)
 abbrev Pl := FinPl F ⊕ NumberField.InfinitePlace F
 
 /-- The completion, retaining also the complex places. -/
-def K : Pl F → Type
+def K : Pl F → Type u
   | .inl v => v.adicCompletion F
   | .inr v => v.Completion
 
@@ -49,7 +51,7 @@ def emb : ∀ p, AlgebraicClosure F →ₐ[F] Ω F p
 
 abbrev down (p : Pl F) := decompositionMonoidHom (K F p) (emb F p)
 
-variable (E : Type) [Field E] [NumberField E] [Algebra F E]
+variable (E : Type u) [Field E] [NumberField E] [Algebra F E]
   [Algebra E (AlgebraicClosure F)] [IsScalarTower F E (AlgebraicClosure F)]
 
 /-- The chosen embedding restricted to the finite level. -/
@@ -237,16 +239,16 @@ theorem atPlace_glue (f : ∀ p, Gal(E/F) → Ω F p)
 
 open ClassFieldTheory.Global
 
-abbrev Z := ULift.{0} ℤ
+abbrev Z := ULift.{u} ℤ
 abbrev IU (v : FinPl F) := Additive (localUnits (above F E v))
 
-def unitLinear {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) :
-    Additive Aˣ →ₗ[Z] Additive Bˣ :=
-  (Units.map f.toMonoidHom).toAdditive.toIntLinearMap.restrictScalars Z
+def unitLinear {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B) :
+    Additive Aˣ →ₗ[Z.{u}] Additive Bˣ :=
+  (Units.map f.toMonoidHom).toAdditive.toIntLinearMap.restrictScalars Z.{u}
 
-def uInc (v : FinPl F) : IU F E v →ₗ[Z] Additive (Ω F (.inl v))ˣ :=
+def uInc (v : FinPl F) : IU F E v →ₗ[Z.{u}] Additive (Ω F (.inl v))ˣ :=
   unitLinear (inc F E v).toRingHom ∘ₗ
-    (localUnits (above F E v)).subtype.toAdditive.toIntLinearMap.restrictScalars Z
+    (localUnits (above F E v)).subtype.toAdditive.toIntLinearMap.restrictScalars Z.{u}
 
 abbrev uAt (p : Pl F) (g : Gal(E/F)) := unitLinear (atPlace F E p g).toRingHom
 abbrev uAct (p : Pl F) (τ : Γ F p) := unitLinear τ.toAlgHom.toRingHom

@@ -7,6 +7,8 @@ import Langlands.GroupScheme.GaloisPointDescent
 
 noncomputable section
 
+universe u
+
 open _root_.CategoryTheory _root_.AlgebraicGeometry NumberField IsDedekindDomain
 open scoped CategoryTheory.MonObj TensorProduct
 
@@ -19,11 +21,11 @@ set_option backward.isDefEq.respectTransparency false
 
 section Local
 
-variable (F : Type) [Field F] [NumberField F] (L : Type) [Field L] [Algebra F L]
+variable (F : Type u) [Field F] [NumberField F] (L : Type u) [Field L] [Algebra F L]
     (T : CommGroupScheme (Spec (CommRingCat.of F)))
 
 /-- Points of `T` over an algebraic closure of the extension `L` of `F`. -/
-def LocalPoints : Type :=
+def LocalPoints : Type u :=
   GroupScheme.affinePoints T.toGrp (CommAlgCat.of F (AlgebraicClosure L))
 
 instance : CommGroup (LocalPoints F L T) :=
@@ -34,6 +36,13 @@ instance : MulDistribMulAction Gal(AlgebraicClosure L/L) (LocalPoints F L T) :=
   letI : MulDistribMulAction (AlgebraicClosure L ≃ₐ[F] AlgebraicClosure L) (LocalPoints F L T) :=
     GaloisPoint.coefficientAction F (AlgebraicClosure L) T.toGrp
   MulDistribMulAction.compHom _ (AlgEquiv.restrictScalarsHom F)
+
+end Local
+
+section Local
+
+variable (F : Type) [Field F] [NumberField F] (L : Type) [Field L] [Algebra F L]
+    (T : CommGroupScheme (Spec (CommRingCat.of F)))
 
 /-- Local first cohomology `H¹(L, T)`, with locally constant cocycles. -/
 abbrev LocalTorusH1 :=

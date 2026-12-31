@@ -6,6 +6,8 @@ import Langlands.ClassFieldTheory.Global.CohomologyMaps
 
 noncomputable section
 
+universe u
+
 open CategoryTheory AlgebraicGeometry NumberField Filter
 open scoped CategoryTheory.MonObj TensorProduct MonoidalCategory
 
@@ -19,7 +21,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 400000
 
-variable (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
+variable (F E : Type u) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
   [Algebra E (AlgebraicClosure F)] [IsScalarTower F E (AlgebraicClosure F)]
   [IsGalois F E] (T : CommGroupScheme (Spec (CommRingCat.of F)))
   (hs : IsSplitTorus (baseChanged F E T).toGrp) (v : FinPl F)
@@ -81,7 +83,7 @@ private theorem tInc_act (τ : Γ F (.inl v)) (y : IT F E T v) :
   induction y using TensorProduct.inductionOn with
   | tmul u a =>
     change tInc F E (Lat F E T) v
-      (((localUnitsRepresentation v (above F E v)).ρ (resDec F E v τ) u : IU F E v) ⊗ₜ[Z]
+      (((localUnitsRepresentation v (above F E v)).ρ (resDec F E v τ) u : IU F E v) ⊗ₜ[Z.{u}]
         action F E T (decMap F E v (resDec F E v τ)) a) = _
     simp only [tInc, tAct, TensorProduct.map_tmul, localUnits_act, decMap_resDec, LinearMap.id_apply]
   | add _ _ hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]
@@ -102,7 +104,7 @@ theorem unramified_trivial (he : (above F E v).asIdeal.ramificationIdx (𝓞 F) 
   classical
   obtain ⟨I, hI, ⟨e⟩⟩ := coords F E T hs
   let := Fintype.ofFinite I
-  have : Module.Free Z (decLat F E T v) := Module.Free.of_equiv e.symm
+  have : Module.Free Z.{u} (decLat F E T v) := Module.Free.of_equiv e.symm
   choose s hs' using resDec_surjective F E v
   have hu (g : Dec F E v) : ∃ y : IT F E T v,
       intEval F E T hs v y = Additive.ofMul (z (s g)) := hi (s g)

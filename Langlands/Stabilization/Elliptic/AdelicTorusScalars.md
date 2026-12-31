@@ -38,3 +38,5 @@ under `uInc`. A unit belongs to this image precisely when it and its
 inverse both satisfy the ring condition (`mem_uInc`), by injectivity of
 the completion embedding and multiplicativity of the valuation. Interpolate
 both families and use joint injectivity to verify the inverse relation.
+
+The construction allows the number fields in any common universe. For the tensor products of additive unit groups and lattices, `Z` denotes the integers lifted to that universe.

@@ -16,3 +16,8 @@ product therefore makes the twisted retraction zero in degree one.
 Since the composite with the twisted inclusion is the identity on the
 cohomology of $U_w\otimes D$, that group vanishes. Finally the description
 of the kernel of `H1π` gives the stated formula on representatives.
+
+More generally `integral_vanishing` proves the same vanishing in every
+positive degree $n$. The proof uses the same cup product argument with
+Tate degree $n-2$ on the lattice. In particular $n=2$ gives integral
+primitives of two-cocycles.
