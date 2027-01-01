@@ -1,0 +1,7 @@
+# Regular quotient measures for rational flags
+
+The composition of the standard intertwining integrals used in AGIKMS §6.5 requires control of their measures and compact pictures. This module checks the individual measure conditions for the p-adic same-Levi product criterion in the mixed flag construction.
+
+`FlagLiftProducts.QuotientProperties` requires a nonzero measure on the Weyl quotient that is finite on compact sets and invariant under right translations by the target radical. `regularPair` proves these properties for covered radicals and nonzero orbit mass. The chart from the flag quotient transports positivity on open sets and finiteness on compact sets. The full space is open and contains the class of the identity, so it has nonzero measure. On representatives the chart intertwines right translation with right translation. The change of variables for the compatible flag measure therefore gives the required invariance.
+
+For a `RationalSystem`, `regular` uses the cover at the two ends and the prescribed unit or positive mass. `diagonal` proves that the total mass is one for each equal pair. `picture` uses rational geometry and the original twist coordinates in `Series.sourcePicture` to obtain Iwasawa decomposition and flat extensions at every member of the system. Pairwise regularity leaves the compatibility of measures for products of three chambers to be checked separately.

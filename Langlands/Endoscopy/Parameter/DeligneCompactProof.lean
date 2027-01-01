@@ -154,8 +154,14 @@ private theorem shear (H : Subgroup SL₂) (hk : compact ≤ H)
 end DeligneCompact
 open DeligneCompact
 
-theorem deligneCompact : DeligneCompactStatement := by
-  refine ⟨compact,compact_closed,?_⟩
+/-- The compact subgroup detecting algebraic subgroups can be chosen unitary. -/
+theorem deligneCompact_unitary :
+    ∃ K : Subgroup SL₂, IsCompact (K : Set SL₂) ∧
+      (∀ s ∈ K, s.val ∈ Matrix.unitaryGroup (Fin 2) ℂ) ∧
+      ∀ H : Subgroup SL₂, K ≤ H →
+        (∀ s : SL₂, (∀ f g : SL₂ → ℂ, Regular f → Regular g →
+          (∀ t ∈ H, f t = g t) → f s = g s) → s ∈ H) → H = ⊤ := by
+  refine ⟨compact,compact_closed,fun _ hs => hs,?_⟩
   intro H hk halg
   have hd (z : ℂ) (hz : z ≠ 0) : diag2 z hz ∈ H :=
     halg _ fun _ _ hf hg h => diagonal hf hg (fun s hs => h s (hk hs)) z hz
@@ -178,5 +184,9 @@ theorem deligneCompact : DeligneCompactStatement := by
     rw [eq]
     exact H.mul_mem (H.mul_mem (hk rotations.2.2) (shear H hk hd _)) (H.inv_mem (hk rotations.2.2))
   · exact (h rfl).elim
+
+theorem deligneCompact : DeligneCompactStatement := by
+  obtain ⟨K, hK, -, hd⟩ := deligneCompact_unitary
+  exact ⟨K, hK, hd⟩
 
 end Langlands.Endoscopy.Parameter

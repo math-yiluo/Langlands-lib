@@ -1,0 +1,7 @@
+# Geometric coordinates from coordinate discs over closed residue fields
+
+Let $X$ be smooth of relative dimension one and separated over a field $k$. Fix at every closed point $x$ a coordinate disc over $\kappa(x)$ centred at the residue morphism. Write $\Omega$ for an algebraic closure of $k$. The family `CurveFrame.geometricCoordinates` on $X_\Omega$ realizes all the given coordinate discs after extending them to the geometric points. This supplies a single choice of coordinates for the comparison with a product of loops over geometric branches.
+
+For a $k$-embedding $\varphi\colon\kappa(x)\to\Omega$, `residueDisc` extends the disc along $\varphi$ by `Nonstandard.MarkedDisc.extend`. The centre formula for extension and the original centre condition give the point $\operatorname{Spec}\Omega\to X$ defined by $\varphi$. The coordinate construction in `KernelGluingCoordinate` then gives `residueCoordinate` at the corresponding mark of $X_\Omega$.
+
+The equivalence `geometricPlaces` identifies these marks with all closed points. We transport the family of coordinates along this equivalence and use existence of coordinates on a smooth curve at every other point. The chosen family satisfies `geometricCoordinates_apply` at each mark. No compatibility at nonclosed points is asserted. Given an enumeration by $\operatorname{Fin}(n_x+1)$ of the embeddings at each $x$, `branchEnumeration` composes these enumerations with `geometricPlaces` to identify the branch indices with the closed geometric points.
