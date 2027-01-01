@@ -76,7 +76,14 @@ proof irrelevance. The instance supplies `E.aubertAction.Faithful` without
   packages it. The propositions `OrderedFaithful.Connected`,
   `OrderedFaithful.Analysis` and `OrderedFaithful.Bounded` in
   [OrderedFaithful](../../Langlands/Endoscopy/CoTempered/OrderedFaithful.md)
-  omit that premise. These are statements of the strengthened comparisons.
+  omit that premise.
+  [OrderedFaithfulProof](../../Langlands/Endoscopy/CoTempered/OrderedFaithfulProof.md)
+  proves their conjunction as `CoTempered.orderedFaithful`.
+  `OrderedFaithful.connected` supplies `rationalAubertOppositeInduction`
+  for the whole induction and uses `E.aubertAction_faithful` in the
+  one-block reflection argument. The analysis applies this connected
+  comparison, and the bounded result in turn applies the analysis.
+  The packet, induction model and regularity hypotheses remain in force.
   `Classification.OrderedConnectedStatement` in the bounded inputs is a
   separate packet assertion.
 
