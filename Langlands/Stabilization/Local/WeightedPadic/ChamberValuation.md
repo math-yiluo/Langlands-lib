@@ -1,0 +1,11 @@
+# Chamber heights and cocharacters of a common split component
+
+`RationalChambers` gives a contraction test for regular heights of central twist-fixed points. To apply the dynamic intertwining results we need to interpret this information in the actual relative root system of the group. The following comparison is derived directly from that test.
+
+Fix a split component $t:S\to M$ and its common inclusion into $G$. A `Ray` records a central twist-fixed point $m$ with realized height $x$ and a cocharacter $d$ of $S$ such that $t(d(\varpi))$ and $m^{-1}$ have equal rational character valuations. These relations add under multiplication of witnesses and are closed under natural multiples. In `chamberRay` we start with the point provided for a chamber. Finite index of the restriction of rational characters lets us lift the valuation of a power of its inverse to the split torus, where the uniformizer section supplies $d$. Taking this positive power scales all height pairings by the same positive integer.
+
+The point $b=t(d(\varpi^{-1}))$ is central in $M$. The ratio $b^{-1}m$ lies in the compact intersection of the center with the common norm kernel. Its image in $G$ commutes with the image of $b$. Hence `ContractsBy.mul_iff` identifies their contraction test for $b$ and $m$. The inverse uniformizer has absolute value greater than one, so `chamberPoint_contracts` identifies the contracting subgroup for $b$ with the rational points of the dynamic unipotent group of $d$.
+
+`Presents` requires that a cocharacter realize the full chart parabolic, Levi and radical as subgroup functors. A parabolic root presentation supplies such a cocharacter $z$ for every chamber. Its centralizer is the centralizer of the split component, so every relative root pairs nontrivially with $z$.
+
+For a regular ray in that chamber, the given contraction test identifies the rational points of the dynamic unipotent groups of $d$ and $z$. Both are smooth connected affine groups embedded as closed subgroups. Applying the rational point density criterion in both directions yields equality of subgroup functors. Their relative roots are precisely the roots with positive pairing. This proves `Ray.pos_iff`. Applying it also to the negative root shows that $d$ itself is generic (`Ray.generic`). This comparison does not require a choice of twist-fixed cocharacter.

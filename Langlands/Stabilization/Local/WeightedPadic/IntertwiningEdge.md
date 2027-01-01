@@ -1,0 +1,9 @@
+# Starting regions with a common reference Levi
+
+A composition uses one parameter group and one inducing representation for all three arrows. For the second arrow the cocharacter defining the source parabolic can differ from the reference cocharacter $\chi$ whose centralizer carries those parameters. `edgeStart` extends the construction of `IntertwiningContinuation.commonStart` to this situation. The two realizations use the reference centralizer for their Levi, and their own cocharacters for the parabolics and radicals.
+
+Choose parabolic root presentations over a split component of the given Levi. `presentationPointData` compares these presentations with the dynamic decompositions using the two centralizer equalities. Character decay on the opposite cone and squared modulus compatibility give the input to `cone_start`. Its open region in point parameters contains a translate of the unitary twists and works for all the admissible unitarizable representations considered here. The homeomorphism `characterComparison` transports the region back to the reference parameters. `EdgeStart` retains one point in the image of the height lift and the common choice of region for this arrow.
+
+For each representation, transfer admissibility, finite length and unitarizability to the point model. Local domination and the parabolic rationality theorem on the saturated domain give a rational family on the chosen region. The compact picture comparisons and `operatorSquare` transport it back and `pairContinuation` provides the required data.
+
+`HeightLift` prescribes the character values after parameter transport at every element of the Levi via a fixed topological group isomorphism. The construction from `pointLift` has these values by the point comparison. Surjectivity of the isomorphism and injectivity of parameter transport give uniqueness. Hence different arrows use the same lift even though their convergence regions may differ.

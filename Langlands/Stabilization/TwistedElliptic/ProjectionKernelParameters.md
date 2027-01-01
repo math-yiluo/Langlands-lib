@@ -1,0 +1,7 @@
+# Regular parameters on a projection kernel
+
+This internal chart construction supplies the differential required by `ProjectionChartPair.exists_pair` from algebraic data on the kernel. Let $u$ be regular parameters at the identity of an affine group $G$ over a complete normed extension field $K$ of its field of definition, and let $\rho$ be a matrix representation of $G$.
+
+`RegularParameters.matrixDerivative` assembles the entrywise strict derivatives of $\rho(u(v))$ by taking products twice and passing from a family of scalars to a matrix. The chain rule and `RegularParameters.strict_matrix` give strict differentiability. Evaluation on $v$ gives the matrix of the Lie differential of $\rho$ on the tangent of $u$ at $v$. For a monomorphic representation this is injective by `Lie.kernelDifferential_injective` and injectivity of the tangent equivalence.
+
+The open embedding on the parameter ball gives continuity at zero. The image of every positive-radius ball contains a neighborhood of the identity, by taking the image of its intersection with the chart domain. For a `RestrictedProjection` the kernel inclusion therefore transports $u$ to kernel parameters. If the source matrix function restricts there to $\rho$, it has precisely the derivative above along the kernel. `RegularParameters.exists_projectionPair` applies the simultaneous chart construction using these facts, the source Gram condition, the matrix multiplication laws, and a second chart in the same parameters for the pullback of the target matrix function.

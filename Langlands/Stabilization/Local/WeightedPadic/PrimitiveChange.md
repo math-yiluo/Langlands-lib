@@ -1,0 +1,9 @@
+# Changing the parabolic of a discrete support
+
+`Support.change_class` compares two normalized inductions to the ordinary group of a source space. The two parabolics have the same abstract Levi \(M\) and equal composites \(M\to G\). For any irreducible smooth complex representation of \(M(F)\), if both inductions have finite length, their classes in the exact Grothendieck group agree. This includes the case of a discrete inducing representation. The conclusion retains constituent multiplicities.
+
+`supportTwists` uses the norm characters of the abstract Levi to parametrize both families. Intersect the two principal opens of irreducibility from `exists_generic_leviInduction_isIrreducible` with the principal open of `representedSameLeviGenericNonzeroIntertwiner`. Their product polynomial is nonzero, so `dense_rationalUnramifiedPrincipalOpen` gives density. A nonzero morphism between the two irreducibles gives an isomorphism there.
+
+For each test function, `continuous_normalizedUnramifiedInductionDistribution` gives continuity after identifying the abstract Levi with its point image. The character homeomorphism for this identification sends a twist to its composite with the inverse identification. Thus twisting and pulling back give the same representation in either order. Compactness of each parabolic quotient and admissibility of the inducing twists give the required admissibility of the induced families.
+
+The two continuous traces agree on the dense set and hence at the trivial character. Apply each induction functor to `SmoothRep.twistOneIso` to remove that twist. The exact character criterion `Character.ofRepresentation_eq_iff_distribution_eq` with `rationalPointsFiniteLengthAdmissible` gives the asserted equality. This is an internal application of the dense character comparison of `UnramifiedInducedK0Comparison` with the parameter group kept on the abstract Levi throughout.

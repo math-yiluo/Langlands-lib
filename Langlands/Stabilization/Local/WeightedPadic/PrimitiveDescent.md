@@ -1,0 +1,9 @@
+# Recovering a summand before normalized induction
+
+For a functor \(I\) on smooth representations and an object \(R\), `FullAt I R` says that every endomorphism of \(I(R)\) lifts to one of \(R\). It is enough to impose this condition on the single representation used for induction.
+
+* `FullAt.lift` extends a map between images of summands to an endomorphism of \(I(R)\) using their retractions and inclusions. After lifting, compose with the original inclusion and retraction. For faithful \(I\), doing this to an isomorphism and its inverse proves `FullAt.reflect`.
+* `FullAt.descend` starts with a summand of \(I(R)\). Lift its projector to \(p\) on \(R\). Faithfulness gives \(p^2=p\), and the smooth category has kernels, so its idempotents split. Applying \(I\) exhibits a second splitting of the given projector. Composing the maps of the two splittings gives inverse isomorphisms between the given summand and the image of a summand of \(R\).
+* `fullAt_of_length` uses a linear realization of the functor on endomorphisms. For a finite-length admissible \(R\), the space of its endomorphisms is finite dimensional by `finite_intertwiningMap_of_finiteType`. Faithfulness makes the linear map injective. If the length over \(\mathbb C\) of the target is bounded by that of the source, then the range cannot be a proper subspace. This gives surjectivity.
+
+`fullAt_induce_of_length` specializes the criterion to a measured source Levi. The induction functor is faithful by `leviInductionFunctor_faithful`, and its action on maps is linear by evaluation on induced functions. `irreducible_of_induce` applies reflection for normalized induction on the point image and transports irreducibility back through the Levi identification. Together these internal results reduce descent of irreducible summands and uniqueness of their inducing object among summands of \(R\) to a bound on an intertwining space.

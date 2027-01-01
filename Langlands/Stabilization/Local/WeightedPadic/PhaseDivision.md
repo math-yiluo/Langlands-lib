@@ -1,0 +1,7 @@
+# Division on a translated wall
+
+The algebraic step for bounded pole removal is `Wall.divide_phase`. Suppose $g$ generates the intersection of the height lattice with the line in direction $v$. Let $\chi_g$ denote its phase. If the vector Laurent polynomial $p$ vanishes wherever $\chi_g(t)=\chi_g(s)$, then $p$ is divisible by $z^g-\chi_g(s)$ as a Laurent polynomial. The resulting identity holds on the complex twist group.
+
+Translate $s$ by linear forms annihilating $v$. The restriction of $p$ along this translate is a sum of tangent characters with coefficients $\chi_y(s)p_y$. It vanishes identically. `Wall.fiber_eq` shows that the coefficients sum to zero in each fiber of the tangent frequency. By `Wall.same_line` and the generator hypothesis, all exponents in one fiber belong to a coset of $\mathbb Zg$.
+
+For a finite set in such a coset, a lower bound for its integer offsets allows one to write $y=b+n_y g$ with $n_y\ge 0$. The same observation gives `polynomial_of_line` for a scalar factor. In a fiber, removing the nonzero phase of $b$ gives $\sum_y \chi_g(s)^{n_y}p_y=0$. Subtract this relation from the polynomial in $z^g$. Each difference of powers is divisible by $X-\chi_g(s)$ by the polynomial factor theorem. Evaluation of the scalar quotient at $z^g$ has a finite Laurent expansion. Multiplying back by $z^b$ and summing the fibers gives the claimed vector identity, without choosing a basis in the coefficient space.
