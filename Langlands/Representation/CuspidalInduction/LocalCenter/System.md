@@ -1,0 +1,5 @@
+# Finite systems on a depth subdivision
+
+`CuspidalInduction.LocalCenter.System D κ b l` assigns selections to the strict depth groups `D.K x b` for the subdivision `D.grid b l`, with auxiliary cuts `l`. `equiv` transports these selections under the full group action on points. `finite` is imposed at each point up to isomorphism. If $x$ belongs to the closure of the cell of $y$, `Geometry.nested` gives $K_x\le K_y$. `face` requires each selected simple at $y$ to have a selected constituent at $x$ upon restriction. It applies in both directions within a cell. `support` consists of points with some selected class, independently of any ambient representation.
+
+The definition is derived from `CuspidalInduction.Geometry` (`Strata.face`, `Grid`, `Geometry.nested` and `Geometry.conj`) and the direction of `Stage.consistent.nest` in `CuspidalInduction.Stage`. It retains the restriction test of `LocalCenter.Selection` before evaluation. Finite rank, nonempty support, propagation and segment consistency from `Stage` are separate properties, absent from this definition.
