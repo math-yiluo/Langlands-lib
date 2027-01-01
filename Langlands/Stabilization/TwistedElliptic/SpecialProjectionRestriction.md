@@ -1,0 +1,9 @@
+# Local restrictions of the two central sequences
+
+The internal construction connects the global subgroup descriptions for a special projection with the topological group lemma `exists_restrictedProjection`.
+
+For a subgroup $S$ of the adelic points of an affine group, `atOnlyEvaluation` evaluates an element supported at $p$ at that place. Composing it with one-place insertion gives the subtype inclusion. This proves that evaluation is an embedding and that its range consists exactly of the points whose insertion belongs to $S$. Adelic maps commute with insertion, as can be seen by evaluating at $p$ and at all the other places separately. Thus taking the range of evaluation respects inverse images under these maps (`evaluation_comap`).
+
+For the inner forms, `inner_restriction` uses the identification of the special points, the relation on the two spaces and the chosen representatives. `InnerProjection.projection` yields both the inverse image description for the stabilizers and openness on adelic points. Openness descends to $p$ by `isOpenMap_placeMap`. The central sequence supplies exactness on local points, and its closed kernel inclusion is an embedding there. These facts give the restricted projection between the two subgroups supported at $p$.
+
+For a closed subgroup inclusion $i$, `adelicImage_isPlacewise` and `IsPlacewise.atOnlyEquiv` identify the supported subgroup of the adelic image with the range of $i$ on local points. Inverting $i$ on this range gives a surjective homomorphism to the local points of its source. Its composite with $i$ is evaluation, so it is also an embedding. `stable_restriction` uses these homomorphisms for $P.i$ and $c.j$. Surjectivity on both sides supplies the inverse image property. The rational central sequence gives openness on adelic points and exactness at $p$, allowing the same restriction argument. Both constructions retain the local points of the comparison torus as the domain of the kernel inclusion.

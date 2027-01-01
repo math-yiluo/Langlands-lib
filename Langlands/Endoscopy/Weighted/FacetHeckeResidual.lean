@@ -57,6 +57,27 @@ end Chart
 
 namespace Inherited
 
+omit [FiniteDimensional ℝ V] in
+/-- If a point fixer element has a Bruhat decomposition between incident alcoves,
+then the middle lift fixes the point. -/
+theorem residualBruhat_of_decomposition
+    (h₀ : t.Position v₀) (hv : t.Position v) (Y : Inherited t S W v₀ e P)
+    {p₂ p₁ : ToralPoint D ℚ} (hp₂ : t.Regular p₂) (hc₂ : t.InClosure v p₂)
+    (hp₁ : t.Regular p₁) (hc₁ : t.InClosure v p₁)
+    (g : rationalPoints Y.C.G) (hg : g ∈ Y.C.fixer v)
+    (hB : ∃ (n : t.iwahoriWeyl v₀) (h : rationalPoints Y.C.G), Y.C.Lifts t n h ∧
+      ∃ a ∈ Y.C.alcoveFixer t p₂, ∃ b ∈ Y.C.alcoveFixer t p₁, g = a * h * b) :
+    ∃ (n : t.iwahoriWeyl v₀) (h : rationalPoints Y.C.G), n.val v = v ∧ Y.C.Lifts t n h ∧
+      h ∈ Y.C.fixer v ∧ ∃ a ∈ Y.C.alcoveFixer t p₂, ∃ b ∈ Y.C.alcoveFixer t p₁, g = a * h * b := by
+  obtain ⟨n, h, hn, a, ha, b, hb, heq⟩ := hB
+  have ha' := Y.C.alcoveFixer_le_fixer hv hp₂ hc₂ ha
+  have hb' := Y.C.alcoveFixer_le_fixer hv hp₁ hc₁ hb
+  have hh : h ∈ Y.C.fixer v := by
+    rw [show h = a⁻¹ * g * b⁻¹ by rw [heq]; group]
+    exact (Y.C.fixer v).mul_mem ((Y.C.fixer v).mul_mem ((Y.C.fixer v).inv_mem ha') hg)
+      ((Y.C.fixer v).inv_mem hb')
+  exact ⟨n, h, hn.apply_eq_of_fixes Y.realizes h₀ hv hh, hn, hh, a, ha, b, hb, heq⟩
+
 /-- Decompose a point fixer element using two alcoves incident to the point.
 The middle motion fixes the point in the enlarged apartment. -/
 theorem residualBruhat_of_lattice_lift (hA : FacetKPLatticeStatement.{i,x,y,r,u})
@@ -68,19 +89,33 @@ theorem residualBruhat_of_lattice_lift (hA : FacetKPLatticeStatement.{i,x,y,r,u}
     (g : rationalPoints Y.C.G) (hg : g ∈ Y.C.fixer v) :
     ∃ (n : t.iwahoriWeyl v₀) (h : rationalPoints Y.C.G), n.val v = v ∧ Y.C.Lifts t n h ∧
       h ∈ Y.C.fixer v ∧ ∃ a ∈ Y.C.alcoveFixer t p₂, ∃ b ∈ Y.C.alcoveFixer t p₁, g = a * h * b := by
-  obtain ⟨n, h, hn, a, ha, b, hb, heq⟩ :=
+  exact residualBruhat_of_decomposition h₀ hv Y hp₂ hc₂ hp₁ hc₁ g hg
     (twoAlcoveBruhat_of_lattice_lift hA hL hN hD he h₀ hp₂ hp₁ Y g).exists
-  have ha' := Y.C.alcoveFixer_le_fixer hv hp₂ hc₂ ha
-  have hb' := Y.C.alcoveFixer_le_fixer hv hp₁ hc₁ hb
-  have hh : h ∈ Y.C.fixer v := by
-    rw [show h = a⁻¹ * g * b⁻¹ by rw [heq]; group]
-    exact (Y.C.fixer v).mul_mem ((Y.C.fixer v).mul_mem ((Y.C.fixer v).inv_mem ha') hg)
-      ((Y.C.fixer v).inv_mem hb')
-  exact ⟨n, h, hn.apply_eq_of_fixes Y.realizes h₀ hv hh, hn, hh, a, ha, b, hb, heq⟩
 
 namespace At
 
 variable {Y : Inherited t S W v₀ e P} {Z : Residual t v}
+
+/-- Removing the outer factors of a decomposition of `m` gives the lift of
+its index with the specified central height. -/
+theorem exists_index_lift_of_decomposition (U : Y.At Z) (he : t.Invariant e) (h₀ : t.Position v₀)
+    (hv : t.Position v) (hv' : t.Position v') {p p' : ToralPoint D ℚ}
+    (hp : t.Regular p) (hc : t.InClosure v p) (hp' : t.Regular p') (hc' : t.InClosure v' p')
+    {m : rationalPoints Y.C.G} (hm : Y.C.CarriesBounds v v' m)
+    {b : t.flat e R} (hb : valuationHeight Y.C.G m = Y.C.eval t e b)
+    (hB : ∃ (n : t.iwahoriWeyl v₀) (h : rationalPoints Y.C.G), Y.C.Lifts t n h ∧
+      ∃ a ∈ Y.C.alcoveFixer t p', ∃ c ∈ Y.C.alcoveFixer t p, m = a * h * c) :
+    ∃ (n : t.iwahoriWeyl v₀) (h : rationalPoints Y.C.G) (x : U.compact.K),
+      Y.C.Lifts t n h ∧ m = h * x.val ∧
+      (∀ a : R, n.val v (D.datum.root a) = v' (D.datum.root a)) ∧
+      t.flatHeight e R (n.val v - v) = b := by
+  obtain ⟨n, h, hn, a, ha, c, hc₁, heq⟩ := hB
+  obtain ⟨hh, hheight⟩ := hm.remove_fixers (Y.C.alcoveFixer_le_fixer hv' hp' hc' ha)
+    (Y.C.alcoveFixer_le_fixer hv hp hc hc₁) heq
+  have hx := (U.coset_iff hh m).mpr ⟨hm, hheight.symm⟩
+  refine ⟨n, h, ⟨h⁻¹ * m, hx⟩, hn, (mul_inv_cancel_left h m).symm,
+    hn.root_eq_of_carriesBounds hv hh, ChartHeight.eval_injective Y.C Y.realizes ?_⟩
+  exact (hn.valuationHeight_eq_flatHeight Y.realizes he h₀ hv).symm.trans (hheight.trans hb)
 
 /-- Choose the first index and a lift through which the given translation factors
 on the right by an element of the residual compact. -/
@@ -95,14 +130,41 @@ theorem exists_index_lift (U : Y.At Z) (hA : FacetKPLatticeStatement.{i,x,y,r,u}
       Y.C.Lifts t n h ∧ m = h * x.val ∧
       (∀ a : R, n.val v (D.datum.root a) = v' (D.datum.root a)) ∧
       t.flatHeight e R (n.val v - v) = b := by
-  obtain ⟨n, h, hn, a, ha, c, hc₁, heq⟩ :=
+  exact U.exists_index_lift_of_decomposition he h₀ hv hv' hp hc hp' hc' hm hb
     (twoAlcoveBruhat_of_lattice_lift hA hL hN hD he h₀ hp' hp Y m).exists
-  obtain ⟨hh, hheight⟩ := hm.remove_fixers (Y.C.alcoveFixer_le_fixer hv' hp' hc' ha)
-    (Y.C.alcoveFixer_le_fixer hv hp hc hc₁) heq
-  have hx := (U.coset_iff hh m).mpr ⟨hm, hheight.symm⟩
-  refine ⟨n, h, ⟨h⁻¹ * m, hx⟩, hn, (mul_inv_cancel_left h m).symm,
-    hn.root_eq_of_carriesBounds hv hh, ChartHeight.eval_injective Y.C Y.realizes ?_⟩
-  exact (hn.valuationHeight_eq_flatHeight Y.realizes he h₀ hv).symm.trans (hheight.trans hb)
+
+omit [FiniteDimensional ℝ V] in
+/-- A decomposition of the compact factor realizes a single residual index
+and a simultaneous factorization on all grades. -/
+theorem exists_residual_indices_of_decomposition (U : Y.At Z) (h₀ : t.Position v₀)
+    (hv : t.Position v) {p₂ p₁ : ToralPoint D ℚ} (hp₂ : t.Regular p₂) (hc₂ : t.InClosure v p₂)
+    (hp₁ : t.Regular p₁) (hc₁ : t.InClosure v p₁)
+    {m h : rationalPoints Y.C.G} {n : t.iwahoriWeyl v₀} (hn : Y.C.Lifts t n h)
+    (x : U.compact.K) (heq : m = h * x.val) {τ : ∀ d, t.grade v d ≃+ t.grade v' d}
+    (hm : Y.f.GradedTranslation v v' m τ)
+    (hB : ∃ (l : t.iwahoriWeyl v₀) (g : rationalPoints Y.C.G), Y.C.Lifts t l g ∧
+      ∃ a ∈ Y.C.alcoveFixer t p₂, ∃ b ∈ Y.C.alcoveFixer t p₁, x.val = a * g * b) :
+    ∃ n' : t.iwahoriWeyl v₀, n'.val v = v ∧
+      ∃ (σ : ∀ d, t.grade v d → t.grade v' d) (z₂ z' z₁ : Z.H),
+        t.Sends n σ ∧ z₂ ∈ t.borel Z p₂ ∧ z₁ ∈ t.borel Z p₁ ∧
+        t.Sends (v := v) (v' := v) n' (fun d (z : t.grade v d) => z' • z) ∧
+        ∀ d (z : t.grade v d), τ d z = σ d ((z₂ * z' * z₁) • z) := by
+  obtain ⟨n', h', hvn', hn', hh', a, ha, b, hb, hx⟩ :=
+    residualBruhat_of_decomposition h₀ hv Y hp₂ hc₂ hp₁ hc₁ x.val
+      ((U.full x.val).mp x.property) hB
+  let a' : U.compact.K := ⟨a, (U.full a).mpr (Y.C.alcoveFixer_le_fixer hv hp₂ hc₂ ha)⟩
+  let b' : U.compact.K := ⟨b, (U.full b).mpr (Y.C.alcoveFixer_le_fixer hv hp₁ hc₁ hb)⟩
+  let y : U.compact.K := ⟨h', (U.full h').mpr hh'⟩
+  have hxy : x = a' * y * b' := Subtype.ext hx
+  have hσ := hm.mul (U.gradedTranslation x⁻¹)
+  rw [heq, Subgroup.coe_inv, mul_inv_cancel_right] at hσ
+  refine ⟨n', hvn', fun d z => τ d (U.gradeMap x⁻¹ d z),
+    U.compact.red a', U.compact.red y, U.compact.red b',
+    hσ.sends U.compact.range_eq hn, U.red_mem_borel a' ha, U.red_mem_borel b' hb,
+    (U.gradedTranslation y).sends U.compact.range_eq hn', ?_⟩
+  intro d z
+  dsimp only
+  rw [U.gradeMap_apply, ← map_mul, ← map_mul, ← hxy, map_inv, inv_smul_smul]
 
 /-- The residual cell for the right factor and the grade maps of the first lift
 jointly account for every prescribed grade map. -/
@@ -119,22 +181,8 @@ theorem exists_residual_indices (U : Y.At Z) (hA : FacetKPLatticeStatement.{i,x,
         t.Sends n σ ∧ z₂ ∈ t.borel Z p₂ ∧ z₁ ∈ t.borel Z p₁ ∧
         t.Sends (v := v) (v' := v) n' (fun d (z : t.grade v d) => z' • z) ∧
         ∀ d (z : t.grade v d), τ d z = σ d ((z₂ * z' * z₁) • z) := by
-  obtain ⟨n', h', hvn', hn', hh', a, ha, b, hb, hx⟩ :=
-    residualBruhat_of_lattice_lift hA hL hN hD he h₀ hv Y hp₂ hc₂ hp₁ hc₁ x.val
-      ((U.full x.val).mp x.property)
-  let a' : U.compact.K := ⟨a, (U.full a).mpr (Y.C.alcoveFixer_le_fixer hv hp₂ hc₂ ha)⟩
-  let b' : U.compact.K := ⟨b, (U.full b).mpr (Y.C.alcoveFixer_le_fixer hv hp₁ hc₁ hb)⟩
-  let y : U.compact.K := ⟨h', (U.full h').mpr hh'⟩
-  have hxy : x = a' * y * b' := Subtype.ext hx
-  have hσ := hm.mul (U.gradedTranslation x⁻¹)
-  rw [heq, Subgroup.coe_inv, mul_inv_cancel_right] at hσ
-  refine ⟨n', hvn', fun d z => τ d (U.gradeMap x⁻¹ d z),
-    U.compact.red a', U.compact.red y, U.compact.red b',
-    hσ.sends U.compact.range_eq hn, U.red_mem_borel a' ha, U.red_mem_borel b' hb,
-    (U.gradedTranslation y).sends U.compact.range_eq hn', ?_⟩
-  intro d z
-  dsimp only
-  rw [U.gradeMap_apply, ← map_mul, ← map_mul, ← hxy, map_inv, inv_smul_smul]
+  exact U.exists_residual_indices_of_decomposition h₀ hv hp₂ hc₂ hp₁ hc₁ hn x heq hm
+    (twoAlcoveBruhat_of_lattice_lift hA hL hN hD he h₀ hp₂ hp₁ Y x.val).exists
 
 end At
 end Inherited

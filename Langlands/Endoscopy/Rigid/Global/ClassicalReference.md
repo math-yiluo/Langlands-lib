@@ -1,0 +1,7 @@
+# The quasi-split reference in the classical adelic image locus
+
+In Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, §4.4, the proof of Proposition 4.4.1 evaluates the quasi-split terms at the rational image of the endoscopic point in an admissibly embedded torus. This module relates the rational sections used for the rigid calculation to the input of the Langlands–Shelstad adelic comparison.
+
+`completedLocalPoint` identifies points with coefficients in the completion with points on the completed group scheme, using the base change equivalence in each of the two kinds of places. `completedLocalPoint_diagonal` uses composition of algebra maps to identify the local component of a principal adele with `sectionAtPlace`.
+
+`stronglyRegular_section` obtains the full geometric centralizer equality for a section using the maximal torus bound and `sectionPoint_centralizer_eq`. Given classical transfer data for the two groups and admissibility of the inverse torus identification, `TorusMatch.classicalImage` uses this identification to define a `TorusImage`. Naturality of the section comparison identifies its point with the original quasi-split section. Under the two geometric centralizer bounds, `isAdelicImage_diagonal` uses the diagonal condition of the Whittaker datum with the identity conjugator to show that the associated rational pair lies in the classical image locus.
