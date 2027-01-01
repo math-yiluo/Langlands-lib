@@ -1,0 +1,9 @@
+# The two punctured comparisons for a component column
+
+`ComponentIntegralPathsStatement` supplies the `upper` and `raw` comparisons in `ComponentColumn` from the families used in the proof of AGIKMS, *Local intertwining relations and co-tempered A-packets of classical groups* (arXiv:2410.13504v3), Theorem 6.5.1, Steps 1–3, pp. 114–116. It is a conditional application to the component-tempered formulation of Corollary 6.5.2.
+
+Fix a selection with `ComponentScalarEvidence` and write $A$ for its factors. On the second-countable nonarchimedean ambient group take a line of fibers, charts and bottom maps. An `UpperLine` supplies multiplication on imaginary exponents and continuation to the specified line. The reflection used for the raw comparison has the same representative as the lift of the full flip. Fix a self-dual base measure, a pure-grade parameter over the base and inversion fields. The `IntegralLine` hypothesis supplies compatible quotient measures, a chamber of convergence, coefficient continuation and the maximal and refined graded multipliers with these common choices.
+
+The upper rectangle commutes on a punctured neighborhood of zero. For some function $m$, eventually on such a neighborhood $m(z)$ is nonzero and the raw comparison holds with multipliers $m(z)\gamma_A(z)$ and $m(z)\gamma_L(z)$. Here the two factors use the numerator and denominator of `A.ratio`, including conjugation of the GL block, the trace character and its self-dual measure. Only existence of this common multiplier is asserted.
+
+In the two alternatives with equal residual characters the result needs no additional duality input. The order comparison alternative already includes the residual dualities. The statement imposes no specialization at zero and leaves construction of the upper and integral families to the application.

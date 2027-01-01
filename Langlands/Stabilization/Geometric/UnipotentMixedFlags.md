@@ -1,0 +1,11 @@
+# Mixed descent for Weyl comparisons
+
+The Levi rearrangement of Arthur, *A stable trace formula I*, §10 pp. 139–140, includes terms obtained by restricting a transferred test. This module derives a sufficient generator criterion for the original set of places. It separates the proper auxiliary terms from the distinguished term, which uses the original test. The regular comparisons use the stable normalization in §1 (1.6) and the transfer convention on p. 64.
+
+`Common.Mixed` fixes an auxiliary transfer and a linear map $L$ to the target tests. For each class in the set used for regular approximation, the source tests $f$ admitting a suitable match $g$ must span. The requirements on $g$ are matching, stable nullity of $Lf-g$ and a `MixedPair` comparing the two pullbacks using $g$ and $f$. The normalization, lift measures and approximation data are quantified before the spanning conditions. `mixed_of_pure` derives this criterion for a realized transfer from surjectivity, a linear matching section and a choice of one locally matching pure target with the mixed comparison for each pure source and each designated class. The realized matching law gives the requisite stable nullity, and the pure sources span.
+
+`null_of_mixed_section` works directly on auxiliary tests. For a linear family on the source and a stable family on the target, the pulled back change from $g$ to $Lf$ belongs to the stable kernel. Adding this to the mixed difference gives membership in the comparison span. Linear extension and regular approximation now give `Common.Null` at $f,Lf$ for every $f$.
+
+`LinearTests.FlagDescent` uses this criterion at proper positions and ordinary `Common.Descent` at distinguished positions. `flag_null` identifies the proper test of the chosen transfer with the flag test and uses preservation of stable nullity by the auxiliary restriction. For the distinguished term it uses linearity of the flag test and `null_of_descent`.
+
+`Products.MixedDescents.generators` retains ordinary descent between Levi positions and applies `flag_null` at the group positions. This gives `Products.Generators` under the separate detection hypothesis at invisible indices with nonzero stable flag contribution. The proof requires the comparison data in `MixedDescents` and the stable auxiliary restrictions. It does not derive detection or the local parabolic charts.

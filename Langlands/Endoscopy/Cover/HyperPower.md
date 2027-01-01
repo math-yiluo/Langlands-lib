@@ -1,0 +1,7 @@
+# Finite torus coordinates for a central presentation
+
+Kaletha, arXiv:2209.14357v2, p. 32, points out the possible change of order on passing to central coordinates. `HyperPowerStatement` is a calculation derived from the correction in (2.6.2) on p. 33. It accounts for the degree when restricting to a torus, as needed for the finite covers in §§4.3–4.5.
+
+For a pair $p$ killed by $n>0$, let $l$ lift its second coordinate and $t$ be the corrected central label. In the exact lattice presentation with locally constant torus action, $l^n$ comes from a normalized locally constant central cochain $b$. Its inverse differential is $t^n$. Consequently for a cochain $u$ over $t$ the quotient $z=u^n/(b\circ q)$ is an ordinary cocycle. Its pullback to the original torus equals the $n$th power of any hypercocycle parameter corresponding to $u$ by $l$.
+
+On another torsion-free torus lattice with locally constant action, write $h^*$ for pullback along its equivariant map to the central lattice. `IsPowerRoot` asks for a normalized locally constant $k$ with $k^n=h^*b$. Such roots exist. For each root `IsTorusCoordinate` uniquely specifies $s=h^*t\,\partial k$, where $\partial k(\sigma,\delta)=k(\sigma)\,{}^\sigma k(\delta)/k(\sigma\delta)$. This $s$ is killed by $n$. The cochain $a=h^*u/(k\circ q)$ lies over $s$ and satisfies $a^n=h^*z$. Uniqueness here concerns $s$ for a given $k$. The statement does not single out a root or identify covers obtained from different roots.

@@ -1,0 +1,7 @@
+# Projection from a nested apartment
+
+`nestedApartment` proves `NestedApartmentStatement`. Extend the based action of the smaller Levi $N$ to $M$ and use `apartmentAlignment` to intertwine it with the prescribed based action of $M$. The intertwiner $\tau$ is realized by rational conjugation in $M$. It preserves the central directions there and fixes their rational character evaluations. By injectivity of `centralApartmentPairing` on the center it fixes these directions pointwise.
+
+Compose the original coordinate map with the real cocharacter action of $\tau$. The intertwining identity identifies the new image with the entire fixed space for $N$. Conjugation also acts in the ambient group, so the new map is isometric. Pulling the root parametrization back by the character equivalence gives exactly the same set of root vectors. The centralizer description of $N$ in $M$ shows that each root of $N$ is a root of $M$, giving the inclusion of flats.
+
+Finally, lift the fine height of a rational point of $N$ to a vector in the full torus space. Evaluating this vector against a fixed character of $M$ restricts the character to $N$ and gives the local height of the image point. Separation by fixed characters thus identifies the coarse height with the coarse frame projection of this evaluation functional. Pairing with any vector of the coarse flat, the orthogonality identity for the frame and agreement of the coordinate maps on that flat give the defining scalar products of the orthogonal projection.

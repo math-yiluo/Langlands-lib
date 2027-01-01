@@ -1,0 +1,7 @@
+# Geometric adelic fibres across a z-extension
+
+Let $Z\to H\xrightarrow{p}G$ be a z-extension over a number field $F$. Write $\pi$ for its map on adelic points. Fix a semisimple $x\in H(F)$ and put $y=p(x)$. Assume the **full** centralizer of $y$ is connected reductive. For a rational point $t$ of either group, let $D_t$ denote the set of adelic points conjugate to $t$ after extension to $\mathbb A_F\otimes_F\bar F$.
+
+`ZAdelicFibreStatement` asserts that $\pi$ restricts to a bijection $D_x\to D_y$. For each $a\in D_x$ its centralizer in $H(\mathbb A_F)$ is the inverse image under $\pi$ of the centralizer of $\pi(a)$ in $G(\mathbb A_F)$. Projection induces a bijection of the ordinary adelic conjugacy classes in the two loci.
+
+This is an auxiliary comparison for the adelic indices in Kottwitz, *Stable trace formula: elliptic singular terms* (1986), Proposition 8.2 and §9.2, pp. 390–392. The proof of Proposition 8.2 uses a z-extension to reduce the finiteness problem to a group with simply connected derived group. For the comparison above, the inverse image of the full centralizer is already the full centralizer upstairs by the connectedness hypothesis. This explains uniqueness of lifts inside one geometric orbit. Existence comes from lifting a geometric adelic conjugator through the projection with induced torus kernel, followed by descent of the unique conjugate. The assertion concerns the index sets and stabilizers. It gives no equality of orbital measures and imposes no conclusion on fibres at disconnected centralizers.
