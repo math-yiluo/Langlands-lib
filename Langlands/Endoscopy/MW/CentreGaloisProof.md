@@ -1,0 +1,7 @@
+# Constructing the action on central classes
+
+`centreGalois` proves `CentreGaloisStatement`. For a field automorphism $\sigma$, pull back along $\operatorname{Spec}(\sigma)$ and use the canonical descent isomorphism of the group defined over the base field. The equality `rationalConjugate_eq_baseChange_descent` identifies this operation on sections with coefficient conjugation. Applying `alignment` to the resulting linear comparison of the changed pinning and the original one gives a correction $v$. Composition of the two semilinear pinned maps for $\tau$ and $\sigma$, in that order, proves that $v\sigma(w)$ corrects $\sigma\tau$.
+
+Naturality of coefficient conjugation with respect to the original twist gives the two action identities for $x\mapsto v\sigma(x)\beta(v)^{-1}$. Thus `semiCentre` supplies a permutation on classes. When $w$ also corrects $\sigma$, the two group maps differ by conjugation by $wv^{-1}$, and the two space maps differ by twisted conjugation by the same element. By `correction_central` this element is central. `Represents.adjust` uses `Represents.central` to change the representative map while keeping its permutation.
+
+Choose such a permutation for each $\sigma$. Composing the representative maps gives exactly the map for $v\sigma(w)$, again by naturality. The uniqueness of the class map represented by a specified point map proves multiplicativity. The identity maps to an idempotent permutation, hence to the identity. Comparing at one correction for each $\sigma$ proves uniqueness of the homomorphism.

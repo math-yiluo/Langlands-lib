@@ -1,0 +1,7 @@
+# Restriction of chamber heights to a face Levi
+
+`apartmentFaceFrame` proves `ApartmentFaceFrameStatement`. The torus action in $N$ comes from its twist followed by inner conjugation by a point $g$. The Levi square of $Q$ shows that the twist of $Y$ followed by conjugation by the twisted image of $g$ induces the same action on the torus. The relative roots in $Y$ are exactly the ambient roots with zero pairing against $\zeta$. In the given coordinates this is vanishing at $z$, so their image is `leviRoots` for the face.
+
+The face space equals the central flat of $Y$ by `center_eq_leviSpaceOf`. The ambient metric is invariant under the normalizer in $Y$. Hence `fixedCentralProjection` tests orthogonality to that flat by vanishing of all invariant character evaluations. Restriction of each such character through $Q$ computes its value on the height of the image point. This proves the kernel equivalence. Since the central space of the inner root set is precisely the face space, the equivalence also proves the relative height condition for the frame with unchanged projection and pairing.
+
+The vector $1\otimes\zeta$ is fixed and central in both apartments. Apply `central_fixed_of_tmul` in each group and evaluate the cocharacter on an expanding element $b$ of the field. This gives a fixed central point of $N(F)$ whose image is central in $Y(F)$. Pairing with all invariant characters shows that its height is $\log |b|$ times $z$, which has the desired signs.

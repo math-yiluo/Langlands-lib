@@ -1,0 +1,10 @@
+# The ordinary Cartan comparison on the disc
+
+Fix a `PointedDatum` and a `DiscReduction` realizing its action on the local disc. The coefficient field $k$ maps into the ring of integers. `DiscComparison` places the two full Levi models, the two twisted Cartan spaces and quotients, their Weyl actions and the transfer morphism $\nu$ over the same reduction. This construction combines the local model comparison with the endoscopic transfer of `Langlands.Ngo.Endoscopy.TwistedTransferProof`.
+
+* `nonempty` constructs the package when the characteristic of the local field is positive and prime to the ambient Weyl order. The endoscopic Weyl order divides that order. Use the two induced outer frames for the models and affine descent for both Cartan twists. `toralTwistWeyl` gives their Weyl actions and `twistedTransfer` gives the comparison on their bases.
+* `families` applies `exists_prescribed_data` to those quasi-split integral models, in the specified real coordinate systems. This gives ordinary unweighted data satisfying `Good`.
+* `cover` takes an arbitrary frame of the common torsor and a split Cartan point. Applying the endoscopic quotient followed by $\nu$ gives the same value as applying the ambient quotient. The proof uses the two chart identities, `IsTransfer.framed` and the split identity `Cameral.cover_transfer`.
+* `extend` works over $k((t))$ for finite $k$. Suppose an integral regular parameter has representative $X$ and a generic endoscopic section $c$ is covered by $X$ in the prescribed frame. The transferred section is then covered by the same $X$ in the ambient frame. Both sections lie in the respective regular loci, and $c$ extends to the whole disc.
+
+For the last assertion, the proof uses the lemmas of `Langlands.Endoscopy.Nonstandard.LaurentExtensionProof` separately for the outer torsor and the finite unramified action. Regularity follows from nonvanishing of every ambient root on $X$. Integrality gives bounded character values. Extend the endoscopic frame and the split point over the valuation ring of the separable closure. Take their image in the twisted quotient and descend the extension by affineness of that quotient.

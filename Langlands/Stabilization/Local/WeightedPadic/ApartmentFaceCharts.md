@@ -1,0 +1,7 @@
+# Rational charts for every face
+
+`ApartmentFaceChartsStatement` concerns a source Levi chart $P$ for $N$ in $X$ over a nonarchimedean local field of characteristic zero. Fix apartment chambers for $P$, with torus $T$, coordinate map $f$, roots $R$ and central flat $a$. Suppose the compact subgroup $K$ is semistandard for the ambient torus inclusion $i$. Require the same property for its preimage in each represented centralizer of a cocharacter through $i$, with respect to a torus map lifting $i$.
+
+Take any rational chamber system for $P$ on $R,a$ in additive height coordinates, whose base compact is $K$ and whose realized heights of all points of $N(F)$ equal those of the apartment frame. For each face $S$ the statement supplies `RationalFaceCharts` using the ambient family `apartmentRootGroups i f`. This includes a measured factorization of the embedding, inner charts covering the compatible parabolics, the compact and Iwasawa conditions, both radical descriptions, the height kernel equivalence and a fixed central point realizing the face.
+
+The result is the face part of the construction for `SemistandardChambersStatement`. It comes from taking an integral direction for $S$ and extending an inner chamber $U$ to the ambient chamber $S\cup U$. Restricting the signs and radical of this extended chamber to the face centralizer gives the desired inner data. The common compact allows normalization in that centralizer.

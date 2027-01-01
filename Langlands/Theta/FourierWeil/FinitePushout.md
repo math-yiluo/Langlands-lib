@@ -1,0 +1,9 @@
+# The genuine representation of the eighth-root extension
+
+This module treats the finite field case of Fintzen–Kaletha, arXiv:2611.31396v1, Appendix A.8, Lemma A.8.6(2) and Definition A.8.7, pp. 93–94. As in `FiniteGraph`, the input `MaslovIdentities` is the assertion of Proposition A.2.5. The symplectic space and field are finite, two is invertible and the additive character is nontrivial.
+
+Let \(\chi:QW(k)\to A\) and \(\theta:A\to\mu_8\) satisfy \(\theta\chi=\widetilde\gamma_\psi\) as eighth-root characters. This permits a quotient coefficient group, such as the paper's \(QW(k)/I_k^3\) given that factorization. `finiteFourierWeil` specializes to the identity on the full Witt group and `gammaTildeEight`. This specialization requires no separate quotient factorization.
+
+For a central cocycle \(\sigma\), `PushoutJacobi` forms the semidirect product of the Heisenberg group with the central pushout of the extension by \(\theta\). `pushoutCoordinates` uses `mapEquivPushout` to identify it with the semidirect product for the cocycle \(\theta\circ\sigma\). The projection to the symplectic group is preserved, so the isomorphism acts identically on the Heisenberg group. The original extension maps to these coordinates by change of coefficients, and a new central element has precisely its given coefficient over the identity.
+
+Take \(\sigma\) to be the graph cocycle with coefficients changed by \(\chi\). `pushoutFourierWeil` pulls the graph representation with coefficients \(\theta\chi\) back along this isomorphism. The two coordinate calculations give the original graph action under `jacobiToPushout` and multiplication by \(z\) on `pushoutCenter` for every \(z\in\mu_8\). The graph model supplies unitarity for `modelPair` and the Fourier equivalence between polarizations. `pushoutWeil` restricts this representation to the extension via `SemidirectProduct.inr`, giving `finiteWeil` in the full Witt specialization.

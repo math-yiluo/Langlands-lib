@@ -1,0 +1,9 @@
+# Base counts at rational translates
+
+This is the integral support comparison used for the equal-order case of Halleck-Dubé, Lemma 16.20 (pp. 158–159). It extends `IntegralBaseComparison` to independent rational translates of the two pinned representatives.
+
+For an ordinary chart and an integral origin, `originIndices` takes those cohomology classes admitting integral unramified cocycles at the translated embedding and maps them to coinvariants by the original chart duality. The support calculation in `IntegralOrigin` shows that this is the image of the integral support under the chart index.
+
+For each supported class, an integral transporter to the translated representative identifies the endpoint stabilizer with the same torus over the base field. In the unramified group the endpoint embedding is the translated embedding conjugated by the inverse transporter. Transporting the translations used in the coset count cancels this conjugation. The fixed positions are the images of fixed torus positions multiplied on the right by integral elements. The resulting count is `TorusOrders.positionCount` for the units at the translated embedding. When the character is one on the support, summing multiplies that count by the cardinality of `originIndices`, using injectivity of the ordinary index.
+
+`RootInduction.countTransfer_of_translates` uses the induced chart to compare two such calculations. Assuming equality of the two unit subgroups in the common torus, the index sets coincide. Every supported index therefore occurs on the induced side, forcing the local character to be one there by the induced chart comparison. The two counts agree. The rational translate of the distinguished induced representative supplies an integral coset, hence nonvanishing under the given product valuation and invariant frame hypotheses. This proves the transfer criterion at exponent zero.
