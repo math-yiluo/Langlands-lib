@@ -1,0 +1,7 @@
+# Lifting the localization kernel
+
+The map [`CovolumeIso.shaMap`](CovolumeIso.md) pushes forward a Galois cocycle together with its trivialization over the geometric adeles. To prove surjectivity, start with a cocycle in the quotient and a geometric adelic trivialization. Lift the latter to a point $x$ of the middle group. Lift the values of the cocycle to central geometric points $b_\sigma$ by choosing a section on geometric points, using the product of the centre and the derived subgroup. Composition with a section preserves local constancy.
+
+The ratio of $x(\sigma x)^{-1}$ to the diagonal of $b_\sigma$ has a unique lift $m_\sigma$ in the simply connected derived subgroup. Injectivity of the inclusion gives local constancy. The image of the defect $m_\sigma\,\sigma(m_\tau)m_{\sigma\tau}^{-1}$ is the diagonal of $b_\sigma^{-1}\sigma(b_\tau)^{-1}b_{\sigma\tau}$. Closedness reflects diagonal membership, and the inclusion reflects centrality. The simply connected defect theorem, obtained from quasi-split torus choice and central defect realization, provides a left correction of $x$ by a kernel point after which its coboundary is diagonal.
+
+Taking the unique geometric values of this corrected coboundary gives a locally constant crossed cocycle. Its class lies in the localization kernel by construction. Projection recovers the original cocycle because the correction has trivial image and the diagonal is injective.
