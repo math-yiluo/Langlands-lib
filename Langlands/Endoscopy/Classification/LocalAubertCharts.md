@@ -1,0 +1,9 @@
+# A measured GL comparison on common rational charts
+
+The principal transfer in the proof of AGIKMS Theorem 5.4.1 uses the chart change from the swapped parameter to the original tempered one. `MeasuredComparison` records a GL comparison with that change, preservation of Haar measure, transport of principal matching, and detection of the specified sign on the terminal quotient.
+
+`GLComparison.measured_of_matchingData` starts with charts at both keys for a single rational matching datum. Agreement of the GL maps gives the measure calibration. The rational rows at the swapped key cover the fixed rows at the original key by the two chart identities, one on GL and one on the connected group. Transporting those equations gives `SameMatching`.
+
+`Swap.measured_of_charts` takes a positive degree tempered family with common parity, charted keys and the column Weyl statement. The Arthur row existence theorem applies before and after the swap since swapping preserves parity. The two row identifications agree with their charts on the same rational coordinates. `Swap.comparison_of_rows` gives the sign and identifies the change of GL coordinates, which therefore carries one chart to the other. The connected chart equation of the charted keys runs in the opposite direction. Applying the inverse identification gives the equation required for principal matching.
+
+`Swap.measured_parameter` uses the full original parameter as one summand. It assumes positive degree, agreement of the extension type and choice of lift, a packet presentation, the comparison of infinitesimal classes, charted keys for this family and the column Weyl statement. Transported parity and temperedness give the hypotheses on this summand. `parameterFamily_sign` then identifies the detected sign with the packet sign on all blocks.

@@ -1,0 +1,9 @@
+# The unramified product criterion in mixed coordinates
+
+The mixed family used in AGIKMS §6.5 starts at a parabolic with a chosen Levi and has two blocks of parameters. `DenseProducts` asks that on one dense open set the unnormalized operators multiply for every triple of additive distance and act by the identity on every diagonal. `DenseProducts.of_criterion` deduces this assertion from `UnramifiedProductCriterionStatement` under the stated geometric, measure and realization assumptions. It applies to a starting parabolic anywhere in the chamber set.
+
+First adjoin the starting parabolic to the list indexed by the standard parabolics, using the extra point of `Option`. The added parabolic is already a conjugate of a member. Composing the two conjugations proves that the resulting chamber set is unchanged. The same argument on Levi factors leaves the set of containing Levi subgroups unchanged, so the minimal proper Levi extensions, separating hyperplanes and chamber distance agree. The product criterion can now be applied at the extra point.
+
+The chart `finiteCoordinates` gives a homeomorphism from a single finite vector of parameters to the two blocks. Pulling back by it preserves the open integral regions. Every flat input in the new chart descends along the equivalence by surjectivity on dependent function spaces. Its denominator, analytic coefficients and flat output families pull back to a meromorphic expansion. The finite vector of orders is continuous since its kernel contains the open common norm kernel. `Valuations.finiteTwist` identifies the pulled-back twists. Finally the chart maps the dense open set given by the criterion to a dense open set in the mixed coordinates.
+
+The criterion and compatibility of the measures on triples remain hypotheses. This is a change of parameters and of the distinguished parabolic in the product argument for Theorem 6.5.1.

@@ -20,13 +20,17 @@ The right hand side is `transferSum` with the full source stabilizer. When the m
 
 ## Conversion of the normalized equation
 
-For the specialization `Matches A f g`, the input `A : Factors N D S` provides a nonzero factor on related pairs, a bifactor ratio and the character law on the extension by zero. Denote that extension by $\Delta_1$. Write $D_G(p)$ and $D_H(\bar\delta)$ for the **square roots** of the absolute moving determinants, as in `sqrtDiscriminant`. The quotient in `deltaIV` follows Kottwitz–Shelstad §4.5, p. 46. The sign change between $1-\operatorname{Ad}(p)\alpha$ and $\operatorname{Ad}(p)\alpha-1$ disappears under the absolute value. Let $b=N.\mathrm{twistRoot}=d(\theta^*)^{1/2}$, the square root of the absolute moving determinant on the pinned source torus. Then `rawFactor A` is
+For the specialization `Matches A f g`, the input `A : Factors N D S` provides a nonzero factor on related pairs, a bifactor ratio and the character law on the extension by zero. Denote that extension by $\Delta_1$. Write $D_G(p)$ and $D_H(\bar\delta)$ for the **square roots** of the absolute moving determinants, as in `sqrtDiscriminant`. Their quotient is `deltaIV`. The sign change between $1-\operatorname{Ad}(p)\alpha$ and $\operatorname{Ad}(p)\alpha-1$ disappears under the absolute value.
+
+The source quotient matters in the twisted case. Put $\sigma=\operatorname{Int}(p)\alpha$ and let $I^\circ$ be the connected fixed group. For strongly regular $p$, Kottwitz–Shelstad §3.3, p. 28, uses the maximal torus $T_p=\operatorname{Cent}(I^\circ,G)$. Their §4.5, p. 46, takes the source determinant on $\mathfrak g/\operatorname{Lie}(T_p)$. Here `sqrtDiscriminant` takes it on $\mathfrak g/\ker(1-d\sigma)$. Thus moving directions in $\operatorname{Lie}(T_p)$ contribute here. In the ordinary regular case the two quotient spaces agree. In general, identifying the extra toral determinant with a scalar from pinned data requires a separate comparison.
+
+Let $b=N.\mathrm{twistRoot}=d(\theta^*)^{1/2}$, the square root of the absolute moving determinant on the pinned source torus. Then `rawFactor A` is
 
 $$
  \Delta(\delta,p)=b\,\Delta_1(\delta,p)\frac{D_G(p)}{D_H(\bar\delta)}.
 $$
 
-In particular $b$ is separate from $\Delta_{IV}$. The formula keeps the local Haar comparison fixed. It makes no identification of that comparison with a different choice of invariant volume forms or of $\Delta_1$ with a particular absolute normalization in another convention.
+In particular the explicit multiplier $b$ in this row formula is additional to the full moving determinant quotient `deltaIV`. The formula keeps the local Haar comparison fixed. It makes no identification of that comparison with a different choice of invariant volume forms or of $\Delta_1$ with a particular absolute normalization in another convention.
 
 In the notation of Mœglin–Waldspurger I.2.4, the normalized source row is
 

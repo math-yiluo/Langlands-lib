@@ -21,7 +21,9 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
   {α : G ≅ G} {θ : H ≅ H} {φ : J ≅ J} {N : NormData α θ} {E : Auxiliary θ φ}
   {D : Source α} {S : Stable E}
 
-/-- The quotient of positive square roots in KS §4.5. -/
+/-- Quotient of square roots of the full moving determinants. In the
+twisted case the source includes moving toral directions omitted in
+Kottwitz–Shelstad §4.5. -/
 def deltaIV (α : G ≅ G) (E : Auxiliary θ φ) (δ : Regular φ) (p : Regular α) : ℂ :=
   sqrtDiscriminant α p.val / sqrtDiscriminant θ (E.project δ.val)
 
