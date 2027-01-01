@@ -1,0 +1,7 @@
+# Finite orthogonal sums and their group maps
+
+This is the linear algebra and Heisenberg part of Fintzen–Kaletha, arXiv:2611.31396v1, Appendix A.8, Lemma A.8.9, p. 94. Over an arbitrary field, use the dependent product of a finite family of vector spaces to model their direct sum. The form `piPairing` sums the component bilinear forms. Its evaluation against a vector supported in a single component gives exactly the corresponding component pairing. This proves nondegeneracy for sums of nondegenerate forms and identifies the orthogonal complement of a product of subspaces with the product of the individual complements. Hence a product of Lagrangians is Lagrangian. Alternation follows by summing the diagonal values.
+
+`piIsometry` acts componentwise and preserves the sum form. Testing on vectors supported at a single index proves injectivity. `pi_translate` identifies translates of product subspaces by taking preimages under each component isometry.
+
+With two invertible, `piHeisenberg` sends \(((v_i,t_i))_i\) to \(((v_i)_i,\sum_i t_i)\). Distributing the sum over the terms in the Heisenberg group law proves multiplicativity, including the half-pairing term. The action of `piIsometry` commutes with this homomorphism. Surjectivity uses a nonempty index set, since one can then put the prescribed central value in any single component. For an empty family the target still has the central copy of the field.

@@ -1,0 +1,9 @@
+# The transposes on stable geometric distributions
+
+`CoverStableDualLaws` formulates the duality step of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, III.3.5, pp. 352–353. It uses the transposes in `CentralCoverChart.Passage` from III.3.1. The ambient coordinates permit the same distribution to be tested on a larger neighborhood containing its support.
+
+`stableIn R V` consists of the elements of `geomIn X V` whose ambient distribution annihilates `stableKernel` for the rows of `R`. `HasStableCuts X V` requires that any support in $V$ covered by finitely many rational orbits can be enclosed in a clopen invariant set inside $V$ which contains or misses each whole regular stable class. This strengthens `HasCuts`. It is an explicit separation hypothesis for going between the ambient and local definitions of stability.
+
+The first assertion gives the local criterion. A distribution with such support is stable exactly when it kills every compact test in the chart with all stable coordinates zero. Its extension to almost compact tests then kills tests in the chart with zero `stableACColumns` as well. This last implication uses constancy of twisted height on geometric conjugacy classes and the finite set of heights needed to evaluate a geometric distribution.
+
+For the covering, assume stable cuts on both neighborhoods and the chart and regular centralizer hypotheses of `CoverStableQuotientLaws`. For any choice of stable source data and passage maps, the forward transpose sends stable distributions upstairs to stable distributions supported in the projected neighborhood. The reverse transpose sends stable distributions on the full lower neighborhood to stable distributions upstairs. These are inclusions of images, with the support restriction on the forward image built into the codomain of `Passage.forward`.

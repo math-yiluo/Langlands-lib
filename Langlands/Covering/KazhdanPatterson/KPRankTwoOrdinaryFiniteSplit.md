@@ -1,0 +1,9 @@
+# Finite sums of projected row products
+
+`cutoff_rows_finite_split` extends the row calculation of `cutoff_rows_split`. Suppose $T=\sum_i A_i B_i^*$ and the factors have square integrable rows on the cutoff. Write $S$ for orthogonal projection onto a closed subspace $P$ and $\chi$ for the cutoff indicator acting on $L^2$. Assume $S$ commutes with each $A_i$ and $B_i^*$.
+
+Apply `HasCutoffRows.trace` to the restrictions of both factors to $P$. By `restricted_row_op` the resulting trace is that of $\chi S A_i B_i^* S\chi$. The same calculation on the orthogonal complement gives integrability of the remaining row pairing. Orthogonality splits the full pairing into these two contributions. Every operator with both cutoffs in this calculation is trace class. The unprojected row formula also supplies integrability for interchanging the integral and the finite sum.
+
+`operatorTrace_finsetSum` now replaces the sum of the projected traces by the trace of $\chi S T S\chi$. Only here do we use the global hypothesis that the compression of $T$ to $P$ is trace class. It implies trace class for its extension $STS$ by zero. Cyclicity and idempotence of the indicator remove the final $\chi$, giving the subspace cutoff trace. This argument requires no global trace-class estimate for a single summand.
+
+`ordinaryCutoff_finite_period` applies the identity to the ordinary discrete projection. The canonical rows meet the cutoff hypotheses and the actions commute with the projection, as do their adjoints. Adding the continuous diagonals of the products gives a continuous diagonal of $T$, starting with the zero rows for the empty sum. Uniqueness identifies this diagonal with the scaled canonical period of any single test representing the same operator up to the stated scalar. Integrating that equality gives the claimed formula.

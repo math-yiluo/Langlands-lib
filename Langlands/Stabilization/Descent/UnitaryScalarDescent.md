@@ -1,0 +1,5 @@
+# Differentiating a transported additive line
+
+`AlternatingChart.differential_of_point_transport` is the geometric-point criterion used to transport the elementary root vectors of the unitary chart. Over an algebraically closed extension, suppose two additive-line homomorphisms agree after conjugation of target and parameter on points, with every parameter attained. The first map is carried by semilinear descent to the second one.
+
+Indeed, `natural_section` from `InnerFormPinning` evaluates conjugation by changing the base of the section. The comparison isomorphism for the additive group cancels the inverse comparison in `semilinearDescentHom`. This gives agreement on all geometric points by surjectivity. The additive group is smooth and reduced, and the target is affine, so the equality holds on schemes. Now `VectorGroup.semilinearDescentHom_scalarPoint` gives the scalar descent identity for every test scheme. Applying `VectorGroup.derivative_of_scalar_descent` from `SteinbergGaloisDerivatives` identifies the two tangent vectors with the specified Galois transport.

@@ -1,0 +1,5 @@
+# Smooth factors of an ordinary action
+
+`ordinaryAction_smoothFactors` applies `kpFiniteInvariantFactorization` to the scalar multiple of the original smooth test. The multiplier at an outside place is the image under `ofFinite` of the local inclusion in the finite adelic group, transported by `finiteHomeomorph`. Thus all the first factors retain the required outside invariance. Both factors of every pair are adelic tests.
+
+For a strongly continuous isometric action, write each convolution as the compactly supported convolution with the inverted conjugate of the second factor. The convolution law gives a product of integrated actions. The inner product formula for the inverted conjugate identifies its action with the Hilbert adjoint. Integrating the finite sum on each vector recovers the original integrated action. The canonical action satisfies the hypotheses, including inversion invariance of Haar by `adelicHaarUnimodularity` and left invariance. Finally `ordinaryAction_smul` moves the scalar back outside the integral.
