@@ -1,0 +1,9 @@
+# Ordered geometry at the two mixed keys
+
+`MixedMeasuredGeometryStatement` gives the [ordered inputs for the character comparison](MixedAllCommon.md) used in [AGIKMS §7.6, step (c)](https://arxiv.org/abs/2410.13504v3) from geometric data of the kind used for ordered transfer in §5.4. It works on the row normalization of one atlas and makes no temperature assumption on the keys. The connected and full orthogonal standard cut comparisons are explicit premises.
+
+For each source component and its image under the component group equivalence, `Charts` asks for [measured group rows](../Classification/AubertMeasuredRows.md) at both keys, with equal sets of weighted triples, including the term measures and multiplicities. The ambient groups, determinant components and ordered factor indices must agree. Only the source needs a reference chart with the [product test property](../Classification/LocalReferenceProducts.md), the three geometric component cuts, the Weyl relabelling, the inner group kinds, measured Levi rows and the strict coset weight identities.
+
+The Levi regular locus can include classes singular in the ambient group. `CommonRows` permits the unshifted measured descent calculation to use other Levi rows on exactly the same cuts. It requires equivalence of matching for every supported Levi source test and every target test. In particular one may restrict to common regular rows if this equivalence is proved. The original rows still carry the measured charts and the weight identities for translates.
+
+The conclusion supplies ordered cuts at the two keys, realization of the target matching relation, generation and existence of matching product tests there, a cover of the source group rows and the ordered inputs for the source operators. All atlas, comparison, generation and descent hypotheses above remain explicit. This criterion does not construct the measured rows or prove their matching equivalence.

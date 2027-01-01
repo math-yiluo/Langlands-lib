@@ -1,0 +1,11 @@
+# Transport on the ambient torus of the Levi
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §5.4, p. 152, uses the transported central summand in \(\varphi(y,X)\). On p. 153 before (3), the comparison with the barred group also identifies the Levi. Here is a sufficient condition on ambient root data to carry out the center comparison on a given torus.
+
+Over a field with a field extension, fix a pinned lower Levi `n`, a Levi embedding `j` into an affine group locally of finite type, and a `FrameLeviCover` for `j`. The torus of `n` remains maximal in the ambient group, since the Levi is a split torus centralizer. `ambientOfCover` chooses an auxiliary pinning on precisely this torus. Its cocharacter map from the Levi is the identity. To prove `ambient_index`, factor the defining split torus through the maximal torus, choose a cocharacter with the same centralizer and apply the [root embedding](FrameCoverRoots.md). Thus every ambient central cocharacter is central in the lower Levi as well.
+
+Fix Lie and inner diagram data for an upper group `p` and a torus map from `p` to `n`. `DiagramInnerData.AmbientTransport` assumes an equivalence of root pairings from the barred ambient group to the auxiliary ambient pinning. Its forward map on cocharacters must agree on the cover image with the inner identification followed by the given torus map. It must intertwine the barred star action with the ordinary ambient Galois action up to an ambient Weyl element for each automorphism of the field extension.
+
+`central` uses the root bijection to carry central cocharacters to ambient central cocharacters. If the lower chamber is rational, `extension` gives a [center extension](FrameCoverShiftData.md). The Weyl correction fixes the central image. Ordinary Galois actions on the common torus agree, and the lower action is the star action by chamber rationality. No rationality of the auxiliary ambient chamber is required.
+
+With a comparison of the covering roots, an ambient Levi cover morphism from `p` to `n`, and a commuting square for the given torus map, `centralOver` proves [centrality over the ambient group](FrameShiftCenter.md) for the resulting shift. It uses the identity cocharacter map of the auxiliary pinning and the ambient centrality just proved.

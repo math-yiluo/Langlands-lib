@@ -62,8 +62,8 @@ The proof follows the paper:
 ## The assembly
 
 `MixedOperators.mixedNormalized_of_inputs` proves `MixedNormalizedStatement` from the five
-statements (A)–(E) of `MixedPairInputs`, from `MixedMiddleStructureStatement` (C) and from
-`MixedNormalizedSingleStatement`. Given the data of `MixedNormalizedStatement`:
+statements (A)–(E) of `MixedPairInputs` and `MixedNormalizedSingleStatement`.
+The proof proceeds as follows for the given data of `MixedNormalizedStatement`.
 
 1. `Langlands.RankinSelberg.HighlyRamified.nonempty_selfDualHaar` gives a self-dual Haar
    measure `ν` for `ψW` on `E`.

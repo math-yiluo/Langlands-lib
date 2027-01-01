@@ -1,0 +1,9 @@
+# Inflation and local torus values at every place
+
+The proof of Proposition 4.4.1 of Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, uses the absolute transfer factor property to pass from a rational pair to adelic pairs. This module supplies a local comparison for that step, using the normalization of the rigid pairing on ordinary classes as in §3.7.
+
+`HasOrdinaryValue v S κ x d` expresses the classical Tate–Nakayama pairing with value $d$ on a torus over the completion. At finite places it uses `HasTorusValue` and at infinite places `HasInfiniteTorusValue`. For a torus over the number field, `placeClass` and `placeCharacter` identify the two conventions for the completed fields and `hasOrdinaryValue_iff` identifies this predicate with `HasPlaceValue`. Each identification reduces to the identity separately at finite and infinite places.
+
+For a valid pair $[Z\to S]$, let $q:S\to\bar S$ be its quotient. Assume the fixed dual character $\kappa$ on $X_*(S)$ is the pullback of the plus character $s$ along $q_*$. Given the ordinary value $d$ at $x$, `placePairing_schemeInflation` proves that the rigid value at the inflation of $x$ and $s$ is $d$ for the local family of a canonical system of extensions.
+
+At finite places this specializes `torusPairing_schemeInflation`. At infinity `infinitePairing_schemeInflation` uses the norm-zero cocharacter from the classical value. Its coinvariant class is torsion since applying the coinvariant projection to its norm multiplies that class by the order of the Galois group. `InfiniteCup.cup_apply` identifies the ordinary cocycle with the Tate cochain for the sign cocycle. The ordinary normalization on the pair with trivial subgroup now computes the inflated class there. Naturality under the identity on $S$ and $q$ on the quotient transports this to $[Z\to S]$. Evaluating the character gives the required equality by pullback.

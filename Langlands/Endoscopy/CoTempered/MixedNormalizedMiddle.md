@@ -64,6 +64,6 @@ above. It gives a linear automorphism $\beta$ of $\hat I_0$ such that
 
 ## Source
 
-S. Atobe, W. T. Gan, A. Ichino, T. Kaletha, A. Mínguez, S. W. Shin, *Local intertwining
+H. Atobe, W. T. Gan, A. Ichino, T. Kaletha, A. Mínguez, S. W. Shin, *Local intertwining
 relations and co-tempered A-packets of classical groups*, arXiv:2410.13504, Proposition 4.5.2
 and its proof.
