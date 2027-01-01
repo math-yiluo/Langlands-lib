@@ -1,0 +1,9 @@
+# Matching the simple roots of the two Levi groups
+
+Waldspurger, *À propos du lemme fondamental pondéré tordu*, §4.4, p. 144, second paragraph, takes the inverse image in the ambient derived cover. The comparison with a standard Levi in §5.4, p. 153 before (3), uses compatible pinnings. This module chooses a base of the covering Levi corresponding to a given base downstairs while keeping the existing tori and their projection.
+
+For the [root comparison](FrameCoverRoots.md), suppose the torus map induces an injection on geometric cocharacters. `LeviCoverRoots.fullFace` applies the zero set construction for based root data to the zero cocharacter. Every root participates. Precomposition on characters is adjoint to postcomposition on cocharacters. The root and coroot identities then produce the base upstairs, even when the centers have different ranks. `simple` and `positive` identify the simple and positive roots for this base.
+
+`galois_index` uses naturality on cocharacters and injectivity of the coroot indexing map downstairs. It shows that the root bijection intertwines the ordinary Galois actions. Hence the new simple system is stable whenever the lower chamber is rational. Over the separable closure `aligned` chooses a pinning for that base. Assuming injectivity on geometric cocharacters and rationality of the chamber downstairs, `chamber` proves that the star and ordinary Galois actions on the new upper root datum agree. Equivariance of the chosen simple-root vectors is a separate condition and is not asserted here.
+
+For an [integral chamber in the cover](FrameCoverChamber.md), `FrameLeviCover.Chamber.matching` changes the upper pinning using this base. It keeps the integral models, torus maps and the inverse image level. `matched_simple`, `matched_coroot` and `matched_root` give the identities on the resulting data.

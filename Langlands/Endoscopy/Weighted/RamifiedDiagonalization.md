@@ -1,0 +1,9 @@
+# A common ramified stage for diagonalization
+
+For a single pair of root values of order $1/2$, the order-one case of Halleck-Dubé, Lemma 16.20, pp. 158–159, calls for a local comparison of integral representatives. This module gives a finite splitting field on which to study them. It works with an integral regular parameter, a reflection-closed Levi root set, an integral family and a toral Levi model, in prime characteristic away from the Weyl group order.
+
+`OnePair.inertia_values` applies the wall stabilizer computation to the Galois correction. Each inertia element acts on the toral vector either trivially or by the exceptional reflection. Thus the square of the exceptional value is unramified. Since some inertia element moves that value, its negative is distinct from it. In particular an inertia element fixing the value fixes every coordinate.
+
+`RamifiedRootStage.exists_point` intersects four open subgroups of the absolute Galois group. They fix a given unramified splitting field, kill the prescribed finite quotient, fix the exceptional value, and fix a geometric point. The fixed field is finite. For a point fixed by the inertia elements fixing the exceptional value, this field has the required inertia property. Descent of the point uses its affine coordinates.
+
+`LocalLieFamily.ramifiedDiagonalization` applies this construction to the pinned diagonalizer supplied by `singleRootDefect`, retaining its integral defect formula and the positive orientation of the exceptional pair. The resulting field splits the pinned torus because it contains the chosen unramified splitting field. For a regular toral vector `RamifiedDiagonalization.of_geometric` obtains a diagonalizer over this same field for each geometric conjugate by descent with split centralizer. This last assertion concerns field-valued conjugacy and imposes no integrality on the new diagonalizer.

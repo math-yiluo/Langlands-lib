@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.CoTempered.InitialRecovery
+import Langlands.Endoscopy.CoTempered.InitialRecoveryOnSupport
 import Langlands.Endoscopy.CoTempered.InitialRebuildProof
 import Langlands.Endoscopy.CoTempered.InitialExchangeProof
 import Langlands.Endoscopy.CoTempered.InitialReductionProof
@@ -78,7 +78,7 @@ private theorem outside (φ : Multiset (W × ℕ)) {l : List W} (hb : b ∉ l) (
     simp [initialLoss, he, Multiset.mem_replicate, Ne.symm hne] at hmem
 
 variable (K : InitialStandardStep S j a D' I res seg)
-    (R : InitialRecoveryRules S j a D D' I (S.param σ)) (hr : InitialReduced S σ)
+    (R : InitialRecoveryRulesOnSupport S j a D D' I (S.param σ)) (hr : InitialReduced S σ)
     (ho : ∀ b d, (b,1) ∈ S.param σ → (b,d) ∈ S.param σ → Odd d)
 
 include R hr ho in
@@ -186,7 +186,7 @@ private theorem isolated (hb : b ∈ initialGaps (S.param σ)) :
     intro c hne
     exact ones_bound hpar h1 c (fun h => Finset.mem_toList.mpr (Finset.mem_erase.mpr ⟨hne,h⟩))
   have hm' : (b,1) ∈ S.param t := by rw [← Multiset.count_pos, hc]; exact Multiset.count_pos.mpr hmem
-  obtain ⟨τ,hτ,hp',he'⟩ := initialExchange S j a b _ _ R.criterion
+  obtain ⟨τ,hτ,hp',he'⟩ := initialExchangeOnSupport S j a b _ _ R.criterion
     (R.restrict b hbo) (R.commute b hb) (R.split b hb) t hb' (Multiset.count_pos.mpr hm')
     (by rw [hc]; exact heven) ho' ht
   rw [← hτ,(K.tempered τ).1] at hg
@@ -210,7 +210,7 @@ end Recovery
 open Recovery in
 /-- Conditional reconstruction of the multisegment, the residual parameter and
 all residual generator values in the initial case. -/
-theorem initialRecovery : InitialRecoveryStatement.{u,v,a} := by
+theorem initialRecoveryOnSupport : InitialRecoveryOnSupportStatement.{u,v,a} := by
   intro W U S j a D D' I res seg K σ R hr ho
   let l := (initialOnes (S.param σ)).toList
   have hl : l.Nodup := Finset.nodup_toList _
@@ -237,5 +237,12 @@ theorem initialRecovery : InitialRecoveryStatement.{u,v,a} := by
   · have hb : b ∈ l := Finset.mem_toList.mpr (mem_initialOnes.mpr (mem_initialEven.mp he).1)
     simp [he,hb]
   simp [he]
+
+/-- Specialization to recovery rules requiring a split at every isolated source. -/
+theorem initialRecovery : InitialRecoveryStatement.{u,v,a} := by
+  intro W U S j a D D' I res seg K σ R
+  exact initialRecoveryOnSupport S j a D D' I res seg K σ
+    ⟨R.criterion,R.full,R.zero,R.transport,R.restrict,R.commute,
+      fun b hb => (R.split b hb).onSupport⟩
 
 end Langlands.Endoscopy.CoTempered

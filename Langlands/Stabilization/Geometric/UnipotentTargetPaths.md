@@ -1,0 +1,9 @@
+# Transfer followed by restriction on the target
+
+The comparison in Arthur, *A stable trace formula I*, §10 pp. 139–140, requires evaluating a constant term of a transferred test. This module uses the stable normalization of §1 (1.6) and regular matching of §4 p. 64 to put that order of operations in the `FinitePath` and `JointPath` formulas for the ambient transfer row.
+
+`RowChange.scaled` keeps the ambient row, with identity map on its source orbits and source scale one. Its target multiplier and the factor relating the two rows are the same unit $r$.
+
+For `TargetLevi.finitePath` the ambient test $g$ is locally matched to $f$, and the test $u$ on the target Levi is the constant term of $g$. The argument uses the specified component, point and Haar comparison. `finiteValues` computes the orbital integrals of a test represented on that component by $r w_D(z) u$, where $w_D(z)$ is the Levi base weight. The bijection with the ambient representatives is the composite of the bijection in `finiteValues` with `TargetLevi.classes`. By `TargetLevi.value` each integral becomes $r w_B(q)$ times the classical integral of $g$ at the corresponding ambient representative. Local constancy of $g$ gives the necessary continuity.
+
+`TargetLevi.jointPath` uses the same construction for the selected tuple of components at infinity, assuming continuity on that tuple. `jointValues` supplies the initial equivalence and `jointClasses` the change to ambient representatives. Pulling the product of the multipliers out of both weights reduces the equality to `TargetLevi.joint_value`. The matching and constant term are joint at infinity. Both results require the target parabolic data, matching, test identities and compatibility with the orbital arguments at the given points. They impose no global product condition on the multipliers.

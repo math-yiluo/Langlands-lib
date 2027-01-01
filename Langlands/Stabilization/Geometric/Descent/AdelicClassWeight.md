@@ -1,0 +1,9 @@
+# A common rational indicator in one adelic class
+
+In the rational descent formula of Arthur, *A stable trace formula II. Global descent formulas*, (1.4) and (2.8), the indicator tests ellipticity and conjugacy into the prescribed levels outside $S$. This module proves the constancy needed to extract that factor from a sum over one adelic class in the setting of §6.
+
+If the diagonal images of $s$ and $t$ satisfy $t=asa^{-1}$, a conjugator $g$ placing $s$ in the levels gives $ga^{-1}$ for $t$. The computation in `RationalSS.outside_of_diagonal` is placewise and needs no condition on the levels. For rational semisimple sections in a component of a group with simply connected derived group, `semisimpleCentralizer` gives connected reductive full centralizers. The geometric conjugacy detected at an infinite place then preserves ellipticity by `GeometricEllipticity.elliptic_iff`. Together these give `RationalSS.weight_of_diagonal`.
+
+`RationalFibre.fibreWeight_eq_of_adelicClass` first replaces arbitrary rational representatives by the standard ones. Equality of the adelic indices identifies the components and supplies the adelic conjugacy just used. Thus `adelicRow_weight` factors out the indicator at any one anchor. This identity uses the finite-sum convention of `finsum` and holds independently of support. For its use in a regrouping, `sum_adelicRow` separately requires finite support of the weighted terms.
+
+Finally `BoundedRep.of_adelicClass` uses a bounded lift at one index to deduce nonzero weight everywhere in the block. Assuming every nonzero weight admits a bounded lift, it obtains such a lift at every index in the block. The nonzero-weight lifting hypothesis is the conclusion supplied for sufficiently large sets and suitable levels by `RationalFibre.eventually_boundedRep`.

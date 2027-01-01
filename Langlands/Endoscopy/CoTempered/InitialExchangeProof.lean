@@ -1,4 +1,4 @@
-import Langlands.Endoscopy.CoTempered.InitialUnitary
+import Langlands.Endoscopy.CoTempered.InitialUnitaryOnSupport
 
 /-! # The sign exchange for an isolated class of even multiplicity -/
 
@@ -23,7 +23,7 @@ private theorem other {p q r : U} {v : U →₀ ℕ}
   rw [single_eq_of_ne hn, Finsupp.add_apply, single_eq_same] at h
   omega
 
-private theorem base (R : InitialRankOne S j a b F I) (ht : InitialDiscrete S t)
+private theorem base (R : InitialRankOneOnSupport S j a b F I) (ht : InitialDiscrete S t)
     (hb : ∀ d, (b,d) ∉ S.param t) (hi : single (j σ) 1 ≤ I (single (j t) 1)) :
     ∃ τ, j τ = a (j σ) ∧ S.gen τ b 1 = -S.gen σ b 1 ∧
       I (single (j t) 1) (j τ) ≠ 0 := by
@@ -62,7 +62,7 @@ end Exchange
 open Exchange in
 /-- An isolated class of positive even multiplicity at length one keeps its
 parameter and has its generator value negated under Aubert duality. -/
-theorem initialExchange : InitialExchangeStatement.{u,v,a} := by
+theorem initialExchangeOnSupport : InitialExchangeOnSupportStatement.{u,v,a} := by
   intro W U S j a b F I hS P ha R σ hb hpos he ho hr
   obtain ⟨k,hk⟩ := he
   induction k generalizing σ with
@@ -105,5 +105,16 @@ theorem initialExchange : InitialExchangeStatement.{u,v,a} := by
       obtain ⟨τ,hτ,hp',hg'⟩ := P s (a (j σ)) hi'
       have hm := Multiset.count_pos.mp (show 0 < (S.param t).count (b,1) by omega)
       exact ⟨τ,hτ,by rw [hp',hp,hφ],by rw [hg' _ _ (hp.symm ▸ hm),he,hg _ _ hm]⟩
+
+/-- An unconditional split in particular gives the split at an occurring member. -/
+theorem InitialRankOne.onSupport {W U : Type*} {S : DerivativeSystem W}
+    {j : S.Rep ↪ U} {a : Equiv.Perm U} {b : W} {F I : Module.End ℕ (U →₀ ℕ)}
+    (R : InitialRankOne S j a b F I) : InitialRankOneOnSupport S j a b F I :=
+  ⟨R.remove,fun t ht hb _ _ => R.split t ht hb,R.alternating⟩
+
+/-- The exchange with the stronger hypothesis of unconditional splitting. -/
+theorem initialExchange : InitialExchangeStatement.{u,v,a} := by
+  intro W U S j a b F I hS P ha R
+  exact initialExchangeOnSupport S j a b F I hS P ha R.onSupport
 
 end Langlands.Endoscopy.CoTempered

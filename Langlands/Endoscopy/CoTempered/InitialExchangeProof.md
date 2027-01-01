@@ -1,19 +1,65 @@
-# Proof of the sign exchange
+# Sign exchange on an isolated length-one class
 
-`initialExchange` proves [InitialExchangeStatement](InitialExchange.md), the isolated last step in the proof of Atobe–Mínguez, *The explicit Zelevinsky–Aubert duality*, Proposition 5.4, p. 398, used for the character in AGIKMS, Lemma 7.2.2(2), p. 123. Write $[\sigma]$ for the basis vector at $j(\sigma)$ and $\phi(\sigma)$ for the parameter. If some member $\tau$ has $j(\tau)=a(j(\sigma))$, call it the dual $\widehat\sigma$.
+[`initialExchangeOnSupport`](InitialExchangeOnSupport.md) proves the
+isolated sign calculation in Atobe–Mínguez, *The explicit Zelevinsky–Aubert
+duality*, Proposition 5.4, p. 398, in the conditional form used for AGIKMS,
+Lemma 7.2.2(2), p. 123. Write $[s]$ for the basis vector at $j(s)$ and
+$\phi(s)$ for its parameter. A dual member $\widehat s$ must satisfy
+$j(\widehat s)=a(j(s))$. The proof produces such a member with the same
+parameter and the opposite generator value at $(b,1)$.
 
-The proof is by induction on $k$, where $2k$ is the multiplicity of $(b,1)$ in $\phi(\sigma)$. Positivity excludes $k=0$.
+## Removing a pair
 
-**Removing one pair.** `InitialRankOne.remove` gives a member $t$ with $[\sigma]\le I[t]$. `PairRestriction` at $t$ then gives $\phi(\sigma)=\phi(t)+2\cdot(b,1)$, and the generator values of $\sigma$ and $t$ agree on $\phi(t)$. So $t$ has multiplicity $2k-2$ at $(b,1)$, the class $b$ still occurs only at length one, and the other length-one multiplicities are still at most one. The private lemma `descend` shows that every block of $\phi(t)$ of length $d\ge 2$ still has multiplicity at most one and vanishing full derivative. Such a block lies over a class different from $b$, so the block of length $d-2$ that the derivative criterion `Criterion.deriv_eq_none_iff` asks for in $\phi(\sigma)$ is also in $\phi(t)$. The generator values entering the criterion are unchanged.
+Induct on $k$ where $2k$ is the positive multiplicity of $(b,1)$ in
+$\phi(\sigma)$. `InitialRankOneOnSupport.remove` gives a member $t$ with
+$[\sigma]\le I[t]$. `PairRestriction` gives
+$\phi(\sigma)=\phi(t)+2\cdot(b,1)$ and equality of generator values on
+$\phi(t)$. Thus $(b,1)$ has multiplicity $2k-2$ there and is the only
+possible block on the line $b$. Other length-one multiplicities remain
+at most one.
 
-**The first pair ($k=1$).** Now $b$ is absent from $\phi(t)$, and $t$ satisfies `InitialDiscrete`. Applying `InitialRankOne.atMember` with $[\sigma]\le I[t]$ gives $I[t]=[x]+[y]$, where the values of $x$ and $y$ at $(b,1)$ are opposite and $[t]\le F[x]$, $[t]\le F[y]$. Since $[\sigma]\le I[t]$, the member $\sigma$ is $x$ or $y$. Suppose $\sigma=x$ and write $F[x]=[t]+w$ with $w$ effective. The accompanying alternating formula gives
+The lemma `descend` preserves the multiplicity bound and derivative
+vanishing for every occurring $(c,d)$ of length at least two. Necessarily
+$c\ne b$. For $d>2$ the block of length $d-2$ required by the derivative
+criterion survives removal, as do the generator values at both lengths.
+For $d=2$ the criterion uses only the value at length two, also unchanged.
 
-$$[x]+[\widehat x]=IF[x]=[x]+[y]+Iw.$$
+## The first pair
 
-Cancel $[x]$ and evaluate at $j(y)$. The right side is at least one there, so $a(j(x))=j(y)$, that is, $\widehat x=y$. Its value at $(b,1)$ is therefore the negative of that of $x$. The case $\sigma=y$ is the same with $x$ and $y$ exchanged (private lemmas `other` and `base`). No numerical formula for the Jacquet multiplicity is used. As $[\widehat\sigma]$ has a nonzero coefficient in $I[t]$, `PairRestriction` gives $\phi(\widehat\sigma)=\phi(t)+2\cdot(b,1)=\phi(\sigma)$.
+When $k=1$, the member $t$ satisfies `InitialDiscrete` and its parameter
+has no block on $b$. The inequality $[\sigma]\le I[t]$ from removal is
+exactly the witness for `InitialRankOneOnSupport.atMember`. It gives
+$I[t]=[x]+[y]$, opposite generator values at $(b,1)$, the two bounds
+$[t]\le F[x],F[y]$ and the alternating identity for $\sigma$. A zero
+column could supply no such witness.
 
-**More pairs ($k\ge 2$).** The induction hypothesis applies to $t$ and gives $\widehat t$, with $\phi(\widehat t)=\phi(t)$ and the opposite value at $(b,1)$. Commutation of Aubert duality with induction, `AubertDerivative a I I`, transports the coefficient:
+The lemma `base` shows from the coefficients that $\sigma=x$ or
+$\sigma=y$. In the first case write $F[x]=[t]+w$ with $w$ effective.
+The alternating identity gives
+
+$$[x]+[a(j(x))]=IF[x]=[x]+[y]+Iw,$$
+
+where $[a(j(x))]$ here denotes the basis vector at the displayed index.
+Cancel $[x]$ and evaluate at $j(y)$. The right side is at least one,
+so $a(j(x))=j(y)$ by the lemma `other`. For $\sigma=y$ interchange the
+two terms. In either case the dual member occurs in $I[t]$ and
+`PairRestriction` gives $\phi(\widehat\sigma)=\phi(\sigma)$. This
+argument needs no exact multiplicity for $F[x]$ or $F[y]$.
+
+## Further pairs
+
+When $k\ge 2$, the induction hypothesis gives $\widehat t$ with the
+same parameter as $t$ and the opposite value at $(b,1)$. Commutation of
+Aubert duality with induction gives
 
 $$I[\widehat t]\,(a(j(\sigma)))=I[t]\,(j(\sigma))\ne 0.$$
 
-`PairRestriction` at $\widehat t$ then gives a member $\tau$ with $j(\tau)=a(j(\sigma))$ and $\phi(\tau)=\phi(\widehat t)+2\cdot(b,1)=\phi(\sigma)$. Since $(b,1)$ still occurs in $\phi(t)$, restriction of the character gives $\mathrm{gen}_\tau(b,1)=\mathrm{gen}_{\widehat t}(b,1)=-\mathrm{gen}_t(b,1)=-\mathrm{gen}_\sigma(b,1)$.
+`PairRestriction` at $\widehat t$ now supplies $\widehat\sigma$ with
+parameter $\phi(\widehat t)+2\cdot(b,1)=\phi(\sigma)$. Since $(b,1)$
+still occurs in $\phi(t)$, character restriction identifies the values of
+$\widehat\sigma$ and $\sigma$ there with those of $\widehat t$ and $t$
+respectively, giving the sign change.
+
+Finally `InitialRankOne.onSupport` applies an unconditional splitting
+rule at each witnessed constituent and retains removal and alternation.
+This gives [`initialExchange`](InitialExchange.md) by specialization.

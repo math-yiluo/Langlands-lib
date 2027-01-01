@@ -1,22 +1,74 @@
-# Proof of conditional reconstruction
+# Recovering the standard data with splitting on support
 
-`initialRecovery` proves [InitialRecoveryStatement](InitialRecovery.md), the conditional form of the reconstruction in Atobe–Mínguez, *The explicit Zelevinsky–Aubert duality*, Proposition 5.4, p. 398, used in AGIKMS, Lemma 7.2.2(2), p. 123. It combines `initialReduction`, `initialRebuild` and `initialExchange`. Write $[\sigma]$ for the basis vector at $j(\sigma)$, $\widehat{[\sigma]}$ for the basis vector at $a(j(\sigma))$, $\phi$ for the parameter of $\sigma$ and $m_b$ for the multiplicity of $(b,1)$ in $\phi$.
+[`initialRecoveryOnSupport`](InitialRecoveryOnSupport.md) reconstructs the
+standard multisegment, the residual parameter and its generator values.
+This is a conditional form of Atobe–Mínguez, *The explicit Zelevinsky–Aubert
+duality*, Proposition 5.4, p. 398, in the segment convention of AGIKMS,
+Lemma 7.2.2(2), p. 123. Write $[s]$ for the basis vector at $j(s)$,
+$\widehat s$ for the index $a(j(s))$, and $\phi$ for the parameter of
+$\sigma$.
 
-**Transport to the dual side.** `Recovery.transport` shows that Aubert duality intertwines `initialProcess D φ l` with `initialProcess D' φ l` for every list of classes satisfying `InitialRecoveryRules.transport`. It composes `AubertDerivative.power` for the power at exponent zero with `AubertDerivative.comp` along `ascentJacquet` and along the product. The private lemma `reduce` applies `initialReduction` to a list of distinct classes of `initialOnes φ` and transports the result. It gives $\tau$ and $m>0$ with `initialProcess D' φ l` $\widehat{[\sigma]}=m\widehat{[\tau]}$, together with the parameter, sign, multiplicity and reduction conclusions of `initialReduction` for $\tau$.
+## Reduction and transport
 
-**Several unitary factors (private lemma `restrict_power`).** `PairRestriction` for $I$ at every member implies `PairRestriction` for $I^k$ with $k$ pairs. A constituent of $I^{k+1}[t]$ comes from a constituent of $I^k[t]$ (private lemma `support_step`). Each step adds a pair and restricts the character.
+`Recovery.transport` intertwines the ordered Jacquet products
+`initialProcess D φ l` and `initialProcess D' φ l` by Aubert duality.
+It uses `AubertDerivative.power` at zero and `AubertDerivative.comp`
+along the positive exponents of `ascentJacquet` and along the list.
+For any list $l$ of distinct classes in `initialOnes φ`, `reduce` applies
+`initialReduction` and transports its action on $[\sigma]$. The dual
+product sends the basis vector at $\widehat\sigma$ to a positive multiple
+of the basis vector at $\widehat\tau$ for a reduced $\tau$. The original
+reduction gives its parameter and signs and bounds its multiplicities at
+length one over $l$ by one.
 
-**Undoing the derivatives (private lemma `undo`).** Let $l$ be a list of distinct classes of `initialOnes φ`. Let $\tau$ be reduced with `initialProcess D' φ l` $\widehat{[\sigma]}=m\widehat{[\tau]}$, $m>0$, and length-one multiplicity at most one over the classes of $l$. Write $\widehat\sigma=a(j(\sigma))$ and $\widehat\tau=a(j(\tau))$. By induction on $l$:
+## Undoing the derivatives
 
-- `seg` $\widehat\sigma$ is `seg` $\widehat\tau$ plus the sum over $b\in l$ of `initialSegment b (initialHeight φ b)`;
-- the parameter of `res` $\widehat\sigma$ is that of `res` $\widehat\tau$ plus $2\cdot{}$`initialUnits φ b` copies of $(b,1)$ for each $b\in l$;
-- the generator values of `res` $\widehat\sigma$ and `res` $\widehat\tau$ agree on the parameter of `res` $\widehat\tau$.
+`undo` inducts on $l$. For the empty list the product is the identity,
+so injectivity gives $\tau=\sigma$. For a list starting with $b$, the
+product acts by its tail first. Applying `reduce` to the tail gives $r$
+and a positive coefficient. The induction hypothesis relates the standard
+data at $\widehat\sigma$ and $\widehat r$. The tail removes no block on
+$b$ by `outside`, so $r$ has the original multiplicities there.
 
-For the empty list the operator is the identity, so $\tau=\sigma$. For $b::l$, `reduce` on the tail gives $r$, and the induction hypothesis relates $\widehat\sigma$ with $a(j(r))$. The losses of the tail do not meet the class $b$ (private lemma `outside`), so $r$ has the original multiplicities over $b$. `InitialZero` at $r$ gives the vanishing of the $(k+1)$-st power at exponent zero, $k=\lfloor m_b/2\rfloor$. `AubertDerivative.power_zero_iff` transports this vanishing to $a(j(r))$. The head factor of the product sends a positive multiple of $a(j(r))$ to $m\widehat{[\tau]}$, so `InitialStandardStep.step` applies. It adds `initialSegment b (initialHeight φ b)` to the multisegment, and `res` $a(j(r))$ occurs in a power of $I_b$ applied to `res` $\widehat\tau$. The private lemma `units` identifies the exponent with `initialUnits φ b`: it is $k-1$ for classes of positive height and $k$ otherwise, including height zero. `restrict_power` then supplies the added pairs and the restriction of generator values. These facts compose with the induction hypothesis.
+Let $k=\lfloor\phi(b,1)/2\rfloor$, using $\phi(b,1)$ for the
+multiplicity, and let $y$ be `initialHeight φ b`. `InitialZero` at $r$
+gives vanishing of the $(k+1)$-st power at zero.
+`AubertDerivative.power_zero_iff` transports it to $\widehat r$. The
+remaining product on $b$ takes the positive multiple at $\widehat r$ to
+the given positive multiple at $\widehat\tau$. Thus `InitialStandardStep.step`
+adds `initialSegment b y` to the multisegment at $\widehat\tau$ to give
+that at $\widehat r$. It also exhibits the residual member at
+$\widehat r$ in the induction from that at $\widehat\tau$ with exponent
+`initialUnits φ b`, equal to $k-1$ for $y>0$ and $k$ otherwise.
 
-**The full list.** Take $l$ to list all of `initialOnes φ`, and let $t$ be the member given by `reduce`. Every length-one multiplicity of $t$ is at most one (private lemma `ones_bound`), and $t$ is reduced, so $t$ satisfies `InitialDiscrete`. By `InitialStandardStep.fixed` and `InitialStandardStep.tempered`, $a(j(t))=j(t)$, `res` $j(t)=t$ and `seg` $j(t)=0$. Then:
+For this power of induction, `support_step` traces any nonzero coefficient
+through an intermediate constituent. Thus `restrict_power` iterates
+`PairRestriction`, adding one pair at each step and preserving all old
+generator values. Combining with the induction hypothesis gives the sum of
+segments, the sum of added pairs and character restriction for the full list.
 
-- The multisegment of $\widehat\sigma$ is the sum of `initialSegment b (initialHeight φ b)` over `initialOnes φ`. This is `initialStandard φ` (private lemma `sum_segments`): classes of odd multiplicity and of height zero contribute no segment.
-- `initialRebuild`, applied to the parameter of $t$, identifies the parameter of `res` $\widehat\sigma$ with `initialRest φ (initialPositive φ)`.
-- Let $(b,d)$ lie in that parameter but not be a pair $(b,1)$ with $b\in{}$`initialGaps φ`. Then `initialRebuild` places $(b,d)$ in the parameter of $t$. By `undo` its value is the value at $t$, and by `initialReduction` this is $-\mathrm{gen}_\sigma(b,d)$ exactly when $b\in{}$`initialEven φ`, since every such class is in the list.
-- Let $b\in{}$`initialGaps φ`, with positive even $m_b$ and height zero, and $d=1$. Here $(b,1)$ is absent from the parameter of $t$, and the private lemma `isolated` determines the value. Apply `reduce` to the list of `initialOnes φ` without $b$. The resulting $t'$ has the original multiplicities over $b$. By height zero and oddness, $b$ occurs in it only at length one. Its other length-one multiplicities are at most one and it is reduced. `initialExchange` uses `InitialRecoveryRules.restrict`, `commute` and `split` for $b$. It gives $\tau$ with $j(\tau)=a(j(t'))$, the same parameter, and the opposite value at $(b,1)$. Since `res` $j(\tau)=\tau$, `undo` for this list gives $\mathrm{gen}_{\mathrm{res}\,\widehat\sigma}(b,1)=\mathrm{gen}_\tau(b,1)=-\mathrm{gen}_{t'}(b,1)=-\mathrm{gen}_\sigma(b,1)$, the last because $b$ is not in that list.
+## The residual character
+
+Take the list of all classes in `initialOnes φ`. Its reduced member $t$
+is discrete by `ones_bound`. `InitialStandardStep.fixed` and `tempered`
+identify $\widehat t=j(t)$ with residual member $t$ and empty multisegment.
+The lemma `sum_segments` gives `initialStandard φ`, since only even
+multiplicity classes of positive height contribute segments. `initialRebuild`
+identifies the reconstructed parameter with `initialRest φ (initialPositive φ)`.
+It also shows that except at $(b,1)$ for $b$ in `initialGaps φ`, every
+surviving label occurs in the parameter of $t$. Its value follows from
+`undo` and `initialReduction`, with the sign negated on `initialEven φ`.
+
+For a gap $b$, the lemma `isolated` runs the calculation with $b$ omitted
+from the list. The result $t'$ retains the original multiplicities on $b$.
+Height zero and the oddness hypothesis force the only length there to be
+one. All other length-one multiplicities are at most one. The restriction,
+commutation and supported rank-one rules now give
+[`initialExchangeOnSupport`](InitialExchangeProof.md) at $t'$. Its dual has
+the same parameter and the opposite value at $(b,1)$. The tempered readout
+and `undo` transport that value to the residual member at $\widehat\sigma$.
+Omission of $b$ kept the value at $t'$ equal to the original one, proving
+the remaining sign change.
+
+[`initialRecovery`](InitialRecovery.md) follows by applying
+`InitialRankOne.onSupport` at each gap and retaining all other rules.

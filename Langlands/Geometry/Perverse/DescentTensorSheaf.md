@@ -1,0 +1,5 @@
+# Tensor products under geometric fibre descent
+
+`WeightAmplification.sheafDescentTensor` compares tensoring arithmetic sheaves and then taking their Weil sheaves with taking the native tensor of the two Weil sheaves. This is a natural isomorphism of bifunctors for the geometric fibre construction followed by the inverse condensed coefficient equivalence.
+
+The argument is a bifunctorial version of the geometric fibre calculation in `Langlands.Correspondence.Laumon.GeometricFiberWeilTensor`. For a monoidal functor with a monoidal Frobenius invariance isomorphism, the tensor comparison intertwines the two Frobenius maps. It therefore lifts to the category of objects with a Frobenius isomorphism. Apply this to pullback to the geometric fibre. The native coefficient comparison is natural in both variables by the naturality of the condensed tensor comparison after forgetting Frobenius. The counit of the coefficient equivalence then identifies both constructions in the condensed model, and full faithfulness lifts the result.

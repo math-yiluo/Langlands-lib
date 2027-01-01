@@ -1,0 +1,7 @@
+# Rank at a rational fibre
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.1.4 and 7.5.2–3 (pp. 111–112 and 123–124), associates to a polarized Tate module a quotient coming from the abelian part of the Chevalley decomposition. `RationalRadicalRankStatement` isolates the dimension calculation on a rational fibre over an algebraically closed field algebraic over a finite field, using the degree −1 cohomology of normalized compact homology.
+
+The ambient smooth morphism has relative dimension d. Its specified geometric fibre is a connected commutative group with Chevalley quotient B of dimension e. Assume that for every ample line bundle on B one can trivialize the twist so that the e-th power of the first Chern class is nonzero. For a pairing on the degree −1 sheaf, `HasRationalRadical` requires equality of the geometric radical with the kernel of the homology push to B after the prescribed fibre comparisons. Then the quotient by the radical is finite dimensional of dimension 2e.
+
+The numerical conclusion uses the quasi-lift of a positive multiple of the identity of B. Its homology push gives a section up to a nonzero scalar, and the exterior algebra computation gives the dimension of the first homology of B. The hypothesis on the radical refers to the push itself and leaves its surjectivity to be proved. The calculation requires no action on a separate projective scheme.

@@ -1,0 +1,9 @@
+# Normalization and the enlarged comparison in one field
+
+`MixedImageScopeStatement` is a criterion for two inputs to [AGIKMS §7.6, step (c), pp. 132–136](https://arxiv.org/abs/2410.13504v3). It combines the [ordered Levi comparison](MixedLeviOrdered.md), [fiber argument](MixedLeviFibers.md) and [comparison on distinct geometric rows](MixedImageFamily.md) in the field of the chosen packet case.
+
+Fix a case (4c), a replacement pair $P$ for the identity relabelling, the tensor catalog of the common field and an assigned Aubert family $U$ satisfying `Star`. Assume the results in `MixedImageScope.Lemmas`, packet input, standard range, coordinates, Weil choices, weight comparison, the catalog shape and exchange equations. The geometric operators over the field induce $U.J$. The remaining conditions include triviality at degree zero away from even orthogonal groups, regularity for even orthogonal tempered keys in range, the trivial endpoint, reflections and the smaller Levi operators of `MixedPowerRow.Operators`.
+
+In good type, assume ordered cuts with charts for every component, an expansion with mixed matrix simultaneously conjugate to the $(d-1,2)$ block, and `MixedImageFamily.DistinctRows` for the move selected by the catalog. The latter includes the local geometric data and descent on the invariant image. On the even orthogonal branch at $P.x$, assume the reflection chart and sign law.
+
+Then $P.p$ is normalized. Moreover, given selection data on the enlarged row with the same duality as $U$, a tempered starting key $e$ and good type, one obtains `MixedImageScope.Source`. This means that a single comparison from $P.y$ to $P.x$ moves the specified generators, agrees on duals and signs with the selected duality, and supplies `MixedBranch.Factors` for every expansion of the original chain.

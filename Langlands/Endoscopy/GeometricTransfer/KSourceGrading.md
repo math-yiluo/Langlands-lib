@@ -1,0 +1,11 @@
+# Detecting the source graded pieces on real K-spaces
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.2 pp. 76–77, describe the graded pieces of the invariant test quotient by Weyl-invariant cuspidal classes. This enters simultaneous transfer in I.4.12 p. 97 (1) and I.4.13 p. 101. `ParabolicRows.sourceGrading` gives a sufficient criterion for the proper Levi part of this description in a real K-space diagram. The criterion uses comparisons on dense sets in each regular component, so that singular columns need no individual choices of representatives.
+
+For `D` giving the source parabolic integrals and regular comparison data, `D.pull p s` consists of Levi columns realized by common regular pairs with ambient column in `s`. The set `D.fromLevis s` consists of ambient columns whose evaluations are scalar multiples of ambient evaluations from such pairs for Levis in `s`. The scalar may vanish since only propagation of vanishing is needed. The constant term identity on pairs propagates zeros through both constructions. Density in a Levi and closedness of orbital zero sets then imply vanishing of the whole constant term.
+
+* `Covers` asks that each Levi see a dense set from the chosen representatives of its degree. If the representative constant terms vanish, the preceding argument gives vanishing in that entire degree. Combining this with the assumed higher vanishing proves detection.
+* `LeviModel.SourceComparison` requires source comparisons in the smaller diagram. For each further restriction, a dense set of columns must come by two successive pulls from higher ambient degrees. Thus higher vanishing makes the representative constant term cuspidal. For each Weyl operator, `compatible` requires that the operator on the Levi and the two ambient evaluations be related by the same scalar. The constant term identity gives fixedness on these columns, hence everywhere by density. The model's characterization of the Weyl-invariant cusp space now gives the leading term assertion.
+* For finitely many representatives, `SourceRows.Germs.lift` assembles the prescribed leading terms by smooth gluing and summation.
+
+The comparisons, the identification of the invariant cusp spaces and the local existence of the lifts are hypotheses of this criterion.

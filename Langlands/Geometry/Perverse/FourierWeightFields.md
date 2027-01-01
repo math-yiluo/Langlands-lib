@@ -1,0 +1,5 @@
+# Fourier tests over finite extensions
+
+`FieldFourierTests` asks for upper bounds on the compact push to the base of a product with the line, after extending the source to a finite field extension. The multiplier is the Fourier kernel pulled back by the pair consisting of the line coordinate and a constant frequency over that extension. All sheaf operations still take place over the ground field.
+
+`fourierTestsOfFields` specializes these tests to the residue field of each closed point of the frequency line. That field is finite and separable over the ground field. The fiber of the second projection of the plane represents the line over this residue field. Pasting its defining pullback with the product square for the plane and then with the change of base along the source coordinate identifies the test scheme with the source over the extension. Its projection is finite étale by base change. The composition isomorphism for sheaf pullback identifies the two multipliers, so functoriality of lisse tensor and compact push transfers the bound to `FourierTests` in `FourierWeightFibers`.

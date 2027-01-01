@@ -1,0 +1,7 @@
+# Transfer of integral and product tests across a wall
+
+The adjacent normalization in the upper comparison of AGIKMS Theorem 6.5.1 uses two relations between the forward and backward maps. `WallEntry` specifies two meromorphic maps for one ordered pair of chambers. On a nonempty open set it requires their integral realizations for the given measures and a `PairedIntegrals` witness, with forward parameter $s$ and backward parameter $-\overline{s}$. On a possibly different nonempty open set the composite at equal arguments must act by the product of the two specified scalars.
+
+`WallEntry.transfer` gives the paired integral test and the scalar identity on nonempty open sets for a common meromorphic unramified family with the same measures. The common family need only realize the two integrals on its own nonempty open sets. The height and smoothness assumptions give `MeromorphicPair.agree_twists` for both entries, using the image of the reflected integral region for the reverse entry. Each equality holds on a dense open set by `OffZeros.denseOpen`.
+
+The map `reflectedParameters` is a homeomorphism. Shrink the reflected integral region first by the forward equality and then by the preimage of the backward equality. For the equal-argument test use the identity homeomorphism instead. This preserves openness and nonemptiness without requiring any intersection between the original regions of realization of the common family and those of the test maps.

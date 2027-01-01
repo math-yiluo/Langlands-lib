@@ -1,0 +1,7 @@
+# Sup norms in coordinates of a rational integral model
+
+Fix a rational basis of the tangent space at the identity and affine algebra generators of the integral model. At almost every finite place, for any regular chart with the prescribed basis, the sup norm of the displacements of the generators from their values at the identity equals the sup norm of the parameters near zero. The neighbourhood can depend on the place and the chart.
+
+The differential of the coordinate family in this basis is an injective rational linear map by the [tangent separation lemma](../../GroupScheme/IntegralModel/ArithmeticCongruenceTests.md). Choose a linear left inverse. Almost everywhere every entry of both matrices has norm at most one, by restrictedness of diagonal adeles. Each matrix then contracts the sup norm by the ultrametric sum inequality. Since their product in the appropriate order is the identity, the forward matrix preserves the norm.
+
+The strict derivatives in `RegularParameters` identify the derivative of the family in a local chart with this matrix after scalar extension. It suffices to check entries on the standard basis, where the formula for tangent coordinates under base change applies. For parameters $x$ sufficiently close to zero, the first-order error has norm at most $\|x\|/2$. For $x\ne 0$ this is strictly less than the norm of the linear term, so the ultrametric inequality gives exact equality of norms. The origin is immediate, including in dimension zero.

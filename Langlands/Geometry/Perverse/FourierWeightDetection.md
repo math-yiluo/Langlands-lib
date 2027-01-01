@@ -1,0 +1,7 @@
+# Recovering upper bounds by pullback and Fourier inversion
+
+`boundOfPieces` detects upper weight bounds on a mixed Weil complex by a family of pullbacks whose images cover the closed points. Each source is of finite type over the same finite field. `boundOfSurjective` specializes this to one surjective map. These are auxiliary estimates for reducing weight questions to affine lines.
+
+Over a closed point in one image, take a closed point in the nonempty closed inverse image. The characteristic polynomial on the pulled back stalk is that of a positive power of Frobenius at the given point, with the same power relating the two residue cardinalities. As in the purity calculation in `WeilConjectures.WeilSheaf.UpperStarPointwise`, the eigenvalue bound descends by taking roots. Apply this to each cohomology sheaf and use its original mixed filtration to recover the mixed weight bound.
+
+`fourierUpper` shows that the Fourier transform raises an upper bound by one. Pullback preserves the bound, the Fourier kernel is lisse and punctually pure of weight zero, and the compactly supported image preserves the bound before the final shift. For a nontrivial character, `reflectFourier` recovers the original upper bound. Apply the estimate again with the inverse character, then use `nonempty_iso_fourierTransform_comp_inv`. The three shifts cancel. Tensoring by the Tate sheaf of twist one cancels the remaining twist of minus one and lowers the bound by two.

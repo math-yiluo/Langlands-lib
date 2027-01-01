@@ -1,0 +1,7 @@
+# Integral slices of compact adelic neighbourhoods
+
+For an affine group of finite type over a number field, take a compact identity neighbourhood in the adelic points and a model over a ring of $S$-integers. Its slice at almost every finite place is the integral subgroup of the completed model, under the identification with points supported at that place. Rectangularity of the neighbourhood is unnecessary here.
+
+For one inclusion, use the finite set of regular functions that [tests membership in the completed model](../../Global/IntegralModelComparison.md). Each has compact image on the given neighbourhood, hence is integral throughout that set outside a finite set of places. This gives containment of each projected neighbourhood in the model subgroup at the remaining places.
+
+Conversely, use the fixed [finite-type integral family](../../Global/FiniteTypeIntegralFamily.md), which agrees with the model family almost everywhere. Each regular function is uniformly integral on these subgroups almost everywhere, so [gluing is continuous](../../Global/AdelicRestrictedProductTest.md) on their product with the archimedean points. For each place choose an integral point whose one-place inclusion is outside the neighbourhood if one exists, and otherwise choose the identity. The tuples supported at individual places converge to the identity along the cofinite filter, since each fixed coordinate is eventually the identity. Their glued points therefore eventually lie in the neighbourhood. By the choice of points this proves the reverse inclusion.

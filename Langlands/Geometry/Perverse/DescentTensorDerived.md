@@ -1,0 +1,5 @@
+# Derived tensor products under Weil descent
+
+`WeightAmplification.derivedDescentTensor` lifts `sheafDescentTensor` to a natural isomorphism of derived bifunctors. The source tensor is the derived monoidal tensor of arithmetic modules and the target uses the native Weil tensor. This intermediate comparison is needed to transport a tensor argument between the two derived categories.
+
+The proof uses the K-flat models for both derived tensors. On the arithmetic side the tensor on K-flat representatives computes the localized tensor naturally in both variables. To check that `realFunctor` carries K-flat complexes to native K-flat complexes, apply condensed realization. The counit of the coefficient equivalence identifies the result with pullback to the geometric fibre, which preserves K-flatness. The sheaf comparison passes through cochain totalization using preservation of small colimits. The restriction and descent argument for native tensor products then extends this natural comparison on representatives to the derived categories.
