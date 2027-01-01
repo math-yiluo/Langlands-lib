@@ -1,7 +1,7 @@
 # One direction of the comparison in stages
 
-`StageDirection.compare` compares one pair of continued standard operators
-at regular parameters \(s,t\) related by
+`StageDirection.compare_of_den_ne` compares one pair of continued standard
+operators at parameters \(s,t\) with nonzero denominators, related by
 \[
   \operatorname{phase}(y,t)
   =\operatorname{phase}(y,\nu)\operatorname{phase}(\rho y,s),
@@ -10,7 +10,8 @@ at regular parameters \(s,t\) related by
 The identifications of the two source spaces and the two target spaces
 are given by evaluation of the inner model at the identity on the common
 compact subgroup. The conclusion intertwines the operators up to a
-nonzero scalar independent of \(s,t\).
+nonzero scalar independent of \(s,t\). The lemma `StageDirection.compare`
+specializes this result to regular parameters.
 
 ## Heights and sections
 
@@ -19,7 +20,8 @@ radical into inner and outer factors by the
 [radical product](CompositeRadicalProof.md). This also gives a
 decomposition for the outer chart \(L\). The inner unipotent factor
 has height zero. Thus projecting the refined parabolic height gives the
-outer parabolic height.
+outer parabolic height. On the radical quotients `project_qHeight` applies
+this identity to representatives with the same image in the ambient group.
 
 For corresponding sections \(f,g\) at parameter zero, the function
 \(x\mapsto (B.T(f(x)))(1)\) is a section at inner parameter \(\nu\)

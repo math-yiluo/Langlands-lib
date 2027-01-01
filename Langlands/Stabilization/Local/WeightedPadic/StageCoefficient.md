@@ -2,7 +2,7 @@
 
 The lemmas in `StageCoefficient` turn the
 [coefficient identity](IntertwiningCoefficientProof.md) into a comparison
-at regular unitary parameters. They are used for the two systems of
+at unitary parameters where the denominators are nonzero. They are used for the two systems of
 heights in [StageDirection](StageDirection.md).
 
 ## Clearing two denominators
@@ -37,9 +37,10 @@ integrability there. Partitioning it into the countably many \(q'\)-fibers
 and changing variables identifies the sum of the refined integrals of
 \(c g\) with the outer integral of \(f\).
 
-`evaluated` multiplies each tested numerator coefficient by its unitary
+`evaluated_of_den_ne` multiplies each tested numerator coefficient by its unitary
 phase. Multiplicativity splits this phase between the denominator index
 and the residual height. The latter phase is constant on the integration
 fiber and can be moved inside the integral. The sum of the tested
 coefficients is the denominator value times the tested value of the
-operator, by regularity.
+operator, since this denominator is nonzero. The lemma `evaluated`
+specializes the identity to regular parameters.

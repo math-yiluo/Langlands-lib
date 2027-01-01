@@ -1,0 +1,11 @@
+# From connected stabilizer measures to ordinary orbit presentations
+
+`OrbitPresentationStatement` concerns the two ordinary groups used by a cut. The first is the open subgroup $H$ acting in the ambient packet group $L$. The second is the Levi inside $H$ with the Haar measure of the cut. In both cases the given orbital terms use conjugation by the identity component. In the outer case the point itself lies outside that component, whose index in $L$ is two.
+
+`UnitStabilizers` records the normalization on each given term. The connected acting group's stabilizer $S$ of the term has compact `Counting.compactPart S`, the set of elements belonging to some compact subgroup. A two-sided Haar measure assigning this set mass one must be compatible with the **given** quotient measure and restricted acting Haar in the Weil formula. This is an explicit measure hypothesis on the realization. An arbitrary rescaling of its quotient measure need not satisfy it.
+
+`UnimodularAt` requires right invariance of the chosen group Haar and of Haar measures on the ordinary centralizers at the listed points. Given these hypotheses, the stated result constructs `Ambient` and `OnLevi` presentations. The ambient point is the specified lift to $H$ of the term point. On the Levi it is the term point itself. The discriminants may be prescribed by any positive real list. Their agreement with normalized rational discriminants is a separate calculation.
+
+`Measured.Presents` also requires the resulting ordinary centralizer measure to assign mass one to `centralCore`, the compact part of the ordinary centralizer intersected with the identity component. This intersection is required to be compact. The comparison of the two quotient measures and of the orbit maps is part of `Measured.quotient`.
+
+The origin is the open-subgroup argument in `OrderedComponentProof`, combined with the intrinsic normalization of `AubertCompactCore`. An outer point centralizes itself and meets the other component, so the smaller group meets every left coset of the ordinary centralizer. One can extend stabilizer Haar along the open embedding by `haarRescaleAtOpenEmbedding` and use `IsCompatible.mapLeftQuotientMeasureOfOpenHom_eq`. The index-two enlargement then occurs in both group and centralizer. There is no factor two on the quotient.

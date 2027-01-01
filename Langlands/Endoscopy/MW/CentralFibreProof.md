@@ -1,0 +1,9 @@
+# Central coordinates on the pinned fibre
+
+`centralFibre` proves `CentralFibreStatement`. The geometric argument starts with `pinned_rigid`. An automorphism of a split pinning preserves the set of simple roots. The weight formula in `PinnedTwistProof` therefore identifies the full character map of the automorphism with that of its based projection. Injectivity of the root map identifies the root indices as well. Uniqueness of the pinned lift gives the asserted rigidity.
+
+For a point $x$, the condition $x\theta(g)=P(g)x$ for every $g$ says that $\operatorname{Int}(x)\circ\alpha$ and the pinned lift agree on all points. The connected reductive group is smooth, hence reduced. Over the algebraically closed field, equality on points gives equality of the morphisms. Conversely, a pinned isomorphism with this underlying automorphism must be the pinned lift by rigidity and invariance of the projection under inner translation. Existence of an inner correction from `PinnedTwistProof` gives an element of the fibre.
+
+For the group argument, fix one element $e$ in the fibre. The equations for $x$ and $e$ show that $xe^{-1}$ commutes with every $P(g)$ and hence with every group element. The map $x\mapsto xe^{-1}$ is an equivalence onto the centre, with inverse $z\mapsto ze$. Central conjugation by $z$ multiplies this coordinate by $z\theta(z)^{-1}$. Thus equality in the central coinvariants is precisely the relation `Related`. This provides an equivalence from the quotient of the fibre to the coinvariants.
+
+Transport the bitorsor for the restriction of $\theta$ along the first equivalence and the ordinary bitorsor along the second. The first has operations $zx$ and $x\theta(z)$. The second has equal left and right operations, since the coinvariants are commutative. In the quotient $\theta(z)x$ and $zx$ agree by conjugation by $z$, so both original operations descend as claimed.

@@ -135,9 +135,11 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   {m : RadicalMeasure L Q} {i : H →ₗ[ℂ] sections L e τ 0} {j : H' →ₗ[ℂ] sections Q e τ 0}
   {A : IntertwinerFraction Λ H H'} {N : OpenSubgroup (rationalPoints X.G)}
 
-theorem evaluated (hL : CommonLevi L Q) (hΛ : FullLattice Λ) (hN : N.toSubgroup ≤ L.L.chart.K)
+/-- Evaluate the tested numerator at any unitary twist off the denominator zero set. -/
+theorem evaluated_of_den_ne (hL : CommonLevi L Q) (hΛ : FullLattice Λ)
+    (hN : N.toSubgroup ≤ L.L.chart.K)
     (hi : FixedBlock L e τ N i) (hj : FixedBlock Q e τ N j) (hA : A.Continues L Q e τ m i j)
-    (s : RealTorus Λ) (hs : s ∈ A.regular) (v : H) (k : Q.L.chart.K)
+    (s : RealTorus Λ) (hs : laurent A.den (fun x => phase x s) ≠ 0) (v : H) (k : Q.L.chart.K)
     (l : Module.Dual ℂ τ.π) :
     ∃ p : Λ → ℂ, (∀ x ∉ A.num.support, p x = 0) ∧
       (∀ x, p x = ∑ y ∈ A.den.support, (phase y s * A.den y) *
@@ -165,11 +167,23 @@ theorem evaluated (hL : CommonLevi L Q) (hΛ : FullLattice Λ) (hN : N.toSubgrou
     intro a ha
     dsimp only
     rw [show qHeight L e Q k.val a = x-y from ha]
-  · have hh := congrArg R (value_eq (A := A) hs.1)
+  · have hh := congrArg R (value_eq (A := A) hs)
     rw [map_smul, smul_eq_mul] at hh
     unfold laurent Finsupp.sum at hh
     simp only [map_sum, map_smul, smul_eq_mul] at hh
     exact hh
+
+theorem evaluated (hL : CommonLevi L Q) (hΛ : FullLattice Λ) (hN : N.toSubgroup ≤ L.L.chart.K)
+    (hi : FixedBlock L e τ N i) (hj : FixedBlock Q e τ N j) (hA : A.Continues L Q e τ m i j)
+    (s : RealTorus Λ) (hs : s ∈ A.regular) (v : H) (k : Q.L.chart.K)
+    (l : Module.Dual ℂ τ.π) :
+    ∃ p : Λ → ℂ, (∀ x ∉ A.num.support, p x = 0) ∧
+      (∀ x, p x = ∑ y ∈ A.den.support, (phase y s * A.den y) *
+        ∫ a in {a | qHeight L e Q k.val a = x - y}, phase (qHeight L e Q k.val a) s *
+          l (qSection L e τ Q (i v) k.val a) ∂m.ν) ∧
+      (∑ x ∈ A.num.support, p x) = laurent A.den (fun x => phase x s) *
+        l ((j (A.imaginary s v)).val k.val) := by
+  exact evaluated_of_den_ne hL hΛ hN hi hj hA s hs.1 v k l
 
 end
 

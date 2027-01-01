@@ -1,0 +1,7 @@
+# Scaling two simple poles by a coroot unit
+
+This is the rank-one calculation for the order-one comparison in Halleck-Dubé, Lemma 16.20, pp. 158–159. Let $Q$ be a ramified root stage and $s,t$ nonzero parameters of equal normalized stage order. `PoleScale` records a geometric unit $z$ satisfying $z^2s=t$, fixed by the inertia subgroup fixing the distinguished value of $Q$.
+
+`exists_poleScale` constructs such a unit in odd positive characteristic. The ratio $t/s$ and its inverse are integral, so the ratio has valuation zero. A square root in the separable closure has valuation zero as well. Every inertia element fixing the root value of the stage fixes the ratio, hence sends $z$ to $z$ or $-z$. Inertia preserves the residue, and these two units have distinct residues in odd characteristic.
+
+The remaining calculations use the binary homomorphism for a fixed root lift. `poleScale_upper` uses the [matrix identity `SL2.root_action`](../SL2Model.md) $D(z)U(s)=U(z^2s)D(z)$ for the diagonal with entries $z,z^{-1}$ and the upper unipotent matrix. `poleScale_mem` identifies the diagonal image with the geometric coroot evaluation and uses integrality of coroot units. `poleScale_fixed` uses the lower, upper, lower factorization of the diagonal times the Weyl representative. The root coordinates are fixed by the indicated inertia subgroup and the Weyl representative is defined over the unramified field. Thus the diagonal image is fixed as well.

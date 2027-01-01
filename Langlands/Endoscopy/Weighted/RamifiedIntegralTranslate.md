@@ -1,0 +1,7 @@
+# Rational integral translates via odd-order inertia defects
+
+In the order-one comparison for Halleck-Dubé, Lemma 16.20, pp. 158–159, the distinguished rational vector is described by a pinned cell. A geometric point carrying it into the lattice can itself be nonintegral. This module gives a sufficient condition on such a point for the rational orbit to meet the lattice.
+
+`OddInertiaPosition` requires that the geometric point $g$ be fixed by the inertia subgroup fixing a prescribed ramified root value, that every Galois defect $g(\sigma g)^{-1}$ be integral for the given model, and that the inertia defects have odd order. `KostantChart.odd_of_radical` verifies the odd-order condition for points in the positive radical in odd characteristic, using the exponent bound for dynamic unipotent groups of finite type.
+
+For $\tau$ moving the root value, choose $m$ with $d^{2m+1}=1$ for $d=g(\tau g)^{-1}$. Every inertia element fixes or interchanges $g,\tau g$, so `correct` shows that $d^mg$ is inertia invariant. The multiplier is integral. It therefore preserves integrality of a translated Lie vector by the adjoint action on the geometric model lattice, and the corrected point still has integral defects. The point and its defects descend to the maximal unramified extension. For a reductive model `exists_integral` then uses the integral unramified descent theorem to obtain a rational translate in the original lattice.

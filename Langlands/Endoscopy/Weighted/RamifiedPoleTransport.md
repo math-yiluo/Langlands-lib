@@ -1,0 +1,9 @@
+# Integral transitivity at discriminant order one
+
+The geometric step in the order-one case of Halleck-Dubé, Lemma 16.20, pp. 158–159, compares two integral rational elements of a regular geometric class. The conclusion here concerns conjugacy by pointwise integral elements over the maximal unramified extension.
+
+For a regular toral parameter with a single exceptional pair of order $1/2$, use a common ramified stage and a fixed lift of the corresponding positive root. `PoleForm` consists of an upper root coordinate $s$ of stage order $-1$ and an integral factor $k$ such that $u(s)k$ diagonalizes the source. `RamifiedPoleTarget.poleForm` uses the nonvanishing result of `RamifiedPoleObstruction` and removes the torus factor. `RamifiedDiagonalization.poleForm` gives such data at the same stage for each integral rational member of the class. The discriminant is invariant under geometric conjugacy and the positive root value equals the exceptional value up to sign.
+
+Given forms $u(s)k_y$ and $u(t)k_x$, `PoleForm.transport` chooses the coroot point $d$ from `RamifiedPoleScale`. The equation $d u(s)=u(t)d$ and the trivial action of the torus on the diagonal Lie vector show that $k_x^{-1}d k_y$ carries $y$ to $x$. All factors are integral and fixed by inertia elements fixing the distinguished root value. `RamifiedOrbitDescent` gives the unramified transporter.
+
+`LocalLieFamily.unramifiedIntegralOrbit_of_one` applies this construction to an integral local Lie family with reflection-stable Levi roots, prime characteristic prime to the Weyl order, an integral regular parameter, a single exceptional pair of order $1/2$, and Levi discriminant of order one. Each integral rational member of the prescribed geometric class satisfies `UnramifiedIntegralOrbit`. The existence of such a member, or integrality of any particular pinned representative, is a separate question.

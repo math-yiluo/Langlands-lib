@@ -1,0 +1,9 @@
+# One polarized cap action at all points
+
+`RankedPolarizedCapsStatement` combines the fibrewise cap product of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.4–7.5 (pp. 117–118 and 122–124) with the dimension of the polarized quotient in §§7.1.4–5 (pp. 111–112). The purpose is to use the very same projection for the exterior generators and for the residue action in §7.7 (pp. 129–130).
+
+Let \(K\) be an algebraic closure of a finite field of characteristic different from \(\ell\). Let \(S\) be separated of finite type over \(K\), with Noetherian underlying space. A smooth quasi-compact separated commutative group \(P/S\) of relative dimension \(d\) acts on a projective \(Y/S\) with affine stabilizers. Choose a presentation of the product \(P\times_S Y\) with its two projections.
+
+There is a geometric action isomorphism on the pullback of the compact direct image from \(Y\). Its cap morphism is obtained by integration from normalized relative homology. Fix an alternating coefficient pairing on ordinary degree \(-1\) of that homology and assume `HasRationalChevalleyModels`. Thus every rational fibre is geometrically connected and admits a Chevalley quotient realizing the radical as the kernel of the compared homology push. The top Chern power test for ample bundles on each chosen quotient is part of the hypothesis.
+
+At every point of affine dimension \(\delta\), `HasRankedCapModelAt` gives a surjection to a space \(V\) of dimension \(2(d-\delta)\) with kernel the radical. It is a polarized residue quotient. For this projection the total stalk is a linear retract of \(M\otimes E\), with \(M,E\) finite dimensional and \(M\) free over \(\Lambda V\). The projector commutes with exterior generators, and each generator has a lift acting by the specified cap morphism under the inclusion. These choices can vary with the point. The geometric action is chosen before the pairing and the point.

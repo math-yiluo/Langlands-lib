@@ -1,0 +1,7 @@
+# Common ordered indices and transport of cuts
+
+`MixedMeasuredIndexStatement` concerns the ordered choices used to compare the two keys in [AGIKMS §7.6, step (c)](https://arxiv.org/abs/2410.13504v3). The group and twist equalities needed here occur in the [alignment of the two ordered sides](MixedAllAlign.md). The result addresses the equal weighted triples in the [ordered comparison](OrderedCutModels.md).
+
+`Fixed` means that the chosen embedding is a function of the ambient group, the two ordered groups and their two twisting characters, on the domain where an induced embedding exists. There is always a variation of the choice function with this property that keeps both packet sides unchanged. This assertion does not transfer any character identities from a previous choice of embeddings.
+
+On a table already satisfying `Fixed`, let two component representatives satisfy `Same`. Thus the ambient groups and determinant components are equal, and the positive and negative sides have equal group indices and twisting characters in the given order. The two [ordered atlas indices](../Classification/AubertOrderedAtlas.md) coincide. Given ordered cuts at the second representative, there are cuts at the first preserving the three parabolic families, the subdivision, the Levi orbits and the group orbits up to heterogeneous equality. In particular the weighted triples are the same including their individual quotient measures. This result transports the cut data. The measured chart conditions are separate.

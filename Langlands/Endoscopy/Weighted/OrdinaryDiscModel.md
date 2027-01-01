@@ -1,0 +1,10 @@
+# The full Levi in a specified outer frame
+
+Let $D$ be a based root datum, $\pi$ an unramified quotient with finite target $\Gamma$, and $\varphi$ a based action of $\Gamma$. Let $k$ be a field mapping into the ring of integers of the local field $F$. Fix a `DiscFrame` for $\varphi$ on a torsor under the based automorphism group of $D$.
+
+`DiscFrame.FramedLevi` packages a full Levi with an integral model and a `PinnedFrame` over $k$ using this same outer torsor. Both groups are quasi-split. The inclusion is the identity up to equality of the two groups. The frame identifies the integral group with a pinned twist, and over the separable closure it identifies the split torus inclusion and the character coordinates with those of the Levi. The action of $\Gamma$ on the local data is through $\varphi$. The action defining the pinned twist is the inclusion of the whole based automorphism group.
+
+`DiscFrame.framedLevi` constructs this package in positive characteristic prime to the order of the Weyl group. Its proof adapts the ambient construction and the full Levi construction in `Langlands.Endoscopy.Nonstandard.LaurentModelProof`. Here the two groups acting on the data and on the torsor can differ. This allows the two induced frames of `PointedDatum.DiscReduction` to be used directly.
+
+1. Twist the split torus, pinned group and inclusion together. Compose the frame isomorphisms with the base change isomorphisms and check the resulting square for the inclusion. `field_chart` supplies the root datum. Its weights in these coordinates are the characters read in the generic frame. Transport of those characters gives the prescribed Galois action. The special frame detects maximality in the special fibre.
+2. A regular invariant direction from the base gives quasi-splitness and a rational pinning. Use the full Levi with the identity inclusion and the original root indexing, viewed in the full set of roots. Choose primitive simple vectors using `primitivePinning`. This retains the character coordinates, so the pinned frame constructed in the first step still gives the required inclusion and weight identities.
