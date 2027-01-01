@@ -145,6 +145,23 @@ by coefficient from \(\mathcal O_{E'}\) to \(\mathcal O_L\) by
 invariance and \(s^j\mathcal O_{E'}\cap L=s^j\mathcal O_L\).
 Finally each \(e_i\) is homogeneous of degree \(i\) in \(B,D\).
 
+There is also a direct determinant check. In the basis \(1,w,w^2,w^3\),
+multiplication by \(1+sY(w)\) has matrix
+\[
+ \begin{pmatrix}
+  1&s^2D&0&s^2B\\
+  sB&1+s^4D&s^2D&s^4B\\
+  0&sB&1+s^4D&s^2D\\
+  sD&0&sB&1+s^4D
+ \end{pmatrix}
+\]
+by \(w^4=s+s^3w\). Expanding its determinant in characteristic two and
+removing the constant term gives \(s^4\) times
+\[
+ D+sB^4+s^2B^3+s^3(D^4+BD^2)+s^4D^2+s^7BD^3+s^8D^3.
+\]
+In particular \(P(B,0)=sB^3(B+s)\).
+
 On \(P=0\) take the open where \(\partial P/\partial D\) is invertible.
 It is smooth over \(\mathcal O_L\) and contains the origin, where the
 derivative is \(1\). It also contains the section \((s,0)\), since
@@ -179,9 +196,12 @@ ambient field alone would not establish membership in this subgroup.
   the two groups in `TameLiftedGroupsStatement` become the torus groups
   in (1) and (3). In particular the first conjunct would put \(x\) in
   the lower group, a contradiction. The example leaves the separate
-  stability conjunct untouched. This is a specialization under the
-  assignment hypotheses, with no assertion here of a Lean construction
-  of a global assignment or a formal negation.
+  stability conjunct untouched. The assignment hypotheses are inhabited
+  in the Library. `Langlands.Geometry.Building.bruhatTitsCompletionCertificate`
+  supplies a valid assignment and unramified descent for every datum,
+  exactly `KPBuildingAssignment.SatisfiesUnramifiedDescent`.
+  The specialization of the fields, torus and point here is a paper
+  argument, with no claim of a formal negation in Lean.
 * **Weil restriction.** Set \(U=\operatorname{Res}_{L/K}T_L\).
   Under \(U(K)=T(L)\), the point \(x\) cannot belong to
   \(U(K)^{\rm mc}_{1/3}\). The algebraic norm \(U\to T_K\) would send it
