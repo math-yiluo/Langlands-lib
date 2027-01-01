@@ -1,0 +1,9 @@
+# Roots of a Levi and its preimage
+
+The comparison concerns the inverse image Levi of Waldspurger, *À propos du lemme fondamental pondéré tordu*, §4.4, p. 144, second paragraph, and the pinning comparison in §5.4, p. 153 before (3). The argument works over a field with a common splitting extension for the two given pinnings.
+
+Let \(P\) be the inverse image of \(H\subset G\) under the simply connected cover \(C\to G_{\mathrm{der}}\to G\). Suppose the map \(P\to H\) carries the pinned torus into the pinned torus by \(t\). `LeviCoverRoots.of_cover` gives a bijection on the absolute roots. Each root of \(P\) is the pullback by \(t\) of its partner, and the corresponding coroot maps to the partner's coroot. `eval` and `cartan` give the evaluation and Cartan pairing identities. The chosen positive systems may still differ.
+
+1. `common_direction` starts with a cocharacter cutting out \(H\). The lift through the derived cover preserves its centralizer after projection. Pulling this centralizer back through the derived inclusion and central isogeny gives \(P\). The lifted cocharacter therefore factors through any maximal torus of \(P\).
+2. Each pinned torus is maximal also in its ambient group. `ambient_embedding` uses the same torus to choose auxiliary ambient pinning data. After extension of scalars the centralizer root calculation gives the roots vanishing on the chosen direction, with both root and coroot unchanged.
+3. [The ambient derived cover comparison](DiagramCoverExistence.md) applies to these auxiliary pinnings. Evaluation on the lifted cocharacter equals evaluation on its projection by functoriality of the torus pairing. Consequently the ambient root bijection restricts to a bijection of the two zero sets. Composing with the index embeddings proves the asserted identities.

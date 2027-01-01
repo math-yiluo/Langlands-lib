@@ -1,0 +1,9 @@
+# The rational inner reference for relative transfer
+
+The proof of Kaletha, *Global rigid inner forms and multiplicities of discrete automorphic representations*, Proposition 4.4.1 uses a related rational pair to fix the absolute normalization. This module puts the pair used in the rigid calculation into the classical `TransferFactor.Global.Reference` of Langlands and Shelstad, §6.3.
+
+The twist in the classical adelic invariant points from the inner form to the quasi-split group. For a coherent rigid family with geometric isomorphism $\psi$ in the other direction, `CoverDiagram.relativeTwist` uses $\psi^{-1}$ and the same simply connected cover. Choose a normalized continuous section $s$ of the gerbe and evaluate the rigid cocycle at $s(\sigma)$. Its adjoint image realizes the discrepancy of $\psi$ at $\sigma$. Applying the resulting conjugation identity to $\psi^{-1}(x)$ proves the required identity for the inverse isomorphism. The resulting lifts need only realize the discrepancies.
+
+`twistedPoint_diagonal` uses the equality of the two composites from $F$ to $\overline F\otimes_F\mathbb A_F$ and naturality of the geometric isomorphism. Thus if $\psi(g y g^{-1})=x$ for rational $x,y$ and $g$ the image of a geometric point of the cover, the inverse of that covering point on the diagonal gives the classical adelic conjugator. This is `relativeTwist_conjugates`.
+
+For an admissible matched torus and a rational point $t$ of the endoscopic torus, `TorusMatch.relativeReference` takes the image of $t$ and the rational inner point $x$. The two centralizer bounds give strong regularity. The assumed geometric conjugacy between the quasi-split image of $t$ and $x$ lifts by `exists_sc_conjugator`, so the preceding identity proves the adelic image condition. Existence of a related rational pair is a hypothesis here.
