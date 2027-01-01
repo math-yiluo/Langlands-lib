@@ -50,3 +50,8 @@ using the two evaluations of the ordinary integrals and distributing the
 height projection over their difference on geometric arguments.
 The comparison concerns the two scalar values for each lift. It requires
 no assertion that dual transfer itself descends through $p'$ to $p$.
+
+The full character image in `RealizesAt.character_transfer` uses
+`H.HeightComparison D`. The finite comparison here concerns the two
+heights on the auxiliary extension. The matching of projected heights
+with those on the source is separate.

@@ -117,7 +117,7 @@ theorem Inclusion.RecursionTranslation.individual (δ : stableGeom l.Y) :
 variable {k : Type} [Field k] [NumberField k] {E : Setting k} {d : E.Datum}
   {v : FinitePlace k} {s : SupplementaryDatum d v l}
   [TotallyDisconnectedSpace (rationalPoints l.Y.J)]
-  {chart : HeightChart (rationalPoints l.Y.J) B'} {h : H'.FullHeight chart}
+  {chart : HeightChart (rationalPoints l.Y.J) B'} {h : H'.HeightComparison chart}
   {Ω : Set (Regular l.Y.φ)}
   {m : StableCompactModification Ω (G.zeroTests T) H'.orbital (fun p => H'.eval p.val)}
   {V : Submodule ℂ H'.orbital}

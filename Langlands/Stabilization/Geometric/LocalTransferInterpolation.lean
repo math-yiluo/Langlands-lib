@@ -116,7 +116,7 @@ namespace FullCentre
 
 variable [CharZero k] [TotallyDisconnectedSpace (rationalPoints Y.J)]
   {R : Type} [AddCommGroup R] {D : HeightChart (rationalPoints Y.J) R}
-  (Z : FullCentre Y) (h : H.FullHeight D) {T : Set B}
+  (Z : FullCentre Y) (h : H.HeightComparison D) {T : Set B}
   {A : Type*} [AddCommGroup A] [Module ℂ A]
 
 /-- A linear family with local representatives and compact support over a

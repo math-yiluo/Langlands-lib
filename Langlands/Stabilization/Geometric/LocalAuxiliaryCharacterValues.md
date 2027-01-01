@@ -29,3 +29,8 @@ orbital space, `correction_mem` derives the full character of the
 correction by subtraction. `character_correction` expresses the value
 as the projected distribution on the compact class minus its extension
 on the correction, by additivity and `extendCharacter_compact`.
+
+Here `h : H.HeightComparison D` relates the full chart $D$ to the
+projected chart on which `RealizesAt` is evaluated. A compact cut in the
+projection may involve several full heights modulo the kernel. The
+pairing used for descent is taken on the whole cut.

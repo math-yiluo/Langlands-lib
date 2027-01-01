@@ -42,3 +42,8 @@ In the nonelliptic case `nonelliptic_map` applies the descent result
 `nonellipticAt` to the same input. The map is zero by the vanishing
 condition in `RealizesAt`. In both cases `realizesAt_iff_basis` gives
 the equivalent evaluation identity on any full stable geometric basis.
+
+Both `nonelliptic_map` and `elliptic_map` take `H.HeightComparison D`
+for the full central target. This comparison bounds the number of full
+heights modulo the kernel above each projected height. The input map
+uses the separate projection to source heights.

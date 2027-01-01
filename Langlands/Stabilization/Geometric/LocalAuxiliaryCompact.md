@@ -9,7 +9,7 @@ section and proves the existence of a compact interpolant modulo the full
 centre on the entire indicated regular set.
 
 Fix `C : FullCentre Y`, projected and full heights
-related by `FullHeight`, and assume `C.CompactFibres D`, compactness of
+related by `HeightComparison`, and assume `C.CompactFibres D`, compactness of
 each fibre of the full height homomorphism on `C.lifts`. The zero fibre
 is also compact as a subset of the subgroup by `compact_zero`. The
 character on `C.lifts` is locally constant. The regular points under

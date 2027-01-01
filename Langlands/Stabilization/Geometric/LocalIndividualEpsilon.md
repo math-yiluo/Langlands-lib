@@ -64,3 +64,7 @@ are geometric by `RestrictionParameters.geometric`. The preceding descent
 argument and `mem_cuspidal_iff_induced` allow the codomain of \(\epsilon\)
 to be restricted to `individualTarget`. Neither vanishing on induced
 arguments nor comparison at the current Levi is among the hypotheses.
+
+The full character part of `individualTarget` uses `H.HeightComparison D`.
+Thus compactness on each projected slice can be tested using finitely
+many full heights up to translation by the auxiliary kernel.

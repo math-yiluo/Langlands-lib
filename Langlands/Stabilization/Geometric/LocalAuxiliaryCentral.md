@@ -12,13 +12,27 @@ inverse image.
 
 Let $\pi$ be the auxiliary projection, $h$ the supplied height factoring
 through the stable parameter, and $D$ the full height chart upstairs.
-`FullHeight` requires two geometric properties of these charts.
+`HeightComparison` specializes `FiniteComparison` of `LocalAuxiliaryValuation`
+to these charts. It requires three geometric properties.
 
-* $h(p)=h(q)$ holds exactly when $D(cp)=D(q)$ for some element $c$
-  of the auxiliary kernel.
+* Equality of full heights implies equality of projected heights.
+* For each projected height $b$ there are finitely many full heights
+  such that any $p$ with $h(p)=b$ can be moved to one of them by a
+  translation in the auxiliary kernel.
 * The linear part of $D$ has compact fibres on $\ker\pi$.
 
-`FullHeight.mem_iff` proves that the tests for $h$ with the kernel
+`FullHeight` is the exact condition where, in addition to
+compactness on the kernel, $h(p)=h(q)$ holds exactly when $D(cp)=D(q)$
+for some kernel element $c$. `FullHeight.toComparison` applies
+`HeightComparison.of_exact` with a single representative above every
+attained projected height and none above an empty fibre. This also gives
+`FullHeight.mem_ac`, `FullHeight.mem_tests` and `FullHeight.mem_iff` by
+specialization. In general `HeightComparison.saturation`
+intersects the finite set with the full heights actually attained
+over $b$. Translation in the kernel preserves $h$, and the first
+property then gives the converse to the second for this smaller set.
+
+`HeightComparison.mem_iff` proves that the tests for $h$ with the kernel
 character are precisely the uniformly smooth tests with that character
 and compact support on every $D$-fibre. In one direction, cover the
 compact set containing the projected support of an $h$-slice by projections
@@ -27,11 +41,12 @@ cover. A finite subcover bounds the support upstairs modulo $\ker\pi$
 (`kernel_support`). Now `mem_ac_of_hasCompactSupportModulo` applies to
 this slice and each nonempty $D$-fibre lies in a single such slice.
 
-Conversely, for a nonempty $h$-fibre choose $q$ in it. Translate each
-nonzero point into the $D(q)$-fibre by a kernel element. The inverse
-character preserves nonvanishing and projection is unchanged. The image
-of the compact support bound on that one full fibre therefore bounds the
-whole projected support. The common level is preserved in both directions.
+Conversely, on each $h$-fibre translate each nonzero point into one
+of the finitely many selected $D$-fibres by a kernel element. The
+inverse character preserves nonvanishing and projection is unchanged.
+The projection of the finite union of their compact support bounds
+therefore bounds the whole projected support. The common level is
+preserved in both directions.
 
 ## Full central data and regular values
 

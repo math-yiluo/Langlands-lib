@@ -35,8 +35,8 @@ central covariance, stability of $\Omega$ under shifts and support
 modulo the lifted centre for compact inputs. `translates` and `bounded`
 give the character law and a compact bound on a height section. This
 uses surjectivity of the lift to the source centre, centrality on the
-auxiliary group and compact central height fibres. With the full height
-chart, total disconnectedness and the locally constant character,
+auxiliary group and compact central height fibres. With the finite comparison
+`H.HeightComparison D`, total disconnectedness and the locally constant character,
 `interpolate_forms` produces a linear map $c$ into compact orbital
 classes modulo the full centre. Its pairing gives the corrected form
 on **all** stable geometric distributions.

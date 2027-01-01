@@ -30,3 +30,8 @@ zero for the compact row. The height sum thus vanishes, and the zero map
 into the full central cuspidal space satisfies the required identities.
 `LocalizedLevi.elliptic_iff` identifies this case using the original
 global datum at the chosen finite place.
+
+For `nonellipticAt` the full central target uses `H.HeightComparison D`,
+the finite comparison of full heights with projected slices. The
+finiteness of the sum in `byStableHeight` comes separately from the
+support of the distribution.

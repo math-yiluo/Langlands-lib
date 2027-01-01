@@ -49,3 +49,7 @@ earlier triplets and for strictly larger Levi subgroups in the same
 triplet \(t\). The latter clause allows cancellation of intermediate
 Levi terms as in (3.6). Both theorems leave comparison at the original
 pair \((t,L)\) open.
+
+The full central targets in `nonelliptic` and `exists_elliptic` use
+`H.HeightComparison D`. The projected height distinguishes full
+height fibres up to a finite number of classes modulo the kernel.

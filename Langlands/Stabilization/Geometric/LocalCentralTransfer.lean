@@ -162,7 +162,7 @@ theorem regularAt_law (D : ArthurIndividualData (C.E.ambient i) t.dimSC)
   exact congrArg Neg.neg (tr.transferred ((G.ordinaryValue π.source T C).flip f) reg z r)
 
 variable {D₀ : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
-  [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)] (h : H.FullHeight D₀)
+  [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)] (h : H.HeightComparison D₀)
   (m : StableCompactModification N.points (G.zeroTests T) H.orbital (fun p => H.eval p.val))
 
 include a in

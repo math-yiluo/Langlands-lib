@@ -52,7 +52,7 @@ def regularAt (H : AuxiliaryHeight e.Y B) (q : B → A →ₗ[ℂ] S)
 
 variable (a : SupplementaryDatum d v (C.E.levi i))
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  (Z : FullCentre (C.E.levi i).Y) (h : H.FullHeight D)
+  (Z : FullCentre (C.E.levi i).Y) (h : H.HeightComparison D)
   {Ω : Set (Regular (C.E.levi i).Y.φ)}
   (q : B → A →ₗ[ℂ] S)
   (m : StableCompactModification Ω A H.orbital (fun p => H.eval p.val))

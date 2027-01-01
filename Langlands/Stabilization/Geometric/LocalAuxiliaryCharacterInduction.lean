@@ -52,7 +52,7 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
 
 namespace AuxiliaryHeight.FullCentre
 
-variable [TotallyDisconnectedSpace (rationalPoints Y.J)] (C : FullCentre Y) (h : H.FullHeight D)
+variable [TotallyDisconnectedSpace (rationalPoints Y.J)] (C : FullCentre Y) (h : H.HeightComparison D)
 
 /-- One compact class with the kernel character gives the values of a
 full-character compact class on the chosen height section. -/
@@ -141,7 +141,7 @@ namespace AuxiliaryHeight.FullCentre
 variable {C : FullCentre Y} {Z : FullCentre V}
   [TotallyDisconnectedSpace (rationalPoints Y.J)]
   [TotallyDisconnectedSpace (rationalPoints V.J)]
-  (h : H.FullHeight D) (j : J.FullHeight P)
+  (h : H.HeightComparison D) (j : J.HeightComparison P)
 
 /-- Compatibility of the full lifted centres and projected heights under
 the Levi inclusion on the auxiliary groups. -/

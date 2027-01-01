@@ -122,7 +122,7 @@ theorem nonellipticAt [TotallyDisconnectedSpace (rationalPoints e.Y.J)]
     {I : InvariantInputs L} (ord : N.Ordinary I)
     {IE : stableGeom e.Y →ₗ[ℂ] Dist X.tests} (eqs : N.Equations I IE U)
     (q : B → A →ₗ[ℂ] S) (Z : FullCentre e.Y)
-    {D : HeightChart (rationalPoints e.Y.J) R} (h : H.FullHeight D)
+    {D : HeightChart (rationalPoints e.Y.J) R} (h : H.HeightComparison D)
     {K : Type*} {V : K → StableSpace k} (L' : ∀ j, TargetLevi e.Y (V j)) :
     ¬ (d.localize (.inr v)).IsElliptic ∧
       ∃! ε : A →ₗ[ℂ] ↥(Z.orbital h ⊓ H.cuspidal laws L'), a.RealizesAt q U ε := by

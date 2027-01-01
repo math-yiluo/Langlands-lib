@@ -94,7 +94,7 @@ variable [CharZero k] {Z₀ J : Type} (T : TranslatedUnipotent X Z₀ J)
   (a : SupplementaryDatum d v (C.E.levi i)) {H : AuxiliaryHeight (C.E.levi i).Y B}
   {D : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  {Z : FullCentre (C.E.levi i).Y} (h : H.FullHeight D)
+  {Z : FullCentre (C.E.levi i).Y} (h : H.HeightComparison D)
   (π : AuxiliaryProjection L G (C.E.levi i) H Z)
   {K : Type*} (des : K → IndividualDescent laws P C i H.fibres)
   {Ω : Set (Regular (C.E.levi i).Y.φ)}

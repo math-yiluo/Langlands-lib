@@ -21,7 +21,7 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] {X : SourceSpace F} {Y : StableSpace F}
   {B R : Type} [AddCommGroup B] [AddCommGroup R]
   {H : AuxiliaryHeight Y B} {D : HeightChart (rationalPoints Y.J) R}
-  (Z : FullCentre Y) (h : H.FullHeight D) {Ω : Set (Regular Y.φ)}
+  (Z : FullCentre Y) (h : H.HeightComparison D) {Ω : Set (Regular Y.φ)}
   {A : Type*} [AddCommGroup A] [Module ℂ A]
   {S : Submodule ℂ X.tests.Q} (I : Dist Y.tests →ₗ[ℂ] Dist X.tests)
   (q : B → A →ₗ[ℂ] S)

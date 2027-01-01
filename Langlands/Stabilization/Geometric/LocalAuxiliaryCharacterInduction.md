@@ -44,3 +44,7 @@ linear induction on full-character geometric distributions.
 central orbital images. `restrict_zero_iff` proves that vanishing
 against these induced distributions is equivalent to zero stable
 constant term on every height slice, for this Levi.
+
+The section argument uses `HeightComparison` for the full and projected
+charts. For induction the comparison is supplied on both groups. Thus
+compact cuts can use a finite union of full height orbits on either side.

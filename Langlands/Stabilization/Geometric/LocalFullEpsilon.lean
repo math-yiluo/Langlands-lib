@@ -23,7 +23,7 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] [CharZero F] {X : SourceSpace F} {Y : StableSpace F}
   {B R : Type} [AddCommGroup B] [AddCommGroup R]
   {H : AuxiliaryHeight Y B} {D : HeightChart (rationalPoints Y.J) R}
-  (C : FullCentre Y) (h : H.FullHeight D) (Ω : Set (Regular Y.φ))
+  (C : FullCentre Y) (h : H.HeightComparison D) (Ω : Set (Regular Y.φ))
   (S : Submodule ℂ X.tests.Q) (I : Dist Y.tests →ₗ[ℂ] Dist X.tests)
   (m : StableCompactModification Ω S H.orbital (fun i => H.eval i.val))
   {T : Set B}
@@ -37,8 +37,8 @@ def SectionBound (T : Set B) : Prop := ∀ f, ∃ K : Set H.fibres.T, IsCompact 
 include h in
 omit [CharZero F] in
 /-- On a section, a compact bound modulo the whole centre becomes a compact
-    bound in the stable parameters. A kernel translate corrects the full
-    height without changing the parameter. -/
+    bound in the stable parameters. Kernel translation places the multiplier
+    in a compact set without changing the parameter. -/
 theorem compact_parameters (hc : C.CompactFibres D) (t : HeightSection H.chart C.lifts T)
     {K : Set (rationalPoints Y.J)} (hk : IsCompact K) :
     ∃ L : Set H.fibres.T, IsCompact L ∧
@@ -49,10 +49,10 @@ theorem compact_parameters (hc : C.CompactFibres D) (t : HeightSection H.chart C
     obtain ⟨z, hz⟩ := t.covers x
     exact ⟨z, by rwa [← height_mul_left]⟩
   choose! w hw using hsel
-  let Rw := fun b => (C.lifts : Set (rationalPoints Y.J)) ∩
-    (fun x => D.linear (Additive.ofMul x)) ⁻¹' {D.linear (Additive.ofMul (w b).val)}
-  let U := ⋃ b ∈ H.chart.height '' K, Rw b
-  have hu : IsCompact U := (finite_height_image H.chart hk).isCompact_biUnion fun _ _ => hc _
+  choose R hR cover using C.compact_translates h (C.compact_zero hc)
+  let U := ⋃ b ∈ H.chart.height '' K, Subtype.val '' R (H.chart.height (w b).val)
+  have hu : IsCompact U := (finite_height_image H.chart hk).isCompact_biUnion fun _ _ =>
+    (hR _).image continuous_subtype_val
   have hp : Continuous H.parameter.point :=
     H.fibres.Q.continuous.comp (continuous_rationalPointMap F Y.E.π.hom.hom)
   refine ⟨H.parameter.point '' (U * K), (hu.mul hk).image hp, ?_⟩
@@ -69,18 +69,15 @@ theorem compact_parameters (hc : C.CompactFibres D) (t : HeightSection H.chart C
       rw [Subgroup.coe_mul, Subgroup.coe_inv, mul_assoc, inv_mul_cancel_left]
       exact hz)
     rwa [Subgroup.coe_mul, Subgroup.coe_inv, mul_assoc, inv_mul_cancel_left] at e
-  obtain ⟨c, hfull⟩ := (h.same _ _).mp eq
+  rw [height_mul_left, height_mul_left] at eq
+  have ev : H.chart.height z.val = H.chart.height v.val :=
+    congrArg (H.chart.origin + ·) (add_left_cancel eq)
+  obtain ⟨c, u, hu', he⟩ := cover _ z ev
   have hker : Y.E.includeCenter c ∈ Y.E.project.ker := by
     rw [Y.S.action.kernel]
     exact ⟨c, rfl⟩
-  have hl : Y.E.includeCenter c ∈ C.lifts := by
-    change Y.E.project (Y.E.includeCenter c) ∈ C.Z
-    rw [MonoidHom.mem_ker.mp hker]
-    exact C.Z.one_mem
-  have hmem : Y.E.includeCenter c * a ∈ U := by
-    refine mem_iUnion.mpr ⟨_, mem_iUnion.mpr ⟨hx', C.lifts.mul_mem hl ha, ?_⟩⟩
-    rw [← mul_assoc, height_mul_left, height_mul_left] at hfull
-    exact add_left_cancel hfull
+  have hmem : Y.E.includeCenter c * a ∈ U :=
+    mem_iUnion₂.mpr ⟨_, hx', u, hu', he⟩
   refine ⟨_, ⟨_, hmem, x, hx, rfl⟩, ?_⟩
   change H.fibres.Q.value (Y.E.project (Y.E.includeCenter c * a * x)) =
     H.fibres.Q.value (Y.E.project (a * x))

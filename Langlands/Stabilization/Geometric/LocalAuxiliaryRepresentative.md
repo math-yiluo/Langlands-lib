@@ -24,12 +24,18 @@ proves equality of these classes (`equivariant_of_common`).
 
 ## Proof of sufficiency
 
+`compact_translates` first translates the compact zero fibre of the
+linear height on the lifted centre to obtain compactness of each
+nonempty full height fibre there. At a given projected height every
+multiplier can be moved by a kernel element into a fixed finite union
+of these compact fibres.
+
 Choose a representative $f$ with the kernel character. For a central lift
-$z$ with zero shift of the projected height, the height comparison supplies
-a kernel element $c$ making $cz$ have zero full height shift. Its normalized
-twist of $f$ is identical to that by $z$ since the normalized kernel action
-fixes $f$. The compact fibre hypothesis therefore gives the finite orbit
-required by `centralTwist.exists_equivariant`.
+$z$ with zero shift of the projected height, apply this result at the
+height of the identity. The normalized twist of $f$ by the resulting
+$cz$ is identical to that by $z$ since the normalized kernel action
+fixes $f$. The compact set of multipliers and uniform level of $f$
+therefore give the finite orbit required by `centralTwist.exists_equivariant`.
 
 The property `Represents` asks for every height cut to be a compact
 auxiliary test with the prescribed orbital class there. It is preserved
@@ -41,6 +47,6 @@ and the assumed character law, this test has exactly the required class
 (`represents_twist`). Finite averaging and extension along the central
 height orbits now give a uniformly smooth equivariant function agreeing
 on each fibre with a function satisfying `Represents`. Equality on that
-fibre preserves the cut. `FullHeight.mem_ac` gives compact support on the
+fibre preserves the cut. `HeightComparison.mem_ac` gives compact support on the
 full height fibres, so this single function realizes $u$. Necessity is
 `FullCentre.equivariant`.

@@ -96,7 +96,7 @@ theorem translates (f : G.zeroTests T) (z : Z.lifts) (p : Ω) :
 
 include r in
 theorem bounded {W : Set B} (hZ : Function.Surjective P.lift) (hz : Z.Z ≤ centralPoints e.Y.H)
-    (h : H.FullHeight D) (hc : Z.CompactFibres D) (t : HeightSection H.chart Z.lifts W) :
+    (h : H.HeightComparison D) (hc : Z.CompactFibres D) (t : HeightSection H.chart Z.lifts W) :
     FullCentre.BoundedOver m W := by
   intro f
   obtain ⟨K,hK,hf⟩ := (mem_centralCompact.mp f.val.property).2

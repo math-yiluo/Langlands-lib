@@ -48,7 +48,7 @@ theorem correctedForm_regular
     (H.pairing_eval p.val (m.θM f))
 
 variable [TotallyDisconnectedSpace (rationalPoints e.Y.J)]
-  {D : HeightChart (rationalPoints e.Y.J) R} (h : H.FullHeight D)
+  {D : HeightChart (rationalPoints e.Y.J) R} (h : H.HeightComparison D)
 
 theorem compact_of_representatives (sep : Separates e.Y Ω)
     (smooth : IsLocallyConstant Z.ζ) (hc : Z.CompactFibres D)
@@ -86,7 +86,7 @@ variable {F : Type} [Field F] [NumberField F] {E : Setting F}
   (a : SupplementaryDatum d v (C.E.levi i)) {H : AuxiliaryHeight (C.E.levi i).Y B}
   {D : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  {Z : FullCentre (C.E.levi i).Y} (h : H.FullHeight D)
+  {Z : FullCentre (C.E.levi i).Y} (h : H.HeightComparison D)
   (π : AuxiliaryProjection L G (C.E.levi i) H Z)
   {K : Type*} (des : K → IndividualDescent laws P C i H.fibres)
   {Ω : Set (Regular (C.E.levi i).Y.φ)}

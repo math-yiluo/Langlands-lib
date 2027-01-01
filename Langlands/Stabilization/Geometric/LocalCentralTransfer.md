@@ -63,6 +63,6 @@ give admissibility, so the correction evaluates to the modified value
 minus this supplementary value. The compact row supplies the shift
 law for the first term. Density of the common rows gives separation,
 which extends the difference law to every regular point. Finally the
-full height comparison, smoothness of the auxiliary character and
+finite comparison `H.HeightComparison D₀`, smoothness of the auxiliary character and
 compactness of its central height fibres allow `mem_orbital_iff` to
 produce membership in the full orbital image.

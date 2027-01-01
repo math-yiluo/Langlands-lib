@@ -57,14 +57,50 @@ variable (C : FullCentre Y)
 def Equivariant (u : H.orbital) : Prop := ∀ (z : C.lifts) (p : Regular Y.φ),
   H.eval (C.shift z p) u = (C.ζ z : ℂ)⁻¹ * H.eval p u
 
-theorem finite_orbit (h : H.FullHeight D) (smooth : IsLocallyConstant C.ζ)
+/-- At a fixed projected height the multipliers can be moved into a
+compact set without changing their images downstairs. -/
+theorem compact_translates (h : H.HeightComparison D)
+    (compact : IsCompact {z : C.lifts | D.linear (Additive.ofMul z.val) = 0}) (b : B) :
+    ∃ K : Set C.lifts, IsCompact K ∧ ∀ z : C.lifts, H.chart.height z.val = b →
+      ∃ c, ∃ w ∈ K, w.val = Y.E.includeCenter c * z.val := by
+  have hf (a : A) : IsCompact {z : C.lifts | D.height z.val = a} := by
+    by_cases ha : ∃ z : C.lifts, D.height z.val = a
+    · obtain ⟨z, rfl⟩ := ha
+      convert compact.image (continuous_id.mul_const z) using 1
+      ext w
+      constructor
+      · intro hw
+        refine ⟨w / z, ?_, div_mul_cancel _ _⟩
+        change D.linear (Additive.ofMul (w / z : C.lifts).val) = 0
+        rw [Subgroup.coe_div, ofMul_div, map_sub, sub_eq_zero]
+        exact add_left_cancel (show D.height w.val = D.height z.val from hw)
+      · rintro ⟨v, hv, rfl⟩
+        change D.height (v.val * z.val) = D.height z.val
+        rw [height_mul_left, show D.linear (Additive.ofMul v.val) = 0 from hv, add_zero]
+    · rw [show {z : C.lifts | D.height z.val = a} = ∅ from
+        Set.eq_empty_of_forall_notMem fun z hz => ha ⟨z, hz⟩]
+      exact isCompact_empty
+  obtain ⟨s, hs, cover⟩ := h.cover b
+  refine ⟨_, hs.isCompact_biUnion (fun a _ => hf a), fun z hz => ?_⟩
+  obtain ⟨c, he⟩ := cover z.val hz
+  have hk : Y.E.includeCenter c ∈ Y.E.project.ker := by
+    rw [Y.S.action.kernel]
+    exact ⟨c, rfl⟩
+  have hw : Y.E.includeCenter c ∈ C.lifts := by
+    change Y.E.project (Y.E.includeCenter c) ∈ C.Z
+    rw [MonoidHom.mem_ker.mp hk]
+    exact C.Z.one_mem
+  exact ⟨c, ⟨_, C.lifts.mul_mem hw z.property⟩, mem_iUnion₂.mpr ⟨_, he, rfl⟩, rfl⟩
+
+theorem finite_orbit (h : H.HeightComparison D) (smooth : IsLocallyConstant C.ζ)
     (compact : IsCompact {z : C.lifts | D.linear (Additive.ofMul z.val) = 0})
     (f : H.tests) : (centralTwist.orbit H.chart C.ζ f.val).Finite := by
   obtain ⟨K, hK⟩ := f.property.1
-  refine centralTwist.finite_orbit H.chart C.ζ smooth hK compact ?_
+  obtain ⟨L, hL, cover⟩ := C.compact_translates h compact (H.chart.height 1)
+  refine centralTwist.finite_orbit H.chart C.ζ smooth hK hL ?_
   intro z hz
   have e : H.chart.height z.val = H.chart.height 1 := by simp [HeightChart.height, hz]
-  obtain ⟨c, hc⟩ := (h.same z.val 1).mp e
+  obtain ⟨c, v, hv, he⟩ := cover z e
   have hk : Y.E.includeCenter c ∈ Y.E.project.ker := by
     rw [Y.S.action.kernel]
     exact ⟨c, rfl⟩
@@ -72,14 +108,12 @@ theorem finite_orbit (h : H.FullHeight D) (smooth : IsLocallyConstant C.ζ)
     change Y.E.project (Y.E.includeCenter c) ∈ C.Z
     rw [MonoidHom.mem_ker.mp hk]
     exact C.Z.one_mem⟩
-  refine ⟨w * z, ?_, ?_⟩
-  · change D.linear (Additive.ofMul (Y.E.includeCenter c * z.val)) = 0
-    simpa [HeightChart.height] using hc
-  · have hw : centralTwist C.ζ w f.val = f.val := by
-      funext x
-      change (C.ζ w : ℂ) * f.val (Y.E.includeCenter c * x) = f.val x
-      rw [H.central f c x, ← C.restrict c w rfl, mul_inv_cancel_left₀ (Circle.coe_ne_zero _)]
-    rw [← centralTwist.mul, hw]
+  refine ⟨v, hv, ?_⟩
+  have hw : centralTwist C.ζ w f.val = f.val := by
+    funext x
+    change (C.ζ w : ℂ) * f.val (Y.E.includeCenter c * x) = f.val x
+    rw [H.central f c x, ← C.restrict c w rfl, mul_inv_cancel_left₀ (Circle.coe_ne_zero _)]
+  rw [show v = w * z from Subtype.ext he, ← centralTwist.mul, hw]
 
 theorem represents_twist [CharZero F] {u : H.orbital} (hu : C.Equivariant u)
     (f : H.tests) (hf : H.slices f = u.val) (z : C.lifts) :
@@ -143,7 +177,7 @@ variable [TotallyDisconnectedSpace (rationalPoints Y.J)]
 
 /-- Equivariance of regular orbital values suffices for a single equivariant
 representative with compact support on all full height fibres. -/
-theorem mem_orbital_iff [CharZero F] (h : H.FullHeight D) (smooth : IsLocallyConstant C.ζ)
+theorem mem_orbital_iff [CharZero F] (h : H.HeightComparison D) (smooth : IsLocallyConstant C.ζ)
     (compact : IsCompact {z : C.lifts | D.linear (Additive.ofMul z.val) = 0})
     (u : H.orbital) : u ∈ C.orbital h ↔ C.Equivariant u := by
   constructor

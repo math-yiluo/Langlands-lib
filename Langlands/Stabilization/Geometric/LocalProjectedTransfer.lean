@@ -111,7 +111,7 @@ variable {F : Type} [Field F] [NumberField F] {W : Setting F}
   {H : AuxiliaryHeight (C.E.levi i).Y B}
   {D : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  {Z : FullCentre (C.E.levi i).Y} {h : H.FullHeight D}
+  {Z : FullCentre (C.E.levi i).Y} {h : H.HeightComparison D}
   {P : AuxiliaryProjection L G (C.E.levi i) H Z}
   {IE U : stableGeom (C.E.levi i).Y →ₗ[ℂ] Dist X.tests}
   {K : Type*} {Y : K → SourceSpace k} {N : ∀ j, SourceLevi M (Y j)}

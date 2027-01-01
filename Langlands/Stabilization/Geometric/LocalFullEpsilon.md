@@ -18,11 +18,12 @@ show this suffices. Only finitely many projected heights occur on $K$.
 For each, choose one central translation taking it to the section. If
 $ax$ with $a\in Z$, $x\in K$ already lies over the section, then its
 projected height agrees with that of the chosen translate of $x$.
-`FullHeight.same` gives a further translation by the auxiliary kernel
-matching their full heights. This preserves the stable parameter. The
-adjusted multiplier lies in one of finitely many compact full height
-fibres in $Z$. The parameter map is continuous, so the image of their
-union times $K$ is a compact bound.
+Cancelling the height of $x$ gives equality of the projected heights
+of the multipliers. `compact_translates` moves $a$ by an auxiliary
+kernel element into a compact set depending only on that height.
+This preserves the stable parameter of $ax$. The parameter map is
+continuous, so the image of the union of the finitely many compact
+sets of multipliers times $K$ is a compact bound.
 
 `sectionBound_of_recursion` applies this argument when the supplementary
 row is the stable integral of the compact recursion. The weighted rows
@@ -41,7 +42,7 @@ an admissible `StableCompactModification` with the specified regular row,
 and the section bound. The common regular set must be closed under central
 translation and the regular values of $I$ must have the inverse character.
 The correction $\theta_M f$ must belong to the full almost compact image.
-The two height charts satisfy `FullHeight`, the character is locally
+The two height charts satisfy `HeightComparison`, the character is locally
 constant, and the full central height fibres are compact.
 
 Apply `glue_on` only on the section to the sum of the regular

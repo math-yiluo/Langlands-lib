@@ -19,10 +19,9 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] {Y : StableSpace F}
   {B A : Type} [AddCommGroup B] [AddCommGroup A]
   {H : AuxiliaryHeight Y B} {D : HeightChart (rationalPoints Y.J) A}
-  (C : FullCentre Y) (h : H.FullHeight D)
+  (C : FullCentre Y) (h : H.HeightComparison D)
 
-include h in
-theorem saturation_iff (p q : rationalPoints Y.J) :
+theorem saturation_iff (h : H.FullHeight D) (p q : rationalPoints Y.J) :
     D.height q ∈ centralSaturation D C.lifts id {D.height p} ↔
       H.chart.height q ∈ centralSaturation H.chart C.lifts id {H.chart.height p} := by
   constructor
@@ -49,6 +48,38 @@ theorem saturation_iff (p q : rationalPoints Y.J) :
     change D.height q + D.linear (Additive.ofMul (Y.E.includeCenter c * z.val)) = D.height p
     rw [← height_mul_left, mul_assoc, hc]
 
+include h in
+/-- A projected orbit of heights is a finite union of full height orbits. -/
+theorem saturation_finite_iff (x : B) :
+    ∃ s : Set A, s.Finite ∧ ∀ q, D.height q ∈ centralSaturation D C.lifts id s ↔
+      H.chart.height q ∈ centralSaturation H.chart C.lifts id {x} := by
+  obtain ⟨s, hs, hiff⟩ := h.saturation x
+  refine ⟨s, hs, fun q => ?_⟩
+  constructor
+  · rintro ⟨z, hz⟩
+    refine ⟨z, ?_⟩
+    change H.chart.height q + H.chart.linear (Additive.ofMul z.val) = x
+    rw [← height_mul_left, hiff]
+    refine ⟨1, ?_⟩
+    rw [map_one, one_mul, height_mul_left]
+    exact hz
+  · rintro ⟨z, hz⟩
+    have he : H.chart.height (z.val * q) = x := by
+      rw [height_mul_left]
+      exact hz
+    obtain ⟨c, hc⟩ := (hiff _).mp he
+    have hk : Y.E.includeCenter c ∈ Y.E.project.ker := by
+      rw [Y.S.action.kernel]
+      exact ⟨c, rfl⟩
+    let w : C.lifts := ⟨Y.E.includeCenter c, by
+      change Y.E.project (Y.E.includeCenter c) ∈ C.Z
+      rw [MonoidHom.mem_ker.mp hk]
+      exact C.Z.one_mem⟩
+    refine ⟨w * z, ?_⟩
+    change D.height q + D.linear (Additive.ofMul (Y.E.includeCenter c * z.val)) ∈ s
+    rw [← height_mul_left, mul_assoc]
+    exact hc
+
 variable [TotallyDisconnectedSpace (rationalPoints Y.J)]
 
 include h in
@@ -56,21 +87,36 @@ theorem compact_cut (x : B) (g : C.tests D) :
     ∃ k : centralCompact D C.lifts C.ζ, ∀ q, k.val.val q =
       (centralSaturation H.chart C.lifts id {x}).indicator (1 : B → ℂ) (H.chart.height q) *
         g.val.val q := by
-  by_cases hx : ∃ p, H.chart.height p = x
-  · obtain ⟨p, rfl⟩ := hx
-    refine ⟨centralCut D C.lifts C.ζ (D.height p) g, fun q => ?_⟩
-    change (centralSaturation D C.lifts id {D.height p}).indicator (1 : A → ℂ) (D.height q) *
-      g.val.val q = _
-    by_cases hp : D.height q ∈ centralSaturation D C.lifts id {D.height p}
-    · rw [indicator_of_mem hp, indicator_of_mem ((C.saturation_iff h p q).mp hp)]
-      rfl
-    · rw [indicator_of_notMem hp, indicator_of_notMem (mt (C.saturation_iff h p q).mpr hp)]
-  · refine ⟨0, fun q => ?_⟩
-    have hn : H.chart.height q ∉ centralSaturation H.chart C.lifts id {x} := by
-      rintro ⟨z, hz⟩
-      exact hx ⟨z.val * q, by rw [height_mul_left]; exact hz⟩
-    rw [indicator_of_notMem hn, zero_mul]
+  obtain ⟨s, hs, he⟩ := C.saturation_finite_iff h x
+  let S := centralSaturation D C.lifts id s
+  let k := acCut D (S.indicator 1) g.val
+  have hk : k ∈ centralCompact D C.lifts C.ζ := by
+    refine mem_centralCompact.mpr ⟨acCut_mem_centralAc D C.lifts C.ζ _
+      (isCentralInvariant_indicator D C.lifts (add_mem_centralSaturation_iff D C.lifts id s))
+        g.property, ?_⟩
+    have ht : IsCompact (⋃ a ∈ s, tsupport g.val.val ∩ D.height ⁻¹' {a}) :=
+      hs.isCompact_biUnion fun a _ => isCompact_tsupport_inter_heightFibre D g.val a
+    refine ⟨_, ht, fun q hq => ?_⟩
+    have hq' : q ∈ tsupport (fun p => S.indicator (1 : A → ℂ) (D.height p) * g.val.val p) := hq
+    have hcl : IsClosed (D.height ⁻¹' S) :=
+      ⟨(D.loc.comp (D.origin + ·)) Sᶜ⟩
+    have sub : Function.support (fun p => S.indicator (1 : A → ℂ) (D.height p)) ⊆
+        D.height ⁻¹' S := fun p hp =>
+      show D.height p ∈ S from Set.mem_of_indicator_ne_zero
+        (show S.indicator (1 : A → ℂ) (D.height p) ≠ 0 from hp)
+    have mem : D.height q ∈ S := closure_minimal sub hcl (tsupport_mul_subset_left hq')
+    obtain ⟨z, hz⟩ := mem
+    refine ⟨(z⁻¹ : C.lifts).val, (z⁻¹ : C.lifts).property, z.val * q,
+      mem_iUnion₂.mpr ⟨_, hz, mul_mem_tsupport (mem_centralAc.mp g.property) z
+        (tsupport_mul_subset_right hq'), ?_⟩, by simp⟩
+    rw [mem_preimage, height_mul_left]
     rfl
+  refine ⟨⟨k, hk⟩, fun q => ?_⟩
+  change S.indicator (1 : A → ℂ) (D.height q) * g.val.val q = _
+  by_cases hp : D.height q ∈ S
+  · rw [indicator_of_mem hp, indicator_of_mem ((he q).mp hp)]
+    rfl
+  · rw [indicator_of_notMem hp, indicator_of_notMem (mt (he q).mpr hp)]
 
 theorem compact_orbit (x : B) {u : H.orbital} (hu : u ∈ C.orbital h) :
     ∃ v ∈ C.compactOrbital h, ∀ b, v.val b =
@@ -96,11 +142,11 @@ theorem compact_orbit (x : B) {u : H.orbital} (hu : u ∈ C.orbital h) :
 
 /-- Stable distributions restricted to the compact orbital classes
 for the full lifted centre. -/
-def projectCharacter (h : H.FullHeight D) :
+def projectCharacter (h : H.HeightComparison D) :
     stableGeom Y →ₗ[ℂ] Module.Dual ℂ (C.compactOrbital h) :=
   (C.compactOrbital h).subtype.dualMap.comp H.pairing
 
-abbrev characterGeom (h : H.FullHeight D) := LinearMap.range (C.projectCharacter h)
+abbrev characterGeom (h : H.HeightComparison D) := LinearMap.range (C.projectCharacter h)
 
 theorem pairing_zero {δ : stableGeom Y} (hd : C.projectCharacter h δ = 0) {u : H.orbital}
     (hu : u ∈ C.orbital h) : H.pairing δ u = 0 := by
@@ -133,7 +179,7 @@ theorem ker_le : LinearMap.ker (C.projectCharacter h) ≤
   fun _ hd => LinearMap.ext fun u => C.pairing_zero h hd u.property
 
 /-- Extension to the almost compact orbital classes of full character. -/
-def extendCharacter (h : H.FullHeight D) :
+def extendCharacter (h : H.HeightComparison D) :
     C.characterGeom h →ₗ[ℂ] Module.Dual ℂ (C.orbital h) :=
   ((LinearMap.ker (C.projectCharacter h)).liftQ
     ((C.orbital h).subtype.dualMap.comp H.pairing) (C.ker_le h)).comp

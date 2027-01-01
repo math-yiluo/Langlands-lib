@@ -61,7 +61,7 @@ variable {T} {π : AuxiliaryProjection L G e H Z} {Ω : Set (Regular e.Y.φ)}
   (r : π.CompactRow T m)
 
 include r in
-theorem uncorrected (h : H.FullHeight D) (θ : ∀ f, m.θM f ∈ Z.orbital h)
+theorem uncorrected (h : H.HeightComparison D) (θ : ∀ f, m.θM f ∈ Z.orbital h)
     (adm : ∀ f, m.Admissible f)
     {U : stableGeom e.Y →ₗ[ℂ] Dist X.tests}
     (row : ∀ f (p : Ω), m.Sr f p =
@@ -89,7 +89,7 @@ variable {t : LocalTriplet X} {P : ComparisonDomain} {laws : DescentLaws.{0}}
   {H : AuxiliaryHeight (C.E.levi i).Y B}
   {D : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  {Z : FullCentre (C.E.levi i).Y} (h : H.FullHeight D)
+  {Z : FullCentre (C.E.levi i).Y} (h : H.HeightComparison D)
   (π : AuxiliaryProjection L G (C.E.levi i) H Z)
   {K : Type*} (des : K → IndividualDescent laws P C i H.fibres)
   {V : StableSpace k} {A : TargetLevi V (C.E.levi i).Y}

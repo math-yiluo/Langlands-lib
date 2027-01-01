@@ -86,7 +86,7 @@ section General
 
 variable [TotallyDisconnectedSpace (rationalPoints e.Y.J)]
   {D : HeightChart (rationalPoints e.Y.J) R} {Ω : Set (Regular e.Y.φ)}
-  (a : SupplementaryDatum d v e) (h : H.FullHeight D) (π : AuxiliaryProjection L G e H Z)
+  (a : SupplementaryDatum d v e) (h : H.HeightComparison D) (π : AuxiliaryProjection L G e H Z)
   (U : stableGeom e.Y →ₗ[ℂ] Dist X.tests)
   (m : StableCompactModification Ω (G.zeroTests T) H.orbital (fun p => H.eval p.val))
   (V : Submodule ℂ H.orbital)
@@ -187,7 +187,7 @@ variable {t : LocalTriplet X} {P : ComparisonDomain} {laws : DescentLaws.{0}}
   {H : AuxiliaryHeight (C.E.levi i).Y B}
   {D : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  {Z : FullCentre (C.E.levi i).Y} (h : H.FullHeight D)
+  {Z : FullCentre (C.E.levi i).Y} (h : H.HeightComparison D)
   (π : AuxiliaryProjection L G (C.E.levi i) H Z)
   {K : Type*} (des : K → IndividualDescent laws P C i H.fibres)
   {V : StableSpace k} {A : TargetLevi V (C.E.levi i).Y}

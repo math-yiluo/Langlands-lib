@@ -72,3 +72,8 @@ of the supplementary datum. Thus `LowerPlacements.proper` rules
 out each principal term. This gives admissibility for every test
 and lets the compact modification use its vanishing law for the
 other terms, with arbitrary finite outer and inner index sets.
+
+The space in `Corrected` uses `h : H.HeightComparison D`. This relates
+the projected slices to the full chart by finite covers modulo kernel
+translations. It is the same comparison for the almost compact target
+and for the compact modification in `elliptic_formula`.

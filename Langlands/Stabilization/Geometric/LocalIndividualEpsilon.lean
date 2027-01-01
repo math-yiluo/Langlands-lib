@@ -95,7 +95,7 @@ variable {B R : Type} [AddCommGroup B] [AddCommGroup R]
 namespace AuxiliaryHeight.FullCentre
 
 variable {H : AuxiliaryHeight Y B} {D : HeightChart (rationalPoints Y.J) R}
-  (Z : FullCentre Y) (h : H.FullHeight D) (Ω : Set (Regular Y.φ))
+  (Z : FullCentre Y) (h : H.HeightComparison D) (Ω : Set (Regular Y.φ))
   (S : Submodule ℂ X.tests.Q) (I : Dist Y.tests →ₗ[ℂ] Dist X.tests)
   (m : StableCompactModification Ω S H.orbital (fun p => H.eval p.val))
   [TotallyDisconnectedSpace (rationalPoints Y.J)]
@@ -165,7 +165,7 @@ theorem IndividualDescent.vanish (d : IndividualDescent laws P C i U)
 variable {H : AuxiliaryHeight (C.E.levi i).Y B}
   {D : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  (Z : FullCentre (C.E.levi i).Y) (h : H.FullHeight D)
+  (Z : FullCentre (C.E.levi i).Y) (h : H.HeightComparison D)
   {K : Type*} (d : K → IndividualDescent laws P C i H.fibres)
 
 /-- The full central image with zero constant terms for the indicated Levis. -/

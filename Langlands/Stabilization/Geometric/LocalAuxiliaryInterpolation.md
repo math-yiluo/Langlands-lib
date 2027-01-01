@@ -34,3 +34,7 @@ identities from `LocalAuxiliarySlices` apply to the resulting map
   \delta(\epsilon(f)_b)=I(\operatorname{heightPart}_b\delta)(q_b(f))
 \]
 for every stable geometric distribution \(\delta\).
+
+The full character here uses `h : H.HeightComparison D`. Each projected
+height in the interpolation can involve several full heights modulo the
+kernel, with a finite set of representatives for that height.

@@ -19,7 +19,7 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] {Y : StableSpace F}
   {B A : Type} [AddCommGroup B] [AddCommGroup A]
   {H : AuxiliaryHeight Y B} {D : HeightChart (rationalPoints Y.J) A}
-  (C : FullCentre Y) (h : H.FullHeight D)
+  (C : FullCentre Y) (h : H.HeightComparison D)
 
 /-- Compactness in the full chart on the inverse image of the prescribed centre. -/
 def CompactFibres (D : HeightChart (rationalPoints Y.J) A) : Prop :=
@@ -88,7 +88,7 @@ theorem average_on_section (smooth : IsLocallyConstant C.ζ) (hc : C.CompactFibr
 variable [TotallyDisconnectedSpace (rationalPoints Y.J)]
 
 /-- Stable values of one compact test modulo the full centre. -/
-def compactOrbital (h : H.FullHeight D) : Submodule ℂ H.orbital :=
+def compactOrbital (h : H.HeightComparison D) : Submodule ℂ H.orbital :=
   LinearMap.range ((C.values h).comp (Submodule.inclusion (centralCompact_le_centralAc D C.lifts C.ζ)))
 
 omit [CharZero F] in

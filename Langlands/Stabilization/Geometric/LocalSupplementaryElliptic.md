@@ -31,3 +31,7 @@ identities gives the pairing with `byStableHeight` on all stable geometric
 arguments. Separation gives uniqueness. The linear compact variant has
 the modified regular values and pairs with each singular argument as the
 sum of this same stable value and the value of the correction.
+
+In `ellipticAt` the full and projected auxiliary charts satisfy
+`H.HeightComparison D`. Finitely many full heights up to kernel
+translation suffice on each slice of the auxiliary target.

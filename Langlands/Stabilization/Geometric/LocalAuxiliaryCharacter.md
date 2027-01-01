@@ -9,16 +9,22 @@ and shows that their action on compact orbital classes determines their
 action on almost compact classes of that character.
 
 The height chart `D` on the extension and the chart `H.chart` used for
-the stable slices are related by `H.FullHeight D`. In `saturation_iff`
-two points have heights in the same orbit of the lifted centre for one
-chart exactly when they do for the other. A full height equality gives a
-slice height equality directly. For the reverse implication `FullHeight.same`
-supplies an additional translation in the kernel, which is itself in
-the lifted centre.
+the stable slices are related by `H.HeightComparison D`. For a slice height
+$x$, `HeightComparison.saturation` gives a finite set of full heights whose
+translates by the auxiliary kernel describe that slice. The kernel
+lies in the lifted centre. Taking all translates by the latter shows
+that a point lies over the orbit of $x$ exactly when its full height
+belongs to the union of the corresponding full height orbits
+(`saturation_finite_iff`). Under the exact `FullHeight` condition,
+`saturation_iff` identifies the two orbits using the full height of
+any one point above $x$.
 
-Thus a cut in `D` gives a test compact modulo the full centre retaining
-exactly the desired orbit of slice heights. If the chosen slice height
-is unoccupied its entire orbit is unoccupied and the zero test works.
+`compact_cut` multiplies the test by the indicator of this union.
+The indicator is centrally invariant and the resulting test is almost
+compact. Its support lies over the union by local constancy of the
+height. Every support point can therefore be translated into the
+support of the original test at one of the finitely many full heights.
+The union of those compact bounds gives compactness modulo the centre.
 `compact_orbit` passes the resulting indicator formula through the
 quotient defining each stable slice.
 

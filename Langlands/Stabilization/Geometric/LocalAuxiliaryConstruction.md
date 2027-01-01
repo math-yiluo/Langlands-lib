@@ -43,3 +43,8 @@ the correction, height section, and descent family are inputs. In
 particular the theorem does not assert that a supplied family exhausts
 the proper Levis. `SupplementaryDatum.nonelliptic_map` treats the other
 localization case separately.
+
+In `uncorrected` and `elliptic_construction` the chart hypothesis
+`H.HeightComparison D` allows a finite set of full heights modulo the
+kernel on each projected slice. Both the correction and the map obtained
+by subtraction use the same full central orbital image.

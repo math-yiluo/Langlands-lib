@@ -61,3 +61,7 @@ The conclusion records ellipticity of the localization and provides
 `Corrected`, whose `unique`, `character` and `correction` theorems
 give uniqueness and evaluation on the full character image, including
 singular arguments.
+
+In `elliptic_formula_of_rows` the target `Corrected` uses
+`H.HeightComparison D`, the finite comparison of the full auxiliary
+height with the projected height indexing these rows.

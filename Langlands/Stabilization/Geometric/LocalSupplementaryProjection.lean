@@ -117,7 +117,7 @@ theorem nonelliptic_map (a : SupplementaryDatum d v e)
     (ih : LocalInductionHypotheses (ComparisonAssertion P) t L)
     {I : InvariantInputs L} (ord : N.Ordinary I)
     {IE U : stableGeom e.Y →ₗ[ℂ] Dist X.tests} (eqs : N.Equations I IE U)
-    {D : HeightChart (rationalPoints e.Y.J) R} (h : H.FullHeight D)
+    {D : HeightChart (rationalPoints e.Y.J) R} (h : H.HeightComparison D)
     {K : Type*} {V : K → StableSpace k} (A : ∀ j, TargetLevi e.Y (V j)) :
     ¬ (d.localize (.inr v)).IsElliptic ∧
       ∃! ε : G.zeroTests T →ₗ[ℂ] ↥(Z.orbital h ⊓ H.cuspidal laws A),
@@ -129,7 +129,7 @@ variable {C : ComparisonInputs t L} {i : C.E.Idx}
   {H : AuxiliaryHeight (C.E.levi i).Y B}
   {D : HeightChart (rationalPoints (C.E.levi i).Y.J) R}
   [TotallyDisconnectedSpace (rationalPoints (C.E.levi i).Y.J)]
-  {Z : FullCentre (C.E.levi i).Y} (h : H.FullHeight D)
+  {Z : FullCentre (C.E.levi i).Y} (h : H.HeightComparison D)
   (π : AuxiliaryProjection L G (C.E.levi i) H Z)
   {K : Type*} (des : K → IndividualDescent laws P C i H.fibres)
   {V : StableSpace k} {A : TargetLevi V (C.E.levi i).Y}

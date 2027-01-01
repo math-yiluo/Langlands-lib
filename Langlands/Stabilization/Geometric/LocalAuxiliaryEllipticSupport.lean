@@ -114,7 +114,7 @@ variable {J : AuxiliaryHeight V R} {C : FullCentre Y} {Z : FullCentre V}
 
 theorem ellipticSupport_inducedCharacter (proper : L.W.down.IsProper)
     (e : Inclusion C Z L H J) (N : RestrictionParameters L H.fibres J.fibres)
-    (h : H.FullHeight X) (j : J.FullHeight T) (surj : Function.Surjective e.lift)
+    (h : H.HeightComparison X) (j : J.HeightComparison T) (surj : Function.Surjective e.lift)
     (smooth : IsLocallyConstant Z.ζ) (hc : Z.CompactFibres T)
     {u : C.orbital h} (hu : u.val ∈ H.ellipticSupport) :
     ∀ d, C.extendCharacter h (e.induceCharacter laws N h j surj smooth hc d) u = 0 :=

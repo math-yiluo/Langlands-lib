@@ -64,3 +64,8 @@ character argument gives the value of the compact representative
 minus the difference of the two correction terms in (3.8), including
 at singular arguments. This does not require equality of the two
 correction maps on representatives.
+
+In `distinguishedResidual_transfer` the supplementary map has full
+character with `H'.HeightComparison chart`. The finite comparison
+relates the two auxiliary heights and places no additional condition
+on the ordinary character basis.

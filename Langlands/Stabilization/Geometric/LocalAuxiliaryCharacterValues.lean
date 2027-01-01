@@ -29,7 +29,7 @@ variable [CharZero k] {F : Type} [Field F] [NumberField F] {G : Setting F}
   {q : B → A →ₗ[ℂ] S} {U : stableGeom e.Y →ₗ[ℂ] Dist X.tests}
   {a : SupplementaryDatum d v e} {ε : A →ₗ[ℂ] T}
   [TotallyDisconnectedSpace (rationalPoints e.Y.J)]
-  {D : HeightChart (rationalPoints e.Y.J) R} {Z : FullCentre e.Y} {h : H.FullHeight D}
+  {D : HeightChart (rationalPoints e.Y.J) R} {Z : FullCentre e.Y} {h : H.HeightComparison D}
 
 theorem ker_le (r : a.RealizesAt q U ε) (inc : T ≤ Z.orbital h) :
     LinearMap.ker (Z.projectCharacter h) ≤ LinearMap.ker (H.byStableHeight q U) := by
@@ -56,7 +56,7 @@ theorem descend_project (r : a.RealizesAt q U ε) (inc : T ≤ Z.orbital h) (δ 
 omit [CharZero k] in
 private theorem from_projection {Y' : StableSpace k} [TotallyDisconnectedSpace (rationalPoints Y'.J)]
     {H' : AuxiliaryHeight Y' B} {D' : HeightChart (rationalPoints Y'.J) R}
-    {Z' : FullCentre Y'} {h' : H'.FullHeight D'}
+    {Z' : FullCentre Y'} {h' : H'.HeightComparison D'}
     (p : Z'.characterGeom h' → Prop)
     (hp : ∀ δ, p ((Z'.projectCharacter h').rangeRestrict δ)) (w : Z'.characterGeom h') : p w := by
   obtain ⟨δ, hw⟩ := LinearMap.range_eq_top.mp (Z'.projectCharacter h').range_rangeRestrict w

@@ -47,3 +47,7 @@ Levi equipped with the stated inclusion, restriction parameters, full
 height charts, surjectivity, local constancy and compact fibre hypotheses,
 the full central character class vanishes on all the resulting induced
 arguments. This application is independent of the choice of a cover.
+
+In `ellipticSupport_inducedCharacter` each of the two pairs of charts
+satisfies `HeightComparison`. This is the finite comparison used in
+passing to the full central character on the two groups.

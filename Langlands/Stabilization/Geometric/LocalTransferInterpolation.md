@@ -51,7 +51,8 @@ $f$. Assume local representatives, the inverse central character law on
 a shift-invariant separating set, and a compact bound on the parameters
 of the nonzero regular values over a height section, separately for
 each $f$. The theorem uses a locally constant character, compact central
-fibres and the specified full height chart. Gluing on the section
+fibres and `H.HeightComparison D` for the full and projected heights.
+Gluing on the section
 and applying `realize_compact` gives a class in `Z.compactOrbital h`,
 represented by a uniformly smooth test compactly supported modulo the
 full centre. The extension lemma gives the required evaluation on all

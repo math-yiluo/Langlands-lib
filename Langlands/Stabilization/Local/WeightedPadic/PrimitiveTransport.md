@@ -1,0 +1,9 @@
+# Two transports for a measured Levi
+
+`twisting` tensors by the chosen source character and `pulling` pulls back by the automorphism at the chosen origin. Write $I$ for normalized induction from the measured Levi and $z$ for the image of the Levi origin in the ambient chart.
+
+* `twist_induce` identifies the twist of $I\rho$ with the induction of the twist. The character restriction and its triviality on the radical come from the measured restriction data. The point equivalence with the Levi image gives the required equality of actions on the inducing space.
+* `pull_induce` uses the ambient automorphism $\operatorname{Int}(z)\circ\alpha_X$. It preserves the Levi and the radical by the two compatibility squares, taking the radical square at the identity. The semidirect decomposition then shows that the parabolic is preserved as well. `GroupTransport.inductionIsoApp` and the square for the actual Levi points identify this pullback with induction of the pullback by $\alpha_Y$.
+* `induced_symmetry` combines these identifications when $I\rho$ is isomorphic to the ordinary representation of a twisted pair. Its twisting operator accounts for $\alpha_X$ and action by $z$ accounts for the inner automorphism.
+
+For the full intermediate representation $R$ associated to a discrete support over the identity, `Intermediate.symmetry` constructs the isomorphism $\omega_Y R\simeq R\circ\alpha_Y$ on the Levi itself. Transfer the twisted symmetry in `Confines` to the intermediate inducing group by the specified identification. Monicity of the Levi embedding gives the corresponding square in the Levi, and character restriction gives the intertwining equation. The restricted character is unitary, so the twisted coefficient is discrete. Apply `associated_iso` to the two discrete inductions and use compatibility of twisting with induction.

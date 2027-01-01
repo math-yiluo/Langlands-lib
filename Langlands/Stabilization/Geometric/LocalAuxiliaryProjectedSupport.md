@@ -39,3 +39,7 @@ set. Transport it back by `back_fibre`. Only finitely many heights occur
 on `K`, so a single finite union of compact sets suffices for the test.
 `FullCentre.compact_parameters` then bounds the parameters on the given
 height section, as required by `FullCentre.BoundedOver`.
+
+The height hypothesis for `bounded` is `H.HeightComparison D`.
+For each projected height meeting the compact set, finitely many
+full height fibres modulo the kernel suffice in `compact_parameters`.
