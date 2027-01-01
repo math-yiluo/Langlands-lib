@@ -46,3 +46,19 @@ The [proof](CuspidalInduction.lean) combines these results for the ordinary grou
 ## Mathematical source
 
 Martin H. Weissman, *Cuspidal representations of p-adic groups are compactly induced*, version 70, Theorem 1.1 and Appendix A, Theorem A.4. The filtration comparison uses Definition 2.4, the section on the union uses Definition A.2, and the intertwining and parabolic tests refer to §12.
+
+## Comparison with version 101
+
+The original [version 70](https://github.com/MartyWeissman/compact-induction-theorem/blob/ed183e6459395ec3f0e37f6609702271bb9f9ec3/CI-induction-70.pdf) numbering is retained throughout the source. In [version 101](https://github.com/MartyWeissman/compact-induction-theorem/blob/b6864af6d2e85b08da536c91810216cee663d4c4/drafts/v101--CI-induction-101.pdf) the ordinary and genuine compact induction results are Theorems 1.2.1 and A.2.3. Both concern irreducible smooth cuspidal representations. The coefficient condition and the possibility of a covering degree divisible by $p$ are unchanged.
+
+| Version 70 | Version 101 | Library interpretation |
+|---|---|---|
+| Definition 2.4 | Definition 2.3.1 | Weak and strict Moy–Prasad groups |
+| Lemma 4.7 | Lemma 3.6.1 | The two normalized return maps agree |
+| Definition 6.4 | Definition 8.1.2 and (9.1) | Incidence and purity determine the projection on the given representation |
+| Proposition 12.1 | Proposition 12.1.1 | Naturality of the evaluated projections under isomorphisms and extra cuts |
+| Definition A.2 and Lemma A.3 | Definition A.2.1 and Lemma A.2.2 | A single section on a union of subgroups and the least occurring level |
+
+Import `Langlands.Representation.CuspidalInduction.ProjectorComparison` for the [two comparisons](CuspidalInduction/ProjectorComparison.md). The [genuine projector comparison](CuspidalInduction/SplitProjector.md) identifies averaging over the split image with projection to the specified character of the full preimage. The descending dimension is that of the support on the given representation. The main proof does not require a universal system of idempotents or the sheaf-localization theorem.
+
+The version 101 PDF has SHA-256 `bbdf10f6e17ed5d867205aa253195cf5a43c227961d6b0ef1d96c490b0c40152`.
