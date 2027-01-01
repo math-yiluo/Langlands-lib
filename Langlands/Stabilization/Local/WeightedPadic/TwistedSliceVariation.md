@@ -1,0 +1,7 @@
+# Transport on regular Lie orbits
+
+`move` transports a covariant distribution supported on one closed orbit to another with the same stabilizer. The action maps to these orbits are quotient maps by the open mapping theorem for transitive actions. Thus matching translates induces a homeomorphism, and closed restriction identifies each supported distribution with a distribution on the orbit. Transport preserves the value on any test agreeing on corresponding translates. This pointwise criterion also proves covariance.
+
+`eventually_match` uses the compactness argument of `LieKernel.Kernel.J_eventually_cartan` at the level of test functions. For a regular point and a nearby regular point in its Cartan the stabilizers agree. If a translate of either point meets the support of the test, the translating element can be represented modulo this stabilizer by an element of a fixed compact set. Uniform local constancy under small additive translations then gives equality for every translate.
+
+`dense_comparison` pushes a regular form from the derived subalgebra into the full Lie algebra, absorbing the nonzero scalar into the base point. For finitely many tests the matching neighborhoods have a common neighborhood. Local conjugacy into the Cartan and density give an orbit with the desired comparison and a representative in this neighborhood on the Cartan. Transport to this representative preserves all the specified evaluations, so one proportionality constant and one regular twisted row work for the entire family.

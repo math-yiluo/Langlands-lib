@@ -1,0 +1,9 @@
+# The open chart at a twisted semisimple point
+
+`neutral_unipotent` applies `RaoLog.exists_subgroup` to a faithful representation of the ambient group restricted to the full centralizer. A unipotent in this centralizer then lies in a unipotent subgroup, which is connected in characteristic zero. The subgroup inclusion factors through the identity component, proving the assertion on rational points.
+
+For the twisted conjugation convention \(g^{-1}x\theta(g)\), `translated` is the right action on coordinates \(z\) obtained by writing \(x=zp\) for the chosen semisimple point \(p\). On its stabilizer \(C\) the action is \(z\mapsto g^{-1}zg\). Inverting the conjugator and multiplying on the right by \(p\) gives the forward twisted conjugation homeomorphism used on tests.
+
+`good_piece` assumes `FixedSliceStatement` and `SmallInvariantChartStatement`, together with the ordinary chart and the indicated properties of the closed subgroup. It chooses a first piece small up to conjugation by \(C\) relative to the fixed neighborhood. Invariance puts the entire piece inside that neighborhood. This gives both the transporter property and a compact bound modulo \(C\), after right translating compact sets by \(p\).
+
+The first piece is a relative neighborhood of the identity in \(C\), so `SemisimpleModel.near` puts the identity in the interior of its tube. Choose a second piece small up to conjugation inside the intersection of that interior with the open set cutting out the first piece in \(C\). Invariance of both the first piece and the interior gives the two inclusions for every point of the second piece. Its relative openness in the first and `Action.open_chart` give the desired open map. The same compact bound applies to the second piece, so `Action.closed_tube` gives closed image as well.

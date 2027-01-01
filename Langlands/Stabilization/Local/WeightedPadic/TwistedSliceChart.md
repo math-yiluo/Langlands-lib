@@ -1,0 +1,7 @@
+# Lie coordinates stable under the full stabilizer
+
+`SliceTopology.Piece` records a clopen set in the Lie algebra of a connected group \(J\) and a closed embedding into the ambient group, in coordinates before right translation by the semisimple element. Its image is open relative to the full stabilizer \(C\) and invariant under its conjugation. Equivariance on the Lie algebra is specified for \(J(F)\). Unipotent elements of \(C\) lift to null directions in the first derived algebra.
+
+`exists_piece` uses `SmallInvariantChartStatement` with the inverse image of a prescribed ambient neighborhood. Embed the chart target via the given closed immersion \(j\). This image is relatively open in \(C\) by finite index, closed in the ambient group, and invariant under conjugation by the image of \(j\), by `chart_conj`. Intersecting all its conjugates under \(C\) preserves relative openness and closedness by `core_open` and `core_closed`. `restrict_embedding` takes the corresponding clopen part of the original Lie chart. The chart equivariance identity with the inverse conjugator gives ordinary forward equivariance on this restriction.
+
+Assume every ambient unipotent in \(C\) belongs to the image of \(j\). The logarithm clause of the small chart applies to each of its conjugates since matrix unipotence is conjugation invariant. Thus the intersection still covers all these elements and the same null logarithms give their coordinates. Every point in the resulting piece can still be conjugated into the prescribed neighborhood.

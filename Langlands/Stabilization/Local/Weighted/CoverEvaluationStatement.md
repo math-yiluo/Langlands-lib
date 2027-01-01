@@ -1,0 +1,7 @@
+# Compact tests for comparison of germs under a central covering
+
+`CoverEvaluationLaws` isolates two steps in the test argument of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, III.3.4 (i), pp. 350–351, using the maps of III.3.1.
+
+For a compact test $f$ supported in the target chart, one compact star test $\varphi$ supported in the star chart suffices for all conjugate restrictions. Its translate by the test action of $u$ takes the value $f(u^{-1}q(y)u)$ on the star chart. Evaluation of a forward distribution on $f$ is the normalized character sum of evaluations on these translates, for every system of representatives. This follows by extending the restriction by zero and using the defining transpose formula. The single test is chosen before the representatives or the distribution.
+
+The second assertion concerns a finite-dimensional subspace $W$ of the invariant dual carried on finite unions of orbits in the target chart. Assuming the clopen orbit cutoffs `HasCuts`, a finite collection of compact tests supported in that chart separates all pairs of elements of $W$. Indeed, cutoffs reduce detection of any difference to chart tests, and the evaluations span a finite-dimensional space in the dual of $W$. This permits a common neighborhood in a comparison of germs whose expansions are known on test-dependent neighborhoods. Application to unipotent distributions requires their finite dimensionality and support in the chart.

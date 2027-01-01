@@ -1,0 +1,7 @@
+# The ordered chart on all connected product tests
+
+`MixedMeasuredProductStatement` is a local comparison for the ordered endoscopic transfers used in [AGIKMS, §§5.4 and 7.6, step (c)](https://arxiv.org/abs/2410.13504v3). It connects the [measured rows of the atlas](../Classification/AubertMeasuredRows.md) with the [product chart](OrderedChart.md) used for residual matching. It applies to an arbitrary key and component of the atlas row table, including a parameter with summands of both types.
+
+Fix ordered cuts and a measured entry for them. In the even orthogonal case require the chosen source representative to have the component prescribed by the determinant. The conclusion gives a product chart for the local matching datum of this very entry, with its ordered scalar adjustment and its central and torus measures. The chart compares source tests with the prescribed support and **every** test supported on the product of the two identity subgroups. Conversely each auxiliary target test has a representative on that product with the required orbital integrands.
+
+The same hypotheses give density of the mixed grid rows. A reference chart for these cuts with the product test property then gives the grid span. The measured entry, its orbit identifications and the determinant condition remain inputs. This result concerns the ambient group and does not require an identification of all Levi regular classes with ambient regular classes.
