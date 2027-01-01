@@ -38,6 +38,8 @@ to a source does not imply permission to publish its contents.
 
 ## Errata
 
+- [A wild norm-one torus obstructs tame descent at scaled depth](../notes/errata/kaletha-prasad-2023-bruhat-tits-new-approach.md) — A tame cubic extension in characteristic two separates the minimal congruent filtrations over the two fields and explains the Weil restriction issue in Kaletha–Prasad 12.9.4.
+
 - [The conjugation scalar on lifted twisted normalizers](../notes/errata/waldspurger-2012-formule-traces-locale-tordue.md) — The two normalizer actions in Waldspurger §2.8 and a split real torus calculation give the inverse character in transport of lifts for MW IV.1.4.
 
 - [Borel–Tits 3.22(b): a split D4 obstruction](../notes/errata/borel-tits-1965-closed-root-intersection.md) — A paper counterexample to the closed-root-subset intersection assertion, with explicit root words, comparison to the Library functors and the unaffected individually convex scope.

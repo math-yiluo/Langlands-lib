@@ -9,6 +9,8 @@ results are its Lean declarations.
 
 ## Notes
 
+- [A wild norm-one torus obstructs tame descent at scaled depth](../notes/errata/kaletha-prasad-2023-bruhat-tits-new-approach.md) — A tame cubic extension in characteristic two separates the minimal congruent filtrations over the two fields and explains the Weil restriction issue in Kaletha–Prasad 12.9.4.
+
 - [The conjugation scalar on lifted twisted normalizers](../notes/errata/waldspurger-2012-formule-traces-locale-tordue.md) — The two normalizer actions in Waldspurger §2.8 and a split real torus calculation give the inverse character in transport of lifts for MW IV.1.4.
 
 - [The Lie algebra fundamental lemmas and the Hitchin fibration](../notes/ngo/lie-fundamental-lemma.md) — Maps Ngô's local, support and stabilization results to their geometric inputs and identifies the elliptic comparisons used in weighted endoscopy.
