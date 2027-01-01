@@ -1,0 +1,9 @@
+# From local wall integrals to adjacent normalization
+
+This is a derived criterion for the mixed twists used in the upper compositions of AGIKMS, Theorem 6.5.1. `WallTests` requires a `WallEntry` separately for each ordered pair of chambers at distance one. In each entry the reflected integral formulas and the equal-parameter scalar return can hold on different nonempty open sets. The tests involve no choice of a common raw family.
+
+`WallTests.lineTests` considers a meromorphic common family realizing the prescribed measures. It assumes smooth inducing data with an invariant positive form, closed Levi, compact height data and flat extensions, chamber distance, detection of nonzero restricted coroots by the weight list, reflected local factors and opposite wall weights. `WallEntry.transfer` supplies both local tests for the chosen family. With `ScalarRatio.frame`, the continuation lemma `SourceQuotients.wallReturn` gives the return identity on a dense open set. Only adjacent returns enter this proof.
+
+For the second test the proof follows the compact pairing argument of `ReflectedBlockPairs.adjacentLineTests`. Use normalized compact Haar measure and the invariant positive form to embed sections in the compact restriction space. `ReflectedCompactPair.of_paired` and `dense_adjointTests` give the adjoint tests in a dense set of real directions. At imaginary arguments the equality of scalar norms follows from `ReflectedBlockPairs.norm_adjacent` for the unique separating Levi.
+
+`WallTests.adjacent` deduces `AdjacentNormalization` conditional on `PadicAdjacentRegularityStatement` and `PadicCentralWallsStatement`. The common norm kernel is open and lies in the height kernel. The central wall criterion uses split-central weights, the compact subgroup limit property for the radicals and, when there is more than one coordinate, `CentralWalls`. This gives the required height walls, so adjacent regularity applies to the preceding line tests.

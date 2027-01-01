@@ -1,0 +1,7 @@
+# A local stabilizer model retaining the recovery equation
+
+`Enlargement.Inner.HasTangentModel` packages a smooth affine group $J$ over the completion $V$ at $p$ and a morphism to the base changed ambient group. Its local points identify topologically and multiplicatively with the stabilizer subgroup supported at $p$, compatibly with evaluation of the morphism. Over a further field $E$ there is a `TangentRecovery` for this morphism. In particular the conjugating point on dual numbers is available for comparing the two inclusions of the central torus.
+
+`hasTangentModel` refines the local descent argument of `InnerLocalDescent`. The proof takes an algebraic closure of the completion, embeds the algebraic closure of the ground field into it, and forms the geometric comparison inclusion for the evaluated representative. Its image on points is stable under the Galois action by the stabilizer test for an admissible representative. `exists_descent_of_pointImage` gives the smooth closed model and a recovery isomorphism. Applying `recovery_differential` to this isomorphism provides the Lie equivalence and the single conjugating point retained in the conclusion.
+
+To identify the points of the model, the proof uses the base change equivalence and its naturality to translate membership in the descended image into the local stabilizer test. The placewise description of the adelic stabilizer and `IsPlacewise.atOnly_of_model` turn the resulting range equality into the required topological group equivalence.

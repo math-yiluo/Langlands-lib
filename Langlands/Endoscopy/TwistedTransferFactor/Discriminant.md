@@ -10,7 +10,7 @@ Let $G$ be an affine group scheme locally of finite type over a field $F$, and $
 
 Write $E$ for an [auxiliary extension](../SimultaneousTransfer/Auxiliary.md) with projection $J\to H$, central kernel $C$ and compatible automorphisms $\varphi,\theta$. Take $G,H$ affine and locally of finite type. For regular points $\delta,\epsilon$ upstairs and $p,q$ on the source, suppose $\epsilon$ is geometrically $\varphi$-conjugate to $c\delta$ with $c\in C(F)$, and $q$ geometrically $\alpha$-conjugate to $p$. Then [the quotient of square roots](../Transfer/Matching.md) has the same value at $(\delta,p)$ and $(\epsilon,q)$. Its denominator uses the projection to $H$, where $c$ disappears.
 
-This isolates the discriminant calculation in the transformation laws for twisted factors. KS uses the opposite sign in the determinant, which has the same absolute value. The determinant comparison before taking absolute values and the formulation with compatible twists on the auxiliary groups are algebraic extensions of this calculation.
+This isolates the discriminant calculation in the transformation laws for twisted factors. KS §4.5 takes the source quotient by the Lie algebra of the centralizer of the neutral fixed group and uses the opposite sign. The latter change leaves the absolute value unchanged. With norm data $N$, [Fourth](Fourth.md) identifies the additional contribution from the moving toral directions in `Transfer.deltaIV` as $|N.\mathrm{det}|_F^{1/2}$. The determinant comparison before taking absolute values and the formulation with compatible twists on the auxiliary groups are algebraic extensions of this calculation.
 
 ## Sources
 

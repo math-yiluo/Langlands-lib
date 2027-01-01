@@ -1,0 +1,11 @@
+# A Cartan at the specified marking
+
+A matrix pairing supplies a diagonalizable torus $S$ in an ambient dual group. Translating the semisimple element can change the endoscopic dual group $H$. To compute outer automorphisms one needs to keep track of the same $S$ in the new group. This is an internal refinement of `Coefficient.HasDiagonalCartan` in the matrix formulation of the automorphism problem. The original pairing and the new endoscopic datum may have different cocycles.
+
+`MatrixPairing.CartanAt` records the inclusion $S\le H$ and two properties at this particular torus. Every element normalizing $H$ can be multiplied on the left by an element of $H$ to normalize $S$. Every element normalizing $H$ and fixing $S$ pointwise acts on $H$ by an inner automorphism. The second property concerns the action on $H$, and does not require membership in $H$.
+
+`cartanAt` proves both properties assuming `StandardModel.Reductive H` and $Z_H(S)=S$. Connectedness follows from the definition of the dual group of an endoscopic datum. The self-centralizer condition gives maximality of $S$ and of its conjugate by the normalizing element. `matrixMaximalTorusConjugacy` then gives the adjustment. For the pointwise property `Langlands.Group.matrixTorusFixingInner` gives a conjugating element in $S$ itself. `CartanAt.diagonal` retains the diagonalization of $S$ given by the original pairing, so `Coefficient.outerFinite` applies to the new datum.
+
+## Reductivity used in the inner action argument
+
+`trivial_normal_unipotent` passes from the connected algebraic radical test to the absence of arbitrary normal unipotent subgroups. Take the Zariski closure in the general linear group of the image of such a subgroup. Its algebraicity follows by realizing it as the range on complex points of the closed immersion of the closure scheme. Polynomial equations for conjugation by a fixed matrix show that the closure is still normalized by $H$. Unipotence persists because $(x-1)^k=0$ is a matrix of polynomial equations for the uniform exponent $k$ given by the dimension of the representation. Each unipotent element of an algebraic matrix group lies in the identity component by `ProjectionDeterminants.unipotent_neutral`. Thus the entire closure is connected and `StandardModel.Reductive` forces it to be trivial.

@@ -1,0 +1,9 @@
+# One unitary geometric piece at a time
+
+`Intermediate.Intersection` specializes the represented geometric lemma data to the original parabolic and the parabolic with measured Levi \(L\). For a double coset representative \(z\), write \(P'\) for the intersection parabolic in the original inducing group \(M\), and \(Q'\) for the one in \(L\).
+
+If \(P'\) is full, its Levi maps isomorphically onto \(M\). Compose this identification with the conjugating isomorphism in the intersection datum. Together with \(Q'\) this gives `ofIntersection`, an intermediate datum over \(z\). The identity of embeddings follows from `φ_comp`. The inner unitary Jacquet module embeds into the original representation via the unitary inclusion followed by full-parabolic evaluation. Pull back along the conjugating isomorphism and apply `leviInductionMap_injective`. The result `piece_embedding` embeds the actual unitary piece into the intermediate representation over \(z\), even for proper \(Q'\).
+
+Fix discrete coefficients and intermediate data over the identity with representation \(R\). Assume `Confines` and a nonzero intertwiner from the piece to \(R\). The necessity direction of the square-integrability criterion forces \(P'\) to be full by `NonzeroUnitaryPieceMap.isIso_left_of_squareIntegrable_of_necessity`. Extend the given map along `piece_embedding` using semisimplicity. `Intermediate.compare` now puts \(z\) in the point image of \(L\) and identifies the intermediate representation over \(z\) with \(R\).
+
+Finally a semisimple retraction onto the piece gives an injection by precomposition from its space of maps to \(R\) into the maps from that intermediate representation to \(R\). Thus `piece_bound` bounds the complex module length of the former by that of \(\operatorname{End}_L(R)\). This is an internal bound on one grade before applying the filtration inequality.

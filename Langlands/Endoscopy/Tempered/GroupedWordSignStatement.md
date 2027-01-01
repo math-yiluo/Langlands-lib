@@ -1,0 +1,12 @@
+# The determinant of a signed permutation with grouped GL factors
+
+In the even orthogonal setting of AGIKMS, arXiv:2410.13504v3, §1.7 p. 24, §1.10 pp. 29–30 and §D.2 pp. 181–182, the connected correction depends on the component of the full representative. `GroupedWordSignStatement` derives a comparison to be used with the block coordinates of `GroupedComponentStatement` and the pinned representative of `MixedPinnedShiftStatement`.
+
+Take a proper Levi with grouped parameter data, matrix presentations of both keys, tensor catalogue, packet coordinates, a tempered ambient parameter and even orthogonal residual group. Write $X_j$ for the multiset on GL factor $j$ and $n_j$ for its width. A width-preserving permutation with signs $d_j$ reads the input at $\sigma j$ in output position $j$, taking conjugate duals when $d_j=1$. Suppose this fixes the tuple. Then in $\mathbf F_2$,
+$$\sum_j d_j\det_P(\mathrm{slot}(P,X_j))=\sum_j d_j n_j,$$
+$$\det_P(v(d,s))=\det_R(s)+\sum_jd_jn_j.$$
+Here $P$ and $R$ denote the ambient and residual parameters. This equality allows repeated summands and conjugate-dual pairs even within one GL factor. It concerns the sum for a fixed tuple. An individual non-self-dual class may contribute zero to the component despite having odd width.
+
+For the geometric conclusion assume the stated identifications with the full even orthogonal group, its residual group and the product of GL groups over a $p$-adic field. The flag satisfies the full block condition, the Levi section agrees with `Even.FullLevi.stableProduct`, and the ambient identity subgroup corresponds to `Even.special`. There is one pure lift acting by the signed permutation with `glTwist` in the product chart, fixing the residual factor. This lift lies in the identity subgroup exactly for even total flipped width.
+
+For each $s$, set $z=\det_R(s)$ and take $\delta$ to be the identity for $z=0$ and the chart reflection otherwise. It squares to one, and its Levi lift commutes with the pure representative. Their product is connected exactly when $v(d,s)$ lies in the plus submodule. The product is characterized by the pinned matrix for `Even.Corresponds` at $z$ in the given splitting field. For an outer residual group with matching reflection, $\delta$ equals `OrderedSwap.shift` for $s$. This comparison is conditional on the block chart and the fixed parameter tuple. It makes no assertion of existence for that chart or of a character identity.

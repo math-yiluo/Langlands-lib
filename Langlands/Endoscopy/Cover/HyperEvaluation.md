@@ -1,0 +1,9 @@
+# Evaluation on the finite cover of a hypercocycle
+
+`HyperEvaluationStatement` is a character calculation for the construction of Kaletha, *Covers of reductive groups and functoriality*, arXiv:2209.14357v2, Constructions 2.3.1 and 2.3.3, pp. 21–22. It relates the character cochains in the presentations of (2.6.2), p. 33, to the genuine characters used for comparison in §4.5. It uses a torus presentation, the two compatible ordinary torus correspondences and bounded cochain lifting in the torus inputs, and a splitting with the specified corrected cocycle values.
+
+Take a pair $p=(z,c)$ whose order divides a positive integer $n$ and a `HyperParameter` at $p$. Thus a continuous cochain $u$ for $z$ has trivial corrected restriction $f^*u\,(c\circ q)=1$. Form the group extension from the full family of pairs and the given splitting. Assume its kernel is central, and push out by evaluation at $p$ into $\mu_n$.
+
+`HasHyperParameter` specifies a genuine continuous character $\theta$ on this pushout by two conditions. Its restriction to the lift of the simply connected group is trivial. On the image of the universal torus cover its value is `HasWeilValue` for $z$ and $u$, computed by bounded cochain evaluation and an ordinary torus character. The statement gives existence and uniqueness of such $\theta$ and computes its restriction along any compatible continuous map from a torus extension by $\mu_n$. Compatibility here consists of the two displayed identities on the kernel and the image of the universal torus cover. The restricted genuine character has finite parameter $u$ in the sense of `HasFiniteParameter`.
+
+For the endoscopic pair one uses $n=2$. The evaluation uses the order of the pair itself, so no order hypothesis on a separate central representative enters the construction.

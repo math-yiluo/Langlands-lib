@@ -24,7 +24,7 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
 /-- The regular source point of a match. -/
 def sourcePoint (x : N.Pairs E) : Regular α := ⟨x.val.2, x.property.2.1⟩
 
-/-- The KS quotient of square roots as a nonzero complex number. -/
+/-- The full moving quotient of square roots as a nonzero complex number. -/
 def discriminant (x : N.Pairs E) : ℂˣ :=
   Units.mk0 (Transfer.deltaIV α E x.val.1 (sourcePoint N E x)) (by
     exact div_ne_zero (x.property.2.1.some.semisimple.sqrtDiscriminant_ne_zero hG hα)

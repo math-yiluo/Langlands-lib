@@ -1,0 +1,9 @@
+# The rational model of a charted GL comparison
+
+The principal comparison in AGIKMS, Theorem 5.4.1, uses the same twisted matching functions as the comparison of characters on the GL side. This module recovers the underlying rational model from those charts. The label $x$ is the co-tempered key, and $s.\mathrm{original}$ is its tempered partner.
+
+For a chart $C$ at $x$, `GLComparison.schemeOfChart` uses the matrix coordinates $Y.\mathrm{target}^{-1}\circ C$. Conjugating the specified involution of the target by $C$ gives the rational involution. In these coordinates the target map is $C$ and the pullback of the target Haar measure is exactly the source measure. `InvolutiveGroup.hasSource` recovers a source with trivial twisting character from this measure, retaining its regular models, both systems of orbital measures and the component formulas.
+
+`geometry_of_rational_charts` identifies the two GL charts by the specified change of coordinates and the connected charts by the packet group identification. The preceding reconstruction lets `PrincipalGeometry.ofFactors` use the factors already giving the two matching predicates. Its choice of representatives may differ from the initial one. `MatchingData.matches_iff` gives the required independence on both sides. Reductivity of the target scheme follows from the quasi-split auxiliary group.
+
+`MeasuredComparison.geometry_of_charted` obtains involutivity from the target Arthur row of a positive-dimensional family of common parity. It uses the chart change and Haar equality in the measured comparison. The remaining geometric inputs are the stable GL cuts, the relabeled ordinary charts at zero with reductive Levi groups, and the rational chamber and central ray conditions for the representatives selected by `MatchingData.ofFactors`.

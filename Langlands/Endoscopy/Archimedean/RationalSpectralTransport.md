@@ -1,0 +1,9 @@
+# Rational Weyl transport of ambient spectral types
+
+`RationalSpectralTransportStatement` connects the rational action of `RationalWeylActionStatement` to the spectral projections used in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, IV.3.4, pp. 461–463. It is an internal criterion for the transport condition in `CompactTransfer.TraceModel`.
+
+Choose an enumeration of twisted Levis over a base and inducing data with Weyl charts. On each Levi the elliptic representatives index the coordinates of an infinitesimal block space. Assume the same parameter dimensions and size functions in the two descriptions, expressed as equality of their `PW.Data` families. `changeData` identifies the function spaces along this equality, and `changeAction` uses the same identification on group actions.
+
+The blocks use a common ambient root pairing, automorphism, differential and shift, with label maps satisfying `InfinitesimalBlocks.Labels`. The additional hypothesis `CentralTransport` requires `ConjugateEntry` for every pair of indices related up to phase by `Takes` along a rational transporter normalizing the base. It requires a nonzero coefficient for this pair. That coefficient need not be the phase occurring in the chart formula.
+
+There is a unique rational Weyl action satisfying the chart formula. In block coordinates, evaluation after any action element lies in the span of evaluations on joint eigendistributions of the original ambient type. Indeed the formula gives a scalar multiple of one evaluation, and `LeviCharacterConjugationStatement` supplies the equality of types. Membership in the fixed space is equivalent to the chart compatibility conditions on the imaginary axes. These hypotheses leave the construction of the intertwining maps and the proof of the Paley–Wiener image for traces separate.
