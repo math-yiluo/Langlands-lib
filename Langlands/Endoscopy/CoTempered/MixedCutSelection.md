@@ -1,0 +1,11 @@
+# Selection at the square of segment cuts
+
+`MixedCutSelectionStatement` is an internal comparison for the segment in AGIKMS §7.6, step (c), p. 132 and the even endpoint calculation of Theorem C.4.4(2), pp. 175–176. It uses `MixedLinearProductsStatement`, `MixedGroupedSelectionStatement`, the latter's comparison lemmas and the pair multiplicity statement.
+
+Work over the given $p$-adic field. Fix a chain with bottom length $d≥2$ and cuspidal rank $n>0$. Use `StarLinearSegment.Cuts` on the centered segment with specified singleton actions at indices $d$ and $d-2$ and their pullbacks. Write $S$ for the full head, $X$ for the head after deleting the high endpoint, $Y$ for the head after deleting the low endpoint and $J₀$ for the optional interior head. The operators in the bounded tower and pair series are $A,U,I,R$ in this order. Require the full columns of $S$ to be $A$, and those of the interior to be $R$, with $R$ the identity when the interior is empty. The positive model below specifies the columns of $Y$.
+
+Assume grouping charts for every listed Levi pair of ranks $n,n(d-1)$ with total $nd$. For $d>2$ also assume them in both orders of ranks $n(d-2),n(d-1)$ with total $n(d-2)+n(d-1)$ in either order. The linear blocks are the ordinary binary upper parabolics of `MixedLinearProducts.block`. Assume compatible full presentations with $S$ for all sources in the family with room under the degree bound. Use attached segments, a Jacquet tower, support geometry and finite induction at every length $d<e≤C.t$ of the parity of $d$.
+
+At an occurrence of `C.afterEven` in the tower, take `MixedTailTarget.Positive` for $I,Y$, including the standard induction, support and tempered coverage hypotheses. Assume the specified duality geometry at this Levi, the equivalence from the pulled back smooth contragredient of $X$ to $Y$, and twisted self-duality of the irreducible models on both classical groups.
+
+Then $I$ agrees with the standard characters at this packet and commutes with the Jacquet operators of the line for every $e>d$. Each occurrence of the initial parameter in the tower within the degree bound has a `PairOccurrence.MixedSelectionTable.Segment` with the very same bounded segment as the tower.

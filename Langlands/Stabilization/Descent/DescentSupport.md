@@ -1,0 +1,10 @@
+# First-cover support for a fixed presentation
+
+The distinguished term in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 2, VII.9.7, pp. 931–932, uses the local computation of VII.5.9, pp. 831–832, before the nonstandard comparison. `DescentSupportStatement` isolates the support and change of representatives used in that computation. It adapts [the product chart](CoveringChart.md) and [the tensor support calculation](CoveringGerm.md) to an arbitrary presentation of the triple, without selecting a pair of matching group tests.
+
+Fix common local parameters `G` for the presentation `R`. `ChartRows` assigns to each tuple of regular Lie rows a stable group index and a nonzero complex scale at each place. The image of the filter of independent [boxes](CoveringChart.md) under the index map is `near`. Assume `Products`, the eventual product formula for each group test extending a pure Lie test. The factors are the local stable orbital integrals multiplied by the indicated scales. Assume also `CoveringGermStatement` and the local `NonstandardGermStatement`.
+
+* Suppose the set of places is nonempty. Assume `Decomposes`, which expresses each group test of zero stable germ as a finite linear combination of product extensions up to a remainder of zero exponential germ. Assume `FirstTensor`, the identifications of the local nilpotent spaces and a tensor realizing the first coefficient as in VI.5.6, pp. 698–699. Let $c$ be the product of the reference compact masses, $s$ the chosen lift of stable classes and $A$ the unipotent coefficient on the ordinary quotient. Then $c A\circ s$ annihilates the vanishing germs for `near`, and its value on every raw test projected to stable classes equals the chart value.
+* Suppose a stable class agrees modulo this germ kernel with an extension of a pure test with given local stable Lie germ classes. Every choice of representatives of those classes gives the same product formula for the stable class on a sufficiently small box.
+
+The first tensor hypothesis does not assert a formula for the second coefficient. No injectivity or neighborhood surjectivity of the stable index map is required.

@@ -1,0 +1,5 @@
+# Equality of neutral integral subgroups at exponent zero
+
+Let `P` be an ordinary endoscopic pair with `P.exponent = 0`. Choose neutral models of its two Kostant section centralizers, with the generic identifications and conjugation properties specified by `KostantOrbit.IsNeutralModel`. For every isomorphism of the generic tori matching in the common frames, `OrdinaryNeutralEqualityStatement` asserts that the isomorphism extends to an isomorphism of these integral models. For every valued extension of the generic field in the same universe, the ambient integral subgroup equals the inverse image of the endoscopic integral subgroup under the induced map on rational points.
+
+This is an internal form of the neutral subgroup comparison used in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§8.5.7–8.5.8. It isolates the consequence of vanishing resultant order, with no bound on the endoscopic discriminant order. Taking the completed unramified field supplies the equality in `OrdinaryPair.SmallNeutralEquality`. Positive resultant order requires a separate comparison.

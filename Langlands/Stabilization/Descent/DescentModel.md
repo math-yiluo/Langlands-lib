@@ -1,0 +1,9 @@
+# The pinned model of the connected centralizer
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. II, VII.5.2, p. 814, choose a pinning on the connected centralizer of a geometric lift of $\mu$. Its Borel is the intersection with $B^*$ and its maximal torus is the connected fixed torus in $T^*$. `DescentModelStatement` isolates the existence of the geometric model required by `DescentChamberStatement` in the quasi-split chart.
+
+For a frame `A` over a number field and any geometric point $q$ of its ambient torus, `neutral L q` is the identity component $H$ of the full centralizer of the corresponding twisted element. The statement gives an affine structure morphism for $H$, a split pinning $P$ over the algebraic closure, and a multiplicative equivalence $e$ from its field points to `L.connectedPoints q`. The map to the ambient points is induced by the canonical closed inclusion `MW.Local.incl L q`.
+
+`Intersections` identifies the range of the pinned torus with the inverse image of $T^*$ in $H$, as subgroup functors. It also gives a regular cocharacter of this torus whose positive pairings are exactly the positive roots of $P$, and whose dynamic parabolic is the inverse image of $B^*$. The statement records the consequences needed for chamber transport. `Algebraic` realizes $e$ by a closed inclusion, `Torus` characterizes the toral points, and `Compatible` detects positivity by the existence of a nonidentity root group point mapping into $B^*$.
+
+This formulation derives from the regular direction in `MW.Local.direction`. Its centralizer and parabolic restrict to the subgroup, and its signs select a base for a pinning. A positive root group lies in the parabolic, whereas an opposite unipotent element in it is trivial. No rational realization of $\mu$ is required. Identifying the roots with the ambient active pairs and constructing a form over the number field are separate questions.

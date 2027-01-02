@@ -1,0 +1,9 @@
+# Counting split actions with lifts to the Cartan normalizer
+
+Let $T$ be a series Cartan for $\rho$ and let $B$ be a finite subgroup of the real linear automorphisms of the split part. For a character $\chi$ of the compact Cartan part, `HasSeriesLifts` requires each $b\in B$ to fix the trace dual of the imaginary part of $\nu$ and to be realized by a compact split normalizer $g$ normalizing the Cartan, fixing the compact series vector and preserving $\chi$ under conjugation. The convention is $b=\operatorname{Ad}(g)$ on the split part, expressed as `weylAction` of $g^{-1}$. The lifts can be chosen individually.
+
+Assume the lift condition and `HasInversionParity` of `CayleyInversionTests`. Left multiplication permutes $B$, so each element fixes the sum of all translates of the regular element. By `cartanAdjoint_split` the lifts fix the corresponding vector of the Cartan and the trace dual. Hence each lift fixes the combined test set pointwise. In inner type, `actsByCorootReflections_of_fixed` from `CayleyVanishingStabilizer` now expresses its Cartan action by the reflections of the reversed vanishing roots. Each of these roots passes the relative parity test by `HasInversionParity.relative`. This proves membership in `reflectionActions`.
+
+On full real points, `card_reflectionActions` identifies the cardinality with that of a finite vector space, which is positive. Therefore the set of reflection actions is finite. Forgetting the inverse of each linear equivalence injects $B$ into this set, proving `HasSeriesLifts.card_le`.
+
+For an irreducible discrete series on the zero Levi and imaginary $\nu$, `hasCayleyDecomposition_of_splitActions` applies the decomposition criterion of `CayleyReflectionCount` with this inequality. It assumes the commutant dimension is at most $|B|$. The construction of a group satisfying this analytic bound and the two hypotheses above is separate.
