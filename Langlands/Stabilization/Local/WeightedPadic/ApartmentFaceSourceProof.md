@@ -1,0 +1,7 @@
+# Compatible source coordinates at a centralizer
+
+`apartmentFaceSource` proves `ApartmentFaceSourceStatement`. Write $m$ for the scheme embedding of $N$ into $X$. The twist at the origin of $P$ fixes the ambient cocharacter by the twist square for $m$. Apply `Generation.Support.measured_levi` with that origin to obtain a first chart for the centralizer $Y$ with inclusion $j$. Centrality in $N$ puts the whole image of $m$ in this centralizer. Factor $m$ as $j\circ l$. The torus $s=l\circ t$ is maximal split because its composite with the closed inclusion $j$ is maximal split.
+
+The twist square for $l$ holds with identity origin by cancellation of $j$. Choose an invariant defining cocharacter for $P$ in $N$. Its ambient centralizer is the image of $m$. Pulling back through $j$ identifies the centralizer in $Y$ with the image of $l$. The twisted parabolic model for this cocharacter in $Y$ supplies the inner coordinates. The identity origin makes the composite twisted point map equal to the original one.
+
+Choose an auxiliary semistandard compact subgroup for $s$. Apply `intermediateSource` to the nested coordinates, then normalize the outer chart at $K$ and the inner chart at the auxiliary compact. The normalizations preserve the two scheme embeddings, the twisted point maps and the radicals. The range theorem for a unipotent radical in a dynamic parabolic identifies the outer radical with the required dynamic unipotent group on rational points.

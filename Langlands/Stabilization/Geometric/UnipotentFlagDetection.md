@@ -1,0 +1,14 @@
+# Detecting a reference index at a flag
+
+In Arthur, *A stable trace formula I*, §10, p. 140, the passage to (10.13) compares flag terms with a transfer at a Levi. Formulas (8.1) and (8.2) on pp. 104–105 distinguish the row of transfer factors from its weighted sum. This module gives a sufficient condition for detection in the original test comparison when $S=V\cup\{q\}$ with $q$ finite. It uses the arithmetic model's hypotheses for the weighted identity.
+
+Fix product levels and changes of presentation. `SupportedCoordinate` supplies a model label, an extension and `FlagComparison` at a group position and reference index. The extension need not be a specified orbit representative. If its target has ordinary support, the coordinate also gives an equivalence of bounded classes identifying the transported model vector with a row for the product lift. In this case it requires one of two further inputs.
+
+* `MatchedExtensions` compares the supported entries to this target by a matching and gives positive real parts of their coefficients.
+* `MeasuredImage` realizes the model label on the added part of the ambient Levi enlargement by a measured comparison. Its class equivalence may differ from the one used to transport the row.
+
+`SupportedCoordinate.flagRow` applies `entry_of_coordinate` to the flag comparison, identifies the added coordinate by the extra tests, and passes through `arithmetic_selected` and `flagRow`. This uses membership of the auxiliary levels in the system in addition to the raw families, base membership and conjugacy of measures in the product levels. A nonzero stable flag value then gives ordinary support. In the matched case `vector_ne_of_matched` rules out cancellation in the weighted sum. In the measured case `vector_ne_of_image` uses coverage, an original extended label supplied by `nonempty_extended`, and the measured comparison to exclude a zero vector. Evaluating the transported vector at the image of each class preserves nonvanishing. `ProductLift.extra` now gives membership in the extra set at zero.
+
+`SupportChecks` only treats invisible indices with a present original image. For each selected flag there it asks for `NoFlagSupport` or a supported coordinate. Lack of support forces a zero stable value. In the coordinate case a nonzero value implies extra membership, which `extra_iff_visible` excludes. This gives `vanishing`. For other invisible indices the original image is absent, which already implies extra membership. Hence `detect` applies to every invisible index with nonzero stable flag value.
+
+`SupportChecks.generators` supplies this detection to `MixedDescents.generators`. It still assumes the descent comparisons and preservation of stable nullity under auxiliary restriction. The module gives no unconditional construction of the support checks or those local comparisons.

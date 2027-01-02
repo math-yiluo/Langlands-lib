@@ -1,0 +1,7 @@
+# Carrying a norm chart by a shifted comparison
+
+`normTransport` writes $\Phi(x)=E(x)s$. The comparison equation gives $E(\alpha(x))=s\beta(E(x))s^{-1}$, so $\Phi$ intertwines the conjugation operations of `rationalTwist`. The same equation gives an intertwiner between the adjoint actions at $x$ and $\Phi(x)$.
+
+`NormTransport.move` transports the actual source pinning through $E$. Its inclusion becomes the original inclusion followed by $E$, and its root vectors are the images under the differential. For the automorphism of the new pinning, take the adjoint action at $\Phi(e)$. The intertwining equation at $e$ proves both the torus square and, by functoriality of the differential, the required transformation of simple-root vectors. Thus the source torus automorphism is unchanged. Keeping the quotient map and target data gives the original surjectivity and kernel laws and the same twist determinant.
+
+The new source torus points are $E$ applied to the original ones. The conditions on a Weyl witness therefore correspond by $x\mapsto E(x)$, using conjugation compatibility for the condition at the origin. For a matching witness, retain the torus point and the target conjugator, and send the source conjugator by $E$. Surjectivity of $E$ and injectivity of $\Phi$ give the reverse implications. Finally `regularTransport` identifies existence of regular models at $x$ and $\Phi(x)$. This and bijectivity of $\Phi$ identify the relative strong loci.

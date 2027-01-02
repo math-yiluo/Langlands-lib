@@ -1,0 +1,9 @@
+# The affine dimension at the generic point of a support
+
+`RankedSupportGeometryStatement` specializes the induction on supports of Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§7.6–7.7, pp. 126–131, to the geometric rank used in Proposition 7.4.10, p. 121. This is a conditional step toward the support estimate of §7.3.
+
+Let \(X\) be an irreducible finite type scheme of dimension \(b\) with Noetherian underlying space over a perfect finite or geometric field of characteristic different from \(\ell\). Let \(Q/X\) be a smooth commutative group scheme of relative dimension \(d\). Take a middle cut and a retract \(C\) of a complex \(A\) with split perverse degrees. Assume `VanishingSteps` for \(C\). The map \(c:H\otimes A\to A\) commutes with the projector, and ordinary degree \(-1\) of \(H\) has an alternating coefficient pairing.
+
+Fix an open immersion \(j\) into \(X\). Assume `HasSimpleColumnTests` for strict inclusions of supports meeting the open. This includes the simple charts and the weighted affine model for the larger support. At each point \(x\) in the open require a shifted chart for \(C\) in degree \(-\dim\overline{\{x\}}\) and a polarized cap model of rank \(2(d-\delta_x)\), where \(\delta_x\) is the affine dimension of the neutral geometric fibre of \(Q\). The relation between the cap model and this dimension is a hypothesis.
+
+For each simple factor of a perverse cohomology object of \(C\) whose support \(Z\) meets the open, the conclusion is `SupportGeometryAtGeneric`. At a generic point \(x\) of \(Z\) and for its affine dimension \(\delta_x\), this gives a natural number \(z=\dim Z\) with \(\operatorname{codim} Z+z=b\), the generic support form for every simple object supported exactly on \(Z\), and `FreeSupportAction` for \(C\) with \(2(d-\delta_x)\) exterior generators. No regularity condition on the affine dimension is required.

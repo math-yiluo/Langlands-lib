@@ -1,0 +1,7 @@
+# Stable unipotent distributions through a central covering
+
+`CoverStableUnipotentLaws` states the final isomorphism of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, III.3.5, p. 353. Take the regular and stable chart hypotheses, finite representatives, full rational centralizers on the lower regular set of the chart, stable clopen separation on both neighborhoods and stable source data. As in `CoverUnipotentLaws`, the star neighborhood must contain the unipotent set and the lower unipotent points must satisfy the contraction condition.
+
+`stableUnip A` is the subspace of `unip X` annihilating the stable test kernel for `A`. The statement gives linear maps $P,L$ on all unipotent distributions, agreeing as ambient distributions with the two transposes for every `Passage`. The restriction of $P$ to the stable subspace is a linear equivalence $e$ and the inverse is the restriction of $L$. This is the unipotent consequence of the isomorphism onto distributions supported in the projected neighborhood, since every lower unipotent point belongs to that image.
+
+`measuredStableUnip` tensors this stable subspace with the dual Haar line. `forgetStable` is the inclusion in the fixed `HaarLine.distCoord` coordinates. The measured equivalence $m$ has coordinate expression $e$. Forgetting stability intertwines $m$ with `withMeasures P` and its inverse with `withMeasures L`. These formulas use the Haar measures of the source data on the two sides.

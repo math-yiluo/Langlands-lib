@@ -1,0 +1,9 @@
+# Rational disc coordinates for the linear restriction map
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§8.6.6 and 8.8.7, uses the affine fibre of a prescribed jet over a finite field. Here the marks and the local charts are defined over that field. We deduce rationality of the geometric jet matrix from these data for an affine presentation of the section functor.
+
+Fix the affine space indexed by a chosen basis of $V$ over $k$. A vector $v$ gives a rational point `groundPoint` and the corresponding section `groundSection`. For a field extension $F/k$, `point_tmul` identifies the affine point of $1\otimes v$ with the pullback of that rational point by checking each coordinate. Functoriality of pullback followed by evaluation of the universal section gives `representedSections_tmul`.
+
+Extend each marked disc and its chart to $\bar k$. Distinctness is preserved since $\operatorname{Spec}\bar k\to\operatorname{Spec}k$ is an epimorphism. The calculation `geometricJets_tmul` first uses `MarkedDisc.tuple_extendChart` to return to the original chart and then uses `MarkedDisc.tuple_change` on the rational section. Thus every jet coefficient of $1\otimes v$ is the image in $\bar k$ of the corresponding rational coefficient. If $k$ is finite, this gives `fixedColumns_rational` by applying the finite field power identity to each basis section.
+
+Assume the geometric jet function is linear over $\bar k$. For distinct marks, `ofRationalCharts` now constructs the descended linear jet map. The theorem `ofRationalCharts_ev` identifies it with actual restriction on every rational vector by extending scalars and using injectivity of the field embedding. `ofRationalCharts_compatible` verifies compatibility with the initial representative whenever surjectivity is supplied. This calculation does not require a degree bound.

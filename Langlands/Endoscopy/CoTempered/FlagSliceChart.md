@@ -1,0 +1,9 @@
+# Haar measure in the radical coordinates
+
+`SliceChart A B` describes the geometry of a closed subgroup `X` of `B` for which multiplication from the intersection of `A` and `B` times `X` to `B` is a homeomorphism. This is an internal measure lemma for the reflected integral comparison of the upper diagram in AGIKMS, Theorem 6.5.1, p. 114, using the intertwining integrals of §1.7.
+
+Assume the ambient group is locally compact, Hausdorff and second countable with its Borel structure, `A` and `B` are closed and each is covered by compact open subgroups. Normalize Haar measures on `B` and the intersection by giving their intersections with a fixed ambient compact open subgroup mass one. Choose a nonzero nonnegative real number `c`.
+
+`SliceChart.measured` constructs two-sided Haar measure on `X` mapping to `flagVolume` of compact orbit mass `c` in the left quotient. With the intersection measure scaled by `c⁻¹`, multiplication carries the product measure to the original Haar measure on `B`. To see this, first change the intersection scale in the quotient integration formula. The quotient chart identifies the right invariant quotient measure with a scalar multiple of Haar measure on `X`. The cover of `B` gives right invariance of Haar measure on the closed subgroup `X`. The scalar is nonzero because the compatible quotient measure is nonzero. The quotient integration formula then yields the product identity.
+
+`SliceChart.measuredBoth` inverts the two variables, swaps their order and inverts the product. Invariance under inversion gives the other multiplication order with exactly the same measures. `SliceChart.swap_preserving` identifies the two ways to view the intersection as a subgroup via `ActualCommonLeviIwasawa.intersectionSwap`, since they have the same inclusion in the ambient group and hence the same normalization for equal `c`. These results do not require normality of the intersection or a local product decomposition of the compact open.
