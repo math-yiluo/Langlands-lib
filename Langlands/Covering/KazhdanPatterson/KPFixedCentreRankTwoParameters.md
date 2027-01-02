@@ -1,0 +1,7 @@
+# Exceptional ordinary GL₂ targets with prescribed scalar action
+
+`finite_of_rankTwoExceptionalTargets` proves that a pairwise inequivalent family of irreducible ordinary GL₂ representations with a common scalar character, each embedding in a smooth principal series with exceptional ratio, is finite. The field is nonarchimedean local of characteristic zero. Both orders of the inducing characters are allowed.
+
+First `finite_kpCharacterRoots` treats arbitrary homomorphisms from $F^\times$ to $\mathbf C^\times$. If one $n$th root of a character exists, dividing any other root by it gives a character with values in the $n$th roots of unity, trivial on $n$th powers. The proof records these ratios on representatives of the finite quotient $F^\times/(F^\times)^n$. Agreement there implies agreement everywhere by multiplicativity, giving an injection into a finite function space.
+
+`kpRankTwoAdjacentParameters` consists of the two orders of $\eta |\cdot|^{1/2},\eta |\cdot|^{-1/2}$ for $\eta^2=\omega$, where $\omega$ is the specified scalar character. Finiteness follows by the preceding argument with $n=2$. The exceptional ratio calculation `exists_rankTwoExceptionalPair` and the scalar character of the principal series place each embedding among these parameters. For either order the special pair sequence supplies an irreducible socle. Thus two irreducibles assigned the same ordered parameter are equivalent to the same socle. The resulting injection of the index set proves the claim.

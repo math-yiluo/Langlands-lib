@@ -1,0 +1,11 @@
+# Principal descent for a paired matrix realization
+
+This is an internal reduction in the principal calculation for AGIKMS, §5.4, Theorem 5.4.1. The paired action describes the odd orthogonal, symplectic and even orthogonal cases. A unitary matrix realization is outside this criterion.
+
+`PairedAction.sourceChamber` tests the product of the source matrix with its twisted image. `targetChamber` tests the ordinary matrix after changing basis by the chosen Weyl orientation. These sets use the ambient matrix maps, so they can also be used to state the comparison of the Levi norm torus and the transfer factors before auxiliary weight matrices are chosen.
+
+`PrincipalData.pairedStep` considers one reflection-stable cut. The two rational scalar units can belong to different fields, with a common image in the geometric coefficient field. The proof applies the paired-powers criterion to compatible Levi models and matrix identifications. On the ordinary side it uses the prescribed diagonal entries with exponents twice the paired profile. The equality between profile and block weights identifies this diagonal matrix with the required block scalar. The contraction and strict decrease of the weights give strictly increasing multiplicative valuations. Reductivity of the ordinary point groups follows from the same Levi models.
+
+For each positive exponent, the value formulas for the weight matrices identify their chambers with the two sets above. The pinned incidence and both geometric chambers therefore concern the sets on which the norm torus and factor comparisons are assumed. `RayAlignment.centralRay` gives the central translations, with a single character value per relevant orientation. This proves `RayStep` without choosing test functions.
+
+The proof takes `PairedPowersStatement`, `MeasuredMotionStatement` and `NormLineStatement` as inputs. It also requires the measure, Galois, matrix, Levi, torus and factor data in its signature and a twisted matrix implication. `Pinned.pairedMatrixRay` supplies that implication when the twisted central lift at the given step equals the prescribed central scalar. It transports the normalized target coordinates along the degree equality and uses the ordinary pinned-ray criterion with a fixed contracting scale.

@@ -37,12 +37,13 @@ chosen keys in range. Its other inputs depend on temperedness.
   inputs to degrees at least two below the ambient degree. There is no
   need for multiplicity freedom at those smaller keys in this step.
 
-`AubertFamily.at_degree` combines the two branches with the degree-zero
+`AubertFamily.at_degree_characters` combines the two branches with the degree-zero
 computation. It assumes the geometric duality, presentations and the
 stated rank and sign conditions. In positive degree it uses the
-comparisons above. It takes multiplicity freedom at the swapped input,
-the full tempered range in the tempered case and only the indicated
+comparisons above. It takes the full tempered range in the tempered case and only the indicated
 smaller character identities in the non-tempered case. The assignment
-gives the prescription and transfers multiplicity freedom. The local
+gives the prescription and an implication transferring multiplicity
+freedom. `at_degree` applies this implication to multiplicity freedom
+at the swapped input. The local
 index formula converts both identities to the point normalization on
 the very same packet.

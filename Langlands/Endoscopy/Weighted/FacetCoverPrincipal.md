@@ -1,0 +1,7 @@
+# Principal units in the target torus
+
+`principal` embeds the tuples of principal units using the integral basis of the coroot span. The power map on this group for an exponent prime to the residue characteristic is bijective coordinatewise by `TameFrame.principalPowEquiv`. The bound on the order of a group acting faithfully on the weight lattice applies to the ambient Weyl group. The Weyl group of the source chart has order dividing this order, hence also prime to the residue characteristic.
+
+The principal units are the kernel of leading-term transfer to the same field, since membership means having the same graded term as one. This description and equivariance of transfer give Galois stability on the coefficient group. Extracting the nonzero multipliers from realization of the transport table gives the Galois action on lifts and coroots. Apply it to coroot columns and use column induction to prove stability for the full principal-unit subgroup of the cover.
+
+The comparison image normalizes this subgroup. The torus commutes with it, and reflection lifts permute the coroot labels of columns by the conjugation law. Finally, any endomorphism of the tuples invariant under these conjugations is trivial. Each column is inverted by its own reflection, so its image has square one. If a column is indexed by a root then the prime bound excludes residue characteristic two and squaring is injective. Column induction also covers the case of an empty root set.

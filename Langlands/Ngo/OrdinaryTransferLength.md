@@ -1,0 +1,5 @@
+# Integral Lie colength and the ordinary transfer exponent
+
+For an ordinary endoscopic pair `P`, take smooth affine group schemes on the two Chevalley bases with root evaluations. Suppose the map from the pullback of the first group scheme to the second matches the framed endoscopic transfer. Specialize that map at `P.section₀` over the original valuation ring. `OrdinaryTransferLengthStatement` asserts that the length of the cokernel of its differential at the identity is `P.exponent`, viewed as an extended natural number.
+
+This is an internal comparison motivated by Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§3.11.2 and 8.5.8 (pp. 54 and 159). It relates the geometric disc calculation in `Local.EndoscopicPicardStatement` to the exponent defined using the two discriminant orders of `P`. Passing between the two requires comparing Lie colengths under the chosen disc coordinate and extension of the coefficient field. The statement concerns the full group schemes and makes no assertion about the component groups or the orbital integrals.

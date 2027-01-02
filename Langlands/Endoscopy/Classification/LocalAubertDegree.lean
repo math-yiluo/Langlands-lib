@@ -106,22 +106,24 @@ variable {B' : PacketTable.{u,v,w,i,g,max g (t+1) r,o} K}
     (V : B'.AubertFamily.{u,v,w,i,g,max g (t+1) r,o,l} n)
     (A : B'.Transfers.{u,v,w,i,g,max g (t+1) r,o,a})
 
-theorem at_degree (he : V.J = B'.duality R.operators.models)
+theorem at_degree_characters (he : V.J = B'.duality R.operators.models)
     (hp : ∀ y, B'.Presents y) (out : V.AssignedOutside)
     (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ)
     (overlap : x.G.Tempered x.ψ → A.row.TemperedThrough n)
     (lower : ¬ x.G.Tempered x.ψ → ∀ y : Key K, y.G.degree + 2 ≤ x.G.degree →
       y.G.Tempered y.ψ → A.row.ECR1 y ∧ A.row.ECR2 y)
-    (old : (B'.packet (V.source x h c).swap.original).MultiplicityFree)
     (rank : x.G.degree = 0 → R.ZeroRank x)
     (positive : 0 < x.G.degree →
       (∀ y : Key K, y.G.degree = 0 → R.ZeroRank y) ∧ V.Star ∧
         V.PositiveComparisons.{u,v,w,i,g,max g (t+1) r,o,a,l,b,d,e} A.row x h c) :
     (V.source x h c).Prescribed V.J ∧ B'.Paired x ∧ A.row.ECR1 x ∧ A.row.ECR2 x ∧
-      A.PointECR1 x ∧ A.PointECR2 x ∧ (B'.packet x).MultiplicityFree := by
+      A.PointECR1 x ∧ A.PointECR2 x ∧
+      ((B'.packet (V.source x h c).swap.original).MultiplicityFree → (B'.packet x).MultiplicityFree) := by
   rcases Nat.eq_zero_or_pos x.G.degree with zero | pos
   · have temp := (V.zero_assignment R he zero (rank zero) h c).1
-    exact V.zero_characters R he zero (rank zero) A h c (hp x) (overlap temp)
+    obtain ⟨pr,pa,h₁,h₂,p₁,p₂,m⟩ :=
+      V.zero_characters R he zero (rank zero) A h c (hp x) (overlap temp)
+    exact ⟨pr,pa,h₁,h₂,p₁,p₂,fun _ => m⟩
   obtain ⟨ranks,hs,data⟩ := positive pos
   obtain ⟨cl,ord⟩ := data.ordered
   let X := V.source x h c
@@ -131,7 +133,7 @@ theorem at_degree (he : V.J = B'.duality R.operators.models)
     obtain ⟨ass,paired,one,two⟩ := res
     exact ⟨X.prescribed_of_assignment V.J ass (hs _ _ _) (hv _ _ _), paired,one,two,
       idx.1.mpr one,idx.2.1.mpr two,
-      X.free_of_assignment V.J ass old⟩
+      X.free_of_assignment V.J ass⟩
   by_cases temp : x.G.Tempered x.ψ
   · have ht := overlap temp
     obtain ⟨tests,charts,pr⟩ := data.tempered temp
@@ -165,6 +167,23 @@ theorem at_degree (he : V.J = B'.duality R.operators.models)
       V.side_of_characters R A.row he ranks hp out hs h c _ _
         (fun _ ty y le => lower temp y ((Nat.add_le_add_right le 2).trans (right ty)))
         (fun nz ty => (sides s).2 _ _ nz (right ty) ty)⟩
+
+theorem at_degree (he : V.J = B'.duality R.operators.models)
+    (hp : ∀ y, B'.Presents y) (out : V.AssignedOutside)
+    (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ)
+    (overlap : x.G.Tempered x.ψ → A.row.TemperedThrough n)
+    (lower : ¬ x.G.Tempered x.ψ → ∀ y : Key K, y.G.degree + 2 ≤ x.G.degree →
+      y.G.Tempered y.ψ → A.row.ECR1 y ∧ A.row.ECR2 y)
+    (old : (B'.packet (V.source x h c).swap.original).MultiplicityFree)
+    (rank : x.G.degree = 0 → R.ZeroRank x)
+    (positive : 0 < x.G.degree →
+      (∀ y : Key K, y.G.degree = 0 → R.ZeroRank y) ∧ V.Star ∧
+        V.PositiveComparisons.{u,v,w,i,g,max g (t+1) r,o,a,l,b,d,e} A.row x h c) :
+    (V.source x h c).Prescribed V.J ∧ B'.Paired x ∧ A.row.ECR1 x ∧ A.row.ECR2 x ∧
+      A.PointECR1 x ∧ A.PointECR2 x ∧ (B'.packet x).MultiplicityFree := by
+  obtain ⟨pr,pa,h₁,h₂,p₁,p₂,m⟩ :=
+    V.at_degree_characters R A he hp out h c overlap lower rank positive
+  exact ⟨pr,pa,h₁,h₂,p₁,p₂,m old⟩
 
 end AubertFamily
 end PacketTable

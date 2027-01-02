@@ -1,0 +1,15 @@
+# Projected coroots in a twisted Levi
+
+`InducedCorootFanStatement` states the geometric identification needed for the [relative chamber sum](CompatibleFan.md). The embeddings $M\xrightarrow{i} L\xrightarrow{j}G$ are specified over a number field. There are parabolics with each indicated Levi, including a $\theta$-stable parabolic of $G$ with Levi $L$. The automorphism $\theta$ restricts to $e$ on $L$. Stability of $M$ is unnecessary. The split components of $M,L,G$ are specified, with the last one mapped into $L$ by $c$. The base $P$ has Levi $M$. Its positive reduced labels and every choice of ordinary coroots $v_\alpha$ use [OrdinaryCoroots](OrdinaryCoroots.md).
+
+Let $\pi:\mathfrak a_M\to\mathfrak a_L$ and $p:\mathfrak a_L\to\mathfrak a_G$ be induced by $i,j$ on real character duals. Let $S$ be the image of the height map from the ambient split component through $c$, and $t$ the action of $e$ on $\mathfrak a_L$. Put
+$$W=\ker(t-1)\cap\ker p,\qquad V=\mathfrak a_L/(S+(t-1)\mathfrak a_L).$$
+`Volumes` requires that the quotient map restrict to an isomorphism $f:W\to V$. It asserts a common positive period $n$ on $\ker p$. For every ordinary coroot the representative in $W$ satisfies
+$$f^{-1}[\pi v_\alpha]=\frac{1}{n}\sum_{k=0}^{n-1}t^k\pi v_\alpha.$$
+For every reference basis $u$ of $W$ indexed by the degree and each ordered projected basis $\beta$, the quotient covolume in $f(u)$ is required to equal the absolute determinant in $u$ of these representatives. In particular, choosing $u$ of volume one gives the covolume for that volume on $W$. The statement does not select a Haar measure. The period concerns only the relative space spanned by the ordinary coroots of $L$ in $G$.
+
+`Stable j θ` indexes the $\theta$-stable parabolics with Levi $L$. The simple roots of such a $Q$ are the indecomposable nonzero weights on its Lie algebra under the split component of $L$. `Normals` takes the set of images in $V$ of the corresponding ordinary simple coroots. Equal images occur only once in this set. This differs from the sum over bases from $M$, which retains all original labels.
+
+The assertion gives finiteness of the stable chamber set, choices of refining ordinary parabolics $r(Q)\subseteq Q$ with Levi $M$, and bases $w_Q$ enumerating exactly `Normals`. For all such choices `CompatibleFan.Induced` must hold. Thus the open cones of those bases have exactly the signs of their refinements on the nonvanishing projected coroots and exhaust the regular locus without overlap. Projection and signs together identify the denominators to use in the twisted chamber sum.
+
+The source is Müller and Wakatsuki, `muller-wakatsuki-2607-18870-v3`, SHA-256 `4394d09801144080ef2b3fd373731d6f7728082672b7713cbd7a8b56ed317f6a`, §§2–3 pp. 4–7, Proposition 5.3 p. 9, Remark 7.1 p. 11 and Theorem 8.1 pp. 12–13. The formulation uses the stabilizing automorphism and a stable parabolic for the larger Levi. This retains the action on the relative heights needed in Proposition 5.3. The quotient removes the central lineality as in [TwistedCoroots](TwistedCoroots.md).

@@ -1,0 +1,7 @@
+# Multiplicity count at the two Casimir eigenvalues
+
+Müller–Wakatsuki, *Absolute convergence of the spectral side of the twisted trace formula*, arXiv:2607.18870v3, §11, p. 16, finish the estimate after (11.2) by summing level dimensions with a large negative power of the Casimir height. `CasimirHeightCountStatement` gives the polynomial counting formulation needed for this step and states its summability consequence. It does not prove either assertion.
+
+The index set consists of the nonzero Levi and compact types at a compact open level contained in the chosen adelic compact. The weight $d_j$ is the complex dimension of the full block in the completed induction, including all multiplicities. For $H_j=1+\lambda_{\pi,j}^2+\lambda_{\tau,j}^2$, the statement requires $d_j\ge1$ and constants $c\ge0$, $b\in\mathbb N$ such that every finite family below $H_j\le R$ for $R\ge1$ has total weight at most $cR^b$. It also requires summability of $d_j/H_j^a$ for every integer $a>b$.
+
+The hypotheses are the actual imaginary action, `HasBlockCasimir` at this level and `CanonicalDiscreteTraceClass` for the inducing Levi. The last hypothesis concerns the canonical discrete integrated action of ordinary adelic tests on that Levi. This is separate from the trace norm of the twisted product in (11.2). The projected row equation at zero makes the height comparable in the direction needed for counting, since the absolute value of $1-\lambda_\pi+2\lambda_\tau-e_P$ is bounded by a constant times $H_j$. The exponent and counting constant may depend on the level and frame.

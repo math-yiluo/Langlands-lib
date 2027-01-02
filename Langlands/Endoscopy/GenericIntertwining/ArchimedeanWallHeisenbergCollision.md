@@ -1,0 +1,7 @@
+# Distinct positive weights on one unitary ray
+
+`ShortAxis L β` records a restricted coordinate weight at $i$ with $i<j$ and $j=j^*$ for index reversal. For the unitary action with injective level, `unitary_ray_cases` says that two positive weights on the same oriented ray coincide or one is a short axis and the other is twice that weight. The hypotheses on the root reading are standardness and evaluation of the level at the regular element.
+
+The proof uses `ReadsRoots.levelDegree_ray`, which recovers each weight on integral split cocharacters as the normalized root ray times its level degree. Both restricted weights vanish off the split center. Consequently equal degrees on a common ray imply equality everywhere.
+
+Suppose $\beta$ has smaller degree than $\gamma$. Write $\beta=\omega_a-\omega_b$ with $a<b$, where $\omega_k$ denotes the restricted coordinate. Reversing and interchanging the endpoints if necessary makes $a$ nonfixed. The split test $y=e_a-e_{a^*}$ has $\beta(y)>0$. Since the normalized rays agree, $\gamma(y)>\beta(y)$. Every coordinate has value in $\{-1,0,1\}$ on this test. Hence the two values are $1,2$, and the ordered difference for $\gamma$ must have endpoints $a,a^*$. This gives $\gamma=2\omega_a$ and the degree ratio is two. Evaluating on every split cocharacter now gives $\beta=\omega_a$. The vanishing of $\omega_b$ forces $b$ to be fixed by reversal, since otherwise its own split test would give value one. Interchanging the weights covers the other strict ordering.

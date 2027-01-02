@@ -1,0 +1,17 @@
+# Inverting cuspidal transfer with local charts over trace parameters
+
+The cuspidal part of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.11(ii) p. 95 and I.4.13 pp. 101–103 motivates this sufficient criterion. It separates the local chart hypotheses from inversion on the entire cuspidal subspace, including its Haar line.
+
+## Covering the representative parameters
+
+For general smooth invariant parameters, `CentreSpace` places every representative at a point of a topological space $T$ of centres. Its parameter is read by a closed map from $T$ with finite fibres. The space can include singular limits. At each centre $z$ there is a patch with a symmetry group and a choice of coordinates for the representatives. As the position of a representative tends to $z$, these coordinates tend to zero and eventually give a point in the patch locus with nonzero sign and the prescribed representative index. This is a limit along the position map. No continuity of the choice elsewhere is required.
+
+`localPatches` indexes the patches at $u$ by the exact fibre over $u$. After any shrinking at their origins, the coordinate limit and index condition put all representatives sufficiently near each centre in the shrunken patch for that centre. Apply `IsClosedMap.eventually_nhds_fiber` to the property that every representative at a point of $T$ is covered. The result covers all representatives with parameters sufficiently near $u$. The closed image contains the closure of the representative parameters, so `CentreSpace.germs` needs individual lifts only over values attained by the map.
+
+## From local data to the measured inverse
+
+`TraceAtlas` uses the componentwise twisted traces of `KTraceParameters`. It supplies a source chart with rational transport and dense proper columns, a space of centres, individual patch lifts, and signed sector formulas with wall comparisons on the stable branches. It also specifies reductivity and finite geometric outer order on the targets, presentations of the finite matrices by the rows, closed orbital zero sets and dense systems of detecting rows and columns. In particular, closedness and finiteness for the map from the space of centres are hypotheses. Separation by traces alone would not prove either property for an arbitrary space of centres.
+
+`TraceAtlas.descent` uses the geometric norm comparison `trace_rowParameters` for compact control, the source germ construction above, and `StableSectors.regular` for signed extension on each branch. Together with the density and transport data, `parameterDescent` then gives all the elliptic descent conditions. The row presentations give the forward formula `rows`.
+
+Given matching continuous transfers, `recover` evaluates the inverse on the transfer of a measured cuspidal element. In Haar coordinates the matrix inverse cancels the forward matrix and rational transport gives the orbital integral at every elliptic point in the coordinates. With compatible parabolic rows, `unique_lift` proves existence and uniqueness of a measured cuspidal preimage of every element of `measuredCuspidalTarget`. The forward cuspidality statement `measured_cusp` lets `Coordinates.lift` apply in Haar coordinates. Returning to the measure lines gives a preimage. The difference of any two such preimages is zero by `Coordinates.detect`. Neither the lifting nor the uniqueness argument requires a filtration of the proper Levis.

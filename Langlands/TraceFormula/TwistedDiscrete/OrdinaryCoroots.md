@@ -1,0 +1,13 @@
+# Rational parabolics and ordinary coroots
+
+Fix a number field $F$, a connected reductive group $G$, an embedded Levi $j:M\to G$, its split component $a:A\to M$ and a base parabolic $P$ with this Levi. `OrdinaryCoroots.Par j` uses the subgroup functor images in `IsRationalParabolicWithLevi`. This identifies presentations with the same image.
+
+The root labels `Labels j a P` are actual characters of $A$. They are nonzero weights of $A$ on the Lie algebra of $G$, shortest on their positive rays and present on the Lie algebra of $P$. The shortest-root test `Reduced` compares $m\alpha=n\beta$ for positive integers $m,n$ and requires $n\le m$. This tests positive real proportionality because the weights are integral lattice elements. The same test of membership on the Lie algebra of $Q$ defines `positive` for any $Q$ with Levi $M$. All weights on the Levi are zero since $A$ is central there. Thus the nonzero weights on the parabolic detect the weights of its unipotent radical.
+
+`IsCoroot j a α v` takes a maximal split torus $T$ in $G$ inside $M$ through which $a$ factors. A generic cocharacter defines a minimal parabolic contained in some $Q$ with this Levi. A simple relative root $\beta$ for that minimal chamber must restrict to $\alpha$. Its coroot is given by relative root reflection data. The height $v\in\operatorname{Hom}(X_F(M),\mathbb R)$ is required to satisfy
+$$v(\chi)=\langle\chi|_T,\beta^\vee\rangle$$
+for every rational character of $M$. This is projection by transposition of restriction. The refining parabolic may depend on $\alpha$, even when the labels are all positive at the same $P$.
+
+`OrdinaryCorootChambersStatement` asserts finiteness of the chamber and label sets, existence of a family of these coroots and the [ordinary chamber conditions](ProjectedWalls.md) for every such family. The signs parametrize exactly the regular sign patterns in the dual of the real height space. Finally every oriented adjacency of these signs gives an `IsRationalRankOneWall` between the corresponding parabolic images. That conclusion includes a common outer parabolic and opposite intersections with its Levi. It does not assert any analytic property of the associated operators.
+
+These are the ordinary geometric inputs to the ordered formula in Müller and Wakatsuki, `muller-wakatsuki-2607-18870-v3`, SHA-256 `4394d09801144080ef2b3fd373731d6f7728082672b7713cbd7a8b56ed317f6a`, §2 pp. 4–5 for the projected simple coroot convention, §3 p. 6 for chambers and adjacency, and §8 p. 12 for the ordinary labels used before projection to the twisted quotient. The scheme-theoretic formulation uses the Library's rational Levi and rank-one wall predicates and the Lie weights of the actual subgroup functor.

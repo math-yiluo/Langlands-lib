@@ -1,0 +1,11 @@
+# Local lifts and elliptic representatives on a K-space
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.13 pp. 101–102, (2) and (3), describes the image on elliptic tori using covariance and smooth extension after multiplication by a sign. This module reduces the source germ hypothesis of `KSourceDescent` to local realization on one patch at a time. It allows the parameter to identify several distinct classes.
+
+`LocalPatches` gives a finite family of finite-dimensional patches equipped with `Patch.Symmetry` at a parameter $u$. One can shrink each patch to any neighbourhood of zero. For all sufficiently nearby parameter values, each representative must then have a point of one of the shrunken patches with nonzero sign and the same `loc` index. The neighbourhood of $u$ may depend on all the shrinkings.
+
+`LocalPatches.Lifts` asks for a test for each smooth compactly supported function with the specified character and sufficiently small support on one patch. The test has that signed orbital integral near the origin of the patch, zero orbital integrals near the origins of the other patches, and zero evaluations on the chosen proper columns `off` over a neighbourhood of $u$. These requirements are local and the test need not be cuspidal.
+
+Given a covariant function with regular signed germs, `Lifts.combined` uses `Symmetry.compact` and the individual lifts. Sum the resulting tests. Finiteness lets us impose the vanishings for all the other summands at once, and cancellation of the nonzero sign yields the desired value. Likewise every summand vanishes on `off` over a common neighbourhood of $u$. In `Lifts.representatives`, shrink to those neighbourhoods in the patches and apply the covering property. Rational conjugation of the evaluation and covariance of the prescribed function use the same unit multiplier, so cancellation gives the desired equality at the representative itself.
+
+`germs_of_patches` assumes such data over the closure of the representative parameter image. The closure of the parameters where the prescribed values are nonzero lies in that set. The result therefore applies at every parameter needed for `EllipticChart.Germs`. The covering property and the analytic construction of the individual lifts remain inputs.
