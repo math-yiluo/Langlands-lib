@@ -1,0 +1,7 @@
+# Restricting standard operators to the adjacent blocks
+
+`StandardBlockRestrictionStatement` compares two descriptions of the finite-type operators used in Müller–Wakatsuki, §§7–8, pp. 11–13, and Finis–Lapid–Müller, §2.4, pp. 181–182. This is an internal assertion about the hypotheses of [AdjacentRestriction](AdjacentRestriction.md) in the setting of [StandardBlockGerms](StandardBlockGerms.md).
+
+Fix compatible parabolic models for a common embedded Levi, charts identified by character restriction, and a base parabolic. For a coroot of a positive reduced label, take adjacent chambers $Q,R$ with $Q$ on the positive side. The source is $R$ and the target is $Q$. The first assertion gives `WallChart` in the source chart. In particular, every parameter annihilating the coroot comes from an ambient group through which both parabolic maps factor.
+
+For a finite basis of Levi heights and a compact open finite level contained in the adelic compact, take a label occurring at the base. Assume a `ParabolicModels.Standard` family. The second assertion gives `StandardBlock` for the isometric inclusions of the corresponding joint blocks for **every** pair $Q,R$. In addition to analyticity, this requires a single representing form and regular finite expansion for each source vector whose values represent the image throughout the imaginary subspace. This comparison concerns a given analytic realization and does not assert existence of the family, its functional equations or an estimate.

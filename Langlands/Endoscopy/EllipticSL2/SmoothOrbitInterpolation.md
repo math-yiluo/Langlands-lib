@@ -1,0 +1,11 @@
+# Smooth interpolation on closed adelic orbits
+
+Let $G$ be a connected reductive group over a number field $K$. Consider a locally finite family of pairwise disjoint closed embeddings $\pi_i:Y_i\to G(\mathbb A_K)$ with Borel measures $\nu_i$ finite on compact sets and positive on nonempty open sets. For an open set $U$ in the adelic group, `ClosedOrbits.exists_smooth_iff` characterizes the tables
+\[
+  w_i=\int_{Y_i} f(\pi_i(y))\,d\nu_i(y)
+\]
+obtained from an `IsAdelicTestFunction` with $\{f\ne 0\}\subseteq U$. Exactly the finitely supported tables occur for which every orbit with nonzero entry meets $U$. The test is continuous, compactly supported and smooth on the infinite slices, with open left and right invariance subgroups at the finite adeles.
+
+This is a smooth version of the construction in `OrbitInterpolation`. Necessity follows from the continuous case. For sufficiency, remove the closed union of the other images from $U$ and choose a point $x$ of the indicated orbit in the resulting open set $W$. Choose a symmetric identity neighborhood $V$ with $xVV\subseteq W$. The normalized nonnegative smooth kernel of `AdelicSmoothConvolutionApproximation` supported in $V$ has a nonzero value at some $y$. By translation, $b(u)=k(yx^{-1}u)$ is a smooth test positive at $x$, with nonzero locus in $xy^{-1}V\subseteq W$. Closedness of the embedding gives compact support on the orbit, and positivity on open sets gives a strictly positive integral. Scale by the desired entry divided by this integral and sum over the finite support. On each image at most one summand survives.
+
+`AdelicOrbit.exists_smooth_iff` applies this to the regular elliptic trace index for $\mathrm{SL}_2$ and the quotient measures of `OrbitalData`. `AdelicOrbit.exists_smooth` removes the support restriction. On a quadratic norm-one torus the orbits used here are single diagonal regular rational points, with counting mass one. `AdelicTorus.SmoothTests` requires a smooth adelic test on each torus separately. Accordingly `AdelicTorus.exists_smoothTests_iff` requires finite support on each torus separately, with no uniform level or support condition across different quadratic extensions. These interpolation results prescribe regular orbital integrals or diagonal values. They impose no conditions on singular orbits or on translates of a test.

@@ -1,0 +1,12 @@
+# Counting fine compact labels by split actions
+
+For a minimal pair $P$ and a character $\delta$ of its zero Levi, `singularSplitGroup` is the image of `singularStabilizer` under the compact normalizer action on the split Lie algebra. The stabilizer consists of the products of chosen singular rotations that preserve $\delta$. The action here is the forward adjoint action.
+
+For theta-stable data and the associated minimal pair, `card_le_singularSplitGroup` bounds the size of every finite family of pairwise inequivalent fine compact labels by the order of this group. `coveredFamily_le_singularSplitGroup` gives the same upper bound on the number of terms in `coveredFamily` of `VoganFineCoverage`. These bounds do not impose a stabilizer condition on the split exponent.
+
+## Derivation
+
+* In inner type, the split actions of any subgroup of the compact Weyl normalizer form a finite group. Record the images of the positive roots under a representative of each action. This gives a finite table since only finitely many forms have nonzero root space. If two tables agree, the inverse of the second representative times the first preserves positivity. By `mem_zeroLevi_of_positive` of `VoganFlagChamber` the product belongs to the zero Levi, so the two split actions agree.
+* For a surjection onto a finite group, distinct characters agreeing on its kernel are at most as numerous as the elements of the quotient. For a nonempty family divide all characters by one of them. The ratios descend to distinct quotient characters by `MonoidHom.liftOfSurjective`. Dedekind independence (`linearIndependent_monoidHom`) bounds their number by the dimension of the space of functions on the quotient. The empty case is immediate.
+* Apply this lemma to the split action of the singular stabilizer. The characters of `CayleyFineSeparation` distinguish inequivalent fine labels. An element acting trivially on the split part belongs to the zero Levi by minimality and compactness. On such elements every label gives the scalar $\delta$ by the inducing line property. Thus the characters have common restriction to the kernel. Inner type holds for the theta-stable Levi by `levi_isInnerType`.
+* For each term of the covered family take a fine label occurring in its inducing module. Equivalent labels determine the same inducing index by `inducingIndex_congr` and `inducingIndex_iff`. Consequently the selected labels are pairwise inequivalent, giving the asserted bound.
