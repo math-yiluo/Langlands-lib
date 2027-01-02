@@ -38,7 +38,8 @@ private theorem reading_apply (Q : B.S.PacketAt.{u,v,w,i,g,max g (r+1),o} (B.P x
     reading (B := B) (x := x) Q f = B.S.distribution (B.P x) Q 0 f := by
   simp [reading,ECR.Spectrum.distribution,LinearMap.sum_apply,PacketTable.S,Points.spectrum]
 
-theorem connected_of_overlap (hp : ∀ y, B.Presents y) (ht : D.TemperedThrough n)
+theorem connected_of_characters (hp : ∀ y, B.Presents y)
+    (ht : ∀ y : Key K, y.G.degree ≤ x.G.degree → y.G.Tempered y.ψ → D.ECR1 y ∧ D.ECR2 y)
     (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ) (temp : x.G.Tempered x.ψ)
     (star : (U.source x h c).Star U.J) (virt : (U.source x h c).Virtual U.J)
     (data : U.ConnectedOverlap.{u,v,w,i,g,r,o,a,l,b,d,e} D x h c)
@@ -66,15 +67,29 @@ theorem connected_of_overlap (hp : ∀ y, B.Presents y) (ht : D.TemperedThrough 
   rw [← reading_apply, ← reading_apply]
   apply LinearMap.eqOn_span _ gen
   rintro f ⟨support,t,matchT,matchP,matchN⟩
-  rw [reading_apply, reading_apply, ← (ht x h temp).2.1 0 f support t matchT]
-  have vp := principal_cast U D p pos (ht _ p.1 tp).1 q.pos.eq t.1 matchP
-  have vn := principal_cast U D m neg (ht _ m.1 tn).1 q.neg.eq t.2 matchN
+  rw [reading_apply, reading_apply, ← (ht x le_rfl temp).2 0 f support t matchT]
+  have deg : q.pos.key.G.degree + q.neg.key.G.degree = x.G.degree :=
+    ((localFactors B).2.2 D x 0).1
+  have vp := principal_cast U D p pos (ht _ (Nat.le.intro deg) tp).1 q.pos.eq t.1 matchP
+  have vn := principal_cast U D m neg (ht _ ((Nat.le_add_left _ _).trans deg.le) tn).1
+    q.neg.eq t.2 matchN
   rw [betaP] at vp
   rw [betaN] at vn
   refine (congrArg₂ (· * ·) vp vn).trans ?_
   refine Eq.trans ?_ ((X.data U.J star virt).distribution 0 f support).symm
   rw [mul_mul_mul_comm]
   exact congrArg₂ (· * ·) (X.correction_mul U.J star virt 0).symm (ord f support t matchT).symm
+
+theorem connected_of_overlap (hp : ∀ y, B.Presents y) (ht : D.TemperedThrough n)
+    (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ) (temp : x.G.Tempered x.ψ)
+    (star : (U.source x h c).Star U.J) (virt : (U.source x h c).Virtual U.J)
+    (data : U.ConnectedOverlap.{u,v,w,i,g,r,o,a,l,b,d,e} D x h c)
+    (neg : U.NormalizedPrincipal D (D.choice x 0).neg.key)
+    (z : B.S.ConnectedTest (B.P x).group) :
+    B.S.connectedValue (B.P x) (B.packet x) z =
+      U.R.beta (B.P x).blocks * (U.source x h c).sum U.J 0 z.val :=
+  U.connected_of_characters D hp (fun y le t =>
+    ⟨(ht y (le.trans h) t).1,(ht y (le.trans h) t).2.1⟩) h c temp star virt data neg z
 
 private theorem cast_value {y : Key K} (hy : y.G.degree ≤ n ∧ y.G.CoTempered y.ψ)
     {Q : ECR.Parameter.{u,v,w,i} B.C} (eq : B.P y = Q)
@@ -95,12 +110,14 @@ variable {F : Type t} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarch
 
 /-- A side needs no determinant action, occurrence recovery or
 nonzero-component comparison of its own. -/
-theorem side_of_connected (he : V.J = B'.duality R.operators.models)
+theorem side_of_characters (he : V.J = B'.duality R.operators.models)
     (ranks : ∀ y : Key K, y.G.degree = 0 → R.ZeroRank y)
-    (hp : ∀ y, B'.Presents y) (ht : T.TemperedThrough n)
+    (hp : ∀ y, B'.Presents y)
     (out : V.AssignedOutside) (hs : V.Star)
     (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ) {M : Multiset B'.C.Block}
     (q : B'.Side x M) (hq : q.key.G.degree ≤ n ∧ q.key.G.CoTempered q.key.ψ)
+    (ht : 0 < q.key.G.degree → q.key.G.Tempered q.key.ψ →
+      ∀ y : Key K, y.G.degree ≤ q.key.G.degree → y.G.Tempered y.ψ → T.ECR1 y ∧ T.ECR2 y)
     (data : 0 < q.key.G.degree → q.key.G.Tempered q.key.ψ →
       V.ConnectedOverlap.{u,v,w,i,g,max g (t+1) r,o,a,l,b,d,e} T q.key hq.1 hq.2) :
     V.SideIdentity q hq := by
@@ -111,8 +128,9 @@ theorem side_of_connected (he : V.J = B'.duality R.operators.models)
   by_cases temp : q.key.G.Tempered q.key.ψ
   · have z := (B'.side_zero R.endpoint (T.choice q.key 0).neg
       (by simp [ECR.Parameter.minus])).1
-    have neg := V.zero_principal R he z (ranks _ z) T ht
-    have val := V.connected_of_overlap T hp ht hq.1 hq.2 temp (hs _ _ _) (hv _ _ _)
+    have neg := V.zero_principal_of_character R he z (ranks _ z) T
+      (fun _ t => (ht pos temp _ (z.le.trans (Nat.zero_le _)) t).1)
+    have val := V.connected_of_characters T hp (ht pos temp) hq.1 hq.2 temp (hs _ _ _) (hv _ _ _)
       (data pos temp) neg
     have beta : V.R.beta (B'.P q.key).blocks = V.R.beta M := by
       rw [q.eq]
@@ -121,6 +139,18 @@ theorem side_of_connected (he : V.J = B'.duality R.operators.models)
     rw [← beta]
     exact V.cast_value hq q.eq val z
   · exact V.sideIdentity q hq h c (hs _ _ _) (hv _ _ _) (out _ _ _ temp) (hs _ _ _) (hv _ _ _)
+
+theorem side_of_connected (he : V.J = B'.duality R.operators.models)
+    (ranks : ∀ y : Key K, y.G.degree = 0 → R.ZeroRank y)
+    (hp : ∀ y, B'.Presents y) (ht : T.TemperedThrough n)
+    (out : V.AssignedOutside) (hs : V.Star)
+    (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ) {M : Multiset B'.C.Block}
+    (q : B'.Side x M) (hq : q.key.G.degree ≤ n ∧ q.key.G.CoTempered q.key.ψ)
+    (data : 0 < q.key.G.degree → q.key.G.Tempered q.key.ψ →
+      V.ConnectedOverlap.{u,v,w,i,g,max g (t+1) r,o,a,l,b,d,e} T q.key hq.1 hq.2) :
+    V.SideIdentity q hq :=
+  V.side_of_characters R T he ranks hp out hs h c q hq
+    (fun _ _ y le t => ⟨(ht y (le.trans hq.1) t).1,(ht y (le.trans hq.1) t).2.1⟩) data
 
 /-- Recover the ambient packet from the two connected identities. The
 determinant action is needed only at the ambient tempered overlap. -/

@@ -1,0 +1,9 @@
+# Rational Levi coordinates on the acting component
+
+`LocalGroup.Cut.RationalCutStatement` is a local comparison for the measured extension criterion in `OrderedOrbitLift`. It applies to a cut $C$ in an open acting subgroup $H$ of the packet group $L$ and rational twisted Levi coordinates $D$ over a nonarchimedean local field of characteristic zero.
+
+A `RationalChart` embeds the ambient rational group into $L$ with image the algebraic identity component on local points. A fixed representative $s$ induces the twist under this embedding $j$. The rational Levi group maps into the Levi of the cut, and the two unipotent radicals have the same image in $L$. The chart does not prescribe the scale of either radical Haar measure. A term $x$ in the Levi of the cut is represented by a rational Levi point $y$ when a conjugate of $x$ under the Levi identity component has image $j(D.\mathrm{chart}.j(y))s$ in $L$.
+
+Suppose $y$ is strongly regular in the rational Levi and its image is strongly regular in the rational ambient group. Then the connected centralizer test of `OrderedOrbitLift` holds at $x$, the half modulus of the cut equals the rational half modulus, and the unipotent commutator has the rational Jacobian $J(y)$ on the Levi orbit. The ambient square root of the moving discriminant is the Levi square root times the half modulus at $x$ times $J(y)$. If the commutator also has Jacobian the inverse square of that half modulus, the ambient square root times the half modulus is the Levi square root.
+
+The comparison is derived from `leviCentralizer`, `leviJacobian` and `leviDiscriminant` in `SimultaneousTransfer`. The common regularity assumption allows use of the full rational centralizer theorem. Intertwining the actions on the radicals and uniqueness of Haar scaling transport the two determinant calculations. The representative on the right allows the rational acting group to describe a twisted coset in the full group.

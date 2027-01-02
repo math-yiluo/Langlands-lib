@@ -112,8 +112,8 @@ theorem zero_assignment (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ) :
       AddChar.map_zero_eq_one, (dual _).2, hb]
     simp [InfinitesimalData.beta, pairCount]
 
-theorem zero_principal (D : B.Transfers.{u,v,w,i,g,max g (t+1) r,o,a})
-    (ht : D.TemperedThrough n) : U.NormalizedPrincipal D x := by
+theorem zero_principal_of_character (D : B.Transfers.{u,v,w,i,g,max g (t+1) r,o,a})
+    (ht : x.G.degree ≤ n → x.G.Tempered x.ψ → D.ECR1 x) : U.NormalizedPrincipal D x := by
   intro h c
   obtain ⟨temp,ass,star⟩ := U.zero_assignment R he hz rank h c
   have hb := CoTempered.blocks_eq_zero_of_dimension_eq_zero (B := B) (B.P x).blocks
@@ -122,9 +122,13 @@ theorem zero_principal (D : B.Transfers.{u,v,w,i,g,max g (t+1) r,o,a})
   refine ⟨fun f => (D.L x).extendedTheta f,?_,fun f => (one_mul _).symm.trans
     (congrArg (· * (D.L x).extendedTheta f) beta.symm)⟩
   intro f t m
-  refine ((ht x h temp).1 f t m).trans ?_
+  refine (ht h temp f t m).trans ?_
   rw [(U.source x h c).connectedValue_eq U.J ass star
     (R.virtual U he x h c), beta, one_mul]
+
+theorem zero_principal (D : B.Transfers.{u,v,w,i,g,max g (t+1) r,o,a})
+    (ht : D.TemperedThrough n) : U.NormalizedPrincipal D x :=
+  U.zero_principal_of_character R he hz rank D (fun h temp => (ht x h temp).1)
 
 theorem zero_characters (D : B.Transfers.{u,v,w,i,g,max g (t+1) r,o,a})
     (h : x.G.degree ≤ n) (c : x.G.CoTempered x.ψ) (present : B.Presents x)

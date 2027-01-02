@@ -24,7 +24,9 @@ It uses the old tempered relations at the identified key and applies
 `localIndex` to pass to point normalization, retaining multiplicity
 freedom.
 
-`zero_principal` takes the actual extended trace as the twisted
+`zero_principal_of_character` needs only the first tempered identity
+at the degree-zero key. Its specialization `zero_principal` obtains
+this from the tempered range. The proof takes the actual extended trace as the twisted
 distribution. The tempered first relation and the connected packet
 formula give the normalized virtual comparison without a separate
 trace detection argument. `zero_comparison` assumes `ZeroRank` for

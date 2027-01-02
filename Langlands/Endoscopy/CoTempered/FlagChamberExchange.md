@@ -1,0 +1,9 @@
+# Measured exchanges on the rational chambers
+
+This is a derived criterion for the upper comparison in AGIKMS, Theorem 6.5.1, p. 114. It separates the geometric change of variables in the intertwining integrals of §1.7 from the calculation of an adjacent scalar.
+
+`Rectangle.WallGeometry` requires, for each ordered pair of chambers at distance one, rational presentations with a common Weyl form on the split component and a radical exchange for the two quotient measures determined by the masses. `RationalChambers.wallTests` combines this geometry with `WallReturn` for each such pair. The latter supplies two meromorphic operators agreeing separately with the integrals on nonempty open sets, and their scalar product formula at equal parameters on a third nonempty open set.
+
+The diagonal mass is one and the other masses are nonzero. Admissibility and finite length transfer to the inducing representation of the sorted source. With its rational order map and the full system of axes, `FlagCompact.pairedRays` gives integral realizations along a ray and its reflection. Both hold on neighborhoods at all sufficiently large indices. The chamber height data allow `WallReturn.wallEntry` to use uniqueness of continuation to transfer the local scalar formula. This proves the reflected integral test and equal-parameter scalar test for the same pair of operators.
+
+`RationalChambers.upperFromReturns` applies `upperFromWalls` to these tests. It gives the reordering comparison at the marked exponents and the four upper products at imaginary parameters off an exceptional zero set. It retains the hypotheses on the rational chambers, the general product and adjacent results, weights, form and central walls, the compact representative, and the mass and scalar tests of the rectangle. It assumes the exchanges and local scalar calculations.

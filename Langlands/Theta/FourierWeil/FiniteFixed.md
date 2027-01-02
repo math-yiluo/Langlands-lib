@@ -1,0 +1,9 @@
+# The Lagrangian fixed line and the Heisenberg commutant
+
+Fintzen–Kaletha, *arXiv:2611.31396v1*, Appendix A.8, pp. 90–91 and Lemmas A.8.10–11 on pp. 94–95, use the fixed line of a Lagrangian in the Heisenberg representation. The underlying space here consists of all equivariant functions with the half-pairing convention over a field of characteristic different from two. The fixed line calculation is algebraic and does not require finiteness. The dimension and commutant results use finite spaces.
+
+For an alternating pairing, `heis_lagrangian_apply` combines the half-pairing from translation with the half-pairing from equivariance. At a point $z$ the action of $a\in L$ multiplies the value by $\psi(\eta(z,a))$. For nontrivial $\psi$, a fixed function therefore vanishes off the orthogonal of $L$, which equals $L$ for a Lagrangian. Its value on $L$ is constant by equivariance. Thus `lagrangianFixed_eq` identifies the fixed submodule with the span of `originVector`, the indicator of $L$, and `lagrangianFixed_finrank` gives dimension one.
+
+`modelCoordinates` restricts functions to any section $r$ of $V\to V/L$. To recover the value at $z$, multiply the value at $r(\bar z)$ by $\psi(\eta(r(\bar z),z)/2)$. Isotropy verifies equivariance. Translating the indicator by $-r(q)$ gives the point mass at $q$ in these coordinates. For finite $V$ this yields `model_finrank` and a basis of translates. The dimension is odd for finite fields by the cardinality formula for the quotient. A commuting endomorphism preserves the fixed line and acts on all these basis vectors by the same scalar, proving `heis_commutant` directly.
+
+For an isometry stabilizing $L$, `rotation_stable_apply` reduces the rotation to inverse substitution using the identity Fourier operator from $L$ to itself. `rotation_originVector` follows by preservation of the support. This concerns the rotation before the additional scalar in a linear lift.
