@@ -1,0 +1,7 @@
+# Transporting the dual cocycle to the cocenter
+
+In the reduction of Arthur, *A stable trace formula II. Global descent formulas*, §5, pp. 65–71, the dual parameter has a discrepancy in the dual centre. This module identifies the connecting class on the cocenter torus with the class used in `HasseCover.pairing`. The construction works before taking cohomology.
+
+Let $H\to I$ be the $z$-extension of a `HasseCover` and let $q:H\to D$ denote its cocenter projection. Since the derived subgroup of $H$ is simply connected, $q$ induces an isomorphism on algebraic fundamental groups by `cocenterClasses`. Its dual `dualIso` identifies the dual of $D$ with the dual centre of $H$. `dualCocycle` pulls a continuous cocycle $a$ on the dual centre of $I$ back to $H$, then applies the inverse of this isomorphism. `dualCocycle_val` gives equality of cocycles after pullback by $q$. If $a$ is locally trivial, `dualCocycle_class` identifies the class with `HasseCover.dual` by applying the inverse on cohomology to `dual_spec`.
+
+For $R\to T\to D$ as in `TorusSequence`, `DualLift` requires a map $l:T\to H$ above $D$ and a point $s$ of the dual of $T$ restricting to $\kappa$ on $R$. It requires the pullback of $a(\sigma)$ along $T\to H\to I$ to be $s-\sigma s$. By functoriality on algebraic fundamental groups (`restrict_comp`), this is the pullback of `dualCocycle` along $T\to D$. Thus `dual_boundary` produces `IsDualBoundary` with the prescribed sign. Existence of a lift of the parameter is a separate condition.

@@ -1,0 +1,9 @@
+# The stable epsilon maps on simultaneous two-place restrictions
+
+Arthur, *A stable trace formula III*, §3, pp. 39–41, (3.10)–(3.13), uses a stable epsilon class with a cuspidal representative on the Levi. The principal case imposes the unstable condition on the global test. Here $C_i$ are the chosen source cusp subspaces, $J_i$ the local zero subspaces and $L_i$ the chosen cusp subspaces of the measured stable Levi quotients.
+
+`stableTwoSource` intersects the span of products satisfying the two-place condition for $C$ with the span satisfying $J$ everywhere and the kernel of the stable integrals. By `transfer_kernel` the last kernel equals that of the tensor transfer. Applying [twoPlaceZero_inf_ker](TwoPlaceEpsilon.md) and testing local transfer by measured fibres gives `stableTwoSource_eq`. The intersection is spanned by products satisfying all the stated local conditions and having at least one unstable factor.
+
+Assume the local lift and normalization conditions of [StableLeviSum](StableLeviSum.md) and [StableLeviCuspidal](StableLeviCuspidal.md). Suppose each ordinary map sends $C_i\cap J_i$ into $L_i$, and each exceptional map sends the tests in its domain belonging to $C_i$ into $L_i$. For the principal case the ordinary maps must also vanish on unstable tests, and the exceptional domains are restricted to unstable tests in $J_i$.
+
+`auxiliary_cuspidal` uses `twoPlaceZero_eq` and `principal_cuspidal` uses `stableTwoSource_eq` to reduce membership of the epsilon image in `cuspidalLevi` to generators. In the place sums, each replacement preserves both distinguished cusp conditions, even if one occurs at the replaced place. Thus `singleClass_mem` applies to each summand and closure under sums proves membership. This argument allows the two places to depend on the generator. It requires no factorization of the prescribed global stable distributions.

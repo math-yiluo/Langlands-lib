@@ -3,7 +3,7 @@
 `PacketTable.GLComparison.MatrixRaysStatement` gives a sufficient
 condition for `PrincipalData.RationalRays` in `AubertNormDescent`.
 It treats the level and support choices in the normalized Jacquet
-comparison for Xu, Appendix A, (A.3), used in (A.1). This is an
+comparison in Xu, Appendix A, diagram (A.2) on p. 947, used in (A.1). This is an
 internal combination of the rational chamber and compact translation
 criteria.
 

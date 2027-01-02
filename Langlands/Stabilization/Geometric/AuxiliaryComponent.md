@@ -1,0 +1,11 @@
+# Full central tests on a local component
+
+For the supplementary contribution in Arthur, *A stable trace formula III. Proof of the main theorems*, §3, pp. 28–30 and 39–41, a local representative on an auxiliary extension must be used in a product of tests on local components. This module compares the test spaces when the identification of groups and central data is given.
+
+Let $C$ be a component over a nonarchimedean local field of characteristic zero. Let $J$ be the group of the extension, $H$ its base and $Z$ the full lifted central data. `ComponentComparison` specifies an isomorphism of group schemes $C.G\simeq J$, a subgroup of the points of the component equal to the inverse image of the lifted centre and a character on that subgroup agreeing with the lifted character. The induced equivalence on rational points is a multiplicative homeomorphism.
+
+`full_height` identifies the real image of the full valuation on $J$ with the intrinsic height of the component transported by the isomorphism. This follows from `valuationReal_height` and restriction of rational characters. Injectivity of the real coordinates on the valuation lattice gives `same_height`, equivalence of the two tests for equality of heights. No bijection of the complete height spaces is required.
+
+`ac_pull_equiv` pulls back the compact open level. For each height in the image it identifies the cut with the pullback of a single cut on the original group. For a height outside the image the cut is zero. The map `pull` applies this argument to full central almost compact tests and uses the given character identity to prove equivariance.
+
+Let $d$ be the map `downstairs` from the component height space to the height space of $H$. Restriction of characters twice gives `downstairs_height`. Suppose the original representative has support bounded modulo the lifted centre over compact sets for a linear projection $p$ of the height on $H$. Let $q$ be a linear projection of the component height to a finite dimensional Hausdorff real vector space. If $\ker q\subseteq\ker(p d)$ then `pull_support` gives the bound for $q$. The proof factors $p d$ through the range of $q$, extends the map linearly and uses its continuity. `heightSupport_pull_equiv` then transports the compact representatives and the translating subgroup by the inverse homeomorphism.

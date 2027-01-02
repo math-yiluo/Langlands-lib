@@ -1,0 +1,9 @@
+# Gluing smooth sector formulas at elliptic walls
+
+The signed functions in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.13 pp. 101–102, (3) and (6), must extend smoothly on a neighbourhood of the origin. This module gives a sufficient analytic criterion for the extension. It treats a finite real hyperplane arrangement such as the distinct walls cut out by imaginary roots.
+
+`Walls.Pieces` specifies a smooth complex function for each sign sector on a common open convex neighbourhood $U$ of zero. `Pieces.read` selects the formula by the signs at its argument. `Pieces.Match` asks for equality of all derivatives, including order zero, for any two incident sectors at a point of $U$ on exactly one wall. The formulas for unrealized sectors need no comparisons.
+
+On the regular set the signs are locally constant, so every derivative of `read` agrees with that of the selected formula. For each order and at each point of $U$, continuity of the finitely many derivatives gives a common local bound. At a simple wall choose an incident sector. All incident derivatives at that point have its value by `Match`. Nonincident sectors are avoided in a neighbourhood, and finiteness makes the limit of the derivative along the regular set equal to this common value.
+
+The independent pairs of wall forms cut out the exceptional intersections. `subset_closure_genericSegments_of_hyperplanes` gives density of segments avoiding those intersections in the open convex neighbourhood. `Pieces.extend` applies `contDiffOn_extendFrom_of_genericSegments` with the derivative bounds and the simple-wall limits. Hence a single extension by limits is smooth on $U$, including at multiple intersections. `Pieces.smoothAlong` restricts this extension to any prescribed locus where the signed function agrees near zero with the regular sector formulas. The criterion leaves the sector formulas and the simple-wall comparisons as inputs.

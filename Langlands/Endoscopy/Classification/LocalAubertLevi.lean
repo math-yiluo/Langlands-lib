@@ -106,10 +106,11 @@ def Descent (L : PrincipalLevis.{u,v,w,i,g,r,o,a,b,d,z} Y) : Prop :=
   ∀ t f h, (D.L x).matching (D.L x).principal f h →
     ∀ w, L.matching t w (L.twistedConstant t f) (L.constant (L.target t w) h)
 
-/-- Xu's compatibility of twisted transfer with Jacquet modules (Xu 2017, Appendix A,
-(A.2)–(A.3): `∑_w Tran^{M^θ}_{M'_w} Jac_{P'_w} Θ^H = Jac_P Tran^{G^θ}_H Θ^H`): if the twisted character of
-the input is the transfer of `v`, then the twisted character of its Jacquet module along
-`P` is the sum over `w` of the transfers of the Jacquet modules of `v` along `P'_w`. -/
+/-- Xu's diagram (A.2) and the identity following it (Appendix A, p. 947) give
+`∑_w Tran^{M^θ}_{M'_w} Jac_{P'_w} Θ^H = Jac_P Tran^{G^θ}_H Θ^H`.
+If the twisted character of the input is the transfer of `v`, then the twisted character
+of its Jacquet module along `P` is the sum over `w` of the transfers of the Jacquet
+modules of `v` along `P'_w`. -/
 def Jacquet (L : PrincipalLevis.{u,v,w,i,g,r,o,a,b,d,z} Y) : Prop :=
   ∀ t (v : B.S.Irr (B.P x).group →₀ ℂ),
     (∀ f h, (D.L x).matching (D.L x).principal f h →
@@ -117,8 +118,8 @@ def Jacquet (L : PrincipalLevis.{u,v,w,i,g,r,o,a,b,d,z} Y) : Prop :=
     ∀ φ (ψ : ∀ w, L.LeviTest (L.target t w)), (∀ w, L.matching t w φ (ψ w)) →
       L.twistedJacquet t φ = ∑ w, L.jacquet (L.target t w) v (ψ w)
 
-/-- Xu's combinatorial identity (Xu 2017, Appendix A, Proposition A.1): for every standard
-parabolic `P'` of `G`,
+/-- Xu's combinatorial identity (Appendix A, Proposition A.1, (A.3), p. 948) gives
+for every standard parabolic `P'` of `G`
 `∑_P (-1)^{dim (A_P)_θ} #{w : P'_w = P'} = (-1)^{dim A_{P'}}`. The exponent
 `#{j ∈ t | j ≤ roots j}` is `dim (A_P)_θ` for the cut `t`. -/
 def Signs (L : PrincipalLevis.{u,v,w,i,g,r,o,a,b,d,z} Y) : Prop :=

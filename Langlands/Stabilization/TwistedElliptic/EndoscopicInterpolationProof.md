@@ -1,0 +1,7 @@
+# Interpolation by localized tests in the central form
+
+`endoscopicInterpolation` proves `EndoscopicInterpolationStatement`. In the central form the chart at a rational point is bijective by `chart_bijective`. Composing the inverse with a group test gives a function whose pullback at that origin is exactly the original test. The chart identity `chart_mul` makes the pullback at any other origin a right translate. The adelic test condition is preserved by this translation.
+
+For orbital data $m$ the adjoint twist has elliptic unit and is split regular. Thus `kappaOrbital` supplies the endpoint geometry. Intersect the prescribed neighbourhood with the one from `Kappa.sign_near`. Choose a test on the group by `EllipticStabilization.test_near`, with nonnegative real part and strictly positive real part at the unit. On every coset contributing to this test the sign is constant. `Kappa.trivial_orbital_ne` gives a nonzero integral $a$ for the pullback. Multiplication by $b/a$ preserves the test condition and gives integral $b$. The resulting function vanishes off the image of the prescribed neighbourhood.
+
+For the finite family sum these tests pointwise. The integrands are integrable by `OrbitalData.good`, so integration distributes over the sum. When an orbital datum avoids a chart image the corresponding integrand is identically zero. On the remaining indices equality of orbital integrals on tests gives the prescribed values, proving the stated sum formula.

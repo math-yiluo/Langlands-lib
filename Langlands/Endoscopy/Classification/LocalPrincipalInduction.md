@@ -1,8 +1,8 @@
 # Normalized induction at a stable cut
 
-`GLComparison.InductionStatement` is the induction step used between
-(A.2) and (A.3) in Xu, *On Mœglin's parametrization of Arthur packets for
-p-adic quasisplit Sp(N) and SO(N)*, Appendix A, pp. 946–947. It is a
+`GLComparison.InductionStatement` is the induction step following diagram
+(A.2) in Xu, *On Mœglin's parametrization of Arthur packets for
+p-adic quasisplit Sp(N) and SO(N)*, Appendix A, p. 947. It is a
 conditional statement for [the principal data](LocalPrincipalData.md)
 with the constant term of Waldspurger, *La formule des traces locale tordue*,
 arXiv:1205.1100v2, §5.4, p. 125, at the trivial twisting character.

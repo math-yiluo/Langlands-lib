@@ -6,10 +6,10 @@ of B. Xu's proof that twisted spectral transfer commutes with Aubert duality, an
 conclusion `Transfers.PrincipalAubert` (module `LocalAubertTransfer`) that follows from
 them for the actual cut complex `Y : GLComparison D s H` (module `LocalAubertGL`).
 
-Source: B. Xu, *On Mœglin's parametrization of Arthur packets for p-adic quasisplit Sp(N)
-and SO(N)*, Canad. J. Math. 69 (2017), 890–960, Appendix A, pp. 946–948: the diagram
-(A.1), the compatibility of twisted transfer with Jacquet modules (A.2)–(A.3), the
-compatibility with parabolic induction, and Proposition A.1.
+The source is B. Xu, *On Mœglin's parametrization of Arthur packets for p-adic quasisplit
+Sp(N) and SO(N)*, Canad. J. Math. 69 (2017), 890–960, Appendix A, pp. 946–948.
+Xu deduces (A.1) using the Jacquet diagram (A.2), compatibility with parabolic
+induction and the signed counting identity (A.3) of Proposition A.1.
 
 ## Notation
 
@@ -66,14 +66,14 @@ For `L : PrincipalLevis Y`:
   is the compatibility of transfer with parabolic induction,
   $\mathrm{Ind}^G_P\,\mathrm{Tran}^{M^\theta}_{M'_w}=\mathrm{Tran}^{G^\theta}_H\,\mathrm{Ind}^H_{P'_w}$
   in Xu's notation.
-- `L.Jacquet`: Xu's (A.3),
+- `L.Jacquet` expresses the identity following Xu's diagram (A.2) on p. 947,
   $\sum_w\mathrm{Tran}^{M^\theta}_{M'_w}\mathrm{Jac}_{P'_w}\Theta^H
   =\mathrm{Jac}_P\,\mathrm{Tran}^{G^\theta}_H\Theta^H$: if the input character
   `Y.transport.inputTrace` agrees with the character of $v$ on all matching pairs, then
   for every twisted test $\varphi$ on $M^\theta$ and every family $(\psi_w)$ of tests with
   $\psi_w$ matching $\varphi$ for $(M'_w,\xi_{M'_w})$,
   `L.twistedJacquet t φ = ∑ w, L.jacquet (L.target t w) v (ψ w)`.
-- `L.Signs`: Xu's Proposition A.1: for every `m`,
+- `L.Signs` expresses Xu's Proposition A.1, (A.3) on p. 948. For every `m`,
   $\sum_{P}(-1)^{\dim(A_P)_\theta}\,\#\{w:P'_w=P'\}=(-1)^{\dim A_{P'}}$, the sum running
   over the stable cuts.
 - `L.Dual J`: the duality `J` is Xu's normalization of the Aubert involution,

@@ -1,0 +1,7 @@
+# Covolume of the rational Jordan centralizer
+
+`jordanPrincipalPair` parametrizes the rational Jordan centralizer by a principal norm-one idèle and a principal adèle. The rational scalar and shear map into this subgroup by `rational_jordanCoordinates`. Conversely, if a rational element belongs to the adelic centralizer, it commutes with the unit shear already over the field by injectivity of the rational embedding. The centralizer description then yields its two parameters. Injectivity follows from `jordanNormOne_bijective`.
+
+`jointJordanHaar` transports the product of a norm-one idèle Haar measure $\nu$ and an additive Haar measure $\rho$ by `jordanNormOne`. Regarding the additive group as a multiplicative group, the map is a continuous bijective homomorphism. The open mapping theorem gives a topological group isomorphism, so the image measure is Haar.
+
+Suppose the two principal lattices have fundamental domains of measure one. `exists_jointJordanFactor` shows that for any compatible centralizer measures, the centralizer measure is a positive scalar times `jointJordanHaar` and the rational quotient has total mass exactly that scalar. Haar uniqueness gives the scalar. For the mass, the proof integrates a counting normalizer on the group. Pullback along `jordanNormOne` intertwines the two lattice translations with rational multiplication. The product averaging formula in `KPJointLatticeAveraging` evaluates its integral as one before rescaling. This identifies the rational factor needed to compare the split and Jordan orbital terms.

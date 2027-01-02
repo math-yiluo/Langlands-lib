@@ -1,0 +1,14 @@
+# Compact types in discrete induction at fixed level
+
+The decomposition on p. 15 of Müller and Wakatsuki, [arXiv 2607.18870v3](https://arxiv.org/abs/2607.18870v3), §11, precedes (11.1) and supplies the dimensions after (11.2) on p. 16. The source is `muller-wakatsuki-2607-18870-v3`, SHA-256 `4394d09801144080ef2b3fd373731d6f7728082672b7713cbd7a8b56ed317f6a`.
+
+Fix `X : InducingParabolic D M` with adelic compact `D.K`. The representation `ρ ν` on `X.Space` is the imaginary induced action at $iν$, so the compact restriction at zero can be used to define the blocks. The finite level `K` is compact open and its image `finiteLevel K` must lie in `D.K`. In particular the assertion of independence of the fixed space from $ν$ only concerns levels inside the chosen compact. The conjugated level need not satisfy this containment.
+
+`SpectralType D M` provides a common pair of labels for different parabolics of the same embedded Levi.
+
+* The subspace $π$ belongs, for an occurring label, to `isotypicParts` of the canonical right action on the Levi quotient. The full isotypic part includes residual copies. `leviTypePart` takes the closed span of the classes of inducing forms whose normalized `leviSection` at **each** compact argument belongs to $π$.
+* `D.archCompact` is the inverse image of `D.K` in the infinite adelic group. For an irreducible subspace $W$ of its restricted action, `archCoefficients` takes the span of its matrix coefficients as functions on that compact group. Equivalent unitary models give the same span by transport of the two vectors. Distinct irreducible compact types have orthogonal coefficient spaces by Schur orthogonality. `archTypePart` takes the closed sum of all finite-dimensional irreducible subspaces with the specified coefficient space $τ$.
+
+`jointBlock` intersects these two subspaces and takes the fixed vectors at the finite level. `OccurringType` retains exactly the discrete $π$ and nonzero joint blocks. Nonzero intersection forces the compact label to occur. Using subspaces as labels removes the choice of an individual copy. For these labels `levelBlock` is the same submodule and `levelDimension` its complex finrank viewed in $\mathbb R$.
+
+`InducedLevelBlocksStatement` asks for countability, pairwise orthogonality, finite dimensionality, representation of every block vector by an inducing form with the specified Levi restrictions, equality on the compact subgroup for the whole imaginary family, and the closed span identity with the full level-fixed space at every parameter. It does not assume an abstract orthogonal resolution or finiteness of the full level-fixed space. The proof needs the decomposition into Levi isotypes, compact representation theory and admissibility with multiplicities. This file states the result and supplies the subspaces, without proving the decomposition or a growth estimate.

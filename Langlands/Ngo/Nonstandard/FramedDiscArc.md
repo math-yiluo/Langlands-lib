@@ -1,0 +1,9 @@
+# Arcs in local frames of a linear coefficient scheme
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.6.6, uses linear restriction to a truncated disc, an argument invoked again in §8.8.7. This module proves the linearity of the local part of that restriction in charts defined by frames of the coefficient bundles.
+
+Let $C$ over the curve have a `LinearStructure` given by modules $E_i$. A frame on a disc over $K$ identifies the pullback of each $E_i$ with a free module of rank $r_i$. Such frames exist for locally free modules of the indicated ranks because the power series ring is local. The construction `framedChart` uses `LinearDisc.pointEquiv` to present the restriction of $C$ as affine space in variables indexed by $\sum_i \operatorname{Fin}(r_i)$.
+
+For an extension $K\to F$, `framedChart_arc` computes the power series attached to a section by this chart. Pull back the global coefficient sections to the extended disc and take coordinates in the pulled frames. To check the formula, the pullback adjunction identifies the point on the restricted family with the original section composed with the disc morphism. Naturality of the linear structure identifies this composite with the pullback of the global coefficients. The coordinate calculation for the representing isomorphism and the affine space spectrum isomorphism identifies the resulting entries with the local arc, viewed as global functions on the spectrum of $F[[z]]$.
+
+`LinearSections` asks that the original parametrization be additive in each coefficient and respect the scalar action through projection to $\operatorname{Spec}F$. After pullback to the disc, a scalar acts by its constant series. Semilinearity of pullback and linearity in the chosen frame therefore give `framedChart_linear`. Extracting coefficients gives `framedTuple_linear` for any finite list of marked discs and any truncation order, with no distinctness or degree hypothesis.
