@@ -1,0 +1,7 @@
+# The logarithmic image of the local Jordan measure
+
+At an infinite place $w$, `jordanUnitLog` takes a unit $z$ to the logarithm of the full idèle norm of its single-place inclusion. This is $m\log\lVert z\rVert$ for the real dimension $m=w.\mathrm{mult}$. Let $\sigma$ be additive Haar measure and $B$ the open unit ball. The internal normalization calculation `map_jordanUnitLog` shows that the image of `jordanArchHaar F w σ` under this coordinate is $\sigma(B)$ times Lebesgue measure.
+
+For $a<0$ the inverse image of $(a,0)$ corresponds to the annulus with radii $\exp(a/m)$ and $1$. The proof integrates the constant one against the multiplicative measure, removes its density and transfers the integral along the embedding of the units. The annulus avoids zero, so the resulting restriction to the image of the embedding can be dropped. The formula `integral_inv_dim_ball` gives real mass $-a\sigma(B)$. Positivity rules out infinite mass, allowing passage back to the measure value.
+
+Surjectivity of `jordanArchProduct` supplies units with any prescribed log. Translation and multiplicative invariance give the measure of every open interval, and equality on rational open intervals determines the measures. In particular `jordanArchHaar_degree_interval` evaluates the mass of the preimage of $[-2,0)$ as $2\sigma(B)$. This is the interval corresponding to $(0,1]$ under multiplication by $-1/2$ in the split degree calculation.

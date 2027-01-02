@@ -1,0 +1,7 @@
+# Extending a coordinate system on a marked disc
+
+The restriction to local jets in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§8.6.6 and 8.8.7, can be expressed in a fixed system of coordinates before and after extending the constants. This module gives the base change calculation for the formal discs of `Hitchin.Jet`.
+
+Let $K\to L$ be a field embedding, $d$ a formal disc over $K$ on the curve and $a$ a trivialization of the restriction of $C$ to $d$ by affine space with variables indexed by $I$. The extended disc has parameter ring $L[[z]]$. The restriction of $C$ to this disc is the pullback of the original restriction along $K[[z]]\to L[[z]]$. The proof of `discSquare` cancels the original pullback square over the curve and transports the resulting square through $a$. The corresponding square of polynomial spectra is Cartesian because forming a polynomial ring commutes with extension of scalars. The canonical isomorphism between the two pullbacks defines `extendChart`.
+
+For any further embedding $L\to\Omega$ and a section over $\Omega$, `localArc_extendChart` identifies the arc in the extended chart with the arc obtained directly along the composite. First compare the two disc morphisms using both projections to the curve and the constants. Then compare the points of the pulled back family. The resulting polynomial spectrum maps differ by restriction of scalars, which leaves the values of the variables unchanged. Taking coefficients at all marks yields `tuple_extendChart` at each truncation order.

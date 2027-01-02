@@ -1,0 +1,9 @@
+# Compact bounds for parameters of matching columns
+
+This module supplies a compactness argument for real elliptic inversion using the auxiliary tests of Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.2.4 p. 34 and I.4.13 pp. 101–102. It bounds the parameters of nonzero evaluations. The auxiliary test itself may have noncompact support upstairs.
+
+A `RealStable.StableParameterMap` is a continuous function downstairs whose values at projections of regular elements are invariant under rational conjugation downstairs and geometric conjugacy upstairs. For a stable quotient class, `StableParameterMap.bound` takes a test representative and maps the compact projection of its support into parameter space. If a regular parameter is outside this image, the test vanishes on every rational orbit in its stable sum. Indeed the projection intertwines conjugation, and the stable representatives have the same parameter. Each individual integral is then zero by `individual_zero`.
+
+`KOrbital.Component.NormParameters` specializes `ArchIntegrals.Parameters` to the component and stable target. Composing the target parameter with its continuous norm produces `targetParameter`. On each chosen rational representative, `norm_transversal` identifies its value with that of `sourceParameter` by the norm locus identity.
+
+`KDiagram.RowParameters` requires a stable map for each pair of datum and component agreeing with the given smooth source invariant on the corresponding transversals. `rowParameters_of_norms` supplies this condition when the norm parameters have the prescribed source functions. The maps on any one target may vary across components. For an arbitrary elliptic family, `RowParameters.bound` takes the finite union of the compact sets from the individual stable estimates. Whenever a regular row has nonzero value, the parameter of every source representative in that row belongs to this union.

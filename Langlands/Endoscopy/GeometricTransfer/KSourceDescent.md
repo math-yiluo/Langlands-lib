@@ -1,0 +1,9 @@
+# Cuspidal lifts from local tests on elliptic representatives
+
+The source range criterion in Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, I.4.13 pp. 101–102, uses covariance and local smoothness after multiplication by a sign. This module reduces the global realization clause of `RealCusp.Coordinates.Descent` to a local existence condition on representative values. It uses the boundedness condition in that formulation of descent.
+
+`SourceRows.EllipticChart` specifies the following data for a smooth invariant parameter. On elliptic representatives the parameter comes from a continuous function on the ambient torus space. Each elliptic column is conjugate to its representative with the indicated weight and is related to it in the covariance condition. There is a set of ambient columns `off` whose pullback is dense on each proper Levi.
+
+For a bounded covariant family regular on the specified patches, `Germs` asks for local realization on elliptic representatives together with local vanishing on `off`, in one neighborhood of each point in the closure of the nonzero representative parameters. The realizing test may depend on the point. There is no global restriction condition on these individual tests.
+
+`compact_closure` bounds that closure by the continuous image of a compact bound on the torus space. In `Germs.realize`, the zero test works on its open complement. The two families of columns, representatives and `off`, form one disjoint sum of indices for `SmoothInvariant.glue`. For the resulting class, `SourceRows.constant_zero` kills every proper constant term by density. The normalized orbital character law `Conjugate.eval` and covariance extend the representative identities to all the elliptic columns. This proves global realization conditional on the local lifting and chart hypotheses.

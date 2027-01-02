@@ -1,0 +1,7 @@
+# Restriction to a second maximal torus
+
+`HyperRestrictionStatement` gives a character calculation for the torus restriction used by Kaletha, arXiv:2209.14357v2, Construction 2.7.3, Fact 2.7.4 and §4.3 on p. 63. This derived statement uses a `PreimageTorus` diagram, including naturality of the torus correspondences, and a topological extension by $\mu_n$ equipped with lifts of the simply connected part and of the pseudo-universal presentation torus. The supplied genuine character $\psi$ has a specified hypercocycle parameter $v$ on these lifts. The pair is killed by $n$.
+
+Let $c$ and $h$ map the presentation and second torus lattices to the central lattice. Suppose $z$ is an ordinary central cocycle with $c^*z=v^n$ and $h^*z=a^n$ for a parameter $a$ at a label represented by the second torus cover. Assume `TorusCoverAt` for that torus. Then a unique continuous homomorphism $k$ exhibits the second torus cover as the pullback of the group cover and gives the restricted genuine character parameter $a$. These two requirements form `RestrictsWithParameter`.
+
+If $v$ is multiplied by $c^*b$ for an ordinary central cocycle $b$ and $\psi'$ has the new parameter on the original lifts, $\psi'\circ k$ equals $\psi\circ k$ times the ordinary character of $h^*b$ pulled back to the cover. Thus the very same map works with parameter $a\,h^*b$. The assertion is conditional on the starting characters and the indicated cochain identities. It does not identify arbitrary choices of torus coordinates.

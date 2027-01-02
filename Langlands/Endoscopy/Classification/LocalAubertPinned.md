@@ -1,0 +1,9 @@
+# Pinned coordinates for the co-tempered GL comparison
+
+This internal construction refines the GL calculation in the proof of AGIKMS, Theorem 5.4.1, pp. 102–103. The matrix realization of a twisted cut uses the individual target chart and the matrix twist. Knowing the change between the two charts alone does not specify either one.
+
+For a charted co-tempered parameter `C`, `ParameterCharts.Pinned` carries a measured comparison, the equation identifying its target on every rational point with `C.charts.C'`, and the formula for the twist on matrices. The degree of the single Arthur row is identified with the degree of the key in the target equation.
+
+`nonempty_pinned` obtains common parity from the field model and constructs the two Arthur rows. The column Weyl identity gives the terminal sign on the source complex. The proof retains its actual transport, using the degree equality to read off the target chart and pinned twist. The source and target chart identities give the coordinate change, preservation of Haar measure and preservation of matching. The infinitesimal weight comparison identifies the detected scalar with the block sign. `pinned` chooses a witness of all these properties simultaneously.
+
+`Pinned.involutive` transports the matrix involution to the target group. `Pinned.cuts` then chooses normalized Jacquet models for the reflection-stable cuts by `GLComparison.cutLevi`. For the ordered cut at zero and its relabeling, `Pinned.MatrixRays` requires the matrix powers, chamber incidence and central translations on the representatives selected by `MatchingData.ofFactors`. These conditions are uniform in the tests. `Pinned.geometry` uses `GLComparison.matrixRays` to choose the required levels and supports, then derives principal geometry on this comparison. Reductivity of the ordinary Levi groups and the matrix ray conditions remain hypotheses.

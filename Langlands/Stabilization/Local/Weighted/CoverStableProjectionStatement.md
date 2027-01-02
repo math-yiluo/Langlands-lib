@@ -1,0 +1,7 @@
+# The stable part of the covering projection
+
+Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, vol. 1, III.3.5, p. 353, deduce injectivity and the precise image of the forward transpose by invariance of stable distributions. `CoverStableProjectionLaws` gives this conclusion for the action of $G(F)$ that occurs in III.3.1. It does not assert an extension of the action to every rational point of the adjoint group.
+
+Assume `RegularPassage`, `StableChart`, a finite set of representatives, full rational centralizers at the lower regular points of the chart, and `HasStableCuts` on both sides. Fix stable source data `R` and `A`. There exists a `Passage`, and for any such choice, lifted conjugation acts trivially on the stable classes of supported star tests. Thus every stable geometric distribution upstairs belongs to the isotypic submodule of `CoverProjectionLaws` (the character is trivial here).
+
+The forward transpose gives a linear equivalence from stable geometric distributions in the star neighborhood to stable geometric distributions supported in its image $q(V_\star)$. Its inverse includes these distributions into the whole lower neighborhood and applies the reverse transpose. The support condition is the finite rational orbit condition of `geomIn`. This identifies the image within the lower stable distributions, since the smaller support space includes into the larger one via `includeImage`.
